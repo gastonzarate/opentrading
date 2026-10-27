@@ -1,0 +1,176 @@
+"""Tests de la batería con datos sintéticos: señal conocida -> se detecta; ruido -> p alto;
+look-ahead deliberado -> se detecta (sonda) o se evita (alineación por available_at)."""
+import numpy as np
+import pandas as pd
+import pytest
+
+from harness import align, battery, pnl, stats, verdict
+
+
+def _ar1(n, phi, rng):
+    z = np.zeros(n)
+    e = rng.standard_normal(n) * np.sqrt(1 - phi ** 2)
+    for i in range(1, n):
+        z[i] = phi * z[i - 1] + e[i]
+    return z
+
+
+def _market(n=2000, b=0.003, phi=0.9, seed=1, freq="1D"):
+    """close indexado por fin de vela; z_t conocida en t; r(t->t+1) = b*z_t + ruido."""
+    rng = np.random.default_rng(seed)
+    idx = pd.date_range("2018-01-02", periods=n, freq=freq, tz="UTC")
+    z = _ar1(n, phi, rng)
+    r = np.zeros(n)
+    r[1:] = b * z[:-1] + 0.02 * rng.standard_normal(n - 1)
+    close = pd.Series(100 * np.exp(np.cumsum(r)), index=idx)
+    return close, pd.Series(z, index=idx), r
+
+
+def test_known_signal_detected():
+    close, z, _ = _market()
+    res = battery.continuous(z, close, ["1D", "7D"], expected_sign=1, n_perm=1000,
+                             rule=lambda s: np.sign(s), regime_ma=50)
+    h = res["horizons"]["1D"]
+    assert h["ic_nonoverlap"] > 0.08
+    assert h["p_perm"] < 0.01
+    assert np.sign(h["oos"]["oos_ic"]) == 1
+    assert h["partial"]["ic"] > 0.08  # vol realizada no explica la señal
+    assert res["pnl"]["total"] > 0
+    v, reasons, _ = verdict.auto_verdict(res, n_variants=1)
+    assert v == verdict.EDGE, reasons
+
+
+def test_inverted_sign_is_refuted():
+    close, z, _ = _market()
+    res = battery.continuous(z, close, ["1D"], expected_sign=-1, n_perm=500)
+    v, reasons, _ = verdict.auto_verdict(res)
+    assert v == verdict.REFUTED and "INVERTIDO" in reasons[0]
+
+
+def test_noise_gives_high_p():
+    close, _, _ = _market(b=0.0, seed=7)
+    noise = pd.Series(_ar1(len(close), 0.9, np.random.default_rng(99)), index=close.index)
+    res = battery.continuous(noise, close, ["1D", "7D"], expected_sign=1, n_perm=1000, rule=np.sign)
+    for h in ("1D", "7D"):
+        assert res["horizons"][h]["p_perm"] > 0.05
+    v, _, _ = verdict.auto_verdict(res, n_variants=2)
+    assert v == verdict.REFUTED
+
+
+def test_block_permutation_is_conservative_for_persistent_series():
+    """Dos AR(1) muy persistentes e independientes: el IC solapado engaña; el no solapado con
+    permutación por bloques no debe rechazar más que ~el nivel nominal."""
+    rejections = 0
+    for seed in range(20):
+        rng = np.random.default_rng(seed)
+        idx = pd.date_range("2018-01-01", periods=1500, freq="1D", tz="UTC")
+        sig = pd.Series(_ar1(1500, 0.98, rng), index=idx)
+        close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(1500))), index=idx)
+        h = battery.continuous(sig, close, ["7D"], expected_sign=1, n_perm=400, seed=seed)["horizons"]["7D"]
+        rejections += h["p_perm"] < 0.05
+    assert rejections <= 3
+
+
+def test_lookahead_misstamped_signal_is_flagged():
+    close, _, r = _market(b=0.0, seed=3)
+    # Fuga: el retorno de la PRÓXIMA barra estampado como conocido ya en t.
+    leak = pd.Series(np.r_[r[1:], np.nan] + 0.005 * np.random.default_rng(0).standard_normal(len(r)), index=close.index)
+    res = battery.continuous(leak, close, ["1D"], expected_sign=1, n_perm=200)
+    assert res["horizons"]["1D"]["ic_nonoverlap"] > 0.5
+    assert res["lookahead_probe"]["suspicious"]
+    assert verdict.summarize(res)["lookahead_suspicious"] is True
+
+
+def test_lookahead_correct_stamp_is_avoided():
+    close, _, r = _market(b=0.0, seed=3)
+    # Mismo dato, estampado cuando realmente se conoce (fin de la barra siguiente): sin fuga.
+    val = pd.Series(r[1:], index=close.index[1:])
+    res = battery.continuous(val, close, ["1D"], expected_sign=1, n_perm=500)
+    h = res["horizons"]["1D"]
+    assert abs(h["ic_nonoverlap"]) < 0.08 and h["p_perm"] > 0.05
+    assert not res["lookahead_probe"]["suspicious"]
+
+
+def test_asof_never_uses_future():
+    s = pd.Series([1.0, 2.0], index=pd.to_datetime(["2024-01-01 10:00", "2024-01-02 10:00"], utc=True))
+    at = pd.to_datetime(["2024-01-01 09:59", "2024-01-01 10:00", "2024-01-02 09:59", "2024-01-02 10:00"], utc=True)
+    out = align.asof(s, at)
+    assert np.isnan(out.iloc[0]) and out.tolist()[1:] == [1.0, 1.0, 2.0]
+    assert np.isnan(align.asof(s, at[-1:] + pd.Timedelta("3D"), max_age="2D").iloc[0])
+
+
+def test_decision_times_first_bar_after_publication():
+    bars = pd.date_range("2024-01-01", periods=10, freq="1D", tz="UTC")
+    pub = pd.to_datetime(["2024-01-02 20:30", "2024-01-05 00:00"], utc=True)
+    d = align.decision_times(pub, bars)
+    assert list(d) == [pd.Timestamp("2024-01-03", tz="UTC"), pd.Timestamp("2024-01-05", tz="UTC")]
+
+
+def test_nonoverlap_mask():
+    t = pd.date_range("2024-01-01", periods=30, freq="1D", tz="UTC")
+    m = align.nonoverlap_mask(t, "7D")
+    assert list(np.flatnonzero(m)) == [0, 7, 14, 21, 28]
+    assert len(align.nonoverlap_offsets(t, "7D")) == 7
+
+
+def test_forward_return_nan_beyond_data():
+    close = pd.Series([100.0, 110.0, 121.0], index=pd.date_range("2024-01-01", periods=3, freq="1D", tz="UTC"))
+    fr = align.forward_return(close, close.index, "1D")
+    assert fr.iloc[0] == pytest.approx(np.log(1.1)) and np.isnan(fr.iloc[-1])
+
+
+def test_partial_ic_removes_vol_proxy():
+    rng = np.random.default_rng(5)
+    v = rng.standard_normal(3000)
+    x = v + 0.1 * rng.standard_normal(3000)  # la "señal" es la vol disfrazada
+    y = v + rng.standard_normal(3000)
+    raw = stats.spearman(x, y)
+    part = stats.partial_spearman(x, y, v[:, None])["ic"]
+    assert raw > 0.4 and abs(part) < 0.1
+
+
+def test_event_study_detects_pre_event_drift_and_null():
+    rng = np.random.default_rng(11)
+    n = 24 * 365 * 3
+    idx = pd.date_range("2019-01-01", periods=n, freq="1h", tz="UTC")
+    events = pd.date_range("2019-02-06 19:00", periods=60, freq="17D", tz="UTC")
+    base = 0.005 * rng.standard_normal(n)
+    drift = np.zeros(n)
+    pos = idx.searchsorted(events)
+    for p in pos:
+        drift[p - 23:p + 1] += 0.015 / 24  # +1.5 % repartido en las 24 h previas
+    close_drift = pd.Series(100 * np.exp(np.cumsum(base + drift)), index=idx)
+    close_null = pd.Series(100 * np.exp(np.cumsum(base)), index=idx)
+    r1 = battery.event(close_drift, events, "-24h", "0h", expected_sign=1, n_placebo=1000)
+    r0 = battery.event(close_null, events, "-24h", "0h", expected_sign=1, n_placebo=1000)
+    assert r1["p_placebo"] < 0.01 and r1["mean"] > 0.005
+    assert r1["vol_normalized"]["p_placebo"] < 0.05
+    assert r0["p_placebo"] > 0.05
+    assert verdict.auto_verdict(r0)[0] == verdict.REFUTED
+    assert r1["pnl"]["n_trades"] == 60
+
+
+def test_pnl_costs_and_funding_math():
+    idx = pd.date_range("2024-01-01", periods=3, freq="1D", tz="UTC")
+    close = pd.Series([100.0, 110.0, 110.0], index=idx)
+    pos = pd.Series([1.0, 0.0, 0.0], index=idx)
+    fund = pd.Series([0.001], index=[idx[0] + pd.Timedelta("8h")])
+    bt = pnl.backtest(close, pos, cost_rt=0.0008, funding=fund)
+    assert bt["total"] == pytest.approx(0.10 - 0.0008 - 0.001)
+    assert bt["n_trades"] == 1 and bt["avg_trade"] == pytest.approx(0.10 - 0.0008 - 0.001)
+    short = pnl.backtest(close, -pos, cost_rt=0.0008, funding=fund)
+    assert short["total"] == pytest.approx(-0.10 - 0.0008 + 0.001)
+
+
+def test_hold_positions_expire():
+    bars = pd.date_range("2024-01-01", periods=5, freq="1D", tz="UTC")
+    d = pd.Series([1.0], index=bars[:1])
+    assert pnl.hold_positions(d, bars, "2D").tolist() == [1, 1, 0, 0, 0]
+    assert pnl.hold_positions(d, bars, None).tolist() == [1, 1, 1, 1, 1]
+
+
+def test_regime_split_present():
+    close, z, _ = _market()
+    res = battery.continuous(z, close, ["1D"], expected_sign=1, n_perm=100, rule=np.sign)
+    br = res["pnl"]["by_regime"]
+    assert set(br) == {"BULL", "BEAR"} and br["BULL"]["bars"] + br["BEAR"]["bars"] == len(close) - 199

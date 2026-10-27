@@ -1,0 +1,146 @@
+"""Batería obligatoria del protocolo (BACKTEST-PROTOCOL.md §Batería), en dos sabores:
+
+- `continuous(...)`: señal continua -> IC Spearman solapado y NO solapado por horizonte,
+  permutación por bloques, OOS 60/40 + walk-forward, IC parcial controlando por vol
+  realizada (y controles extra), sonda de look-ahead y P&L neto BULL/BEAR.
+- `event(...)`: evento con fecha -> CAR vs placebo emparejado, OOS, control por vol y P&L.
+
+Ambas devuelven un dict serializable (las claves que empiezan con '_' no se guardan).
+"""
+from __future__ import annotations
+
+from typing import Callable
+
+import numpy as np
+import pandas as pd
+
+from . import pnl as _pnl
+from .align import asof, decision_times, forward_return, realized_vol, regime as _regime, to_daily_close, utc_index
+from .events import event_study
+from .stats import ic_suite, lookahead_probe
+
+
+def _daily(close: pd.Series) -> pd.Series:
+    c = close.dropna().sort_index()
+    step = pd.Timedelta(int(np.median(np.diff(utc_index(c.index).asi8))))
+    return c if step >= pd.Timedelta("1D") else to_daily_close(c)
+
+
+def continuous(
+    signal: pd.Series,
+    close: pd.Series,
+    horizons=("1D", "3D", "7D"),
+    *,
+    expected_sign: int,
+    primary: str | None = None,
+    decision: str = "each_bar",
+    max_age: str | None = None,
+    vol_window: int = 30,
+    controls: dict[str, pd.Series] | None = None,
+    n_perm: int = 2000,
+    seed: int = 0,
+    rule: Callable[[pd.Series], pd.Series] | None = None,
+    hold: str | None = None,
+    funding: pd.Series | None = None,
+    cost_rt: float = _pnl.DEFAULT_COST_RT,
+    regime_close: pd.Series | None = None,
+    regime_ma: int = 200,
+) -> dict:
+    """signal: índice = available_at (cuándo se conoce cada valor). close: índice = fin de vela.
+
+    decision='each_bar'  -> se evalúa en cada barra con el último valor conocido (señales diarias).
+    decision='on_update' -> se evalúa solo en la primera barra tras cada publicación (COT semanal).
+    rule(señal_en_decisión) -> posición (-1/0/+1) en cada decisión; `hold` la cierra tras ese plazo.
+    """
+    if expected_sign not in (1, -1):
+        raise ValueError("expected_sign debe ser +1 o -1 (dirección que predice el mecanismo)")
+    c = close.dropna().sort_index()
+    c.index = utc_index(c.index)
+    bars = c.index
+    if decision == "on_update":
+        dts = decision_times(signal.dropna().index, bars)
+    elif decision == "each_bar":
+        dts = bars
+    else:
+        raise ValueError("decision: 'each_bar' | 'on_update'")
+    sig = asof(signal, dts, max_age=max_age)
+    dts = dts[sig.notna().to_numpy()]
+    sig = sig.dropna()
+    frame = pd.DataFrame({"signal": sig.to_numpy()}, index=dts)
+    frame["rv"] = asof(realized_vol(c, vol_window), dts).to_numpy()
+    ctrl_names = ["rv"]
+    for name, s in (controls or {}).items():
+        frame[name] = asof(s, dts).to_numpy()
+        ctrl_names.append(name)
+
+    horizons = list(horizons)
+    primary = primary or horizons[0]
+    if primary not in horizons:
+        raise ValueError("primary debe estar en horizons")
+    out: dict = {"kind": "continuous", "expected_sign": expected_sign, "primary": primary, "decision": decision,
+                 "vol_window_bars": vol_window, "range": [str(dts[0]), str(dts[-1])] if len(dts) else None,
+                 "horizons": {}}
+    for h in horizons:
+        f = frame.copy()
+        f["fwd"] = forward_return(c, dts, h).to_numpy()
+        res = ic_suite(f, h, controls=["rv"], n_perm=n_perm, seed=seed)
+        if len(ctrl_names) > 1:
+            extra = ic_suite(f.dropna(subset=ctrl_names), h, controls=ctrl_names, n_perm=n_perm, seed=seed)
+            res["partial_all_controls"] = extra.get("partial")
+        out["horizons"][h] = res
+        if h == primary:
+            out["lookahead_probe"] = lookahead_probe(f)
+            out["_frame"] = f
+
+    reg = _regime(regime_close if regime_close is not None else _daily(c), regime_ma)
+    if rule is not None:
+        decided = pd.Series(np.asarray(rule(frame["signal"]), dtype=float), index=dts)
+        pos = _pnl.hold_positions(decided, bars, hold)
+        bt = _pnl.backtest(c, pos, cost_rt=cost_rt, funding=funding, regime=reg)
+        out["_equity"] = bt.pop("equity")
+        bt["hold"] = hold
+        out["pnl"] = bt
+    return out
+
+
+def event(
+    close: pd.Series,
+    events,
+    start_off: str = "0h",
+    end_off: str = "24h",
+    *,
+    expected_sign: int,
+    match: tuple[str, ...] = ("regime", "hour"),
+    n_placebo: int = 2000,
+    vol_window: int | None = None,
+    seed: int = 0,
+    trade: bool = True,
+    funding: pd.Series | None = None,
+    cost_rt: float = _pnl.DEFAULT_COST_RT,
+    regime_close: pd.Series | None = None,
+    regime_ma: int = 200,
+) -> dict:
+    """Event-study + P&L de la regla 'posición expected_sign durante la ventana de cada evento'.
+
+    Si start_off < 0 (entrar antes del evento) el evento debe ser conocido de antemano
+    (calendario publicado). Para eventos no anticipables usar start_off >= 0.
+    """
+    c = close.dropna().sort_index()
+    c.index = utc_index(c.index)
+    step = pd.Timedelta(int(np.median(np.diff(c.index.asi8))))
+    vw = vol_window or max(10, int(pd.Timedelta("7D") / step))
+    reg = _regime(regime_close if regime_close is not None else _daily(c), regime_ma)
+    res = event_study(c, events, start_off, end_off, expected_sign=expected_sign, regime=reg, match=match,
+                      n_placebo=n_placebo, vol_window=vw, seed=seed)
+    res["kind"] = "event"
+    if "error" in res:
+        return res
+    ev = pd.DatetimeIndex([e["anchor"] for e in res["events"]])
+    s, e = pd.Timedelta(start_off), pd.Timedelta(end_off)
+    if trade:
+        pos = _pnl.positions_from_windows(c.index, [(t + s, t + e, expected_sign) for t in ev])
+        bt = _pnl.backtest(c, pos, cost_rt=cost_rt, funding=funding, regime=reg)
+        res["_equity"] = bt.pop("equity")
+        res["pnl"] = bt
+    res["range"] = [str(ev[0]), str(ev[-1])]
+    return res
