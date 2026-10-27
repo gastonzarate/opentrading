@@ -119,7 +119,7 @@ def event_study(
                 "p_one_sided": float(p_one), "strata_without_candidates": [str(x) for x in missing]}
 
     evr = ev_ret.to_numpy()
-    out = {"window": [str(s), str(e)], "n_events": n, "n_candidates": int(len(cand)), "match": list(match),
+    out = {"window": [str(start_off), str(end_off)], "n_events": n, "n_candidates": int(len(cand)), "match": list(match),
            "expected_sign": expected_sign}
     out.update(_test(evr, cand_ret, ek, ck, rng))
     out["median"] = float(np.median(evr))
