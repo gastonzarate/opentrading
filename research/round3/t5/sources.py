@@ -305,3 +305,48 @@ def npm_major_releases() -> pd.DataFrame:
         return df.sort_values("t").reset_index(drop=True)
 
     return cached_frame("npm", "major_releases_v1", fetch, ttl=24 * 3600, meta={"url": "https://registry.npmjs.org/"})
+
+
+SNAPSHOT_SPACES = {  # token -> space de Snapshot
+    "AAVE": "aave.eth", "UNI": "uniswapgovernance.eth", "ENS": "ens.eth", "COMP": "comp-vote.eth", "BAL": "balancer.eth",
+    "GTC": "gitcoindao.eth", "LDO": "lido-snapshot.eth", "SUSHI": "sushigov.eth", "1INCH": "1inch.eth", "ARB": "arbitrumfoundation.eth",
+    "OP": "opcollective.eth", "DYDX": "dydxgov.eth", "APE": "apecoin.eth", "CAKE": "cakevote.eth", "GMX": "gmx.eth",
+    "STG": "stgdao.eth", "SNX": "synthetixio.eth", "CRV": "curve.eth", "CVX": "cvx.eth", "SSV": "mainnet.ssvnetwork.eth",
+    "YFI": "yearn", "FXS": "frax.eth", "RPL": "rocketpool-dao.eth", "MASK": "masknetwork.eth", "SAFE": "safe.eth",
+}
+SNAPSHOT_URL = "https://hub.snapshot.org/graphql"
+
+
+def snapshot_proposals() -> pd.DataFrame:
+    """Propuestas cerradas de Snapshot (voter count final conocido en `end`). Columnas: token, space, id, created,
+    start, end, votes, scores_total, n_choices, state. Índice posicional; t = end (cuando el turnout final es público)."""
+    import requests
+
+    def fetch():
+        rows = []
+        for tok, space in SNAPSHOT_SPACES.items():
+            skip = 0
+            while True:
+                q = ('{ proposals(first: 1000, skip: %d, where: {space: "%s", state: "closed"}, orderBy: "created", orderDirection: asc)'
+                     ' { id created start end votes scores_total choices state } }') % (skip, space)
+                for attempt in range(6):
+                    r = requests.post(SNAPSHOT_URL, json={"query": q}, headers={"User-Agent": "opentrading-research/round3"}, timeout=60)
+                    if r.status_code == 200 and "errors" not in r.json():
+                        break
+                    time.sleep(3 * (attempt + 1))
+                else:
+                    break
+                lst = r.json()["data"]["proposals"]
+                rows += [{"token": tok, "space": space, "id": p["id"], "created": p["created"], "start": p["start"], "end": p["end"],
+                          "votes": p["votes"], "scores_total": p["scores_total"], "n_choices": len(p["choices"])} for p in lst]
+                if len(lst) < 1000:
+                    break
+                skip += 1000
+                time.sleep(1)
+            time.sleep(0.5)
+        df = pd.DataFrame(rows)
+        for c in ("created", "start", "end"):
+            df[c] = pd.to_datetime(df[c], unit="s", utc=True)
+        return df.sort_values("end").reset_index(drop=True)
+
+    return cached_frame("snapshot", "proposals_v1", fetch, ttl=24 * 3600, meta={"url": SNAPSHOT_URL})
