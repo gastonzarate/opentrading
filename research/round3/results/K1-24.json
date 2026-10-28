@@ -1,0 +1,391 @@
+{
+ "schema_version": 1,
+ "id": "K1-24",
+ "block": "K1",
+ "title": "Degradación de colateral: funding ETH + borrow Aave WETH - yield stETH",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.116942 (efecto -0.0704771)"
+ ],
+ "checks": {
+  "p": 0.116942,
+  "p_adj_bonferroni": 0.350826,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "costo-carry-z30",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": -0.0631047,
+  "hac_t_overlap": -1.85708,
+  "ic_nonoverlap": -0.0704771,
+  "p_perm": 0.116942,
+  "n_nonoverlap": 445,
+  "n_overlap": 3999,
+  "is_ic": -0.084554,
+  "oos_ic": -0.0763047,
+  "partial_ic_vol": -0.0725942,
+  "partial_p_vol": 0.117441,
+  "lookahead_suspicious": false,
+  "pnl_total": -0.158434,
+  "sharpe": -0.174579,
+  "max_dd": -0.408872,
+  "ann_return": -0.0228969,
+  "n_trades": 97,
+  "sharpe_bull": -0.435875,
+  "sharpe_bear": 0.215661
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "3D",
+  "decision": "each_bar",
+  "vol_window_bars": 720,
+  "range": [
+   "2023-03-02 16:00:00+00:00",
+   "2026-10-28 08:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 4005,
+    "ic_overlap": -0.0459183,
+    "hac_t_overlap": -2.03788,
+    "overlap_bars_per_horizon": 3,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0457257,
+     "min": -0.064292,
+     "max": -0.0309302,
+     "k": 3
+    },
+    "ic_nonoverlap": -0.0309302,
+    "p_perm": 0.273363,
+    "n_nonoverlap": 1335,
+    "perm_block": 11,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.054231,
+    "oos": {
+     "is_ic": -0.0412734,
+     "oos_ic": -0.0221663,
+     "is_n": 801,
+     "oos_n": 534,
+     "oos_p_perm": 0.624688,
+     "split_at": "2025-05-11 16:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0657942,
+      -0.0483899,
+      -0.0119105,
+      0.033984,
+      -0.0848175
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0306144,
+     "p_perm": 0.270865,
+     "n": 1335
+    },
+    "fwd_mean_by_quintile": [
+     0.000101568,
+     0.00354836,
+     -0.00190122,
+     -0.000674015,
+     0.000295172
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "fund_ann"
+     ],
+     "ic": -0.0343498,
+     "p_perm": 0.222389,
+     "n": 1335
+    }
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 3999,
+    "ic_overlap": -0.0631047,
+    "hac_t_overlap": -1.85708,
+    "overlap_bars_per_horizon": 9,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0631923,
+     "min": -0.0918972,
+     "max": -0.00760859,
+     "k": 9
+    },
+    "ic_nonoverlap": -0.0704771,
+    "p_perm": 0.116942,
+    "n_nonoverlap": 445,
+    "perm_block": 8,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0907945,
+    "oos": {
+     "is_ic": -0.084554,
+     "oos_ic": -0.0763047,
+     "is_n": 267,
+     "oos_n": 178,
+     "oos_p_perm": 0.291854,
+     "split_at": "2025-05-11 16:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.148655,
+      -0.0844229,
+      -0.0137045,
+      -0.0765747,
+      -0.0582737
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0725942,
+     "p_perm": 0.117441,
+     "n": 445
+    },
+    "fwd_mean_by_quintile": [
+     0.00231449,
+     0.00225595,
+     -0.000837233,
+     0.00501554,
+     -0.00463916
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "fund_ann"
+     ],
+     "ic": -0.0595469,
+     "p_perm": 0.213393,
+     "n": 445
+    }
+   },
+   "5D": {
+    "horizon": "5D",
+    "n_overlap": 3993,
+    "ic_overlap": -0.0529319,
+    "hac_t_overlap": -1.32396,
+    "overlap_bars_per_horizon": 15,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0511964,
+     "min": -0.135959,
+     "max": 0.0087961,
+     "k": 15
+    },
+    "ic_nonoverlap": -0.00970963,
+    "p_perm": 0.875062,
+    "n_nonoverlap": 267,
+    "perm_block": 6,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.116022,
+    "oos": {
+     "is_ic": -0.014274,
+     "oos_ic": -0.0144595,
+     "is_n": 160,
+     "oos_n": 107,
+     "oos_p_perm": 0.882559,
+     "split_at": "2025-05-10 16:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.199695,
+      0.0391462,
+      0.127721,
+      0.026528,
+      -0.0849057
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0113207,
+     "p_perm": 0.849575,
+     "n": 267
+    },
+    "fwd_mean_by_quintile": [
+     -0.00726143,
+     0.0140448,
+     -0.00243569,
+     0.0066178,
+     -0.00385478
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "fund_ann"
+     ],
+     "ic": -0.00215725,
+     "p_perm": 0.972514,
+     "n": 267
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.0631047,
+   "ic_lag1": -0.0524902,
+   "signal_autocorr": 0.883599,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-11-27 08:00:00+00:00",
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 7581
+   },
+   "bars": 60656,
+   "periods_per_year": 8766.0,
+   "exposure": 0.0428647,
+   "n_trades": 97,
+   "win_rate": 0.556701,
+   "avg_trade": -0.00163334,
+   "gross_total": -0.130037,
+   "cost_total": 0.0776,
+   "funding_total": 0.0492025,
+   "total": -0.158434,
+   "ann_return": -0.0228969,
+   "ann_vol": 0.131155,
+   "sharpe": -0.174579,
+   "max_dd": -0.408872,
+   "by_regime": {
+    "BULL": {
+     "total": -0.231294,
+     "ann_return": -0.0632494,
+     "ann_vol": 0.145109,
+     "sharpe": -0.435875,
+     "max_dd": -0.372921,
+     "bars": 32056,
+     "n_trades": 50,
+     "win_rate": 0.54
+    },
+    "BEAR": {
+     "total": 0.07286,
+     "ann_return": 0.0268267,
+     "ann_vol": 0.124393,
+     "sharpe": 0.215661,
+     "max_dd": -0.258719,
+     "bars": 23808,
+     "n_trades": 47,
+     "win_rate": 0.574468
+    }
+   },
+   "hold": "3D"
+  }
+ },
+ "n": {
+  "observations_overlap": 3999,
+  "observations_nonoverlap": 445,
+  "trades": 97
+ },
+ "variants_tested": [
+  {
+   "name": "costo-carry-z30",
+   "description": "z30d de funding ETH anualizado + borrow WETH Aave - APY stETH; short si z>1.5; control: funding solo",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.0631047,
+    "hac_t_overlap": -1.85708,
+    "ic_nonoverlap": -0.0704771,
+    "p_perm": 0.116942,
+    "n_nonoverlap": 445,
+    "n_overlap": 3999,
+    "is_ic": -0.084554,
+    "oos_ic": -0.0763047,
+    "partial_ic_vol": -0.0725942,
+    "partial_p_vol": 0.117441,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.158434,
+    "sharpe": -0.174579,
+    "max_dd": -0.408872,
+    "ann_return": -0.0228969,
+    "n_trades": 97,
+    "sharpe_bull": -0.435875,
+    "sharpe_bear": 0.215661
+   }
+  },
+  {
+   "name": "funding-solo",
+   "description": "solo funding ETH (z30d), referencia",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.0628331,
+    "hac_t_overlap": -1.85188,
+    "ic_nonoverlap": -0.0683507,
+    "p_perm": 0.130935,
+    "n_nonoverlap": 445,
+    "n_overlap": 3999,
+    "is_ic": -0.0847457,
+    "oos_ic": -0.0751535,
+    "partial_ic_vol": -0.070329,
+    "partial_p_vol": 0.130935,
+    "lookahead_suspicious": false
+   }
+  },
+  {
+   "name": "borrow-menos-steth",
+   "description": "solo el componente de colateral (borrow WETH - stETH), z30d, signo -1",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0124062,
+    "hac_t_overlap": 0.377562,
+    "ic_nonoverlap": 0.0242052,
+    "p_perm": 0.592204,
+    "n_nonoverlap": 445,
+    "n_overlap": 3999,
+    "is_ic": 0.0106389,
+    "oos_ic": 0.0596864,
+    "partial_ic_vol": 0.0244968,
+    "partial_p_vol": 0.604198,
+    "lookahead_suspicious": false
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.116942,
+  "p_adj": 0.350826
+ },
+ "data_sources": [
+  {
+   "name": "Aave v3 WETH variable borrow (eth_call historico 4h, cache T4) + DefiLlama yields stETH (Lido) + Binance ETHUSDT funding",
+   "url": "https://yields.llama.fi/chart/747c1d2a-c668-4682-b9f9-296708a3dd90",
+   "range": "2023-02-01..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2023-03-02 16:00:00+00:00",
+  "end": "2026-10-28 08:00:00+00:00"
+ },
+ "notes": "Primaria declarada: costo de carry z30d, 3D, short si z>1.5. Muestra 2023-02+ por Aave v3 mainnet. stETH APY de DefiLlama (diario, publicado con +1h de rezago). 3 variantes. El aporte del colateral se juzga por 'borrow-menos-steth' y por partial_all_controls (control: funding).",
+ "script": "research/round3/tests/K1-24.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "7ef65ba",
+ "generated_at": "2026-10-28T15:54:25+00:00"
+}

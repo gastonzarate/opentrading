@@ -199,3 +199,36 @@ def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps:
         pnl["by_regime"] = {"BULL": stats_of(r[bull == True]), "BEAR": stats_of(r[bull == False])}
     return {"kind": "continuous", "expected_sign": expected_sign, "primary": hz, "decision": "each_bar", "range": [str(S.index[0]), str(S.index[-1])],
             "horizons": {hz: res_h}, "lookahead_probe": {"suspicious": False, "note": "panel cross-seccional; señal estampada en fundingTime"}, "pnl": pnl, "panel": True}
+
+
+# ----------------------------------------------------------------- Aave v3 (cache compartida de T4: getReserveData por eth_call historico, 4h)
+def aave_rates(symbol: str) -> pd.DataFrame:
+    """variable_borrow_apr, liquidity_apr (supply) y utilizacion de Aave v3 Ethereum. ts = ts_block (instante del bloque consultado).
+    Fuente: PoolDataProvider.getReserveData via eth_call historico (cache compartida eth_call/, bajada por T4)."""
+    from harness.paths import data_dir
+    d = pd.read_parquet(data_dir() / "eth_call" / f"aave3_reserve_{symbol}_4h_2023-01-05.parquet")
+    d = d[d["raw"].map(lambda s: isinstance(s, str) and len(s) >= 2 + 64 * 8)]
+    w = d["raw"].map(lambda s: [int(s[2 + 64 * i: 66 + 64 * i], 16) for i in range(8)])
+    # orden: unbacked, accruedToTreasuryScaled, totalAToken, totalStableDebt, totalVariableDebt, liquidityRate, variableBorrowRate, stableBorrowRate
+    out = pd.DataFrame({"liq": w.map(lambda x: x[5] / 1e27).to_numpy(), "vbr": w.map(lambda x: x[6] / 1e27).to_numpy(),
+                        "aToken": w.map(lambda x: float(x[2])).to_numpy(), "vdebt": w.map(lambda x: float(x[4])).to_numpy()},
+                       index=pd.DatetimeIndex(d["ts_block"]).as_unit("ns"))
+    out["util"] = out["vdebt"] / out["aToken"].where(out["aToken"] > 0)
+    out = out.rename(columns={"vbr": "variable_borrow_apr", "liq": "supply_apr"})[["variable_borrow_apr", "supply_apr", "util"]]
+    return out[~out.index.duplicated(keep="last")].sort_index()
+
+
+def llama_apy(pool: str, key: str) -> pd.Series:
+    """Serie diaria `apy` (%) de DefiLlama yields /chart/<pool>; ts = timestamp del snapshot + 1h (se publica despues de la captura)."""
+    import requests
+    url = f"https://yields.llama.fi/chart/{pool}"
+
+    def fetch():
+        j = requests.get(url, timeout=60).json()["data"]
+        idx = pd.DatetimeIndex(pd.to_datetime([x["timestamp"] for x in j], utc=True)).as_unit("ns") + pd.Timedelta("1h")
+        return pd.DataFrame({"apy": [x["apy"] for x in j]}, index=idx.rename("ts"))
+
+    return cached_frame("t1", f"llama/{key}", fetch, ttl=12 * 3600, meta={"url": url})["apy"]
+
+
+STETH_POOL = "747c1d2a-c668-4682-b9f9-296708a3dd90"   # Lido stETH (DefiLlama yields)
