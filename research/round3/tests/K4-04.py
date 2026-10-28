@@ -50,7 +50,8 @@ variants = [
 ]
 for v in variants:
     print(v["name"], verdict.summarize(v["result"]))
-doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sources=[
+doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", override=verdict.REFUTED,
+    override_reason="❌ REFUTADA por falta de potencia (n=0 eventos de bad debt observables en snapshots getUserAccountData de prestatarios >=USD 5M, máx USD 8; réplica de T1 con DeficitCreated n=4 días >1k USD, IC 3D -0.023 p=0.74). No es evidencia contra el mecanismo.", data_sources=[
     {"name": "Aave V3 Pool.getUserAccountData (eth_call histórico, RPC público) para prestatarios >= USD 5 M", "url": "https://aave.com/docs/aave-v3/smart-contracts/view-contracts",
      "range": f"{bad.index[0]:%Y-%m-%d}..{bad.index[-1]:%Y-%m-%d} ({len(bad)} snapshots)"},
     {"name": "Binance spot AAVEUSDT 1h / 1d", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/AAVEUSDT/", "range": f"{aave1h.index[0]:%Y-%m-%d}..{aave1h.index[-1]:%Y-%m-%d}"},
