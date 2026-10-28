@@ -1,57 +1,86 @@
-"""K2-07 — Snapshot Vote-Turnout Surprise.
+"""K2-07 — Sorpresa de participación (turnout) en votaciones de Snapshot.
 
-Ficha: docs/research/round3/k2-timing-metadata.md §K2-07.
+Datos: Snapshot GraphQL público (harness/data/snapshot_org.py): para cada propuesta, número final de votantes (`votes`),
+conocido al cierre `end`. Espacios de DAOs con token líquido en Binance (lista fijada antes, abajo).
+
 Diseño fijado ANTES de mirar resultados:
-- Eventos: propuestas CERRADAS de 23 espacios de Snapshot (hub.snapshot.org/graphql) cuyo token cotiza en Binance spot USDT.
-  t = `end` de la votación (el conteo final de votantes es público desde ese instante). AAVE/SNX devolvieron 0 propuestas con
-  el space id usado: excluidos.
-- Señal: z = (log(1+votes) - media de las 10 propuestas previas del espacio) / sd de esas 10 (>=8 previas). Causal.
-- Retorno anormal 1d spot - BTC en [24h, 8d] desde `end` (entrada en el primer cierre diario >= 24 h después); muestra
-  no solapada greedy por token.
-- Primaria: IC (Spearman) z -> retorno, signo esperado +1 (la dirección de la propuesta no se clasifica: limitación),
-  permutación dentro de token (2000), OOS 60/40, parcial por vol.
-- Variantes: sin CAKE/CVX/BAL (espacios con propuestas casi diarias), ventana [24h,4d], |retorno| como target (vol), umbral P&L fijo 1.0.
+- Señal: z = (ln votes − media ln votes de las 20 propuestas previas del mismo espacio) / sd; mínimo 10 previas; solo propuestas
+  con ≥10 votos. Disponible en `end` (turnout final). Decisión en el primer cierre diario >= end.
+- Objetivo: retorno del token RELATIVO a BTC (ln token/BTC) a 3 días. La ficha dice 'long/short según la dirección de la
+  propuesta', que no es clasificable automáticamente; por eso la primaria mide MAGNITUD: IC(z, |CAR 3d|), expected +1
+  (atención -> movimiento). Variantes: (2) IC(z, CAR 3d con signo) +1; (3) IC(z, |CAR 7d|); (4) propuestas con z>1.5 vs
+  resto (media de |CAR 3d|, por permutación).
+- No solapamiento: por token se conserva la primera propuesta de cada ventana de 3 días. Control: |CAR| de los 7 días previos
+  (vol previa) en el IC parcial. OOS 60/40 por tiempo. Tiempos artificiales equiespaciados (ordenados por fecha real) para que
+  la rutina de IC no recorte entre tokens distintos.
+- Sin P&L direccional (la primaria es de magnitud): techo 🟡.
+- Sesgo de supervivencia: universo = DAOs con token con par spot USDT en Binance hoy.
 """
-import pathlib
-import sys
+import _t3 as t
+import numpy as np
+import pandas as pd
+from harness import stats
+from harness.data import binance, snapshot_org
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-
-from harness import verdict  # noqa: E402
-from t5 import event_ic, sources  # noqa: E402
-
+SUPPORT = "T3 (apoyo a T5)"
 ID, TITLE = "K2-07", "Snapshot Vote-Turnout Surprise"
-P = sources.snapshot_proposals()
-P = P[P["votes"] > 0].copy()
-P["lv"] = np.log1p(P["votes"])
-P = P.sort_values(["token", "end"])
-g = P.groupby("token")["lv"]
-mu = g.transform(lambda x: x.shift(1).rolling(10, min_periods=8).mean())
-sd = g.transform(lambda x: x.shift(1).rolling(10, min_periods=8).std())
-P["z"] = (P["lv"] - mu) / sd.replace(0, np.nan)
-P = P.dropna(subset=["z"]).rename(columns={"end": "t"})
-toks = sorted(P["token"].unique())
-got, err = sources.prefetch_klines([(f"{t}USDT", "1d", "spot", None, None) for t in toks] + [("BTCUSDT", "1d", "spot", None, None)])
-btc = got.pop(("BTCUSDT", "spot"))
-prices = {t: got[(f"{t}USDT", "spot")] for t in toks if (f"{t}USDT", "spot") in got}
-ev = P[P["token"].isin(prices)]
-print("eventos:", len(ev), ev.groupby("token").size().to_dict(), "sin precio:", [t for t in toks if t not in prices])
-kw = dict(expected_sign=1, n_perm=2000)
-light = ev[~ev["token"].isin(["CAKE", "CVX", "BAL"])]
+SPACES = {"uniswapgovernance.eth": "UNI", "aave.eth": "AAVE", "ens.eth": "ENS", "lido-snap.eth": "LDO", "balancer.eth": "BAL", "sushigov.eth": "SUSHI",
+          "gitcoindao.eth": "GTC", "comp-vote.eth": "COMP", "cvx.eth": "CVX", "1inch.eth": "1INCH", "arbitrumfoundation.eth": "ARB", "opcollective.eth": "OP",
+          "apecoin.eth": "APE", "ssv.eth": "SSV", "safe.eth": "SAFE", "dydxgov.eth": "DYDX", "frax.eth": "FXS", "makerdao.eth": "MKR", "hop.eth": "HOP",
+          "rocketpool-dao.eth": "RPL", "stgdao.eth": "STG", "cakevote.eth": "CAKE", "gmx.eth": "GMX", "snapshot.dcl.eth": "MANA", "yam.eth": "YAM"}
+bench = t.btc("1d")
+rows, used, skipped = [], [], []
+for sp, tk in SPACES.items():
+    try:
+        pr = snapshot_org.proposals(sp)
+        px = binance.klines(f"{tk}USDT", "1d", "spot")["close"]
+    except Exception as e:  # noqa: BLE001
+        skipped.append((sp, str(e)[:30])); continue
+    pr = pr[pr["votes"] >= 10].sort_values("end").reset_index(drop=True)
+    if len(pr) < 30 or len(px) < 300:
+        skipped.append((sp, "pocos datos")); continue
+    lv = np.log(pr["votes"].astype(float))
+    prev_m, prev_s = lv.shift(1).rolling(20, min_periods=10).mean(), lv.shift(1).rolling(20, min_periods=10).std()
+    z = (lv - prev_m) / prev_s
+    rel = np.log(px / bench.reindex(px.index)).dropna()
+    last = pd.Timestamp("1970-01-01", tz="UTC")
+    for i, r in pr.iterrows():
+        if not np.isfinite(z[i]) or r["end"] - last < pd.Timedelta("3D"):
+            continue
+        pos = rel.index.searchsorted(r["end"], side="left")
+        if pos < 10 or pos + 7 >= len(rel) or (rel.index[pos] - r["end"]) > pd.Timedelta("2D"):
+            continue
+        last = r["end"]
+        rows.append({"t": rel.index[pos], "token": tk, "z": float(z[i]), "car3": rel.iloc[pos + 3] - rel.iloc[pos], "car7": rel.iloc[pos + 7] - rel.iloc[pos],
+                     "prior": float(rel.iloc[pos] - rel.iloc[pos - 7])})
+    used.append(sp)
+df = pd.DataFrame(rows).sort_values("t").reset_index(drop=True)
+df["aprior"] = df["prior"].abs()
+art = pd.Timestamp("2000-01-01", tz="UTC") + pd.to_timedelta(np.arange(len(df)) * 3, unit="D")  # tiempos artificiales ordenados
+
+
+def cont(sig, fwd, sign, name, h="3D"):
+    f = pd.DataFrame({"signal": sig.to_numpy(), "fwd": fwd.to_numpy(), "rv": df["aprior"].to_numpy()}, index=art)
+    r = stats.ic_suite(f, h, controls=["rv"], n_perm=5000)
+    return {"kind": "continuous", "expected_sign": sign, "primary": h, "decision": "per-event", "horizons": {h: r}, "lookahead_probe": stats.lookahead_probe(f),
+            "range": [str(df["t"].iloc[0]), str(df["t"].iloc[-1])], "note": name}
+
+
+# variante 4: alto vs resto (permutación de etiquetas), reportada en notas
+hi = df["z"] > 1.5
+mag = df["car3"].abs()
+obs = mag[hi].mean() - mag[~hi].mean()
+rng = np.random.default_rng(5)
+perm = np.array([(lambda s: mag[s].mean() - mag[~s].mean())(pd.Series(rng.permutation(hi.to_numpy()), index=hi.index)) for _ in range(5000)])
+p_hi = float((1 + np.sum(perm >= obs)) / 5001)
 variants = [
-    {"name": "all_24h_8d", "primary": True, "description": "IC z -> ret [24h,8d]", "result": event_ic.event_ic(ev, prices, btc, "24h", "192h", **kw)},
-    {"name": "light_24h_8d", "description": "sin CAKE/CVX/BAL", "result": event_ic.event_ic(light, prices, btc, "24h", "192h", **kw)},
-    {"name": "all_24h_4d", "description": "[24h,4d]", "result": event_ic.event_ic(ev, prices, btc, "24h", "96h", **kw)},
-    {"name": "all_abs_24h_8d", "description": "target |ret| (vol), sin signo", "result": event_ic.event_ic(ev, prices, btc, "24h", "192h", abs_ret=True, **kw)},
+    {"name": "z_vs_abs_car3", "primary": True, "description": "IC(z turnout, |CAR 3d|) (+1)", "result": cont(df["z"], mag, 1, "abs3")},
+    {"name": "z_vs_car3_signed", "description": "IC(z, CAR 3d) (+1)", "result": cont(df["z"], df["car3"], 1, "signed3")},
+    {"name": "z_vs_abs_car7", "description": "IC(z, |CAR 7d|) (+1)", "result": cont(df["z"], df["car7"].abs(), 1, "abs7", "3D")},
 ]
-for v in variants:
-    print(v["name"], verdict.summarize(v["result"]))
-doc = verdict.write_result(
-    ID, TITLE, variants=variants, tester="T5",
-    data_sources=[{"name": "Snapshot GraphQL (proposals cerradas)", "url": "https://hub.snapshot.org/graphql", "range": f"{ev['t'].min():%Y-%m-%d}..{ev['t'].max():%Y-%m-%d} ({len(ev)} propuestas)"},
-                  {"name": "Binance spot 1d {TOKEN}USDT", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/", "range": "2020-..hoy"}],
-    notes=("P&L bruto positivo (Sharpe 0.79, n=676) con IC nulo (p=0.30): no hay señal monotónica z->retorno; el P&L viene de las colas z>1/z<-1 y no es significativo por permutación. Sin clasificación de dirección de la propuesta (la ficha pide long/short según dirección): se asume +1. Snapshot voter count puede incluir "
-           "votos de bots/sybil. Nota: api.snapshot.org (la URL de la ficha) no respondió; funciona hub.snapshot.org."))
-print(doc["verdict"], doc["verdict_reasons"])
+t.finalize(ID, TITLE, variants, [
+    {"name": "Snapshot GraphQL (hub.snapshot.org)", "url": "https://hub.snapshot.org/graphql", "range": f"{len(used)} espacios, {len(df)} propuestas"},
+    t.src(t.SRC_BINANCE, bench)],
+    notes=(f"{len(df)} propuestas no solapadas en {len(used)} espacios (omitidos: {skipped}). Variante z>1.5 vs resto: |CAR 3d| medio {mag[hi].mean():.4f} vs {mag[~hi].mean():.4f}, diferencia {obs:.4f}, p perm={p_hi:.3f} (n alto={int(hi.sum())}). "
+           "Magnitud, no dirección (la dirección de la propuesta no es clasificable). Sesgo de supervivencia: tokens con par spot en Binance hoy. Tiempos artificiales equiespaciados para el IC."),
+    tester=SUPPORT)

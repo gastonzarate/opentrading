@@ -2,75 +2,283 @@
  "schema_version": 1,
  "id": "K2-17",
  "block": "K2",
- "title": "Airdrop Snapshot-Date Farming Unwind",
- "verdict": "DATA-GATED",
- "verdict_auto": "DATA-GATED",
+ "title": "Airdrop Snapshot-Date Farming Unwind (PROXY curado a mano, n=8)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "sin datos tras agotar fuentes"
+  "null: p=0.133973 (efecto 0.105111)"
  ],
- "metrics": {},
- "n": {},
- "variants_tested": [],
- "n_variants": 0,
- "data_sources": [
+ "checks": {
+  "p": 0.133973,
+  "p_adj_bonferroni": 0.535892,
+  "n_variants": 4,
+  "sign_matches_mechanism": false,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "S_to_S14",
+  "kind": "event",
+  "window": [
+   "0D",
+   "14D"
+  ],
+  "n_events": 6,
+  "mean_car": 0.105111,
+  "placebo_mean": 0.0123759,
+  "p_placebo": 0.133973,
+  "hit_rate": 0.166667,
+  "is_mean": 0.15228,
+  "oos_mean": 0.0579419,
+  "oos_p": 0.795441,
+  "volnorm_mean": 1.72682,
+  "volnorm_p": 0.095181,
+  "pnl_total": -0.640267,
+  "sharpe": -1.48964,
+  "max_dd": -0.580691,
+  "ann_return": -0.17989,
+  "n_trades": 6,
+  "sharpe_bull": null,
+  "sharpe_bear": null
+ },
+ "metrics": {
+  "mean": 0.105111,
+  "placebo_mean": 0.0123759,
+  "placebo_sd": 0.0686698,
+  "p_placebo": 0.133973,
+  "p_one_sided": 0.90062,
+  "n": 6,
+  "kind": "event",
+  "window": [
+   "0D",
+   "14D"
+  ],
+  "n_events": 6,
+  "n_candidates": 9712,
+  "expected_sign": -1,
+  "n_assets": 6,
+  "hit_rate": 0.166667,
+  "median": 0.108513,
+  "by_asset": {
+   "ARB": [
+    0.239815,
+    1
+   ],
+   "EIGEN": [
+    0.10574,
+    1
+   ],
+   "OP": [
+    0.108138,
+    1
+   ],
+   "STRK": [
+    0.120598,
+    1
+   ],
+   "UNI": [
+    0.108888,
+    1
+   ],
+   "ZK": [
+    -0.0525118,
+    1
+   ]
+  },
+  "vol_normalized": {
+   "mean": 1.72682,
+   "placebo_mean": -0.0533443,
+   "placebo_sd": 1.06114,
+   "p_placebo": 0.095181,
+   "p_one_sided": 0.936813,
+   "n": 6
+  },
+  "oos": {
+   "is": {
+    "mean": 0.15228,
+    "placebo_mean": -0.0103495,
+    "placebo_sd": 0.0659696,
+    "p_placebo": 0.0333933,
+    "p_one_sided": 0.976605,
+    "n": 3
+   },
+   "oos": {
+    "mean": 0.0579419,
+    "placebo_mean": 0.034252,
+    "placebo_sd": 0.120875,
+    "p_placebo": 0.795441,
+    "p_one_sided": 0.69886,
+    "n": 3,
+    "from": "2023-11-15 00:00:00+00:00"
+   }
+  },
+  "pnl": {
+   "total": -0.640267,
+   "sharpe": -1.48964,
+   "n_trades": 6,
+   "max_dd": -0.580691,
+   "ann_return": -0.17989,
+   "by_regime": {},
+   "note": "P&L par token/benchmark, 2 patas x 0.08 % RT, tamaño fijo, por evento (aprox.)"
+  },
+  "range": [
+   "2020-09-01 00:00:00+00:00",
+   "2024-03-24 00:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 6,
+  "placebo_candidates": 9712,
+  "trades": 6
+ },
+ "variants_tested": [
   {
-   "name": "DefiLlama airdrops / datasets",
-   "url": "https://api.llama.fi/airdrops",
-   "range": null,
-   "notes": "sin respuesta (no existe endpoint público de airdrops)"
+   "name": "S_to_S14",
+   "description": "TVL exceso [S,S+14d] (ficha, NO operable)",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "14D"
+    ],
+    "n_events": 6,
+    "mean_car": 0.105111,
+    "placebo_mean": 0.0123759,
+    "p_placebo": 0.133973,
+    "hit_rate": 0.166667,
+    "is_mean": 0.15228,
+    "oos_mean": 0.0579419,
+    "oos_p": 0.795441,
+    "volnorm_mean": 1.72682,
+    "volnorm_p": 0.095181,
+    "pnl_total": -0.640267,
+    "sharpe": -1.48964,
+    "max_dd": -0.580691,
+    "ann_return": -0.17989,
+    "n_trades": 6,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
   },
   {
-   "name": "DefiLlama emissions API",
-   "url": "https://api.llama.fi/emissions",
-   "range": null,
-   "notes": "HTTP 402: requiere plan de pago"
+   "name": "A_to_A14",
+   "description": "TVL exceso [A,A+14d] (única ventana operable)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "14D"
+    ],
+    "n_events": 6,
+    "mean_car": 0.0984915,
+    "placebo_mean": 0.0234084,
+    "p_placebo": 0.230554,
+    "hit_rate": 0.5,
+    "is_mean": 0.247252,
+    "oos_mean": -0.0502694,
+    "oos_p": 0.35033,
+    "volnorm_mean": 0.237732,
+    "volnorm_p": 0.881824,
+    "pnl_total": -0.600549,
+    "sharpe": -0.499946,
+    "max_dd": -0.300512,
+    "ann_return": -0.160814,
+    "n_trades": 6,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
   },
   {
-   "name": "airdrops.io / listados de airdrops",
-   "url": "https://airdrops.io/",
-   "range": null,
-   "notes": "200 con airdrops vigentes; sin histórico fechado de snapshots ni de su anuncio"
+   "name": "pre_S14_S",
+   "description": "acumulación [S−14d,S] (+1, ex post)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-14D",
+     "0D"
+    ],
+    "n_events": 6,
+    "mean_car": 0.191272,
+    "placebo_mean": 0.0203777,
+    "p_placebo": 0.020196,
+    "hit_rate": 0.666667,
+    "is_mean": 0.394446,
+    "oos_mean": -0.0119023,
+    "oos_p": 0.587483,
+    "volnorm_mean": 1.35445,
+    "volnorm_p": 0.162967,
+    "pnl_total": 1.13803,
+    "sharpe": 0.661619,
+    "max_dd": -0.0518447,
+    "ann_return": 0.319743,
+    "n_trades": 6,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
   },
   {
-   "name": "Anuncios oficiales de cada protocolo (blogs/X)",
-   "url": "https://defillama.com/docs/api",
-   "range": null,
-   "notes": "snapshot casi siempre retroactivo: la fecha se conoce DESPUÉS (con el anuncio del TGE), cuando el desarme ya ocurrió; sin timestamp de anuncio estructurado; el TVL de DefiLlama sí está (api.llama.fi/protocol/<slug>) pero falta el evento fechado causalmente"
+   "name": "S_to_S30",
+   "description": "TVL exceso [S,S+30d]",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "30D"
+    ],
+    "n_events": 6,
+    "mean_car": 0.251147,
+    "placebo_mean": 0.0231899,
+    "p_placebo": 0.0493901,
+    "hit_rate": 0.166667,
+    "is_mean": 0.437916,
+    "oos_mean": 0.0643792,
+    "oos_p": 0.954209,
+    "volnorm_mean": 2.2351,
+    "volnorm_p": 0.0721856,
+    "pnl_total": -1.51648,
+    "sharpe": -1.20601,
+    "max_dd": -0.886023,
+    "ann_return": -0.426074,
+    "n_trades": 6,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
   }
  ],
- "attempts": [
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.133973,
+  "p_adj": 0.535892
+ },
+ "data_sources": [
   {
-   "source": "DefiLlama airdrops / datasets",
-   "url": "https://api.llama.fi/airdrops",
-   "result": "sin respuesta (no existe endpoint público de airdrops)",
-   "price": "n/d"
+   "name": "DefiLlama TVL API (protocolos/cadenas y total)",
+   "url": "https://api.llama.fi/v2/historicalChainTvl",
+   "range": "2020..2026"
   },
   {
-   "source": "DefiLlama emissions API",
-   "url": "https://api.llama.fi/emissions",
-   "result": "HTTP 402: requiere plan de pago",
-   "price": "plan Pro de DefiLlama (precio en su suscripción)"
-  },
-  {
-   "source": "airdrops.io / listados de airdrops",
-   "url": "https://airdrops.io/",
-   "result": "200 con airdrops vigentes; sin histórico fechado de snapshots ni de su anuncio",
-   "price": "gratis"
-  },
-  {
-   "source": "Anuncios oficiales de cada protocolo (blogs/X)",
-   "url": "https://defillama.com/docs/api",
-   "result": "snapshot casi siempre retroactivo: la fecha se conoce DESPUÉS (con el anuncio del TGE), cuando el desarme ya ocurrió; sin timestamp de anuncio estructurado; el TVL de DefiLlama sí está (api.llama.fi/protocol/<slug>) pero falta el evento fechado causalmente",
-   "price": "curación manual de ~15-20 eventos con fuente por evento"
+   "name": "Fechas de snapshot y anuncio curadas a mano (ver docstring: gov.uniswap.org, docs.arbitrum.foundation, The Block, Eigen Foundation, Coinspeaker, cryptobriefing, Decrypt)",
+   "url": "https://docs.arbitrum.foundation/airdrop-eligibility-distribution",
+   "range": "8 eventos 2020-2024"
   }
  ],
  "date_range": {
-  "start": null,
-  "end": null
+  "start": "2020-09-01 00:00:00+00:00",
+  "end": "2024-03-24 00:00:00+00:00"
  },
- "notes": "Causalidad: si el snapshot es retroactivo, available_at (anuncio) llega después del desarme, y no hay operación posible; solo habría un test descriptivo ex post. Se puede curar manualmente si el TL lo pide.",
+ "notes": "PROXY curado a mano (n=8). Operables (A<S): ninguno: los 8 anuncios son posteriores al snapshot. La fecha de A de Optimism es de memoria (sin URL verificada). Las ventanas se miden sobre TVL (mecanismo), no sobre un activo transable; sin token previo al anuncio salvo UNI. Sesgo de selección: airdrops famosos. Potencia muy baja; se baja el mínimo de eventos a 5 (declarado). Eventos usables: 6 de 8; JUP y ZRO se pierden por falta de historia de TVL previa (jupiter-perpetual-exchange desde 2024-01, stargate desde 2025-08 en DefiLlama). Hallazgo descriptivo: el TVL exceso SUBE tras el snapshot (+10 % a 14d, signo opuesto al desarme) y la acumulación previa [S−14d,S] es +19 % (p=0.02, ex post, no operable).",
+ "script": "research/round3/tests/K2-17.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "78230c6",
- "generated_at": "2026-10-28T16:48:28+00:00"
+ "git_commit": "a16a835",
+ "generated_at": "2026-10-28T20:41:39+00:00"
 }

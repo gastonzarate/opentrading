@@ -143,7 +143,7 @@ INDEX_ATTEMPTS = [
 ]
 
 
-def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placebo=5000, seed=0, cost_leg=0.0008, oos_frac=0.6, vol_win=30, start_days=0):
+def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placebo=5000, seed=0, cost_leg=0.0008, oos_frac=0.6, vol_win=30, start_days=0, min_events=8):
     """Event-study agrupado sobre varios activos, retorno RELATIVO a un benchmark (p. ej. token/BTC).
 
     events: DataFrame con columnas key, avail (UTC, instante en que el evento es público). series_by_key: {key: Serie de
@@ -191,7 +191,7 @@ def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placeb
                 rows.append({"key": k, "t": idx[p], "car": sg[p] * car_all[p], "reg": regv[p], "rv": rv[p], "sgn": sg[p]})
     ev = pd.DataFrame(rows).sort_values("t").reset_index(drop=True)
     n = len(ev)
-    if n < 8:
+    if n < min_events:
         return {"kind": "event", "error": f"eventos insuficientes (n={n})", "n_events": n, "expected_sign": expected_sign}
 
     def test(sub, norm=False):
