@@ -479,3 +479,31 @@ def parse_first_utc(text: str):
     if off:
         t = t - pd.Timedelta(hours=int(off.replace(" ", "")))
     return t
+
+
+def statuspage_incidents(host: str, max_pages: int = 400) -> pd.DataFrame:
+    """Incidentes de una status page Atlassian (api/v2/incidents.json?page=N, paginado hasta vaciarse). ts = created_at (UTC) = available_at."""
+    import requests, time
+
+    def fetch():
+        rows = []
+        for p in range(1, max_pages + 1):
+            j = None
+            for _ in range(5):
+                try:
+                    j = requests.get(f"https://{host}/api/v2/incidents.json", params={"page": p}, timeout=40).json(); break
+                except Exception:
+                    time.sleep(2)
+            it = (j or {}).get("incidents", [])
+            if not it:
+                break
+            rows += [{"id": x["id"], "name": x["name"], "impact": x.get("impact"), "status": x.get("status"),
+                      "created_at": pd.Timestamp(x["created_at"]).tz_convert("UTC"), "resolved_at": pd.Timestamp(x["resolved_at"]).tz_convert("UTC") if x.get("resolved_at") else pd.NaT,
+                      "n_updates": len(x.get("incident_updates", []))} for x in it]
+            time.sleep(0.2)
+        df = pd.DataFrame(rows).drop_duplicates("id")
+        df["created_at"] = pd.to_datetime(df["created_at"], utc=True).dt.as_unit("ns")
+        df["resolved_at"] = pd.to_datetime(df["resolved_at"], utc=True).dt.as_unit("ns")
+        return df.sort_values("created_at").reset_index(drop=True)
+
+    return cached_frame("t1", f"statuspage/{host}", fetch, ttl=6 * 3600, meta={"url": f"https://{host}/api/v2/incidents.json"})
