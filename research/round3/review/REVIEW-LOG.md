@@ -107,3 +107,4 @@ Estados: `aceptada` · `aceptada con notas` · `pendiente de corrección` · `re
 - Se refrescan **todos** los números de P&L de SUMMARY, incluidos K3-07 y K3-12. Veredictos y p no se tocan.
 - K3-12 queda en 72 reuniones: end-date fijo que excluye la FOMC del 2026-10-28.
 - Chequeo de R al terminar: diff de JSON por hipótesis limitado a campos de P&L, git_commit y generated_at; cualquier cambio de veredicto o de p se reporta como hallazgo.
+| 55b98c8 (H) | pnl.window_start/window_end/coverage + tests a) y b) + K3-12 EVENTS_END=2026-10-27 | **OK**. Suite 51/51 (4 tests nuevos de ventana). K4-17: Sharpe 0.596, coverage 0.560 (= mi 0.56), ventana 2021-09-05 → 2026-10-28, p y veredicto sin cambio. K3-12 con 72 reuniones: CAR idéntica; p 0.157 → 0.158 por más velas candidatas de placebo (deriva por datos nuevos, no por el harness). Harness listo para la re-corrida final. |
