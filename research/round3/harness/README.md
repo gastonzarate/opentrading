@@ -87,7 +87,10 @@ Ver `tests/K3-07.py` (señal semanal publicada con retraso, `decision="on_update
 - `ic_overlap` + `hac_t_overlap` (Newey-West): solo como referencia; **manda el no solapado**.
 - `ic_nonoverlap`, `p_perm`: muestra greedy no solapada (una obs por horizonte) y permutación
   por bloques (bloque ≈ n^(1/3), ≥1000 réplicas) — conservadora con señales persistentes.
-- `ic_nonoverlap_offsets`: el IC con todas las fases de arranque (que no dependa de la elegida).
+- `phase` (mean/min/max/n/n_total): el IC no solapado en todas las fases de arranque (hasta 200).
+  `phase_ok` exige que la media de fases tenga el signo del IC de la fase 0 y ≥ 0.5× su módulo
+  (ceros/NaN con más de una fase → False; una sola fase → True). Si falla con p<0.05, el
+  auto-veredicto es REFUTADA ("IC dependiente de fase"). Solo aplica a `continuous`.
 - `oos`: IC en el primer 60 % vs último 40 % (+ p de permutación OOS); `walk_forward`: 5 tramos.
 - `partial`: IC parcial controlando por vol realizada (`vol_window` barras); `controls={...}`
   agrega controles extra (p. ej. funding) en `partial_all_controls`.
