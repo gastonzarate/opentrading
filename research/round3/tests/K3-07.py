@@ -8,7 +8,9 @@ Diseño fijado ANTES de mirar resultados:
 - Causalidad: valor conocido en `available_at` (vie 15:30 ET con feriados/cierres);
   decisión en la primera vela diaria posterior (sáb 00:00 UTC). decision="on_update".
 - Controles: vol realizada 30d (protocolo) + funding Binance medio 7d (pedido por la ficha).
-- P&L: z>+1 short, z<-1 long, flat en el medio; se rebalancea en cada reporte.
+- P&L: z>+1 short, z<-1 long, flat en el medio; se rebalancea en cada reporte y cierra a los
+  10 días si no llega uno nuevo (hold="10D"; tras la auditoría de R, solo afecta el P&L en cierres
+  de gobierno: antes se mantenía la posición 6 semanas en 2018-19).
   Precio BTCUSDT spot 1d (desde 2017, cubre 2018-19); funding de BTCUSDT perp desde 2019-09.
 - Variantes: (1) z52 primaria, (2) nivel neto/OI sin normalizar, (3) cambio semanal de neto/OI.
 """
@@ -46,7 +48,7 @@ common = dict(close=px, horizons=["7D", "14D"], primary="7D", expected_sign=-1, 
 variants = [
     {"name": "z52_net_oi", "primary": True,
      "description": "z-score 52 sem del neto lev funds/OI; contrarian; regla |z|>1",
-     "result": battery.continuous(at_release(z52), rule=rule, **common)},
+     "result": battery.continuous(at_release(z52), rule=rule, hold="10D", **common)},
     {"name": "level_net_oi", "description": "neto lev funds/OI sin normalizar (nivel)",
      "result": battery.continuous(at_release(net_oi), **common)},
     {"name": "delta_net_oi", "description": "cambio semanal del neto lev funds/OI (flujo)",
