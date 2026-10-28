@@ -2,7 +2,8 @@
 
 Ficha: docs/research/round3/k2-timing-metadata.md §K2-10.
 Datos: eth_getLogs (RPC público, sin BigQuery; token_transfers costaría 473 GB): USDC Transfer desde la dirección cero (mints) y hacia ella (burns),
-USDT evento Issue (233 emisiones). Timestamp = bloque minado, interpolado entre anclas cada 100 bloques (BigQuery crypto_ethereum.blocks, 0.3 GB).
+USDT evento Issue (233 emisiones). Timestamp = ancla POSTERIOR más cercana (cada 100 bloques, ~20 min; BigQuery crypto_ethereum.blocks, 0.3 GB): nunca adelanta el evento respecto de su
+bloque real (available_at conservador, error de hasta ~20 min hacia adelante; la señal es diaria y se publica al cierre del día).
 Nota: los mints de USDC incluyen mints de CCTP (puentes entre cadenas), que no son capital nuevo: se prueba también el neto (mint - burn).
 Diseño fijado ANTES de mirar resultados:
 - Día UTC d, volumen mint USD M_d (USDC + USDT). Aceleración a_d = ln( suma_7d(M) / (suma_28d(M)/4) ); z causal 90 d; publicada al cierre del día (índice d+1d).
@@ -33,7 +34,8 @@ bt = np.array([t.timestamp() for t in pd.to_datetime(anch["ts"], utc=True)])
 
 
 def to_day(df):
-    ts = np.interp(df["block"].to_numpy(dtype="float64"), bn, bt)
+    k = np.minimum(np.searchsorted(bn, df["block"].to_numpy(dtype="int64"), side="left"), len(bn) - 1)
+    ts = bt[k]  # ancla igual o posterior al bloque: no adelanta el evento
     return pd.to_datetime(ts, unit="s", utc=True).floor("D").as_unit("ns")
 
 
@@ -88,6 +90,6 @@ doc = verdict.write_result(
          "range": f"{int(ui['count'].sum())} eventos"},
         {"name": "BigQuery crypto_ethereum.blocks (anclas de tiempo)", "url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=crypto_ethereum", "range": "0.3 GB"},
         {"name": "Binance spot BTCUSDT 1h", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1h/", "range": f"{px.index[0]:%Y-%m-%d}.."}],
-    notes=("Los mints de USDC incluyen CCTP (cross-chain): ruido sobre la señal de 'capital nuevo'. Timestamps interpolados entre anclas cada 100 bloques (~20 min). "
+    notes=("Los mints de USDC incluyen CCTP (cross-chain): ruido sobre la señal de 'capital nuevo'. Timestamps = ancla posterior (cada 100 bloques, ~20 min), nunca anteriores al bloque real. "
            "USDT: Issue(uint256) verificado por conteo (233 eventos) sin descifrar tesorería vs. emisión a mercado. Marginal sobre supply: ver IC parcial con control net_supply_7d."))
 print(doc["verdict"], doc["verdict_reasons"])
