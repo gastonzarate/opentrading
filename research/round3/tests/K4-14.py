@@ -55,7 +55,8 @@ variants = [
 ]
 for v in variants:
     print(v["name"], verdict.summarize(v["result"]))
-doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sources=[
+doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", override=verdict.REFUTED,
+    override_reason="❌ REFUTADA por falta de potencia (n=4 pausas distintas de OP Stack: SuperchainConfig/OptimismPortal OP y Base, eth_getLogs Paused/Unpaused 2023-2026; n<5 impide la métrica primaria). No es evidencia contra el mecanismo.", data_sources=[
     {"name": "OP Stack SuperchainConfig/OptimismPortal (OP, Base) Paused/Unpaused (eth_getLogs RPC público)", "url": "https://docs.optimism.io/op-stack/fault-proofs/fp-security",
      "range": f"2023-05..2026-10 ({len(ev)} eventos brutos)"},
     {"name": "Binance spot OPUSDT 1h", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/OPUSDT/1h/", "range": f"{px.index[0]:%Y-%m-%d}..{px.index[-1]:%Y-%m-%d}"}],
