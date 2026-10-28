@@ -93,8 +93,9 @@ def summarize(res: dict) -> dict:
              "partial_ic_vol": (h.get("partial") or {}).get("ic"),
              "partial_p_vol": (h.get("partial") or {}).get("p_perm"),
              "lookahead_suspicious": (res.get("lookahead_probe") or {}).get("suspicious"),
-             "phase_ok": h.get("phase_ok", True), "ic_phase_mean": (h.get("ic_nonoverlap_offsets") or {}).get("mean"),
-             "n_phases": (h.get("ic_nonoverlap_offsets") or {}).get("k")}
+             "phase_ok": h.get("phase_ok", True), "ic_phase_mean": (h.get("phase") or {}).get("mean"),
+             "ic_phase_min": (h.get("phase") or {}).get("min"), "ic_phase_max": (h.get("phase") or {}).get("max"),
+             "n_phases": (h.get("phase") or {}).get("n"), "n_phases_total": (h.get("phase") or {}).get("n_total")}
     p = res.get("pnl")
     if p:
         s.update({"pnl_total": p.get("total"), "sharpe": p.get("sharpe"), "max_dd": p.get("max_dd"),
@@ -136,8 +137,8 @@ def auto_verdict(res: dict, n_variants: int = 1, expected_sign: int | None = Non
     phase_ok = s.get("phase_ok", True) is not False
     checks["phase_ok"] = bool(phase_ok)
     if p < 0.05 and not phase_ok:
-        return REFUTED, [f"IC de la fase 0 ({eff}, p={p}) no representativo: media de {s.get('n_phases')} fases "
-                         f"= {s.get('ic_phase_mean')}"], checks
+        return REFUTED, [f"IC dependiente de fase: fase 0 = {eff} (p={p}) pero media de {s.get('n_phases')} fases "
+                         f"= {s.get('ic_phase_mean')} [{s.get('ic_phase_min')}, {s.get('ic_phase_max')}]"], checks
     if p >= 0.05:
         if overlap_sig:
             reasons.append(f"solo aparece en ventanas solapadas (HAC t={s['hac_t_overlap']}); no solapado p={p}")
@@ -311,6 +312,10 @@ def md_line(doc: dict) -> str:
         key = (f"{p.get('horizon')}: IC no-solap {_fmt(p.get('ic_nonoverlap'))} (p={_fmt(p.get('p_perm'))}, "
                f"n={p.get('n_nonoverlap')}{', n_ef=' + str(p.get('n_effective')) if p.get('n_effective') not in (None, p.get('n_nonoverlap')) else ''}) · solap {_fmt(p.get('ic_overlap'))} · OOS {_fmt(p.get('oos_ic'))} · "
                f"parcial(vol) {_fmt(p.get('partial_ic_vol'))}")
+        if (p.get("n_phases") or 0) > 1:
+            sg = lambda x: "—" if x is None else f"{x:+.3f}"  # noqa: E731
+            key += (f" · fases μ={sg(p.get('ic_phase_mean'))} [{sg(p.get('ic_phase_min'))},{sg(p.get('ic_phase_max'))}] "
+                    f"k={p.get('n_phases')}" + ("" if p.get("phase_ok") else " ⚠"))
     if p.get("sharpe") is not None:
         key += f" · Sharpe {_fmt(p.get('sharpe'), 2)} (BULL {_fmt(p.get('sharpe_bull'), 2)} / BEAR {_fmt(p.get('sharpe_bear'), 2)})"
     v = doc["verdict"]
