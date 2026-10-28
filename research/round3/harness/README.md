@@ -98,6 +98,9 @@ Ver `tests/K3-07.py` (señal semanal publicada con retraso, `decision="on_update
 - `pnl` (si pasás `rule`): tamaño fijo, 0.08 % RT, funding si pasás `funding`, Sharpe, maxDD,
   retorno anual, n trades, win rate y `by_regime` BULL/BEAR (close diario vs SMA200).
   `hold="7D"` cierra cada posición a los 7 días; `None` la mantiene hasta la próxima decisión.
+  Las métricas se calculan solo sobre el tramo con señal (`pnl.period`: primera decisión → última
+  decisión + hold; en eventos, primera a última ventana), así una señal que arranca años después del
+  precio no diluye Sharpe ni retorno anual.
 
 `decision="each_bar"` (default) para señales que se actualizan cada barra;
 `decision="on_update"` para datos esporádicos (semanales/mensuales): se evalúa en la primera
