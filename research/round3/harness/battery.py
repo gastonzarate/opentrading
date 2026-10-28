@@ -103,10 +103,15 @@ def continuous(
             # available_at), nunca de la grilla de barras.
             pub = utc_index(signal.dropna().index).unique().sort_values()
             if len(pub) > 2:
-                period = pd.Timedelta(int(np.median(np.diff(pub.asi8))))
+                diffs = np.diff(pub.asi8)
+                period = pd.Timedelta(int(np.median(diffs)))
+                p95 = pd.Timedelta(int(np.percentile(diffs, 95)))
                 bar = pd.Timedelta(int(np.median(np.diff(bars.asi8)))) if len(bars) > 1 else pd.Timedelta(0)
-                limit = max(1.5 * period, bar)  # piso = 1 barra (señal más rápida que las velas)
-                guard = {"applied": True, "periodicity": str(period), "bar": str(bar), "max_age": str(limit)}
+                # 1.1×p95 cubre huecos regulares (fin de semana en días hábiles, feriados del COT);
+                # piso = 1 barra (señal más rápida que las velas).
+                limit = max(1.5 * period, 1.1 * p95, bar)
+                guard = {"applied": True, "periodicity": str(period), "p95_gap": str(p95), "bar": str(bar),
+                         "max_age": str(limit)}
                 if decision == "on_update":
                     eff_hold = limit
                 else:

@@ -265,18 +265,33 @@ def test_stale_guard_floor_one_bar(decision):
 
 
 def test_stale_guard_floor_is_discriminating():
-    """Publicaciones a las 01, 05 y 09 UTC (mediana 4 h -> 1.5× = 6 h). En la vela de 00:00 el dato
-    tiene 15 h: sin piso quedaría todo en 0; con piso de 1 barra la exposición no cambia."""
+    """Publicaciones horarias de 01 a 22 UTC (mediana 1 h, p95 1 h -> sin piso el tope sería 1.5 h).
+    En la vela de 00:00 el dato tiene 2 h: sin piso quedaría todo en 0; con piso de 1 barra no cambia."""
     rng = np.random.default_rng(9)
-    idx = pd.date_range("2021-01-01", periods=400, freq="1D", tz="UTC")
-    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(400))), index=idx)
+    idx = pd.date_range("2021-01-01", periods=300, freq="1D", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(300))), index=idx)
     days = pd.date_range(pd.Timestamp("2020-12-31", tz="UTC"), idx[-1], freq="1D")
-    pub = pd.DatetimeIndex(sorted(d + pd.Timedelta(hours=h) for d in days for h in (1, 5, 9)))
+    pub = pd.DatetimeIndex(sorted(d + pd.Timedelta(hours=h) for d in days for h in range(1, 23)))
     sig = pd.Series(rng.standard_normal(len(pub)), index=pub)
     rule = lambda s: np.where(s > 0, 1.0, -1.0)  # noqa: E731
     r = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=rule)
     g = r["pnl"]["stale_guard"]
-    assert pd.Timedelta(g["periodicity"]) == pd.Timedelta("4h") and g["stale_decisions"] == 0
+    assert pd.Timedelta(g["periodicity"]) == pd.Timedelta("1h") and pd.Timedelta(g["p95_gap"]) == pd.Timedelta("1h")
+    assert g["stale_decisions"] == 0 and pd.Timedelta(g["max_age"]) == pd.Timedelta("1D")
     assert r["pnl"]["max_age_default"] == str(pd.Timedelta("1D")) and r["pnl"]["exposure"] > 0.99
-    no_floor = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=rule, max_age="6h")
-    assert "pnl" not in no_floor or no_floor["pnl"]["exposure"] == 0  # un tope de 6 h vaciaría todo
+    no_floor = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=rule, max_age="1.5h")
+    assert "pnl" not in no_floor or no_floor["pnl"]["exposure"] == 0  # un tope de 1.5 h vaciaría todo
+
+
+def test_stale_guard_business_days_keeps_mondays():
+    """Señal lun-vie a las 21:00 UTC sobre velas 1d (hallazgo de R): el fin de semana es parte de la
+    periodicidad normal y no debe vaciar la posición de los lunes."""
+    rng = np.random.default_rng(12)
+    idx = pd.date_range("2021-01-01", periods=730, freq="1D", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(730))), index=idx)
+    pub = pd.bdate_range("2020-12-28", "2022-12-30", tz="UTC") + pd.Timedelta("21h")
+    sig = pd.Series(1 + 0.1 * rng.random(len(pub)), index=pub)
+    r = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=np.sign)
+    g = r["pnl"]["stale_guard"]
+    assert pd.Timedelta(g["max_age"]) == pd.Timedelta("3.3D")
+    assert g["stale_decisions"] == 0 and r["pnl"]["exposure"] >= 0.99
