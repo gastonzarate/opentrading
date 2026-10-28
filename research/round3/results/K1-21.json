@@ -1,0 +1,244 @@
+{
+ "schema_version": 1,
+ "id": "K1-21",
+ "block": "K1",
+ "title": "Beta de funding: residual idiosincrático del funding de la alt vs BTC",
+ "verdict": "DÉBIL-REAL",
+ "verdict_auto": "DÉBIL-REAL",
+ "verdict_reasons": [
+  "p=0.041958 con signo del mecanismo, pero: no sobrevive Bonferroni por 4 variantes (p_adj=0.168); P&L neto no positivo (total=-0.794672, Sharpe=-0.516439)"
+ ],
+ "checks": {
+  "p": 0.041958,
+  "p_adj_bonferroni": 0.167832,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "resid-z30-1d",
+  "kind": "continuous",
+  "horizon": "24h",
+  "ic_overlap": -0.0121697,
+  "hac_t_overlap": -2.05687,
+  "ic_nonoverlap": -0.0162232,
+  "p_perm": 0.041958,
+  "n_nonoverlap": 2325,
+  "n_overlap": 6973,
+  "is_ic": -0.0120533,
+  "oos_ic": -0.0224782,
+  "partial_ic_vol": -0.0110595,
+  "partial_p_vol": 0.190809,
+  "lookahead_suspicious": false,
+  "pnl_total": -0.794672,
+  "sharpe": -0.516439,
+  "max_dd": -0.889038,
+  "ann_return": -0.187,
+  "n_trades": 2325,
+  "sharpe_bull": -0.348559,
+  "sharpe_bear": -1.18253
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "24h",
+  "decision": "each_bar",
+  "range": [
+   "2020-04-09 16:00:00+00:00",
+   "2026-10-27 08:00:00+00:00"
+  ],
+  "horizons": {
+   "24h": {
+    "ic_overlap": -0.0121697,
+    "hac_t_overlap": -2.05687,
+    "ic_nonoverlap": -0.0162232,
+    "ic_nonoverlap_offsets": [
+     -0.0162232,
+     -0.0152662,
+     -0.00501803
+    ],
+    "p_perm": 0.041958,
+    "n_nonoverlap": 2325,
+    "n_overlap": 6973,
+    "n_assets": 8,
+    "oos": {
+     "is_ic": -0.0120533,
+     "oos_ic": -0.0224782
+    },
+    "partial": {
+     "ic": -0.0110595,
+     "p_perm": 0.190809,
+     "controls": [
+      "rv"
+     ]
+    }
+   }
+  },
+  "lookahead_probe": {
+   "suspicious": false,
+   "note": "panel cross-seccional; señal estampada en fundingTime"
+  },
+  "pnl": {
+   "total": -0.794672,
+   "sharpe": -0.516439,
+   "max_dd": -0.889038,
+   "ann_return": -0.187,
+   "n_trades": 2325,
+   "win_rate": 0.470968,
+   "note": "L/S rank-weighted, bruto 1, costo 0.08% por rebalanceo, sin funding",
+   "by_regime": {
+    "BULL": {
+     "sharpe": -0.348559,
+     "n": 1427
+    },
+    "BEAR": {
+     "sharpe": -1.18253,
+     "n": 898
+    }
+   }
+  },
+  "panel": true
+ },
+ "n": {
+  "observations_overlap": 6973,
+  "observations_nonoverlap": 2325,
+  "trades": 2325
+ },
+ "variants_tested": [
+  {
+   "name": "resid-z30-1d",
+   "description": "z30d del residual de funding (alt vs BTC, ventana 30d); long bajo / short alto, 1D no solapado",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "24h",
+    "ic_overlap": -0.0121697,
+    "hac_t_overlap": -2.05687,
+    "ic_nonoverlap": -0.0162232,
+    "p_perm": 0.041958,
+    "n_nonoverlap": 2325,
+    "n_overlap": 6973,
+    "is_ic": -0.0120533,
+    "oos_ic": -0.0224782,
+    "partial_ic_vol": -0.0110595,
+    "partial_p_vol": 0.190809,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.794672,
+    "sharpe": -0.516439,
+    "max_dd": -0.889038,
+    "ann_return": -0.187,
+    "n_trades": 2325,
+    "sharpe_bull": -0.348559,
+    "sharpe_bear": -1.18253
+   }
+  },
+  {
+   "name": "resid-z30-3d",
+   "description": "idem, horizonte 3D",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "72h",
+    "ic_overlap": -0.00656428,
+    "hac_t_overlap": -0.843682,
+    "ic_nonoverlap": -0.00457143,
+    "p_perm": 0.748252,
+    "n_nonoverlap": 775,
+    "n_overlap": 6967,
+    "is_ic": -0.0127394,
+    "oos_ic": 0.00768049,
+    "partial_ic_vol": -0.000757017,
+    "partial_p_vol": 0.954046,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.313897,
+    "sharpe": -0.0558762,
+    "max_dd": -0.61639,
+    "ann_return": -0.0163091,
+    "n_trades": 775,
+    "sharpe_bull": -0.0370513,
+    "sharpe_bear": -0.12091
+   }
+  },
+  {
+   "name": "nivel-z30-1d",
+   "description": "control: z30d del NIVEL de funding de la alt (cross-section #6-v5)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "24h",
+    "ic_overlap": -0.0184979,
+    "hac_t_overlap": -3.18588,
+    "ic_nonoverlap": -0.0236068,
+    "p_perm": 0.00799201,
+    "n_nonoverlap": 2384,
+    "n_overlap": 7151,
+    "is_ic": -0.0334615,
+    "oos_ic": -0.00883498,
+    "partial_ic_vol": -0.0179023,
+    "partial_p_vol": 0.01998,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.832647,
+    "sharpe": -0.686824,
+    "max_dd": -0.896281,
+    "ann_return": -0.219854,
+    "n_trades": 2384,
+    "sharpe_bull": -0.666511,
+    "sharpe_bear": -0.883515
+   }
+  },
+  {
+   "name": "resid-menos-nivel",
+   "description": "residual ortogonalizado al nivel (resid - nivel), 1D",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "24h",
+    "ic_overlap": 0.0153517,
+    "hac_t_overlap": 2.47667,
+    "ic_nonoverlap": 0.00847824,
+    "p_perm": 0.306693,
+    "n_nonoverlap": 2325,
+    "n_overlap": 6973,
+    "is_ic": 0.0200188,
+    "oos_ic": -0.00883257,
+    "partial_ic_vol": 0.0134466,
+    "partial_p_vol": 0.101898,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.937214,
+    "sharpe": -1.18665,
+    "max_dd": -0.948102,
+    "ann_return": -0.384457,
+    "n_trades": 2325,
+    "sharpe_bull": -1.08194,
+    "sharpe_bear": -1.79267
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.041958,
+  "p_adj": 0.167832
+ },
+ "data_sources": [
+  {
+   "name": "Binance UM fundingRate + klines 1h de BTC y 8 alts",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/",
+   "range": "2020-01-25..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2020-04-09 16:00:00+00:00",
+  "end": "2026-10-27 08:00:00+00:00"
+ },
+ "notes": "Universo: ETH, SOL, BNB, XRP, DOGE, ADA, LINK, AVAX (8 alts; el ficha pedia 15-20, limitado por tiempo/historia). Bateria cross-seccional propia (t1lib.panel_continuous): IC de Spearman por fecha entre alts, no solapado cada 3 settlements, permutacion de etiquetas de activo dentro de cada fecha (1000), OOS 60/40, parcial por rango de vol realizada, P&L L/S por rank (sin funding). Primaria declarada: resid-z30-1d. 4 variantes. Solo 8 activos por fecha: potencia limitada. Lectura: IC -0.016 (p=0.042 sin ajustar, 0.17 con Bonferroni), costos lo anulan; el residual NO agrega sobre el nivel de funding (nivel IC -0.024 p=0.008; resid-menos-nivel IC +0.008 p=0.31), asi que es #6-v5 con otro nombre.",
+ "script": "research/round3/tests/K1-21.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "4e0aa90",
+ "generated_at": "2026-10-28T15:59:31+00:00"
+}

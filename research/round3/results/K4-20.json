@@ -1,0 +1,422 @@
+{
+ "schema_version": 1,
+ "id": "K4-20",
+ "block": "K4",
+ "title": "Spread funding perp CEX vs tasa de borrow Aave v3 (apalancamiento on-chain)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.345827 (efecto -0.0374573)"
+ ],
+ "checks": {
+  "p": 0.345827,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "fund-menos-borrowUSDT-z30",
+  "kind": "continuous",
+  "horizon": "2D",
+  "ic_overlap": -0.0366998,
+  "hac_t_overlap": -1.27263,
+  "ic_nonoverlap": -0.0374573,
+  "p_perm": 0.345827,
+  "n_nonoverlap": 661,
+  "n_overlap": 3963,
+  "is_ic": -0.0355623,
+  "oos_ic": -0.0454907,
+  "partial_ic_vol": -0.0327243,
+  "partial_p_vol": 0.418791,
+  "lookahead_suspicious": false,
+  "pnl_total": -0.115948,
+  "sharpe": -0.120633,
+  "max_dd": -0.449335,
+  "ann_return": -0.0162453,
+  "n_trades": 217,
+  "sharpe_bull": -0.481759,
+  "sharpe_bear": 0.444194
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "2D",
+  "decision": "each_bar",
+  "vol_window_bars": 720,
+  "range": [
+   "2023-03-15 16:00:00+00:00",
+   "2026-10-28 08:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 3966,
+    "ic_overlap": -0.0277838,
+    "hac_t_overlap": -1.25456,
+    "overlap_bars_per_horizon": 3,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0284514,
+     "min": -0.0468225,
+     "max": -0.0164191,
+     "k": 3
+    },
+    "ic_nonoverlap": -0.0221126,
+    "p_perm": 0.416792,
+    "n_nonoverlap": 1322,
+    "perm_block": 11,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0544428,
+    "oos": {
+     "is_ic": -0.0207858,
+     "oos_ic": -0.023779,
+     "is_n": 793,
+     "oos_n": 529,
+     "oos_p_perm": 0.583708,
+     "split_at": "2025-05-16 16:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0304518,
+      -0.0496131,
+      0.00870481,
+      -0.000987419,
+      -0.039682
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0201398,
+     "p_perm": 0.430285,
+     "n": 1322
+    },
+    "fwd_mean_by_quintile": [
+     0.00172075,
+     0.000818246,
+     0.000936837,
+     -0.000724242,
+     0.00174577
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "fund_ann",
+      "disp6"
+     ],
+     "ic": -0.0203224,
+     "p_perm": 0.428286,
+     "n": 1322
+    }
+   },
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 3963,
+    "ic_overlap": -0.0366998,
+    "hac_t_overlap": -1.27263,
+    "overlap_bars_per_horizon": 6,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0357211,
+     "min": -0.0683482,
+     "max": -0.0101658,
+     "k": 6
+    },
+    "ic_nonoverlap": -0.0374573,
+    "p_perm": 0.345827,
+    "n_nonoverlap": 661,
+    "perm_block": 9,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0788996,
+    "oos": {
+     "is_ic": -0.0355623,
+     "oos_ic": -0.0454907,
+     "is_n": 396,
+     "oos_n": 265,
+     "oos_p_perm": 0.462269,
+     "split_at": "2025-05-15 16:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0121964,
+      -0.0841677,
+      -0.00713268,
+      -0.00973113,
+      -0.0820285
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0327243,
+     "p_perm": 0.418791,
+     "n": 661
+    },
+    "fwd_mean_by_quintile": [
+     0.0010839,
+     0.00415466,
+     0.00440062,
+     -0.00227261,
+     0.00164619
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "fund_ann",
+      "disp6"
+     ],
+     "ic": -0.0263488,
+     "p_perm": 0.517241,
+     "n": 661
+    }
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 3960,
+    "ic_overlap": -0.0387556,
+    "hac_t_overlap": -1.16086,
+    "overlap_bars_per_horizon": 9,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.039114,
+     "min": -0.0794038,
+     "max": -0.0128795,
+     "k": 9
+    },
+    "ic_nonoverlap": -0.0386008,
+    "p_perm": 0.426287,
+    "n_nonoverlap": 440,
+    "perm_block": 8,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0922057,
+    "oos": {
+     "is_ic": -0.0164339,
+     "oos_ic": -0.0660379,
+     "is_n": 264,
+     "oos_n": 176,
+     "oos_p_perm": 0.393303,
+     "split_at": "2025-05-15 16:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0790039,
+      -0.0359269,
+      0.0281603,
+      -0.0834595,
+      -0.0369836
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.035091,
+     "p_perm": 0.458771,
+     "n": 440
+    },
+    "fwd_mean_by_quintile": [
+     0.00416329,
+     0.00348045,
+     0.00548058,
+     -0.00784447,
+     0.00826186
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "fund_ann",
+      "disp6"
+     ],
+     "ic": -0.0113087,
+     "p_perm": 0.817091,
+     "n": 440
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.0366998,
+   "ic_lag1": -0.0300794,
+   "signal_autocorr": 0.86832,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 7816
+   },
+   "bars": 62566,
+   "periods_per_year": 8766.0,
+   "exposure": 0.0834958,
+   "n_trades": 217,
+   "win_rate": 0.460829,
+   "avg_trade": -0.000534324,
+   "gross_total": 0.0168472,
+   "cost_total": 0.1736,
+   "funding_total": 0.0408046,
+   "total": -0.115948,
+   "ann_return": -0.0162453,
+   "ann_vol": 0.134667,
+   "sharpe": -0.120633,
+   "max_dd": -0.449335,
+   "by_regime": {
+    "BULL": {
+     "total": -0.273585,
+     "ann_return": -0.0699443,
+     "ann_vol": 0.145185,
+     "sharpe": -0.481759,
+     "max_dd": -0.58694,
+     "bars": 34288,
+     "n_trades": 127,
+     "win_rate": 0.440945
+    },
+    "BEAR": {
+     "total": 0.157637,
+     "ann_return": 0.058812,
+     "ann_vol": 0.132402,
+     "sharpe": 0.444194,
+     "max_dd": -0.0957563,
+     "bars": 23496,
+     "n_trades": 90,
+     "win_rate": 0.488889
+    }
+   },
+   "hold": "2D"
+  }
+ },
+ "n": {
+  "observations_overlap": 3963,
+  "observations_nonoverlap": 661,
+  "trades": 217
+ },
+ "variants_tested": [
+  {
+   "name": "fund-menos-borrowUSDT-z30",
+   "description": "z30d de (funding BTC anualizado - tasa de borrow variable USDT Aave v3); controles: funding y dispersion (proxy #6)",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": -0.0366998,
+    "hac_t_overlap": -1.27263,
+    "ic_nonoverlap": -0.0374573,
+    "p_perm": 0.345827,
+    "n_nonoverlap": 661,
+    "n_overlap": 3963,
+    "is_ic": -0.0355623,
+    "oos_ic": -0.0454907,
+    "partial_ic_vol": -0.0327243,
+    "partial_p_vol": 0.418791,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.115948,
+    "sharpe": -0.120633,
+    "max_dd": -0.449335,
+    "ann_return": -0.0162453,
+    "n_trades": 217,
+    "sharpe_bull": -0.481759,
+    "sharpe_bear": 0.444194
+   }
+  },
+  {
+   "name": "fund-menos-borrowUSDC-z30",
+   "description": "idem con USDC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": -0.049288,
+    "hac_t_overlap": -1.82321,
+    "ic_nonoverlap": -0.0498607,
+    "p_perm": 0.206397,
+    "n_nonoverlap": 661,
+    "n_overlap": 3963,
+    "is_ic": -0.0416851,
+    "oos_ic": -0.0600917,
+    "partial_ic_vol": -0.0440609,
+    "partial_p_vol": 0.27936,
+    "lookahead_suspicious": false,
+    "pnl_total": 0.119769,
+    "sharpe": 0.130183,
+    "max_dd": -0.332545,
+    "ann_return": 0.0167806,
+    "n_trades": 302,
+    "sharpe_bull": -0.0598263,
+    "sharpe_bear": 0.46355
+   }
+  },
+  {
+   "name": "borrowUSDT-solo",
+   "description": "solo tasa de borrow (z30d), signo +1 contrario",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": 0.00391425,
+    "hac_t_overlap": 0.127219,
+    "ic_nonoverlap": 0.0302181,
+    "p_perm": 0.432784,
+    "n_nonoverlap": 661,
+    "n_overlap": 3963,
+    "is_ic": 0.0109741,
+    "oos_ic": 0.06918,
+    "partial_ic_vol": 0.0440422,
+    "partial_p_vol": 0.25937,
+    "lookahead_suspicious": false
+   }
+  },
+  {
+   "name": "funding-solo",
+   "description": "solo funding anualizado (z30d), referencia #6",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": -0.0386381,
+    "hac_t_overlap": -1.32948,
+    "ic_nonoverlap": -0.0401081,
+    "p_perm": 0.312844,
+    "n_nonoverlap": 661,
+    "n_overlap": 3963,
+    "is_ic": -0.0315906,
+    "oos_ic": -0.05581,
+    "partial_ic_vol": -0.033078,
+    "partial_p_vol": 0.4008,
+    "lookahead_suspicious": false
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.345827,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Aave v3 Ethereum PoolDataProvider.getReserveData (eth_call historico cada 4h, cache compartida de T4) + Binance fundingRate/klines",
+   "url": "https://aave.com/docs/aave-v3/concepts/liquidity-pool",
+   "range": "2023-02-14..2026-10-28",
+   "notes": "DefiLlama chartLendBorrow (historia de borrow) es de pago (HTTP 402); aave-v3-data solo tiene snapshot; sin archivo RPC publico propio, se uso la serie que ya bajo T4."
+  }
+ ],
+ "date_range": {
+  "start": "2023-03-15 16:00:00+00:00",
+  "end": "2026-10-28 08:00:00+00:00"
+ },
+ "notes": "Primaria declarada: z30d de (funding BTC anualizado - borrow USDT), 2D, contrarian |z|>1.5. Muestra 2023-02+ (Aave v3 mainnet USDT). La dispersion de funding de 6 perps hace de proxy de #6 como control. 4 variantes. Signo del mecanismo: perp mas caro que el leverage on-chain => apalancamiento long de perps sobreextendido => retorno negativo (supuesto del tester; la ficha dice 'firmado').",
+ "script": "research/round3/tests/K4-20.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "7ef65ba",
+ "generated_at": "2026-10-28T15:54:07+00:00"
+}
