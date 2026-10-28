@@ -403,10 +403,10 @@
   "start": "2021-08-06 00:00:00+00:00",
   "end": "2026-10-28 14:00:00+00:00"
  },
- "notes": "RESEARCH-ONLY (acción sub-minuto). Concentración: 71.4% del USD liquidado cae dentro de 5 bloques tras un update con salto>0.3 % (esos bloques cubren 2.43% del tiempo); null circular medio 3.4%, p=0.0005. Aave V3 mainnet únicamente.",
+ "notes": "Concentración mecánica: las liquidaciones solo se habilitan con el update del oráculo; descriptivo, no señal. RESEARCH-ONLY (acción sub-minuto). Concentración: 71.4% del USD liquidado cae dentro de 5 bloques tras un update con salto>0.3 % (esos bloques cubren 2.43% del tiempo); null circular medio 3.4%, p=0.0005. Aave V3 mainnet únicamente.",
  "script": "research/round3/tests/K4-06.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "7defff0",
- "generated_at": "2026-10-28T20:11:06+00:00"
+ "git_commit": "a54a18a",
+ "generated_at": "2026-10-28T20:24:18+00:00"
 }
