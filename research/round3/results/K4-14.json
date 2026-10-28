@@ -153,6 +153,6 @@
  "script": "research/round3/tests/K4-14.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "518097e",
- "generated_at": "2026-10-28T22:27:34+00:00"
+ "git_commit": "0e997f0",
+ "generated_at": "2026-10-28T22:27:52+00:00"
 }
