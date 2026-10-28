@@ -398,10 +398,10 @@
   "start": "2025-02-27 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
- "notes": "PROXY top-250 (deficit v3.3 + 250 mayores deudores). Fuente: evento DeficitCreated del Pool v3.3 (1119 eventos, 104 dias, mediana ~0.4 USD/dia). Episodios materiales: 2025-10-10 (~60k USD, dia del crash), 2026-02-02 (~29k) y 2026-05-06 (~125M, un unico evento; el activo sin precio en TOKENS puede sobreestimar). Muestra post-2025-02 solamente. Primaria declarada: serie continua log1p(deficit diario), 3D, short en AAVEUSDT. Variantes event-study solo si n>=5. USD solo para activos con precio (USDC/USDT/GHO/DAI/WETH/WBTC/wstETH/USDe/FRAX/LINK); los demas se omiten (NaN).",
+ "notes": "PROXY top-250 (deficit v3.3 + 250 mayores deudores). Fuente: evento DeficitCreated del Pool v3.3 (1119 eventos, 104 dias, mediana ~0.4 USD/dia). Episodios materiales: 2025-10-10 (~60k USD, dia del crash), 2026-02-02 (~29k) y 2026-05-06 (~125M USD: 52,570 WETH, tx de contabilidad del deficit, NO un error de precio ni de decimales; corresponde al bad debt del exploit de KelpDAO/rsETH del ~2026-04-18 (estimaciones publicas ~123M USD, p. ej. LlamaRisk) y se registro en el Pool 2.5 semanas despues del exploit, tras liquidar las posiciones del atacante via un payload AIP; el evento on-chain llega TARDE respecto de la informacion publica). Muestra post-2025-02 solamente. Primaria declarada: serie continua log1p(deficit diario), 3D, short en AAVEUSDT. Variantes event-study solo si n>=5. USD solo para activos con precio (USDC/USDT/GHO/DAI/WETH/WBTC/wstETH/USDe/FRAX/LINK); los demas se omiten (NaN).",
  "script": "research/round3/tests/K4-04.py",
  "tester": "T1 (apoyo a T4)",
  "harness_version": "r3-h-1.0",
- "git_commit": "99e39c0",
- "generated_at": "2026-10-28T17:59:30+00:00"
+ "git_commit": "4a677ac",
+ "generated_at": "2026-10-28T19:34:50+00:00"
 }
