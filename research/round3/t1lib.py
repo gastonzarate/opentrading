@@ -1,6 +1,7 @@
 """Helpers de T1 (perps CEX) por encima del harness: metrics horarios, funding multi-venue, universo de alts."""
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 
@@ -103,3 +104,98 @@ def cm_quarterlies(base: str = "BTCUSD", first_exp: str = "2020-09-25") -> dict[
             s = pd.concat(parts).sort_index()
             out[sym] = s[~s.index.duplicated(keep="last")]
     return out
+
+
+# ----------------------------------------------------------------- bateria cross-seccional (panel de alts)
+def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps: int, step: str, *, expected_sign: int, rv: pd.DataFrame | None = None,
+                     regime_close: pd.Series | None = None, n_perm: int = 2000, seed: int = 0, cost_rt: float = 0.0008, name: str | None = None) -> dict:
+    """IC cross-seccional (Spearman por fecha entre activos), no solapado cada `horizon_steps` decisiones. Mismo formato que battery.continuous
+    (clave `horizons`) para que verdict.write_result lo acepte. signals: indice=ts de decision (available_at), columnas=activos.
+    closes: cierres horarios por activo. horizon = horizon_steps * step."""
+    from scipy import stats as sps
+    h = pd.Timedelta(step) * horizon_steps
+    hz = f"{int(h / pd.Timedelta('1h'))}h"
+    idx = signals.index
+    c = np.log(closes.sort_index())
+    p0 = c.reindex(idx, method="ffill")
+    p1 = c.reindex(idx + h, method="ffill"); p1.index = idx
+    fwd = (p1 - p0).where(closes.reindex(idx + h, method="ffill").notna().values)
+    fwd = fwd[(idx + h) <= closes.index[-1]]
+    S = signals.loc[fwd.index]
+    ok = S.notna() & fwd.notna()
+    ok = ok & (ok.sum(axis=1) >= 5).to_numpy()[:, None]
+    S, fwd = S.where(ok), fwd.where(ok)
+    rows = ok.sum(axis=1) >= 5
+    S, fwd = S[rows], fwd[rows]
+    RV = None if rv is None else rv.reindex(S.index, method="ffill").where(S.notna())
+
+    def ic_rows(Sx, Fx):
+        out = []
+        for i in range(len(Sx)):
+            a, b = Sx.iloc[i].to_numpy(), Fx.iloc[i].to_numpy(); m = ~np.isnan(a) & ~np.isnan(b)
+            out.append(sps.spearmanr(a[m], b[m])[0] if m.sum() >= 5 else np.nan)
+        return pd.Series(out, index=Sx.index)
+
+    def mean_ic(Sx, Fx):
+        return float(np.nanmean(ic_rows(Sx, Fx).to_numpy()))
+
+    def perm_p(Sx, Fx, obs):
+        rng = np.random.default_rng(seed); A, B = Sx.to_numpy(), Fx.to_numpy()
+        ra = np.array([sps.rankdata(np.where(np.isnan(r), np.nanmean(r), r)) for r in A]); null = []
+        for _ in range(n_perm):
+            vals = []
+            for i in range(len(A)):
+                m = ~np.isnan(B[i]); perm = rng.permutation(B[i][m]); a = ra[i][m]
+                vals.append(np.corrcoef(a, sps.rankdata(perm))[0, 1])
+            null.append(np.nanmean(vals))
+        null = np.array(null)
+        return float((np.sum(np.abs(null) >= abs(obs)) + 1) / (n_perm + 1))
+
+    k = horizon_steps
+    ics_all = ic_rows(S, fwd)
+    non = S.iloc[::k], fwd.iloc[::k]
+    ics_non = ic_rows(*non)
+    ic_non = float(np.nanmean(ics_non))
+    offsets = [float(np.nanmean(ic_rows(S.iloc[o::k], fwd.iloc[o::k]))) for o in range(k)]
+    import statsmodels.api as sm
+    y = ics_all.dropna()
+    hac = float(sm.OLS(y.values, np.ones(len(y))).fit(cov_type="HAC", cov_kwds={"maxlags": max(1, k)}).tvalues[0]) if len(y) > 10 else None
+    p = perm_p(*non, ic_non)
+    cut = int(len(ics_non) * 0.6)
+    res_h = {"ic_overlap": float(np.nanmean(ics_all)), "hac_t_overlap": hac, "ic_nonoverlap": ic_non, "ic_nonoverlap_offsets": offsets, "p_perm": p,
+             "n_nonoverlap": int(len(ics_non)), "n_overlap": int(len(ics_all)), "n_assets": int(S.shape[1]),
+             "oos": {"is_ic": float(np.nanmean(ics_non.iloc[:cut])), "oos_ic": float(np.nanmean(ics_non.iloc[cut:]))}}
+    if RV is not None:  # parcial: quitar la parte explicada por el rank de vol realizada, por fecha
+        def resid(X, Z):
+            out = X.copy().astype(float)
+            for i in range(len(X)):
+                a, z = X.iloc[i].to_numpy(), Z.iloc[i].to_numpy(); m = ~np.isnan(a) & ~np.isnan(z)
+                if m.sum() >= 5:
+                    ra, rz = sps.rankdata(a[m]), sps.rankdata(z[m]); b = np.polyfit(rz, ra, 1)
+                    o = np.full(len(a), np.nan); o[m] = ra - np.polyval(b, rz); out.iloc[i] = o
+            return out
+        Sr, Fr = resid(S.iloc[::k], RV.iloc[::k]), resid(fwd.iloc[::k], RV.iloc[::k])
+        pic = mean_ic(Sr, Fr)
+        res_h["partial"] = {"ic": pic, "p_perm": perm_p(Sr, Fr, pic) if n_perm else None, "controls": ["rv"]}
+    # P&L: long/short por rank (con signo esperado), rebalanceo cada k decisiones, costo cost_rt por unidad bruta, funding NO incluido
+    rets, dts = [], []
+    for i in range(0, len(S), k):
+        a, f = S.iloc[i].to_numpy(), fwd.iloc[i].to_numpy(); m = ~np.isnan(a) & ~np.isnan(f)
+        if m.sum() < 5: continue
+        r = sps.rankdata(a[m]) - (m.sum() + 1) / 2
+        w = expected_sign * r / np.abs(r).sum()
+        rets.append(float((w * (np.exp(f[m]) - 1)).sum()) - cost_rt); dts.append(S.index[i])
+    r = pd.Series(rets, index=dts)
+    per_year = 365 * 24 / (h / pd.Timedelta("1h"))
+    def stats_of(x):
+        if len(x) < 5 or x.std() == 0: return {"sharpe": None, "n": int(len(x))}
+        return {"sharpe": float(x.mean() / x.std() * np.sqrt(per_year)), "n": int(len(x))}
+    eq = (1 + r).cumprod()
+    pnl = {"total": float(eq.iloc[-1] - 1), "sharpe": stats_of(r)["sharpe"], "max_dd": float((eq / eq.cummax() - 1).min()),
+           "ann_return": float(r.mean() * per_year), "n_trades": int(len(r)), "win_rate": float((r > 0).mean()),
+           "note": "L/S rank-weighted, bruto 1, costo 0.08% por rebalanceo, sin funding"}
+    if regime_close is not None:
+        d = regime_close.resample("1D").last().dropna(); bull = (d > d.rolling(200).mean()).shift(1).reindex(r.index, method="ffill")
+        pnl["by_regime"] = {"BULL": stats_of(r[bull == True]), "BEAR": stats_of(r[bull == False])}
+    return {"kind": "continuous", "expected_sign": expected_sign, "primary": hz, "decision": "each_bar", "range": [str(S.index[0]), str(S.index[-1])],
+            "horizons": {hz: res_h}, "lookahead_probe": {"suspicious": False, "note": "panel cross-seccional; señal estampada en fundingTime"}, "pnl": pnl, "panel": True}
