@@ -29,6 +29,7 @@
   "p_perm": 0.196761,
   "n_nonoverlap": 380,
   "n_overlap": 420,
+  "n_effective": 420,
   "is_ic": -0.117643,
   "oos_ic": 0.00561103,
   "partial_ic_vol": -0.0696318,
@@ -59,6 +60,8 @@
     "ic_overlap": -0.058875,
     "hac_t_overlap": -1.2119,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": -0.0750294,
      "min": -0.0750294,
@@ -71,6 +74,7 @@
     "perm_block": 7,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.11333,
+    "n_effective": 420,
     "oos": {
      "is_ic": -0.117643,
      "oos_ic": 0.00561103,
@@ -120,6 +124,8 @@
     "ic_overlap": -0.0211331,
     "hac_t_overlap": -0.349789,
     "overlap_bars_per_horizon": 2,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
      "mean": -0.0509532,
      "min": -0.0572382,
@@ -132,6 +138,7 @@
     "perm_block": 6,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.155311,
+    "n_effective": 198,
     "oos": {
      "is_ic": -0.0951541,
      "oos_ic": 0.0364744,
@@ -227,12 +234,17 @@
      "win_rate": 0.434783
     }
    },
-   "hold": "10D"
+   "hold": "10D",
+   "stale_guard": {
+    "applied": false
+   }
   }
  },
  "n": {
   "observations_overlap": 420,
   "observations_nonoverlap": 380,
+  "observations_effective": 420,
+  "sparse_decisions": true,
   "trades": 43
  },
  "variants_tested": [
@@ -249,6 +261,7 @@
     "p_perm": 0.196761,
     "n_nonoverlap": 380,
     "n_overlap": 420,
+    "n_effective": 420,
     "is_ic": -0.117643,
     "oos_ic": 0.00561103,
     "partial_ic_vol": -0.0696318,
@@ -276,6 +289,7 @@
     "p_perm": 0.493501,
     "n_nonoverlap": 404,
     "n_overlap": 445,
+    "n_effective": 445,
     "is_ic": 0.0154032,
     "oos_ic": 0.00458253,
     "partial_ic_vol": 0.0323314,
@@ -296,6 +310,7 @@
     "p_perm": 0.70026,
     "n_nonoverlap": 403,
     "n_overlap": 444,
+    "n_effective": 444,
     "is_ic": -0.0128665,
     "oos_ic": -0.034937,
     "partial_ic_vol": -0.0201435,
@@ -340,6 +355,6 @@
  "script": "research/round3/tests/K3-07.py",
  "tester": "H",
  "harness_version": "r3-h-1.0",
- "git_commit": "92d97fd",
- "generated_at": "2026-10-28T14:54:00+00:00"
+ "git_commit": "3e9b3a7",
+ "generated_at": "2026-10-28T14:56:22+00:00"
 }
