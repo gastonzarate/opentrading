@@ -77,7 +77,7 @@ def summarize(res: dict) -> dict:
     if res.get("kind") == "event":
         oos = res.get("oos", {})
         s = {"kind": "event", "window": res.get("window"), "n_events": res.get("n_events"),
-             "mean_car": res.get("mean"), "placebo_mean": res.get("placebo_mean"), "p_placebo": res.get("p_placebo"),
+             "n_raw": res.get("n_raw"), "n_unique": res.get("n_unique"), "mean_car": res.get("mean"), "placebo_mean": res.get("placebo_mean"), "p_placebo": res.get("p_placebo"),
              "hit_rate": res.get("hit_rate"),
              "is_mean": oos.get("is", {}).get("mean"), "oos_mean": oos.get("oos", {}).get("mean"),
              "oos_p": oos.get("oos", {}).get("p_placebo"),
@@ -231,7 +231,19 @@ def write_result(
     res = prim["result"]
     pnl = res.get("pnl") or {}
     if res.get("kind") == "event":
-        n = {"events": res.get("n_events"), "placebo_candidates": res.get("n_candidates"), "trades": pnl.get("n_trades")}
+        n = {"events": res.get("n_events"), "events_raw": res.get("n_raw"), "events_unique": res.get("n_unique"),
+             "placebo_candidates": res.get("n_candidates"), "trades": pnl.get("n_trades")}
+        n["events_dup_instant"] = res.get("n_dup_instant")
+        n["events_dup_bar"] = res.get("n_dup_bar")
+        if (res.get("n_raw") or 0) > (res.get("n_unique") or 0):
+            parts = []
+            if res.get("n_dup_instant"):
+                parts.append(f"{res['n_dup_instant']} por mismo instante")
+            if res.get("n_dup_bar"):
+                parts.append(f"{res['n_dup_bar']} por misma vela")
+            notes = (notes + " " if notes else "") + (
+                f"[harness] anclas duplicadas descartadas: {' y '.join(parts)} "
+                f"(n_raw={res['n_raw']}, n_unique={res['n_unique']}).")
         rng = res.get("range")
     else:
         h = res["horizons"][res["primary"]]
@@ -313,8 +325,9 @@ def md_line(doc: dict) -> str:
                f"n={p.get('n_nonoverlap')}{', n_ef=' + str(p.get('n_effective')) if p.get('n_effective') not in (None, p.get('n_nonoverlap')) else ''}) · solap {_fmt(p.get('ic_overlap'))} · OOS {_fmt(p.get('oos_ic'))} · "
                f"parcial(vol) {_fmt(p.get('partial_ic_vol'))}")
         if (p.get("n_phases") or 0) > 1:
-            key += (f" · fases μ {_fmt(p.get('ic_phase_mean'))} [{_fmt(p.get('ic_phase_min'))}, "
-                    f"{_fmt(p.get('ic_phase_max'))}] n={p.get('n_phases')}" + ("" if p.get("phase_ok") else " ⚠"))
+            sg = lambda x: "—" if x is None else f"{x:+.3f}"  # noqa: E731
+            key += (f" · fases μ={sg(p.get('ic_phase_mean'))} [{sg(p.get('ic_phase_min'))},{sg(p.get('ic_phase_max'))}] "
+                    f"k={p.get('n_phases')}" + ("" if p.get("phase_ok") else " ⚠"))
     if p.get("sharpe") is not None:
         key += f" · Sharpe {_fmt(p.get('sharpe'), 2)} (BULL {_fmt(p.get('sharpe_bull'), 2)} / BEAR {_fmt(p.get('sharpe_bear'), 2)})"
     v = doc["verdict"]
