@@ -1,0 +1,398 @@
+{
+ "schema_version": 1,
+ "id": "K2-24",
+ "block": "K2",
+ "title": "Scheduled Token Burn Countdown (BNB quarterly)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.519896 (efecto 0.0124929)"
+ ],
+ "checks": {
+  "p": 0.519896,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": false,
+  "vol_ok": false,
+  "pnl_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "pre5d",
+  "kind": "event",
+  "window": [
+   "-120h",
+   "0h"
+  ],
+  "n_events": 21,
+  "mean_car": 0.0124929,
+  "placebo_mean": 0.00319891,
+  "p_placebo": 0.519896,
+  "hit_rate": 0.619048,
+  "is_mean": 0.0367729,
+  "oos_mean": -0.0198805,
+  "oos_p": 0.155569,
+  "volnorm_mean": 0.0419173,
+  "volnorm_p": 0.824435,
+  "pnl_total": 0.24555,
+  "sharpe": 0.338101,
+  "max_dd": -0.267773,
+  "ann_return": 0.0517525,
+  "n_trades": 21,
+  "sharpe_bull": 0.135141,
+  "sharpe_bear": 0.626093
+ },
+ "metrics": {
+  "kind": "event",
+  "window": [
+   "-120h",
+   "0h"
+  ],
+  "n_events": 21,
+  "expected_sign": 1,
+  "n_tokens": 1,
+  "n_candidates": 68373,
+  "match": [
+   "token",
+   "regime",
+   "hour"
+  ],
+  "mean": 0.0124929,
+  "placebo_mean": 0.00319891,
+  "placebo_sd": 0.0154761,
+  "p_placebo": 0.519896,
+  "p_one_sided": 0.24775,
+  "n": 21,
+  "n_clusters": 21,
+  "median": 0.00733679,
+  "hit_rate": 0.619048,
+  "sign_test_p": 0.38331,
+  "t_clustered_day": 0.786849,
+  "n_event_days": 21,
+  "vol_normalized": {
+   "mean": 0.0419173,
+   "placebo_mean": 0.00377353,
+   "placebo_sd": 0.180595,
+   "p_placebo": 0.824435,
+   "p_one_sided": 0.414117,
+   "n": 21,
+   "n_clusters": 21
+  },
+  "oos": {
+   "is": {
+    "mean": 0.0367729,
+    "placebo_mean": 0.00704276,
+    "placebo_sd": 0.0295874,
+    "p_placebo": 0.290342,
+    "p_one_sided": 0.15037,
+    "n": 12,
+    "n_clusters": 12,
+    "from": "2019-01-16 07:15:28+00:00"
+   },
+   "oos": {
+    "mean": -0.0198805,
+    "placebo_mean": 0.000332445,
+    "placebo_sd": 0.0144121,
+    "p_placebo": 0.155569,
+    "p_one_sided": 0.926815,
+    "n": 9,
+    "n_clusters": 9,
+    "from": "2021-12-22 14:00:07.642000+00:00"
+   }
+  },
+  "by_year": {
+   "2019": 0.0236861,
+   "2020": 0.0343099,
+   "2021": 0.0340245,
+   "2022": 0.0033364,
+   "2023": -0.0382756
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "n_trades": 21,
+   "total": 0.24555,
+   "avg_trade": 0.0116929,
+   "win_rate": 0.619048,
+   "sharpe": 0.338101,
+   "ann_return": 0.0517525,
+   "max_dd": -0.267773,
+   "by_regime": {
+    "BULL": {
+     "n_trades": 10,
+     "mean_net": 0.00575411,
+     "sharpe": 0.135141
+    },
+    "BEAR": {
+     "n_trades": 11,
+     "mean_net": 0.0170917,
+     "sharpe": 0.626093
+    }
+   },
+   "note": "P&L por evento, 1 unidad de notional por trade, trades solapados no se netean"
+  },
+  "range": [
+   "2019-01-16 07:15:28+00:00",
+   "2023-10-16 06:56:43.289000+00:00"
+  ],
+  "events": [
+   {
+    "token": "BNB",
+    "anchor": "2019-01-16 07:15:28+00:00",
+    "ret": 0.00733679
+   },
+   {
+    "token": "BNB",
+    "anchor": "2019-04-16 03:23:50+00:00",
+    "ret": 0.100376
+   },
+   {
+    "token": "BNB",
+    "anchor": "2019-07-12 02:44:14+00:00",
+    "ret": -0.11093
+   },
+   {
+    "token": "BNB",
+    "anchor": "2019-10-17 05:46:05+00:00",
+    "ret": 0.0979626
+   },
+   {
+    "token": "BNB",
+    "anchor": "2020-01-18 04:27:31+00:00",
+    "ret": 0.0779734
+   },
+   {
+    "token": "BNB",
+    "anchor": "2020-04-18 02:48:20+00:00",
+    "ret": 0.0862489
+   },
+   {
+    "token": "BNB",
+    "anchor": "2020-07-18 03:19:51.292000+00:00",
+    "ret": -0.0399377
+   },
+   {
+    "token": "BNB",
+    "anchor": "2020-10-17 09:02:17.519000+00:00",
+    "ret": 0.0129552
+   },
+   {
+    "token": "BNB",
+    "anchor": "2021-01-19 14:28:16.933000+00:00",
+    "ret": 0.169765
+   },
+   {
+    "token": "BNB",
+    "anchor": "2021-04-16 08:30:05.048000+00:00",
+    "ret": 0.103673
+   },
+   {
+    "token": "BNB",
+    "anchor": "2021-07-18 16:04:11.099000+00:00",
+    "ret": 0.0128094
+   },
+   {
+    "token": "BNB",
+    "anchor": "2021-10-18 14:50:43.829000+00:00",
+    "ret": -0.0769565
+   },
+   {
+    "token": "BNB",
+    "anchor": "2021-12-22 14:00:07.642000+00:00",
+    "ret": -0.039168
+   },
+   {
+    "token": "BNB",
+    "anchor": "2022-01-17 17:31:37.681000+00:00",
+    "ret": 0.00659206
+   },
+   {
+    "token": "BNB",
+    "anchor": "2022-04-19 09:28:12.612000+00:00",
+    "ret": 0.0147083
+   },
+   {
+    "token": "BNB",
+    "anchor": "2022-07-13 12:13:52.830000+00:00",
+    "ret": 0.0286882
+   },
+   {
+    "token": "BNB",
+    "anchor": "2022-10-13 08:40:27.697000+00:00",
+    "ret": -0.0366429
+   },
+   {
+    "token": "BNB",
+    "anchor": "2023-01-17 07:55:37.312000+00:00",
+    "ret": -0.10356
+   },
+   {
+    "token": "BNB",
+    "anchor": "2023-04-14 07:43:03.849000+00:00",
+    "ret": -0.0290377
+   },
+   {
+    "token": "BNB",
+    "anchor": "2023-07-19 05:07:24.353000+00:00",
+    "ret": -0.0251971
+   },
+   {
+    "token": "BNB",
+    "anchor": "2023-10-16 06:56:43.289000+00:00",
+    "ret": 0.00469184
+   }
+  ]
+ },
+ "n": {
+  "events": 21,
+  "placebo_candidates": 68373,
+  "trades": 21
+ },
+ "variants_tested": [
+  {
+   "name": "pre5d",
+   "description": "[-5d,0h] +1",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-120h",
+     "0h"
+    ],
+    "n_events": 21,
+    "mean_car": 0.0124929,
+    "placebo_mean": 0.00319891,
+    "p_placebo": 0.519896,
+    "hit_rate": 0.619048,
+    "is_mean": 0.0367729,
+    "oos_mean": -0.0198805,
+    "oos_p": 0.155569,
+    "volnorm_mean": 0.0419173,
+    "volnorm_p": 0.824435,
+    "pnl_total": 0.24555,
+    "sharpe": 0.338101,
+    "max_dd": -0.267773,
+    "ann_return": 0.0517525,
+    "n_trades": 21,
+    "sharpe_bull": 0.135141,
+    "sharpe_bear": 0.626093
+   }
+  },
+  {
+   "name": "pre10d",
+   "description": "[-10d,0h] +1",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-240h",
+     "0h"
+    ],
+    "n_events": 21,
+    "mean_car": 0.0301838,
+    "placebo_mean": 0.00578824,
+    "p_placebo": 0.281344,
+    "hit_rate": 0.571429,
+    "is_mean": 0.0620785,
+    "oos_mean": -0.0123424,
+    "oos_p": 0.584683,
+    "volnorm_mean": 0.167104,
+    "volnorm_p": 0.394721,
+    "pnl_total": 0.61706,
+    "sharpe": 0.595203,
+    "max_dd": -0.208205,
+    "ann_return": 0.130053,
+    "n_trades": 21,
+    "sharpe_bull": 0.488614,
+    "sharpe_bear": 0.809833
+   }
+  },
+  {
+   "name": "post5d_pos",
+   "description": "[1h,5d] +1",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "1h",
+     "120h"
+    ],
+    "n_events": 21,
+    "mean_car": 0.00675904,
+    "placebo_mean": 0.00334294,
+    "p_placebo": 0.827035,
+    "hit_rate": 0.47619,
+    "is_mean": 0.0296048,
+    "oos_mean": -0.0237019,
+    "oos_p": 0.0995801,
+    "volnorm_mean": -0.0752989,
+    "volnorm_p": 0.619076,
+    "pnl_total": 0.12514,
+    "sharpe": 0.146558,
+    "max_dd": -0.294942,
+    "ann_return": 0.0263747,
+    "n_trades": 21,
+    "sharpe_bull": 0.53811,
+    "sharpe_bear": -0.60132
+   }
+  },
+  {
+   "name": "post5d_neg",
+   "description": "[1h,5d] -1 (sell the news)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "1h",
+     "120h"
+    ],
+    "n_events": 21,
+    "mean_car": 0.00675904,
+    "placebo_mean": 0.00334294,
+    "p_placebo": 0.827035,
+    "hit_rate": 0.52381,
+    "is_mean": 0.0296048,
+    "oos_mean": -0.0237019,
+    "oos_p": 0.0995801,
+    "volnorm_mean": -0.0752989,
+    "volnorm_p": 0.619076,
+    "pnl_total": -0.15874,
+    "sharpe": -0.185909,
+    "max_dd": -0.339276,
+    "ann_return": -0.0334563,
+    "n_trades": 21,
+    "sharpe_bull": -0.570715,
+    "sharpe_bear": 0.543124
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.519896,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Binance CMS 'Quarterly BNB Burn' (catálogo 49)",
+   "url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=49",
+   "range": "2019-01-16..2023-10-16 (21 quemas)"
+  },
+  {
+   "name": "Binance spot 1h BNBUSDT/BTCUSDT",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
+   "range": "2017-11..hoy"
+  }
+ ],
+ "date_range": {
+  "start": "2019-01-16 07:15:28+00:00",
+  "end": "2023-10-16 06:56:43.289000+00:00"
+ },
+ "notes": "Solo BNB (un token) y N~21: potencia baja. Quemas 2024-2026 no disponibles en el CMS (auto-burn publicado en bnbchain.org/BscScan; BscScan requiere API key). 'No se testearon' otros tokens con burn programado (OKB, CRO...) por falta de feed fechado.",
+ "script": "research/round3/tests/K2-24.py",
+ "tester": "T5",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "1e96156",
+ "generated_at": "2026-10-28T17:31:48+00:00"
+}
