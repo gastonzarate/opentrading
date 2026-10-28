@@ -21,6 +21,7 @@ Estados: `aceptada` · `aceptada con notas` · `pendiente de corrección` · `re
 | K1-23 | T2 | be274d6 | ❌ REFUTADA | aceptada con notas | no | Solo BTC/ETH (SOL sin índice histórico): limitación de cobertura. Primaria sin P&L (target de vol); la variante `stress_ret` sí lo tiene. |
 | K3-02 | T2 | be274d6 | ❌ REFUTADA | aceptada | no | — |
 | K3-25 | T2 | be274d6 | ❌ REFUTADA | aceptada | no | — |
+| K3-13 | T3 | 4390750 | ✅ EDGE (auto) → **🟡 DÉBIL-REAL como máximo** | pendiente de corrección | sí (`K3-13_rerun.py`, calendario propio UNRATE/CPILFESL deduplicado = el de T3 salvo 1 fecha). Entrada en la barra siguiente (R+45m): fade de spikes >1.5σ en releases +0.46 %/trade, t=2.25, Sharpe 0.75, IC −0.18 (n=216, 80 spikes). Mismo procedimiento en 2148 días hábiles sin release a las 08:30 ET: +0.16 %/trade, t=0.90, IC −0.04 (258 spikes). Diferencia release−genérico: trade +0.31 pp p=0.35; IC de spikes −0.25 p=0.07. OOS desde 2023-02: IC −0.19, p=0.08. NFP IC −0.26 (t=2.4) vs CPI −0.13 (t=0.9) | La reversión no se distingue de la reversión genérica de spikes a las 08:30 ET con el n disponible → no EDGE (regla del TL). Calendario: CPIAUCNS trae una vintage espuria Tue 2026-09-01 (no es release; el de agosto sale 2026-09-11): deduplicar CPI a una fecha por mes. 2025 (cierre) correcto: CPI 10-24 y 12-18, NFP 11-20 y 12-16. |
 
 ## Auditorías del harness
 
@@ -31,3 +32,4 @@ Estados: `aceptada` · `aceptada con notas` · `pendiente de corrección` · `re
 | 42997e3 | piso de 1 barra + `max_age_default` | retenido: seguía sin el término p95 |
 | 0129f00 | `limit = max(1.5×mediana, 1.1×p95, 1 barra)` | **OK**. Suite 33/33. Días hábiles: tope 3.3D, exposición 0.997 (on_update y each_bar; las 4 anuladas son posteriores al último dato). Semanal con hueco de 6 semanas: tope 10.5D, P&L plano dentro del hueco. COT real sin hold: tope 11D, P&L plano en ene-2019. K3-07/K3-12: solo cambian git_commit y generated_at. |
 | be274d6 (T2) | loaders deribit/gmx/hyperliquid | deribit y hyperliquid OK (fin de barra / liquidación). **gmx: bug de fechado** (bucket indexado por inicio de hora). Hallazgo general: p_perm sale solo de la fase 0 del no solapado; con datos horarios y horizonte de días la fase decide (K1-17 ETH). |
+| b79d412 (H) | `phase_ok` + todas las fases (≤200) | OK. K1-17 ETH real end-to-end: 72 fases, media +0.0054, phase_ok=False → REFUTADA. Faltan (no bloqueante): fases en la línea .md y test sintético end-to-end de ruido. |
