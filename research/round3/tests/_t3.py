@@ -75,3 +75,26 @@ def finalize(hid, title, variants, data_sources, notes, vol_type=False, **kw):
     for v in variants:
         print("  ", v["name"], verdict.summarize(v["result"]))
     return doc
+
+
+def last_fridays(first=2017, last=2026, hour_utc=8):
+    out = []
+    for y in range(first, last + 1):
+        for m in range(1, 13):
+            d = pd.Timestamp(year=y, month=m, day=1) + pd.offsets.MonthEnd(0)
+            while d.dayofweek != 4:
+                d -= pd.Timedelta("1D")
+            out.append((d, m % 3 == 0))
+    ts = pd.DatetimeIndex([d + pd.Timedelta(hours=hour_utc) for d, _ in out]).tz_localize("UTC").as_unit("ns")
+    q = np.array([flag for _, flag in out])
+    return ts, q
+
+
+def calendars_all():
+    """Eventos de calendario conocidos de antemano (UTC). fomc: reuniones programadas (14:00 ET)."""
+    from harness.data import calendars, macro_cal
+    fm = calendars.fomc_meetings(2017)
+    fomc = pd.DatetimeIndex(fm[(fm["kind"] == "scheduled") & fm["announce_at"].notna()]["announce_at"]).as_unit("ns")
+    exp, isq = last_fridays()
+    return {"fomc": fomc, "cpi": macro_cal.release_times("cpi"), "nfp": macro_cal.release_times("nfp"),
+            "witch": macro_cal.triple_witching(), "expiry_m": exp, "expiry_q": exp[isq]}
