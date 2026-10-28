@@ -40,11 +40,11 @@
   "volnorm_mean": 0.0155721,
   "volnorm_p": 0.85938,
   "pnl_total": -0.151787,
-  "sharpe": -0.111376,
+  "sharpe": -0.111375,
   "max_dd": -0.57857,
-  "ann_return": -0.016528,
+  "ann_return": -0.0165278,
   "n_trades": 194,
-  "sharpe_bull": -0.218504,
+  "sharpe_bull": -0.218501,
   "sharpe_bear": -0.0178206
  },
  "metrics": {
@@ -58,7 +58,7 @@
   "n_dup_instant": 0,
   "n_dup_bar": 0,
   "n_duplicates_dropped": 0,
-  "n_candidates": 63802,
+  "n_candidates": 63803,
   "match": [
    "regime",
    "hour"
@@ -72,7 +72,7 @@
   "strata_without_candidates": [],
   "median": 0.000173933,
   "hit_rate": 0.494845,
-  "t_vs_pool": -0.367069,
+  "t_vs_pool": -0.367129,
   "sign_test_p": 0.942789,
   "vol_normalized": {
    "mean": 0.0155721,
@@ -1092,9 +1092,9 @@
     "to": "2026-10-28 16:00:00+00:00",
     "events": 7583
    },
-   "bars": 80504,
+   "bars": 80505,
    "periods_per_year": 8766.0,
-   "exposure": 0.0578356,
+   "exposure": 0.0578349,
    "n_trades": 194,
    "win_rate": 0.469072,
    "avg_trade": -0.00078241,
@@ -1102,18 +1102,18 @@
    "cost_total": 0.1552,
    "funding_total": 0.0343674,
    "total": -0.151787,
-   "ann_return": -0.016528,
-   "ann_vol": 0.148398,
-   "sharpe": -0.111376,
+   "ann_return": -0.0165278,
+   "ann_vol": 0.148397,
+   "sharpe": -0.111375,
    "max_dd": -0.57857,
    "by_regime": {
     "BULL": {
      "total": -0.139654,
-     "ann_return": -0.0315819,
-     "ann_vol": 0.144537,
-     "sharpe": -0.218504,
+     "ann_return": -0.0315811,
+     "ann_vol": 0.144535,
+     "sharpe": -0.218501,
      "max_dd": -0.479269,
-     "bars": 38763,
+     "bars": 38764,
      "n_trades": 99,
      "win_rate": 0.454545
     },
@@ -1138,7 +1138,7 @@
   "events": 194,
   "events_raw": 194,
   "events_unique": 194,
-  "placebo_candidates": 63802,
+  "placebo_candidates": 63803,
   "trades": 194,
   "events_dup_instant": 0,
   "events_dup_bar": 0
@@ -1167,11 +1167,11 @@
     "volnorm_mean": 0.0155721,
     "volnorm_p": 0.85938,
     "pnl_total": -0.151787,
-    "sharpe": -0.111376,
+    "sharpe": -0.111375,
     "max_dd": -0.57857,
-    "ann_return": -0.016528,
+    "ann_return": -0.0165278,
     "n_trades": 194,
-    "sharpe_bull": -0.218504,
+    "sharpe_bull": -0.218501,
     "sharpe_bear": -0.0178206
    }
   },
@@ -1198,11 +1198,11 @@
     "volnorm_mean": -0.0329221,
     "volnorm_p": 0.726091,
     "pnl_total": -0.0636749,
-    "sharpe": -0.0528605,
+    "sharpe": -0.0528601,
     "max_dd": -0.332574,
-    "ann_return": -0.0069335,
+    "ann_return": -0.00693341,
     "n_trades": 194,
-    "sharpe_bull": 0.336504,
+    "sharpe_bull": 0.3365,
     "sharpe_bear": -0.455086
    }
   },
@@ -1229,11 +1229,11 @@
     "volnorm_mean": -0.0153154,
     "volnorm_p": 0.8987,
     "pnl_total": 0.0321972,
-    "sharpe": 0.0252187,
+    "sharpe": 0.0252186,
     "max_dd": -0.799685,
-    "ann_return": 0.00350592,
+    "ann_return": 0.00350588,
     "n_trades": 194,
-    "sharpe_bull": -0.515371,
+    "sharpe_bull": -0.515365,
     "sharpe_bear": 0.619237
    }
   },
@@ -1291,6 +1291,6 @@
  "script": "research/round3/tests/K4-13.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "7defff0",
- "generated_at": "2026-10-28T19:59:45+00:00"
+ "git_commit": "a54a18a",
+ "generated_at": "2026-10-28T20:13:33+00:00"
 }

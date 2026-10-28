@@ -119,6 +119,6 @@
  "notes": "Con 3 fechas primarias verificadas (n<5) no hay event-study posible; la ficha ya lo marcaba forward-collect y sub-powered. Para destrabar: recolectar de anuncios oficiales las fechas de fin de season de ether.fi S1-S4, Renzo, Kelp Miles y EigenLayer S1/S2 (lista pública pero dispersa en foros/X) y volver a correr con precios de DefiLlama.",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "7defff0",
- "generated_at": "2026-10-28T20:02:03+00:00"
+ "git_commit": "a54a18a",
+ "generated_at": "2026-10-28T20:15:59+00:00"
 }
