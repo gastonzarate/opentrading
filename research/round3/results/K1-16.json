@@ -1,0 +1,408 @@
+{
+ "schema_version": 1,
+ "id": "K1-16",
+ "block": "K1",
+ "title": "Spread de funding DEX (Hyperliquid) vs CEX (Binance)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.542229 (efecto 0.0168139)"
+ ],
+ "checks": {
+  "p": 0.542229,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 4,
+  "sign_matches_mechanism": false,
+  "oos_ok": false,
+  "vol_ok": true,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "BTC_ret",
+  "kind": "continuous",
+  "horizon": "1D",
+  "ic_overlap": 0.00419552,
+  "hac_t_overlap": 0.250353,
+  "ic_nonoverlap": 0.0168139,
+  "p_perm": 0.542229,
+  "n_nonoverlap": 1235,
+  "n_overlap": 29632,
+  "is_ic": 0.0722628,
+  "oos_ic": -0.0638596,
+  "partial_ic_vol": 0.016018,
+  "partial_p_vol": 0.558721,
+  "lookahead_suspicious": false,
+  "pnl_total": -1.41406,
+  "sharpe": -1.80874,
+  "max_dd": -1.52999,
+  "ann_return": -0.395283,
+  "n_trades": 1716,
+  "sharpe_bull": -1.61735,
+  "sharpe_bear": -2.23867
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "1D",
+  "decision": "each_bar",
+  "vol_window_bars": 168,
+  "range": [
+   "2023-06-11 00:00:00+00:00",
+   "2026-10-28 15:00:00+00:00"
+  ],
+  "horizons": {
+   "8h": {
+    "horizon": "8h",
+    "n_overlap": 29648,
+    "ic_overlap": 0.00935663,
+    "hac_t_overlap": 0.80569,
+    "overlap_bars_per_horizon": 8,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.00943619,
+     "min": -0.0120489,
+     "max": 0.0232037,
+     "k": 8
+    },
+    "ic_nonoverlap": -0.0120489,
+    "p_perm": 0.464768,
+    "n_nonoverlap": 3706,
+    "perm_block": 15,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0332357,
+    "oos": {
+     "is_ic": 0.0129418,
+     "oos_ic": -0.0464201,
+     "is_n": 2223,
+     "oos_n": 1483,
+     "oos_p_perm": 0.0734633,
+     "split_at": "2025-06-21 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0331729,
+      0.0124902,
+      -9.96883e-05,
+      -0.0263895,
+      -0.0681642
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0126012,
+     "p_perm": 0.432784,
+     "n": 3706
+    },
+    "fwd_mean_by_quintile": [
+     0.000182465,
+     0.000767093,
+     7.60865e-05,
+     0.000679197,
+     -0.000161683
+    ]
+   },
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 29632,
+    "ic_overlap": 0.00419552,
+    "hac_t_overlap": 0.250353,
+    "overlap_bars_per_horizon": 24,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.00535375,
+     "min": -0.0237367,
+     "max": 0.0242483,
+     "k": 20
+    },
+    "ic_nonoverlap": 0.0168139,
+    "p_perm": 0.542229,
+    "n_nonoverlap": 1235,
+    "perm_block": 11,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0559671,
+    "oos": {
+     "is_ic": 0.0722628,
+     "oos_ic": -0.0638596,
+     "is_n": 741,
+     "oos_n": 494,
+     "oos_p_perm": 0.15992,
+     "split_at": "2025-06-21 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.123714,
+      0.121382,
+      -0.0229162,
+      -0.0894343,
+      -0.0349139
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.016018,
+     "p_perm": 0.558721,
+     "n": 1235
+    },
+    "fwd_mean_by_quintile": [
+     -0.00164718,
+     0.00219111,
+     -0.000187847,
+     0.00280131,
+     0.00146373
+    ]
+   },
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 29608,
+    "ic_overlap": -0.00298805,
+    "hac_t_overlap": -0.141635,
+    "overlap_bars_per_horizon": 48,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.00219826,
+     "min": -0.0435784,
+     "max": 0.0567742,
+     "k": 20
+    },
+    "ic_nonoverlap": 0.00785569,
+    "p_perm": 0.851074,
+    "n_nonoverlap": 617,
+    "perm_block": 9,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0791997,
+    "oos": {
+     "is_ic": 0.0314027,
+     "oos_ic": -0.00690823,
+     "is_n": 370,
+     "oos_n": 247,
+     "oos_p_perm": 0.904548,
+     "split_at": "2025-06-20 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0807994,
+      0.0611802,
+      -0.0556036,
+      0.0298397,
+      -0.0403194
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.00533592,
+     "p_perm": 0.905047,
+     "n": 617
+    },
+    "fwd_mean_by_quintile": [
+     -0.0021873,
+     0.00356811,
+     0.00311964,
+     0.0033261,
+     0.0013838
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.00419552,
+   "ic_lag1": 0.00288681,
+   "signal_autocorr": 0.846008,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 3919
+   },
+   "bars": 31359,
+   "periods_per_year": 8766.0,
+   "exposure": 0.204853,
+   "n_trades": 1716,
+   "win_rate": 0.441725,
+   "avg_trade": -0.000824045,
+   "gross_total": -0.0682371,
+   "cost_total": 1.3728,
+   "funding_total": 0.0269754,
+   "total": -1.41406,
+   "ann_return": -0.395283,
+   "ann_vol": 0.21854,
+   "sharpe": -1.80874,
+   "max_dd": -1.52999,
+   "by_regime": {
+    "BULL": {
+     "total": -0.686593,
+     "ann_return": -0.355378,
+     "ann_vol": 0.219729,
+     "sharpe": -1.61735,
+     "max_dd": -0.778265,
+     "bars": 16936,
+     "n_trades": 877,
+     "win_rate": 0.45496
+    },
+    "BEAR": {
+     "total": -0.594965,
+     "ann_return": -0.541922,
+     "ann_vol": 0.242073,
+     "sharpe": -2.23867,
+     "max_dd": -0.613873,
+     "bars": 9624,
+     "n_trades": 637,
+     "win_rate": 0.431711
+    }
+   },
+   "hold": "1D"
+  }
+ },
+ "n": {
+  "observations_overlap": 29632,
+  "observations_nonoverlap": 1235,
+  "trades": 1716
+ },
+ "variants_tested": [
+  {
+   "name": "BTC_ret",
+   "description": "BTC: spread_z vs retorno fwd, short si z>1",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": 0.00419552,
+    "hac_t_overlap": 0.250353,
+    "ic_nonoverlap": 0.0168139,
+    "p_perm": 0.542229,
+    "n_nonoverlap": 1235,
+    "n_overlap": 29632,
+    "is_ic": 0.0722628,
+    "oos_ic": -0.0638596,
+    "partial_ic_vol": 0.016018,
+    "partial_p_vol": 0.558721,
+    "lookahead_suspicious": false,
+    "pnl_total": -1.41406,
+    "sharpe": -1.80874,
+    "max_dd": -1.52999,
+    "ann_return": -0.395283,
+    "n_trades": 1716,
+    "sharpe_bull": -1.61735,
+    "sharpe_bear": -2.23867
+   }
+  },
+  {
+   "name": "ETH_ret",
+   "description": "ETH: spread_z vs retorno fwd, short si z>1",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": 0.0202025,
+    "hac_t_overlap": 1.18486,
+    "ic_nonoverlap": 0.0326209,
+    "p_perm": 0.233883,
+    "n_nonoverlap": 1235,
+    "n_overlap": 29632,
+    "is_ic": 0.0511339,
+    "oos_ic": 0.00357029,
+    "partial_ic_vol": 0.0324938,
+    "partial_p_vol": 0.253373,
+    "lookahead_suspicious": false,
+    "pnl_total": -1.19592,
+    "sharpe": -1.09555,
+    "max_dd": -1.30671,
+    "ann_return": -0.334303,
+    "n_trades": 1821,
+    "sharpe_bull": -1.26491,
+    "sharpe_bear": -1.01995
+   }
+  },
+  {
+   "name": "SOL_ret",
+   "description": "SOL: spread_z vs retorno fwd, short si z>1",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": 0.00853171,
+    "hac_t_overlap": 0.513454,
+    "ic_nonoverlap": 0.00874525,
+    "p_perm": 0.74063,
+    "n_nonoverlap": 1235,
+    "n_overlap": 29632,
+    "is_ic": 0.02776,
+    "oos_ic": -0.0288541,
+    "partial_ic_vol": 0.010702,
+    "partial_p_vol": 0.706647,
+    "lookahead_suspicious": false,
+    "pnl_total": -1.6339,
+    "sharpe": -1.05514,
+    "max_dd": -1.80469,
+    "ann_return": -0.456734,
+    "n_trades": 1996,
+    "sharpe_bull": -1.09068,
+    "sharpe_bear": -0.640359
+   }
+  },
+  {
+   "name": "BTC_convergence",
+   "description": "z del spread vs cambio fwd del propio spread (-1)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.505906,
+    "hac_t_overlap": -39.5987,
+    "ic_nonoverlap": -0.514366,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 1235,
+    "n_overlap": 29632,
+    "is_ic": -0.468131,
+    "oos_ic": -0.60832,
+    "partial_ic_vol": -0.515265,
+    "partial_p_vol": 0.00049975,
+    "lookahead_suspicious": true
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.542229,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Hyperliquid fundingHistory (info API)",
+   "url": "https://api.hyperliquid.xyz/info",
+   "range": "2023-05-12.."
+  },
+  {
+   "name": "Binance USDT-M fundingRate",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/",
+   "range": "2023-04.."
+  },
+  {
+   "name": "Binance USDT-M klines 1h",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/klines/",
+   "range": "2023-04-01..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2023-06-11 00:00:00+00:00",
+  "end": "2026-10-28 15:00:00+00:00"
+ },
+ "notes": "Convergencia del spread (BTC, 1D): IC no solapado -0.514366, p=0.00049975 (lookahead_suspicious=True ES ESPERADO: la señal es un z del propio spread y el objetivo su cambio, reversión mecánica sin fuga; operar la convergencia requiere capital en ambos venues, no testeado). (mean-reversion mecánica de un z-score persistente; no prueba la hipótesis de lag estructural). GMX excluido (ver docstring). 4 variantes; la primaria BTC se fijó antes de ver resultados.",
+ "script": "research/round3/tests/K1-16.py",
+ "tester": "T2",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "d5d301f",
+ "generated_at": "2026-10-28T15:00:55+00:00"
+}
