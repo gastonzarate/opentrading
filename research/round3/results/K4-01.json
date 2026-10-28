@@ -43,15 +43,21 @@
   "n_phases": 2,
   "n_phases_total": 2,
   "pnl_total": 0.605593,
-  "sharpe": 0.319009,
+  "sharpe": 0.525037,
   "max_dd": -0.346146,
-  "ann_return": 0.0658508,
+  "ann_return": 0.178381,
   "n_trades": 12,
-  "sharpe_bull": 0.387372,
-  "sharpe_bear": 0.253765
+  "pnl_coverage": 0.369157,
+  "pnl_window": [
+   "2023-06-07 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.620501,
+  "sharpe_bear": 0.403453
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "2D",
   "decision": "each_bar",
@@ -296,12 +302,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-11-27 08:00:00+00:00",
-    "to": "2026-10-28 16:00:00+00:00",
-    "events": 7581
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 3717
    },
-   "bars": 3359,
+   "bars": 1240,
    "periods_per_year": 365.25,
-   "exposure": 0.0970527,
+   "period": [
+    "2023-06-07 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.262903,
    "n_trades": 12,
    "win_rate": 0.5,
    "avg_trade": 0.0504661,
@@ -309,32 +319,35 @@
    "cost_total": 0.0096,
    "funding_total": 0.0747521,
    "total": 0.605593,
-   "ann_return": 0.0658508,
-   "ann_vol": 0.206423,
-   "sharpe": 0.319009,
+   "ann_return": 0.178381,
+   "ann_vol": 0.33975,
+   "sharpe": 0.525037,
    "max_dd": -0.346146,
    "by_regime": {
     "BULL": {
      "total": 0.437234,
-     "ann_return": 0.0987629,
-     "ann_vol": 0.254956,
-     "sharpe": 0.387372,
+     "ann_return": 0.253491,
+     "ann_vol": 0.408527,
+     "sharpe": 0.620501,
      "max_dd": -0.318358,
-     "bars": 1617,
+     "bars": 630,
      "n_trades": 6,
      "win_rate": 0.666667
     },
     "BEAR": {
      "total": 0.16836,
-     "ann_return": 0.0398531,
-     "ann_vol": 0.157047,
-     "sharpe": 0.253765,
+     "ann_return": 0.100809,
+     "ann_vol": 0.249865,
+     "sharpe": 0.403453,
      "max_dd": -0.208304,
-     "bars": 1543,
+     "bars": 610,
      "n_trades": 6,
      "win_rate": 0.333333
     }
    },
+   "window_start": "2023-06-07 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.369157,
    "hold": "2D",
    "stale_guard": {
     "applied": false
@@ -376,12 +389,17 @@
     "n_phases": 2,
     "n_phases_total": 2,
     "pnl_total": 0.605593,
-    "sharpe": 0.319009,
+    "sharpe": 0.525037,
     "max_dd": -0.346146,
-    "ann_return": 0.0658508,
+    "ann_return": 0.178381,
     "n_trades": 12,
-    "sharpe_bull": 0.387372,
-    "sharpe_bear": 0.253765
+    "pnl_coverage": 0.369157,
+    "pnl_window": [
+     "2023-06-07 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.620501,
+    "sharpe_bear": 0.403453
    }
   },
   {
@@ -498,10 +516,11 @@
   "start": "2023-06-07 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Solo Aave V3 Ethereum core; solo prestatarios grandes (el conjunto crece con el tiempo y puede incluir cuentas de estrategias de loop con HF muy cerca de 1 de forma permanente). HF cercano a 1 no distingue colateral ETH de colateral estable. Muestreo cada 2 días.",
  "script": "research/round3/tests/K4-01.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:13:39+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:48+00:00"
 }

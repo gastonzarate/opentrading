@@ -28,7 +28,10 @@
    "14D"
   ],
   "n_events": 74,
+  "n_raw": null,
+  "n_unique": null,
   "mean_car": 0.00929022,
+  "n_without_placebo": null,
   "placebo_mean": -0.010321,
   "p_placebo": 0.287742,
   "hit_rate": 0.378378,
@@ -42,6 +45,11 @@
   "max_dd": -1.27156,
   "ann_return": 0.066365,
   "n_trades": 74,
+  "pnl_coverage": null,
+  "pnl_window": [
+   null,
+   null
+  ],
   "sharpe_bull": null,
   "sharpe_bear": null
  },
@@ -180,8 +188,13 @@
  },
  "n": {
   "events": 74,
+  "events_raw": null,
+  "events_unique": null,
   "placebo_candidates": 36859,
-  "trades": 74
+  "trades": 74,
+  "events_without_placebo": null,
+  "events_dup_instant": null,
+  "events_dup_bar": null
  },
  "variants_tested": [
   {
@@ -195,7 +208,10 @@
      "14D"
     ],
     "n_events": 74,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": 0.00929022,
+    "n_without_placebo": null,
     "placebo_mean": -0.010321,
     "p_placebo": 0.287742,
     "hit_rate": 0.378378,
@@ -209,6 +225,11 @@
     "max_dd": -1.27156,
     "ann_return": 0.066365,
     "n_trades": 74,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -224,7 +245,10 @@
      "30D"
     ],
     "n_events": 73,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": 0.00708166,
+    "n_without_placebo": null,
     "placebo_mean": -0.0206081,
     "p_placebo": 0.337732,
     "hit_rate": 0.39726,
@@ -238,6 +262,11 @@
     "max_dd": -2.12527,
     "ann_return": 0.0469662,
     "n_trades": 73,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -253,7 +282,10 @@
      "14D"
     ],
     "n_events": 733,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.0158014,
+    "n_without_placebo": null,
     "placebo_mean": -0.011449,
     "p_placebo": 0.45111,
     "hit_rate": 0.366985,
@@ -267,6 +299,11 @@
     "max_dd": -13.2748,
     "ann_return": -1.4856,
     "n_trades": 733,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -304,10 +341,11 @@
   "start": "2018-03-06 00:00:00+00:00",
   "end": "2026-10-02 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Sesgo de supervivencia: tokens elegidos con información de hoy (existen y cotizan en Binance); universo point-in-time no armado (barato solo con listados históricos de Binance). Costo: 2 patas (0.16 % RT). 85 major bumps en 18 tokens (30 paquetes con datos); 861 minor bumps como control. Fallos de descarga: []. P&L aproximado par token/BTC. Mapa paquete↔token manual (sesgo de selección posible: se eligieron SDKs primarios sin mirar retornos).",
  "script": "research/round3/tests/K2-20.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "9094bf7",
- "generated_at": "2026-10-28T16:42:14+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:14:01+00:00"
 }

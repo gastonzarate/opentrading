@@ -240,10 +240,11 @@
   "start": "2020-09-12 00:00:00+00:00",
   "end": "2026-10-17 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "2188 propuestas no solapadas en 18 espacios (omitidos: [('aave.eth', 'pocos datos'), ('lido-snap.eth', 'pocos datos'), ('ssv.eth', 'pocos datos'), ('safe.eth', 'HTTP 400 en https://api.binanc'), ('makerdao.eth', 'pocos datos'), ('hop.eth', 'HTTP 400 en https://api.binanc'), ('yam.eth', 'HTTP 400 en https://api.binanc')]). Variante z>1.5 vs resto: |CAR 3d| medio 0.0569 vs 0.0533, diferencia 0.0036, p perm=0.176 (n alto=266). Magnitud, no dirección (la dirección de la propuesta no es clasificable). Sesgo de supervivencia: tokens con par spot en Binance hoy. Tiempos artificiales equiespaciados para el IC.",
  "script": "research/round3/tests/K2-07.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "a16a835",
- "generated_at": "2026-10-28T20:41:38+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:13:44+00:00"
 }

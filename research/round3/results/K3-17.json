@@ -43,15 +43,21 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": 0.38091,
-  "sharpe": 0.242025,
+  "sharpe": 0.448459,
   "max_dd": -0.412938,
-  "ann_return": 0.0414192,
+  "ann_return": 0.142257,
   "n_trades": 121,
-  "sharpe_bull": 0.0303188,
-  "sharpe_bear": 0.512456
+  "pnl_coverage": 0.291158,
+  "pnl_window": [
+   "2024-02-24 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.0514738,
+  "sharpe_bear": 0.989544
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "1D",
   "decision": "each_bar",
@@ -296,12 +302,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7815
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 2931
    },
-   "bars": 3359,
+   "bars": 978,
    "periods_per_year": 365.25,
-   "exposure": 0.107175,
+   "period": [
+    "2024-02-24 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.368098,
    "n_trades": 121,
    "win_rate": 0.421488,
    "avg_trade": 0.00314801,
@@ -309,32 +319,35 @@
    "cost_total": 0.0968,
    "funding_total": 0.0174118,
    "total": 0.38091,
-   "ann_return": 0.0414192,
-   "ann_vol": 0.171136,
-   "sharpe": 0.242025,
+   "ann_return": 0.142257,
+   "ann_vol": 0.317213,
+   "sharpe": 0.448459,
    "max_dd": -0.412938,
    "by_regime": {
     "BULL": {
      "total": 0.0252113,
-     "ann_return": 0.00553058,
-     "ann_vol": 0.182414,
-     "sharpe": 0.0303188,
+     "ann_return": 0.0159591,
+     "ann_vol": 0.310043,
+     "sharpe": 0.0514738,
      "max_dd": -0.40498,
-     "bars": 1665,
+     "bars": 577,
      "n_trades": 79,
      "win_rate": 0.417722
     },
     "BEAR": {
      "total": 0.355698,
-     "ann_return": 0.0869022,
-     "ann_vol": 0.16958,
-     "sharpe": 0.512456,
+     "ann_return": 0.323987,
+     "ann_vol": 0.32741,
+     "sharpe": 0.989544,
      "max_dd": -0.353148,
-     "bars": 1495,
+     "bars": 401,
      "n_trades": 42,
      "win_rate": 0.428571
     }
    },
+   "window_start": "2024-02-24 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.291158,
    "hold": "1D",
    "stale_guard": {
     "applied": false
@@ -376,12 +389,17 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": 0.38091,
-    "sharpe": 0.242025,
+    "sharpe": 0.448459,
     "max_dd": -0.412938,
-    "ann_return": 0.0414192,
+    "ann_return": 0.142257,
     "n_trades": 121,
-    "sharpe_bull": 0.0303188,
-    "sharpe_bear": 0.512456
+    "pnl_coverage": 0.291158,
+    "pnl_window": [
+     "2024-02-24 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.0514738,
+    "sharpe_bear": 0.989544
    }
   },
   {
@@ -449,12 +467,12 @@
   {
    "name": "Yahoo Finance chart IBIT",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/IBIT",
-   "range": "2024-01-11..2026-10-27"
+   "range": "2024-01-11..2026-10-28"
   },
   {
    "name": "Yahoo Finance chart FBTC",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FBTC",
-   "range": "2024-01-11..2026-10-27"
+   "range": "2024-01-11..2026-10-28"
   },
   {
    "name": "Binance spot BTCUSDT klines",
@@ -476,10 +494,11 @@
   "start": "2024-02-24 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "NAV RECONSTRUIDO (ver docstring); el veredicto aplica al premium reconstruido. n≈680 sesiones.",
  "script": "research/round3/tests/K3-17.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:45+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:21+00:00"
 }

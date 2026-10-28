@@ -43,15 +43,21 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": -0.054086,
-  "sharpe": -0.252934,
+  "sharpe": -0.258672,
   "max_dd": -0.0878119,
-  "ann_return": -0.00757777,
+  "ann_return": -0.00792548,
   "n_trades": 14,
-  "sharpe_bull": -0.617544,
+  "pnl_coverage": 0.956372,
+  "pnl_window": [
+   "2019-11-29 08:00:00+00:00",
+   "2026-09-25 21:00:00+00:00"
+  ],
+  "sharpe_bull": -0.624755,
   "sharpe_bear": 0.237934
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "12h",
   "decision": "each_bar",
@@ -266,12 +272,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7816
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7477
    },
-   "bars": 62567,
+   "bars": 59822,
    "periods_per_year": 8766.0,
-   "exposure": 0.00268512,
+   "period": [
+    "2019-11-29 08:00:00+00:00",
+    "2026-09-25 21:00:00+00:00"
+   ],
+   "exposure": 0.00280833,
    "n_trades": 14,
    "win_rate": 0.571429,
    "avg_trade": -0.00386329,
@@ -279,18 +289,18 @@
    "cost_total": 0.0112,
    "funding_total": 0.00203877,
    "total": -0.054086,
-   "ann_return": -0.00757777,
-   "ann_vol": 0.0299594,
-   "sharpe": -0.252934,
+   "ann_return": -0.00792548,
+   "ann_vol": 0.0306391,
+   "sharpe": -0.258672,
    "max_dd": -0.0878119,
    "by_regime": {
     "BULL": {
      "total": -0.0784741,
-     "ann_return": -0.020062,
-     "ann_vol": 0.0324867,
-     "sharpe": -0.617544,
+     "ann_return": -0.0205332,
+     "ann_vol": 0.0328661,
+     "sharpe": -0.624755,
      "max_dd": -0.0801752,
-     "bars": 34289,
+     "bars": 33502,
      "n_trades": 9,
      "win_rate": 0.444444
     },
@@ -305,6 +315,9 @@
      "win_rate": 0.75
     }
    },
+   "window_start": "2019-11-29 08:00:00+00:00",
+   "window_end": "2026-09-25 21:00:00+00:00",
+   "coverage": 0.956372,
    "hold": "12h",
    "stale_guard": {
     "applied": false
@@ -346,11 +359,16 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -0.054086,
-    "sharpe": -0.252934,
+    "sharpe": -0.258672,
     "max_dd": -0.0878119,
-    "ann_return": -0.00757777,
+    "ann_return": -0.00792548,
     "n_trades": 14,
-    "sharpe_bull": -0.617544,
+    "pnl_coverage": 0.956372,
+    "pnl_window": [
+     "2019-11-29 08:00:00+00:00",
+     "2026-09-25 21:00:00+00:00"
+    ],
+    "sharpe_bull": -0.624755,
     "sharpe_bear": 0.237934
    }
   },
@@ -380,11 +398,16 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": 0.0151198,
-    "sharpe": 0.106275,
+    "sharpe": 0.109301,
     "max_dd": -0.0355753,
-    "ann_return": 0.00211838,
+    "ann_return": 0.00224075,
     "n_trades": 4,
-    "sharpe_bull": 0.141434,
+    "pnl_coverage": 0.945628,
+    "pnl_window": [
+     "2019-12-27 08:00:00+00:00",
+     "2026-09-25 21:00:00+00:00"
+    ],
+    "sharpe_bull": 0.143086,
     "sharpe_bear": 0.064661
    }
   },
@@ -413,12 +436,17 @@
     "ic_phase_max": -0.0276234,
     "n_phases": 1,
     "n_phases_total": 1,
-    "pnl_total": -0.209607,
-    "sharpe": -0.177455,
-    "max_dd": -0.456516,
-    "ann_return": -0.0293671,
-    "n_trades": 426,
-    "sharpe_bull": -0.319612,
+    "pnl_total": -0.215484,
+    "sharpe": -0.184732,
+    "max_dd": -0.450377,
+    "ann_return": -0.0309428,
+    "n_trades": 425,
+    "pnl_coverage": 0.97594,
+    "pnl_window": [
+     "2019-11-10 08:00:00+00:00",
+     "2026-10-27 21:00:00+00:00"
+    ],
+    "sharpe_bull": -0.327575,
     "sharpe_bear": 0.287897
    }
   }
@@ -440,10 +468,11 @@
   "start": "2019-11-29 08:00:00+00:00",
   "end": "2026-09-25 08:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Primaria declarada: expiries mensuales, horizonte 12h, short si z>1. n eventos=83 (potencia baja, ~85). Permutacion de fechas de expiry (1000 reps, mismas n fechas 08:00 al azar): IC observado 0.020, p=0.856. 3 variantes. Calendario derivado de la convencion de Deribit; no se descargo get_instruments historico.",
  "script": "research/round3/tests/K3-03.py",
  "tester": "T1",
  "harness_version": "r3-h-1.0",
- "git_commit": "fe997bc",
- "generated_at": "2026-10-28T16:08:16+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:41+00:00"
 }

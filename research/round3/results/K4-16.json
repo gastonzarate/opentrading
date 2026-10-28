@@ -6,10 +6,10 @@
  "verdict": "RESEARCH-ONLY",
  "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "null: p=0.62046 (efecto -0.000672637)"
+  "null: p=0.608797 (efecto -0.000672637)"
  ],
  "checks": {
-  "p": 0.62046,
+  "p": 0.608797,
   "p_adj_bonferroni": 1.0,
   "n_variants": 2,
   "sign_matches_mechanism": false,
@@ -31,21 +31,27 @@
   "n_raw": 10,
   "n_unique": 10,
   "mean_car": -0.000672637,
-  "placebo_mean": 2.98566e-05,
-  "p_placebo": 0.62046,
+  "n_without_placebo": 0,
+  "placebo_mean": 3.50658e-05,
+  "p_placebo": 0.608797,
   "hit_rate": 0.4,
   "is_mean": 0.000397629,
   "oos_mean": -0.00227803,
-  "oos_p": 0.290237,
+  "oos_p": 0.307231,
   "volnorm_mean": -0.0897788,
-  "volnorm_p": 0.694768,
+  "volnorm_p": 0.686771,
   "pnl_total": -0.014415,
-  "sharpe": -0.624082,
+  "sharpe": -0.675652,
   "max_dd": -0.0233134,
-  "ann_return": -0.00346665,
+  "ann_return": -0.00406325,
   "n_trades": 6,
-  "sharpe_bull": -0.885649,
-  "sharpe_bear": -0.225286
+  "pnl_coverage": 0.853641,
+  "pnl_window": [
+   "2022-11-02 00:36:00+00:00",
+   "2026-05-20 20:38:00+00:00"
+  ],
+  "sharpe_bull": -0.932794,
+  "sharpe_bear": -0.244272
  },
  "metrics": {
   "window": [
@@ -58,29 +64,37 @@
   "n_dup_instant": 0,
   "n_dup_bar": 0,
   "n_duplicates_dropped": 0,
-  "n_candidates": 2186256,
+  "n_candidates": 2185054,
   "match": [
    "regime",
    "hour"
   ],
   "expected_sign": 1,
   "mean": -0.000672637,
-  "placebo_mean": 2.98566e-05,
-  "placebo_sd": 0.00175571,
-  "p_placebo": 0.62046,
-  "p_one_sided": 0.698767,
+  "n_tested": 10,
+  "n_without_placebo": 0,
+  "n_events_no_placebo": 0,
   "strata_without_candidates": [],
+  "mean_tested": -0.000672637,
+  "placebo_mean": 3.50658e-05,
+  "placebo_sd": 0.00172028,
+  "p_placebo": 0.608797,
+  "p_one_sided": 0.706431,
   "median": -0.000308768,
   "hit_rate": 0.4,
-  "t_vs_pool": -0.546239,
+  "t_vs_pool": -0.546172,
   "sign_test_p": 0.753906,
   "vol_normalized": {
    "mean": -0.0897788,
-   "placebo_mean": 0.0321746,
-   "placebo_sd": 0.383383,
-   "p_placebo": 0.694768,
-   "p_one_sided": 0.636788,
+   "n_tested": 10,
+   "n_without_placebo": 0,
+   "n_events_no_placebo": 0,
    "strata_without_candidates": [],
+   "mean_tested": -0.0897788,
+   "placebo_mean": 0.0361103,
+   "placebo_sd": 0.38351,
+   "p_placebo": 0.686771,
+   "p_one_sided": 0.641453,
    "n": 10
   },
   "oos": {
@@ -88,21 +102,29 @@
     "n": 6,
     "from": "2022-11-02 00:36:00+00:00",
     "mean": 0.000397629,
+    "n_tested": 6,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.000397629,
     "placebo_mean": -4.77221e-05,
     "placebo_sd": 0.00243156,
     "p_placebo": 0.795402,
-    "p_one_sided": 0.420193,
-    "strata_without_candidates": []
+    "p_one_sided": 0.420193
    },
    "oos": {
     "n": 4,
     "from": "2023-12-27 18:22:00+00:00",
     "mean": -0.00227803,
-    "placebo_mean": 9.02076e-05,
-    "placebo_sd": 0.00258868,
-    "p_placebo": 0.290237,
-    "p_one_sided": 0.852049,
-    "strata_without_candidates": []
+    "n_tested": 4,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": -0.00227803,
+    "placebo_mean": -4.94627e-05,
+    "placebo_sd": 0.00256523,
+    "p_placebo": 0.307231,
+    "p_one_sided": 0.841719
    }
   },
   "by_year": {
@@ -164,12 +186,17 @@
    }
   ],
   "kind": "event",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "pnl": {
    "cost_rt": 0.0008,
    "funding": null,
-   "bars": 2187042,
+   "bars": 1865923,
    "periods_per_year": 525960.0,
-   "exposure": 9.60201e-05,
+   "period": [
+    "2022-11-02 00:36:00+00:00",
+    "2026-05-20 20:38:00+00:00"
+   ],
+   "exposure": 0.000112545,
    "n_trades": 6,
    "win_rate": 0.166667,
    "avg_trade": -0.0024025,
@@ -177,32 +204,35 @@
    "cost_total": 0.0048,
    "funding_total": 0.0,
    "total": -0.014415,
-   "ann_return": -0.00346665,
-   "ann_vol": 0.0055548,
-   "sharpe": -0.624082,
+   "ann_return": -0.00406325,
+   "ann_vol": 0.00601382,
+   "sharpe": -0.675652,
    "max_dd": -0.0233134,
    "by_regime": {
     "BULL": {
      "total": -0.00992151,
-     "ann_return": -0.00511278,
-     "ann_vol": 0.00577292,
-     "sharpe": -0.885649,
+     "ann_return": -0.00567159,
+     "ann_vol": 0.00608022,
+     "sharpe": -0.932794,
      "max_dd": -0.0112255,
-     "bars": 1020643,
+     "bars": 920080,
      "n_trades": 2,
      "win_rate": 0.0
     },
     "BEAR": {
      "total": -0.00114335,
-     "ann_return": -0.000684607,
-     "ann_vol": 0.00303883,
-     "sharpe": -0.225286,
+     "ann_return": -0.00080486,
+     "ann_vol": 0.00329493,
+     "sharpe": -0.244272,
      "max_dd": -0.00512894,
-     "bars": 878400,
+     "bars": 747159,
      "n_trades": 1,
      "win_rate": 0.0
     }
-   }
+   },
+   "window_start": "2022-11-02 00:36:00+00:00",
+   "window_end": "2026-05-20 20:38:00+00:00",
+   "coverage": 0.853641
   },
   "range": [
    "2022-11-02 00:36:00+00:00",
@@ -213,8 +243,9 @@
   "events": 10,
   "events_raw": 10,
   "events_unique": 10,
-  "placebo_candidates": 2186256,
+  "placebo_candidates": 2185054,
   "trades": 6,
+  "events_without_placebo": 0,
   "events_dup_instant": 0,
   "events_dup_bar": 0
  },
@@ -233,21 +264,27 @@
     "n_raw": 10,
     "n_unique": 10,
     "mean_car": -0.000672637,
-    "placebo_mean": 2.98566e-05,
-    "p_placebo": 0.62046,
+    "n_without_placebo": 0,
+    "placebo_mean": 3.50658e-05,
+    "p_placebo": 0.608797,
     "hit_rate": 0.4,
     "is_mean": 0.000397629,
     "oos_mean": -0.00227803,
-    "oos_p": 0.290237,
+    "oos_p": 0.307231,
     "volnorm_mean": -0.0897788,
-    "volnorm_p": 0.694768,
+    "volnorm_p": 0.686771,
     "pnl_total": -0.014415,
-    "sharpe": -0.624082,
+    "sharpe": -0.675652,
     "max_dd": -0.0233134,
-    "ann_return": -0.00346665,
+    "ann_return": -0.00406325,
     "n_trades": 6,
-    "sharpe_bull": -0.885649,
-    "sharpe_bear": -0.225286
+    "pnl_coverage": 0.853641,
+    "pnl_window": [
+     "2022-11-02 00:36:00+00:00",
+     "2026-05-20 20:38:00+00:00"
+    ],
+    "sharpe_bull": -0.932794,
+    "sharpe_bear": -0.244272
    }
   },
   {
@@ -264,28 +301,34 @@
     "n_raw": 10,
     "n_unique": 10,
     "mean_car": -0.00244724,
-    "placebo_mean": 0.000221563,
-    "p_placebo": 0.361879,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.000236792,
+    "p_placebo": 0.346551,
     "hit_rate": 0.5,
     "is_mean": 0.00138047,
     "oos_mean": -0.00818881,
-    "oos_p": 0.126624,
+    "oos_p": 0.120626,
     "volnorm_mean": -0.228492,
-    "volnorm_p": 0.477841,
+    "volnorm_p": 0.463179,
     "pnl_total": -0.0238325,
-    "sharpe": -0.503906,
+    "sharpe": -0.545533,
     "max_dd": -0.0395299,
-    "ann_return": -0.00573147,
+    "ann_return": -0.00671751,
     "n_trades": 6,
-    "sharpe_bull": -0.934996,
-    "sharpe_bear": -0.862038
+    "pnl_coverage": 0.853682,
+    "pnl_window": [
+     "2022-11-02 00:36:00+00:00",
+     "2026-05-20 22:08:00+00:00"
+    ],
+    "sharpe_bull": -0.984767,
+    "sharpe_bear": -0.93463
    }
   }
  ],
  "n_variants": 2,
  "multiple_comparisons": {
   "method": "bonferroni",
-  "p_raw": 0.62046,
+  "p_raw": 0.608797,
   "p_adj": 1.0
  },
  "data_sources": [
@@ -304,10 +347,11 @@
   "start": "2022-11-02 00:36:00+00:00",
   "end": "2026-05-20 20:07:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "SUB-POWERED y RESEARCH-ONLY. Episodios: [('2022-11-02', '0 days 00:09:48'), ('2022-11-02', '0 days 00:01:36'), ('2022-11-17', '0 days 00:04:24'), ('2022-11-17', '0 days 00:04:36'), ('2022-11-17', '0 days 00:04:24'), ('2022-11-17', '0 days 00:09:48'), ('2023-12-27', '0 days 00:00:36'), ('2024-04-15', '0 days 00:00:24'), ('2026-05-20', '0 days 00:02:12'), ('2026-05-20', '0 days 00:02:00')]. Solo Arbitrum (OP y Base requieren RPC L2 con rangos de 10 k bloques).",
  "script": "research/round3/tests/K4-16.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:13:48+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:48:52+00:00"
 }

@@ -43,15 +43,21 @@
   "n_phases": 3,
   "n_phases_total": 3,
   "pnl_total": -0.125337,
-  "sharpe": -0.0426916,
+  "sharpe": -0.042708,
   "max_dd": -1.48789,
-  "ann_return": -0.0175601,
+  "ann_return": -0.0175736,
   "n_trades": 45,
+  "pnl_coverage": 0.999233,
+  "pnl_window": [
+   "2019-09-11 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
   "sharpe_bull": -0.549099,
   "sharpe_bear": 0.151482
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "3D",
   "decision": "each_bar",
@@ -293,12 +299,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7815
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7812
    },
-   "bars": 2607,
+   "bars": 2605,
    "periods_per_year": 365.25,
-   "exposure": 0.394707,
+   "period": [
+    "2019-09-11 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.39501,
    "n_trades": 45,
    "win_rate": 0.577778,
    "avg_trade": -0.00278526,
@@ -306,9 +316,9 @@
    "cost_total": 0.036,
    "funding_total": 0.639369,
    "total": -0.125337,
-   "ann_return": -0.0175601,
-   "ann_vol": 0.411326,
-   "sharpe": -0.0426916,
+   "ann_return": -0.0175736,
+   "ann_vol": 0.411483,
+   "sharpe": -0.042708,
    "max_dd": -1.48789,
    "by_regime": {
     "BULL": {
@@ -332,6 +342,9 @@
      "win_rate": 0.583333
     }
    },
+   "window_start": "2019-09-11 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.999233,
    "hold": "3D",
    "stale_guard": {
     "applied": false
@@ -373,10 +386,15 @@
     "n_phases": 3,
     "n_phases_total": 3,
     "pnl_total": -0.125337,
-    "sharpe": -0.0426916,
+    "sharpe": -0.042708,
     "max_dd": -1.48789,
-    "ann_return": -0.0175601,
+    "ann_return": -0.0175736,
     "n_trades": 45,
+    "pnl_coverage": 0.999233,
+    "pnl_window": [
+     "2019-09-11 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
     "sharpe_bull": -0.549099,
     "sharpe_bear": 0.151482
    }
@@ -438,6 +456,11 @@
     "max_dd": -4.07777,
     "ann_return": -0.49662,
     "n_trades": 29,
+    "pnl_coverage": 1.0,
+    "pnl_window": [
+     "2019-11-28 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
     "sharpe_bull": -1.37175,
     "sharpe_bear": -0.0288267
    }
@@ -460,10 +483,11 @@
   "start": "2019-09-11 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Primaria declarada a priori: BTCUSDT, racha signada, horizonte 3D, regla |racha|>=30 fundings (10d), contrarian. 3 variantes totales (ETH y |racha| como robustez).",
  "script": "research/round3/tests/K1-20.py",
  "tester": "T1",
  "harness_version": "r3-h-1.0",
- "git_commit": "fe997bc",
- "generated_at": "2026-10-28T16:03:55+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:36:45+00:00"
 }

@@ -31,6 +31,7 @@
   "n_raw": 35,
   "n_unique": 35,
   "mean_car": 0.108879,
+  "n_without_placebo": 0,
   "placebo_mean": 0.103805,
   "p_placebo": 0.65067,
   "hit_rate": 1.0,
@@ -51,7 +52,7 @@
   "n_dup_instant": 0,
   "n_dup_bar": 0,
   "n_duplicates_dropped": 0,
-  "n_candidates": 77085,
+  "n_candidates": 77066,
   "match": [
    "regime",
    "hour",
@@ -59,22 +60,30 @@
   ],
   "expected_sign": 1,
   "mean": 0.108879,
+  "n_tested": 35,
+  "n_without_placebo": 0,
+  "n_events_no_placebo": 0,
+  "strata_without_candidates": [],
+  "mean_tested": 0.108879,
   "placebo_mean": 0.103805,
   "placebo_sd": 0.0123643,
   "p_placebo": 0.65067,
   "p_one_sided": 0.276545,
-  "strata_without_candidates": [],
   "median": 0.0857677,
   "hit_rate": 1.0,
-  "t_vs_pool": 0.328653,
+  "t_vs_pool": 0.327344,
   "sign_test_p": 5.82077e-11,
   "vol_normalized": {
    "mean": 4.80294,
+   "n_tested": 35,
+   "n_without_placebo": 0,
+   "n_events_no_placebo": 0,
+   "strata_without_candidates": [],
+   "mean_tested": 4.80294,
    "placebo_mean": 4.92428,
    "placebo_sd": 0.349225,
    "p_placebo": 0.721856,
    "p_one_sided": 0.627075,
-   "strata_without_candidates": [],
    "n": 35
   },
   "oos": {
@@ -82,21 +91,29 @@
     "n": 21,
     "from": "2018-03-16 00:00:00+00:00",
     "mean": 0.121661,
+    "n_tested": 21,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.121661,
     "placebo_mean": 0.115928,
     "placebo_sd": 0.0184616,
     "p_placebo": 0.740452,
-    "p_one_sided": 0.310138,
-    "strata_without_candidates": []
+    "p_one_sided": 0.310138
    },
    "oos": {
     "n": 14,
     "from": "2023-06-16 00:00:00+00:00",
     "mean": 0.0897068,
+    "n_tested": 14,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.0897068,
     "placebo_mean": 0.0836266,
     "placebo_sd": 0.0104943,
     "p_placebo": 0.553689,
-    "p_one_sided": 0.254749,
-    "strata_without_candidates": []
+    "p_one_sided": 0.254749
    }
   },
   "by_year": {
@@ -288,6 +305,7 @@
    }
   ],
   "kind": "event",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "range": [
    "2018-03-16 00:00:00+00:00",
    "2026-09-18 00:00:00+00:00"
@@ -297,8 +315,9 @@
   "events": 35,
   "events_raw": 35,
   "events_unique": 35,
-  "placebo_candidates": 77085,
+  "placebo_candidates": 77066,
   "trades": null,
+  "events_without_placebo": 0,
   "events_dup_instant": 0,
   "events_dup_bar": 0
  },
@@ -317,6 +336,7 @@
     "n_raw": 35,
     "n_unique": 35,
     "mean_car": 0.108879,
+    "n_without_placebo": 0,
     "placebo_mean": 0.103805,
     "p_placebo": 0.65067,
     "hit_rate": 1.0,
@@ -341,6 +361,7 @@
     "n_raw": 35,
     "n_unique": 35,
     "mean_car": 0.192808,
+    "n_without_placebo": 0,
     "placebo_mean": 0.173501,
     "p_placebo": 0.295341,
     "hit_rate": 1.0,
@@ -365,6 +386,7 @@
     "n_raw": 35,
     "n_unique": 35,
     "mean_car": 0.108879,
+    "n_without_placebo": 0,
     "placebo_mean": 0.0954216,
     "p_placebo": 0.184963,
     "hit_rate": 1.0,
@@ -389,6 +411,7 @@
     "n_raw": 35,
     "n_unique": 35,
     "mean_car": 0.0390001,
+    "n_without_placebo": 0,
     "placebo_mean": 0.0387666,
     "p_placebo": 0.959408,
     "hit_rate": 1.0,
@@ -422,10 +445,11 @@
   "start": "2018-03-16 00:00:00+00:00",
   "end": "2026-09-18 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Medida = suma de |ret 1h| (movimiento absoluto), no retorno direccional. n=35 eventos. Sin SPY/VIX: el test es sobre la ventana de calendario, no sobre el shock de equities; si no hay efecto en la ventana tampoco lo habría condicionando a la magnitud del witching. Sin P&L (señal de régimen de vol).",
  "script": "research/round3/tests/K3-25.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "68e402f",
- "generated_at": "2026-10-28T19:47:22+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:33+00:00"
 }

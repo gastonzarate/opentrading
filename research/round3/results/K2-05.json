@@ -15,7 +15,8 @@
   "sign_matches_mechanism": true,
   "oos_ok": true,
   "vol_ok": true,
-  "pnl_ok": true
+  "pnl_ok": true,
+  "phase_ok": true
  },
  "override_reason": null,
  "research_only": false,
@@ -29,16 +30,28 @@
   "p_perm": 0.144855,
   "n_nonoverlap": 2961,
   "n_overlap": 2961,
+  "n_effective": null,
   "is_ic": -0.00233179,
   "oos_ic": 0.0620306,
   "partial_ic_vol": 0.0250395,
   "partial_p_vol": 0.173653,
   "lookahead_suspicious": null,
+  "phase_ok": true,
+  "ic_phase_mean": null,
+  "ic_phase_min": null,
+  "ic_phase_max": null,
+  "n_phases": null,
+  "n_phases_total": null,
   "pnl_total": 0.786708,
   "sharpe": 0.239988,
   "max_dd": -1.18738,
   "ann_return": 0.0954635,
   "n_trades": 1194,
+  "pnl_coverage": null,
+  "pnl_window": [
+   null,
+   null
+  ],
   "sharpe_bull": 0.749333,
   "sharpe_bear": -0.372706
  },
@@ -119,6 +132,8 @@
  "n": {
   "observations_overlap": 2961,
   "observations_nonoverlap": 2961,
+  "observations_effective": null,
+  "sparse_decisions": null,
   "trades": 1194
  },
  "variants_tested": [
@@ -135,16 +150,28 @@
     "p_perm": 0.144855,
     "n_nonoverlap": 2961,
     "n_overlap": 2961,
+    "n_effective": null,
     "is_ic": -0.00233179,
     "oos_ic": 0.0620306,
     "partial_ic_vol": 0.0250395,
     "partial_p_vol": 0.173653,
     "lookahead_suspicious": null,
+    "phase_ok": true,
+    "ic_phase_mean": null,
+    "ic_phase_min": null,
+    "ic_phase_max": null,
+    "n_phases": null,
+    "n_phases_total": null,
     "pnl_total": 0.786708,
     "sharpe": 0.239988,
     "max_dd": -1.18738,
     "ann_return": 0.0954635,
     "n_trades": 1194,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 0.749333,
     "sharpe_bear": -0.372706
    }
@@ -162,16 +189,28 @@
     "p_perm": 0.302697,
     "n_nonoverlap": 5944,
     "n_overlap": 5944,
+    "n_effective": null,
     "is_ic": -0.0154746,
     "oos_ic": 0.0458411,
     "partial_ic_vol": 0.0124656,
     "partial_p_vol": 0.345309,
     "lookahead_suspicious": null,
+    "phase_ok": true,
+    "ic_phase_mean": null,
+    "ic_phase_min": null,
+    "ic_phase_max": null,
+    "n_phases": null,
+    "n_phases_total": null,
     "pnl_total": 0.225289,
     "sharpe": 0.0731244,
     "max_dd": -1.25181,
     "ann_return": 0.0272744,
     "n_trades": 2403,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 0.492701,
     "sharpe_bear": -0.399922
    }
@@ -189,16 +228,28 @@
     "p_perm": 0.023976,
     "n_nonoverlap": 1374,
     "n_overlap": 1374,
+    "n_effective": null,
     "is_ic": 0.0708803,
     "oos_ic": 0.0520677,
     "partial_ic_vol": 0.0598941,
     "partial_p_vol": 0.0359281,
     "lookahead_suspicious": null,
+    "phase_ok": true,
+    "ic_phase_mean": null,
+    "ic_phase_min": null,
+    "ic_phase_max": null,
+    "n_phases": null,
+    "n_phases_total": null,
     "pnl_total": 0.852765,
     "sharpe": 0.347732,
     "max_dd": -0.393267,
     "ann_return": 0.103824,
     "n_trades": 578,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 0.326011,
     "sharpe_bear": 0.384321
    }
@@ -216,16 +267,28 @@
     "p_perm": 0.27972,
     "n_nonoverlap": 2957,
     "n_overlap": 2957,
+    "n_effective": null,
     "is_ic": 0.0150598,
     "oos_ic": 0.0267082,
     "partial_ic_vol": 0.0171302,
     "partial_p_vol": 0.371257,
     "lookahead_suspicious": null,
+    "phase_ok": true,
+    "ic_phase_mean": null,
+    "ic_phase_min": null,
+    "ic_phase_max": null,
+    "n_phases": null,
+    "n_phases_total": null,
     "pnl_total": -0.737027,
     "sharpe": -0.259899,
     "max_dd": -1.4913,
     "ann_return": -0.0894349,
     "n_trades": 1225,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 0.150977,
     "sharpe_bear": -0.740442
    }
@@ -268,10 +331,11 @@
   "start": "2018-07-22 00:00:00+00:00",
   "end": "2026-10-04 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Los tags son una versión grosera de 'cadencia de releases pre-mainnet': mezclan parches de seguridad, rc y mainnet; no se identifican upgrades de mainnet individuales. 'ETH' usa go-ethereum (una sola implementación). SOL excluida: agave solo conserva tags desde 2024-03. GH Archive (BigQuery) para commits a ramas de release no se ejecutó: el panel de tags ya no es significativo/robusto y el costo de BigQuery (TB) excede lo razonable para un efecto sin señal. Ver ic_by_token. all_30D tuvo p=0.024 nominal (IC 0.062, OOS 0.052) pero es 1 de 4 variantes (p_adj=0.096): exploratorio, no EDGE.",
  "script": "research/round3/tests/K2-05.py",
  "tester": "T5",
  "harness_version": "r3-h-1.0",
- "git_commit": "60fd675",
- "generated_at": "2026-10-28T17:34:45+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:13:39+00:00"
 }

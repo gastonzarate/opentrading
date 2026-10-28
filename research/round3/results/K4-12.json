@@ -43,15 +43,21 @@
   "n_phases": 2,
   "n_phases_total": 2,
   "pnl_total": -0.0776302,
-  "sharpe": -0.0451539,
+  "sharpe": -0.0684999,
   "max_dd": -0.709569,
-  "ann_return": -0.00844133,
+  "ann_return": -0.0194342,
   "n_trades": 109,
-  "sharpe_bull": 0.53998,
-  "sharpe_bear": -0.395906
+  "pnl_coverage": 0.434355,
+  "pnl_window": [
+   "2022-10-31 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.599269,
+  "sharpe_bear": -0.620915
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "2D",
   "decision": "each_bar",
@@ -292,9 +298,13 @@
   "pnl": {
    "cost_rt": 0.0016,
    "funding": null,
-   "bars": 3359,
+   "bars": 1459,
    "periods_per_year": 365.25,
-   "exposure": 0.0419768,
+   "period": [
+    "2022-10-31 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.0966415,
    "n_trades": 109,
    "win_rate": 0.440367,
    "avg_trade": -0.000712204,
@@ -302,32 +312,35 @@
    "cost_total": 0.1744,
    "funding_total": 0.0,
    "total": -0.0776302,
-   "ann_return": -0.00844133,
-   "ann_vol": 0.186946,
-   "sharpe": -0.0451539,
+   "ann_return": -0.0194342,
+   "ann_vol": 0.283711,
+   "sharpe": -0.0684999,
    "max_dd": -0.709569,
    "by_regime": {
     "BULL": {
      "total": 0.272807,
-     "ann_return": 0.231728,
-     "ann_vol": 0.429141,
-     "sharpe": 0.53998,
+     "ann_return": 0.28551,
+     "ann_vol": 0.47643,
+     "sharpe": 0.599269,
      "max_dd": -0.359132,
-     "bars": 430,
+     "bars": 349,
      "n_trades": 39,
      "win_rate": 0.512821
     },
     "BEAR": {
      "total": -0.350437,
-     "ann_return": -0.0468854,
-     "ann_vol": 0.118426,
-     "sharpe": -0.395906,
+     "ann_return": -0.115313,
+     "ann_vol": 0.185715,
+     "sharpe": -0.620915,
      "max_dd": -0.432209,
-     "bars": 2730,
+     "bars": 1110,
      "n_trades": 70,
      "win_rate": 0.4
     }
    },
+   "window_start": "2022-10-31 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.434355,
    "hold": "2D",
    "stale_guard": {
     "applied": false
@@ -369,12 +382,17 @@
     "n_phases": 2,
     "n_phases_total": 2,
     "pnl_total": -0.0776302,
-    "sharpe": -0.0451539,
+    "sharpe": -0.0684999,
     "max_dd": -0.709569,
-    "ann_return": -0.00844133,
+    "ann_return": -0.0194342,
     "n_trades": 109,
-    "sharpe_bull": 0.53998,
-    "sharpe_bear": -0.395906
+    "pnl_coverage": 0.434355,
+    "pnl_window": [
+     "2022-10-31 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.599269,
+    "sharpe_bear": -0.620915
    }
   },
   {
@@ -454,10 +472,11 @@
   "start": "2022-10-31 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "P&L con cost_rt=0.16 % (canasta vs BTC, dos patas). Canasta OP/ARB de tokens existentes hoy (solo se usan los disponibles en cada fecha). Δ saldo del escrow = depósitos - retiros finalizados (no separa los dos flujos). No incluye stables ni bridges de terceros. Control blob-fee de la ficha no usado (ya refutado en §4b).",
  "script": "research/round3/tests/K4-12.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:16:03+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:48:10+00:00"
 }

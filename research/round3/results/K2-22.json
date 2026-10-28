@@ -28,7 +28,10 @@
    "28D"
   ],
   "n_events": 22,
+  "n_raw": 22,
+  "n_unique": 22,
   "mean_car": 1.00908,
+  "n_without_placebo": 0,
   "placebo_mean": -0.821231,
   "p_placebo": 0.267347,
   "hit_rate": 0.545455,
@@ -44,28 +47,41 @@
    "28D"
   ],
   "n_events": 22,
+  "n_raw": 22,
+  "n_unique": 22,
+  "n_dup_instant": 0,
+  "n_dup_bar": 0,
+  "n_duplicates_dropped": 0,
   "n_candidates": 1261,
   "match": [
    "regime"
   ],
   "expected_sign": 1,
   "mean": 1.00908,
+  "n_tested": 22,
+  "n_without_placebo": 0,
+  "n_events_no_placebo": 0,
+  "strata_without_candidates": [],
+  "mean_tested": 1.00908,
   "placebo_mean": -0.821231,
   "placebo_sd": 1.64602,
   "p_placebo": 0.267347,
   "p_one_sided": 0.136173,
-  "strata_without_candidates": [],
   "median": 1.09769,
   "hit_rate": 0.545455,
   "t_vs_pool": -1.73796,
   "sign_test_p": 0.831812,
   "vol_normalized": {
    "mean": 0.91426,
+   "n_tested": 22,
+   "n_without_placebo": 0,
+   "n_events_no_placebo": 0,
+   "strata_without_candidates": [],
+   "mean_tested": 0.91426,
    "placebo_mean": -0.580636,
    "placebo_sd": 0.893873,
    "p_placebo": 0.0973805,
    "p_one_sided": 0.0475905,
-   "strata_without_candidates": [],
    "n": 22
   },
   "oos": {
@@ -73,21 +89,29 @@
     "n": 13,
     "from": "2018-07-18 00:00:00+00:00",
     "mean": 3.20987,
+    "n_tested": 13,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 3.20987,
     "placebo_mean": -1.4714,
     "placebo_sd": 2.00058,
     "p_placebo": 0.0211958,
-    "p_one_sided": 0.0105979,
-    "strata_without_candidates": []
+    "p_one_sided": 0.0105979
    },
    "oos": {
     "n": 9,
     "from": "2023-02-17 00:00:00+00:00",
     "mean": -2.16983,
+    "n_tested": 9,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": -2.16983,
     "placebo_mean": -1.23678,
     "placebo_sd": 2.59163,
     "p_placebo": 0.723055,
-    "p_one_sided": 0.632274,
-    "strata_without_candidates": []
+    "p_one_sided": 0.632274
    }
   },
   "by_year": {
@@ -214,6 +238,7 @@
    }
   ],
   "kind": "event",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "range": [
    "2018-07-18 00:00:00+00:00",
    "2026-03-27 00:00:00+00:00"
@@ -221,8 +246,13 @@
  },
  "n": {
   "events": 22,
+  "events_raw": 22,
+  "events_unique": 22,
   "placebo_candidates": 1261,
-  "trades": null
+  "trades": null,
+  "events_without_placebo": 0,
+  "events_dup_instant": 0,
+  "events_dup_bar": 0
  },
  "variants_tested": [
   {
@@ -236,7 +266,10 @@
      "28D"
     ],
     "n_events": 22,
+    "n_raw": 22,
+    "n_unique": 22,
     "mean_car": 1.00908,
+    "n_without_placebo": 0,
     "placebo_mean": -0.821231,
     "p_placebo": 0.267347,
     "hit_rate": 0.545455,
@@ -258,7 +291,10 @@
      "14D"
     ],
     "n_events": 22,
+    "n_raw": 22,
+    "n_unique": 22,
     "mean_car": 0.364676,
+    "n_without_placebo": 0,
     "placebo_mean": -0.593656,
     "p_placebo": 0.347331,
     "hit_rate": 0.454545,
@@ -280,7 +316,10 @@
      "28D"
     ],
     "n_events": 33,
+    "n_raw": 33,
+    "n_unique": 33,
     "mean_car": 1.45986,
+    "n_without_placebo": 0,
     "placebo_mean": -1.27944,
     "p_placebo": 0.0893821,
     "hit_rate": 0.545455,
@@ -302,7 +341,10 @@
      "14D"
     ],
     "n_events": 22,
+    "n_raw": 22,
+    "n_unique": 22,
     "mean_car": -0.0045436,
+    "n_without_placebo": 0,
     "placebo_mean": 0.017006,
     "p_placebo": 0.402719,
     "hit_rate": 0.5,
@@ -336,10 +378,11 @@
   "start": "2018-07-18 00:00:00+00:00",
   "end": "2026-03-27 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "22 eventos rate-limit/weight y 33 'Added' tras deduplicar (racimos de 28d) y recortar a la muestra de precios. Exploratorio (N chico). Fecha de sección = fecha del cambio documentado; algunas entradas anuncian cambios futuros (no distingue).",
  "script": "research/round3/tests/K2-22.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:30:08+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:35+00:00"
 }

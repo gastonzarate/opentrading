@@ -6,11 +6,11 @@
  "verdict": "REFUTADA",
  "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "null: p=0.278361 (efecto 0.0152522)"
+  "null: p=0.297351 (efecto 0.0152522)"
  ],
  "checks": {
-  "p": 0.278361,
-  "p_adj_bonferroni": 0.835083,
+  "p": 0.297351,
+  "p_adj_bonferroni": 0.892053,
   "n_variants": 3,
   "sign_matches_mechanism": true,
   "oos_ok": true,
@@ -18,7 +18,7 @@
   "pnl_ok": false,
   "phase_ok": true
  },
- "override_reason": "REFUTADA por falta de potencia (n=33 mantenimientos unicos con hora parseada): vol de Bybit +15% sobre el placebo en [0,+2h] (p=0.28) y +19% en [0,+6h] (p=0.11), sin significancia; con n<60 solo se detectarian efectos grandes.",
+ "override_reason": "REFUTADA por falta de potencia (n=33 mantenimientos unicos con hora parseada): vol de Bybit +14% sobre el placebo en [0,+2h] (p=0.30) y +19% en [0,+6h] (p=0.11), sin significancia; con n<60 solo se detectarian efectos grandes.",
  "research_only": false,
  "primary": {
   "variant": "vol [0,+2h]",
@@ -31,14 +31,15 @@
   "n_raw": 38,
   "n_unique": 33,
   "mean_car": 0.0152522,
-  "placebo_mean": 0.0132899,
-  "p_placebo": 0.278361,
+  "n_without_placebo": 0,
+  "placebo_mean": 0.013335,
+  "p_placebo": 0.297351,
   "hit_rate": 1.0,
   "is_mean": 0.0166584,
   "oos_mean": 0.0133437,
-  "oos_p": 0.117941,
+  "oos_p": 0.123938,
   "volnorm_mean": 2.24077,
-  "volnorm_p": 0.992004
+  "volnorm_p": 0.984008
  },
  "metrics": {
   "window": [
@@ -51,29 +52,37 @@
   "n_dup_instant": 5,
   "n_dup_bar": 0,
   "n_duplicates_dropped": 5,
-  "n_candidates": 230111,
+  "n_candidates": 230029,
   "match": [
    "regime",
    "hour"
   ],
   "expected_sign": 1,
   "mean": 0.0152522,
-  "placebo_mean": 0.0132899,
-  "placebo_sd": 0.00186191,
-  "p_placebo": 0.278361,
-  "p_one_sided": 0.146427,
+  "n_tested": 33,
+  "n_without_placebo": 0,
+  "n_events_no_placebo": 0,
   "strata_without_candidates": [],
+  "mean_tested": 0.0152522,
+  "placebo_mean": 0.013335,
+  "placebo_sd": 0.0018827,
+  "p_placebo": 0.297351,
+  "p_one_sided": 0.147426,
   "median": 0.0140488,
   "hit_rate": 1.0,
-  "t_vs_pool": -0.0853182,
+  "t_vs_pool": -0.0872106,
   "sign_test_p": 2.32831e-10,
   "vol_normalized": {
    "mean": 2.24077,
-   "placebo_mean": 2.23803,
-   "placebo_sd": 0.23155,
-   "p_placebo": 0.992004,
-   "p_one_sided": 0.45977,
+   "n_tested": 33,
+   "n_without_placebo": 0,
+   "n_events_no_placebo": 0,
    "strata_without_candidates": [],
+   "mean_tested": 2.24077,
+   "placebo_mean": 2.23548,
+   "placebo_sd": 0.234627,
+   "p_placebo": 0.984008,
+   "p_one_sided": 0.455272,
    "n": 33
   },
   "oos": {
@@ -81,21 +90,29 @@
     "n": 19,
     "from": "2020-04-25 02:00:00+00:00",
     "mean": 0.0166584,
+    "n_tested": 19,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.0166584,
     "placebo_mean": 0.0160516,
     "placebo_sd": 0.00296475,
     "p_placebo": 0.84058,
-    "p_one_sided": 0.377311,
-    "strata_without_candidates": []
+    "p_one_sided": 0.377311
    },
    "oos": {
     "n": 14,
     "from": "2023-08-07 02:00:00+00:00",
     "mean": 0.0133437,
-    "placebo_mean": 0.0105741,
-    "placebo_sd": 0.00192316,
-    "p_placebo": 0.117941,
-    "p_one_sided": 0.0824588,
-    "strata_without_candidates": []
+    "n_tested": 14,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.0133437,
+    "placebo_mean": 0.0106292,
+    "placebo_sd": 0.00187388,
+    "p_placebo": 0.123938,
+    "p_one_sided": 0.0844578
    }
   },
   "by_year": {
@@ -274,6 +291,7 @@
    }
   ],
   "kind": "event",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "range": [
    "2020-04-25 02:00:00+00:00",
    "2026-09-22 06:00:00+00:00"
@@ -283,8 +301,9 @@
   "events": 33,
   "events_raw": 38,
   "events_unique": 33,
-  "placebo_candidates": 230111,
+  "placebo_candidates": 230029,
   "trades": null,
+  "events_without_placebo": 0,
   "events_dup_instant": 5,
   "events_dup_bar": 0
  },
@@ -303,14 +322,15 @@
     "n_raw": 38,
     "n_unique": 33,
     "mean_car": 0.0152522,
-    "placebo_mean": 0.0132899,
-    "p_placebo": 0.278361,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.013335,
+    "p_placebo": 0.297351,
     "hit_rate": 1.0,
     "is_mean": 0.0166584,
     "oos_mean": 0.0133437,
-    "oos_p": 0.117941,
+    "oos_p": 0.123938,
     "volnorm_mean": 2.24077,
-    "volnorm_p": 0.992004
+    "volnorm_p": 0.984008
    }
   },
   {
@@ -327,14 +347,15 @@
     "n_raw": 38,
     "n_unique": 33,
     "mean_car": 0.0490162,
-    "placebo_mean": 0.0410919,
-    "p_placebo": 0.107446,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.0410696,
+    "p_placebo": 0.114943,
     "hit_rate": 1.0,
     "is_mean": 0.052178,
     "oos_mean": 0.0447252,
-    "oos_p": 0.0269865,
+    "oos_p": 0.0309845,
     "volnorm_mean": 4.25747,
-    "volnorm_p": 0.43928
+    "volnorm_p": 0.470265
    }
   },
   {
@@ -351,22 +372,23 @@
     "n_raw": 38,
     "n_unique": 33,
     "mean_car": 0.0148909,
-    "placebo_mean": 0.0136607,
-    "p_placebo": 0.514243,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.0137102,
+    "p_placebo": 0.537231,
     "hit_rate": 1.0,
     "is_mean": 0.0187431,
     "oos_mean": 0.00966296,
-    "oos_p": 0.647176,
+    "oos_p": 0.662669,
     "volnorm_mean": 2.15065,
-    "volnorm_p": 0.492754
+    "volnorm_p": 0.488256
    }
   }
  ],
  "n_variants": 3,
  "multiple_comparisons": {
   "method": "bonferroni",
-  "p_raw": 0.278361,
-  "p_adj": 0.835083
+  "p_raw": 0.297351,
+  "p_adj": 0.892053
  },
  "data_sources": [
   {
@@ -380,10 +402,11 @@
   "start": "2020-04-25 02:00:00+00:00",
   "end": "2026-09-22 06:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Eventos: 33 instantes unicos (38 anuncios, deduplicados por hora de inicio) de upgrade/mantenimiento de Binance (2019-06 a hoy), filtrados a los anunciados antes de empezar; la hora de inicio se parsea del cuerpo (regex), la duracion real se desconoce, se usa [0,+2h]. Medida: |ret| acumulado en 15m de Bybit linear BTCUSDT (vol realizada) con placebo del mismo regimen y hora UTC. No es direccional. Primaria declarada: [0,+2h], efecto esperado +. 3 variantes. Status pages de Coinbase/Kraken/Gemini: ver K2-04. [harness] anclas duplicadas descartadas: 5 por mismo instante (n_raw=38, n_unique=33).",
  "script": "research/round3/tests/K2-03.py",
  "tester": "T1 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "f44c1d7",
- "generated_at": "2026-10-28T20:41:11+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:39:12+00:00"
 }

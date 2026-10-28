@@ -31,6 +31,7 @@
   "n_raw": 194,
   "n_unique": 194,
   "mean_car": -0.000361119,
+  "n_without_placebo": 0,
   "placebo_mean": 0.000222415,
   "p_placebo": 0.857048,
   "hit_rate": 0.494845,
@@ -40,12 +41,17 @@
   "volnorm_mean": 0.0155721,
   "volnorm_p": 0.85938,
   "pnl_total": -0.151787,
-  "sharpe": -0.111375,
+  "sharpe": -0.169982,
   "max_dd": -0.57857,
-  "ann_return": -0.0165278,
+  "ann_return": -0.0384991,
   "n_trades": 194,
-  "sharpe_bull": -0.218501,
-  "sharpe_bear": -0.0178206
+  "pnl_coverage": 0.429409,
+  "pnl_window": [
+   "2022-11-14 00:00:00+00:00",
+   "2026-10-24 01:00:00+00:00"
+  ],
+  "sharpe_bull": -0.316446,
+  "sharpe_bear": -0.0270265
  },
  "metrics": {
   "window": [
@@ -58,29 +64,37 @@
   "n_dup_instant": 0,
   "n_dup_bar": 0,
   "n_duplicates_dropped": 0,
-  "n_candidates": 63803,
+  "n_candidates": 63783,
   "match": [
    "regime",
    "hour"
   ],
   "expected_sign": -1,
   "mean": -0.000361119,
+  "n_tested": 194,
+  "n_without_placebo": 0,
+  "n_events_no_placebo": 0,
+  "strata_without_candidates": [],
+  "mean_tested": -0.000361119,
   "placebo_mean": 0.000222415,
   "placebo_sd": 0.00331805,
   "p_placebo": 0.857048,
   "p_one_sided": 0.420193,
-  "strata_without_candidates": [],
   "median": 0.000173933,
   "hit_rate": 0.494845,
-  "t_vs_pool": -0.367129,
+  "t_vs_pool": -0.365563,
   "sign_test_p": 0.942789,
   "vol_normalized": {
    "mean": 0.0155721,
+   "n_tested": 194,
+   "n_without_placebo": 0,
+   "n_events_no_placebo": 0,
+   "strata_without_candidates": [],
+   "mean_tested": 0.0155721,
    "placebo_mean": 0.00031675,
    "placebo_sd": 0.0887942,
    "p_placebo": 0.85938,
    "p_one_sided": 0.568144,
-   "strata_without_candidates": [],
    "n": 194
   },
   "oos": {
@@ -88,21 +102,29 @@
     "n": 116,
     "from": "2022-11-14 00:00:00+00:00",
     "mean": -0.000494279,
+    "n_tested": 116,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": -0.000494279,
     "placebo_mean": 0.000196859,
     "placebo_sd": 0.00448359,
     "p_placebo": 0.879707,
-    "p_one_sided": 0.433855,
-    "strata_without_candidates": []
+    "p_one_sided": 0.433855
    },
    "oos": {
     "n": 78,
     "from": "2025-07-28 00:00:00+00:00",
     "mean": -0.000163086,
+    "n_tested": 78,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": -0.000163086,
     "placebo_mean": 0.00216062,
     "placebo_sd": 0.00319579,
     "p_placebo": 0.457181,
-    "p_one_sided": 0.232256,
-    "strata_without_candidates": []
+    "p_one_sided": 0.232256
    }
   },
   "by_year": {
@@ -1085,16 +1107,21 @@
    }
   ],
   "kind": "event",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "pnl": {
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-11-27 08:00:00+00:00",
-    "to": "2026-10-28 16:00:00+00:00",
-    "events": 7583
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 4320
    },
-   "bars": 80505,
+   "bars": 34561,
    "periods_per_year": 8766.0,
-   "exposure": 0.0578349,
+   "period": [
+    "2022-11-14 00:00:00+00:00",
+    "2026-10-24 01:00:00+00:00"
+   ],
+   "exposure": 0.134718,
    "n_trades": 194,
    "win_rate": 0.469072,
    "avg_trade": -0.00078241,
@@ -1102,32 +1129,35 @@
    "cost_total": 0.1552,
    "funding_total": 0.0343674,
    "total": -0.151787,
-   "ann_return": -0.0165278,
-   "ann_vol": 0.148397,
-   "sharpe": -0.111375,
+   "ann_return": -0.0384991,
+   "ann_vol": 0.226489,
+   "sharpe": -0.169982,
    "max_dd": -0.57857,
    "by_regime": {
     "BULL": {
      "total": -0.139654,
-     "ann_return": -0.0315811,
-     "ann_vol": 0.144535,
-     "sharpe": -0.218501,
+     "ann_return": -0.0662415,
+     "ann_vol": 0.20933,
+     "sharpe": -0.316446,
      "max_dd": -0.479269,
-     "bars": 38764,
+     "bars": 18481,
      "n_trades": 99,
      "win_rate": 0.454545
     },
     "BEAR": {
      "total": -0.0121331,
-     "ann_return": -0.00287565,
-     "ann_vol": 0.161367,
-     "sharpe": -0.0178206,
+     "ann_return": -0.00661435,
+     "ann_vol": 0.244736,
+     "sharpe": -0.0270265,
      "max_dd": -0.239839,
-     "bars": 36986,
+     "bars": 16080,
      "n_trades": 95,
      "win_rate": 0.484211
     }
-   }
+   },
+   "window_start": "2022-11-14 00:00:00+00:00",
+   "window_end": "2026-10-24 01:00:00+00:00",
+   "coverage": 0.429409
   },
   "range": [
    "2022-11-14 00:00:00+00:00",
@@ -1138,8 +1168,9 @@
   "events": 194,
   "events_raw": 194,
   "events_unique": 194,
-  "placebo_candidates": 63803,
+  "placebo_candidates": 63783,
   "trades": 194,
+  "events_without_placebo": 0,
   "events_dup_instant": 0,
   "events_dup_bar": 0
  },
@@ -1158,6 +1189,7 @@
     "n_raw": 194,
     "n_unique": 194,
     "mean_car": -0.000361119,
+    "n_without_placebo": 0,
     "placebo_mean": 0.000222415,
     "p_placebo": 0.857048,
     "hit_rate": 0.494845,
@@ -1167,12 +1199,17 @@
     "volnorm_mean": 0.0155721,
     "volnorm_p": 0.85938,
     "pnl_total": -0.151787,
-    "sharpe": -0.111375,
+    "sharpe": -0.169982,
     "max_dd": -0.57857,
-    "ann_return": -0.0165278,
+    "ann_return": -0.0384991,
     "n_trades": 194,
-    "sharpe_bull": -0.218501,
-    "sharpe_bear": -0.0178206
+    "pnl_coverage": 0.429409,
+    "pnl_window": [
+     "2022-11-14 00:00:00+00:00",
+     "2026-10-24 01:00:00+00:00"
+    ],
+    "sharpe_bull": -0.316446,
+    "sharpe_bear": -0.0270265
    }
   },
   {
@@ -1189,6 +1226,7 @@
     "n_raw": 194,
     "n_unique": 194,
     "mean_car": -0.000719178,
+    "n_without_placebo": 0,
     "placebo_mean": -1.80501e-05,
     "p_placebo": 0.844052,
     "hit_rate": 0.489691,
@@ -1198,12 +1236,17 @@
     "volnorm_mean": -0.0329221,
     "volnorm_p": 0.726091,
     "pnl_total": -0.0636749,
-    "sharpe": -0.0528601,
+    "sharpe": -0.0806758,
     "max_dd": -0.332574,
-    "ann_return": -0.00693341,
+    "ann_return": -0.0161504,
     "n_trades": 194,
-    "sharpe_bull": 0.3365,
-    "sharpe_bear": -0.455086
+    "pnl_coverage": 0.429409,
+    "pnl_window": [
+     "2022-11-12 00:00:00+00:00",
+     "2026-10-22 01:00:00+00:00"
+    ],
+    "sharpe_bull": 0.487976,
+    "sharpe_bear": -0.689162
    }
   },
   {
@@ -1220,6 +1263,7 @@
     "n_raw": 194,
     "n_unique": 194,
     "mean_car": -0.00124311,
+    "n_without_placebo": 0,
     "placebo_mean": 0.000181318,
     "p_placebo": 0.663779,
     "hit_rate": 0.515464,
@@ -1229,12 +1273,17 @@
     "volnorm_mean": -0.0153154,
     "volnorm_p": 0.8987,
     "pnl_total": 0.0321972,
-    "sharpe": 0.0252186,
+    "sharpe": 0.0384888,
     "max_dd": -0.799685,
-    "ann_return": 0.00350588,
+    "ann_return": 0.00816646,
     "n_trades": 194,
-    "sharpe_bull": -0.515365,
-    "sharpe_bear": 0.619237
+    "pnl_coverage": 0.429409,
+    "pnl_window": [
+     "2022-11-16 00:00:00+00:00",
+     "2026-10-26 01:00:00+00:00"
+    ],
+    "sharpe_bull": -0.745425,
+    "sharpe_bear": 0.94056
    }
   },
   {
@@ -1275,7 +1324,7 @@
   {
    "name": "Arbitrum One ArbSys L2ToL1Tx (eth_getLogs, RPC público arb1.arbitrum.io)",
    "url": "https://docs.arbitrum.io/build-decentralized-apps/arbsys",
-   "range": "2022-10-01..2026-10-28 (163292 retiros, 195 días con z>1)"
+   "range": "2022-10-01..2026-10-28 (163294 retiros, 195 días con z>1)"
   },
   {
    "name": "Binance spot ETHUSDT 1h / 1d",
@@ -1287,10 +1336,11 @@
   "start": "2022-11-14 00:00:00+00:00",
   "end": "2026-10-23 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Solo Arbitrum One. Retiros con callvalue>0 y mensajes sin ETH mezclados; volumen trimestral (ETH): {'2022-12': 73744.0, '2023-03': 67922.0, '2023-06': 194379.0, '2023-09': 284129.0, '2023-12': 275068.0, '2024-03': 157605.0, '2024-06': 206261.0, '2024-09': 914119.0, '2024-12': 641200.0, '2025-03': 406049.0, '2025-06': 478842.0, '2025-09': 580051.0, '2025-12': 506207.0, '2026-03': 481856.0, '2026-06': 353373.0, '2026-09': 269713.0, '2026-12': 37375.0}",
  "script": "research/round3/tests/K4-13.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:13:33+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:48:15+00:00"
 }

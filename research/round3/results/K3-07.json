@@ -43,15 +43,21 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": 0.748046,
-  "sharpe": 0.20463,
+  "sharpe": 0.218538,
   "max_dd": -0.772113,
-  "ann_return": 0.0813408,
+  "ann_return": 0.0927755,
   "n_trades": 43,
-  "sharpe_bull": 0.399335,
-  "sharpe_bear": 0.0447637
+  "pnl_coverage": 0.876749,
+  "pnl_window": [
+   "2018-10-06 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.400419,
+  "sharpe_bear": 0.0482056
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "7D",
   "decision": "on_update",
@@ -220,12 +226,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 16:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
     "events": 7815
    },
-   "bars": 3359,
+   "bars": 2945,
    "periods_per_year": 365.25,
-   "exposure": 0.410241,
+   "period": [
+    "2018-10-06 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.467912,
    "n_trades": 43,
    "win_rate": 0.534884,
    "avg_trade": 0.0173964,
@@ -233,32 +243,35 @@
    "cost_total": 0.0344,
    "funding_total": -0.26555,
    "total": 0.748046,
-   "ann_return": 0.0813408,
-   "ann_vol": 0.397502,
-   "sharpe": 0.20463,
+   "ann_return": 0.0927755,
+   "ann_vol": 0.424529,
+   "sharpe": 0.218538,
    "max_dd": -0.772113,
    "by_regime": {
     "BULL": {
      "total": 0.664768,
-     "ann_return": 0.14583,
-     "ann_vol": 0.365181,
-     "sharpe": 0.399335,
+     "ann_return": 0.146622,
+     "ann_vol": 0.366172,
+     "sharpe": 0.400419,
      "max_dd": -0.682636,
-     "bars": 1665,
+     "bars": 1656,
      "n_trades": 20,
      "win_rate": 0.65
     },
     "BEAR": {
      "total": 0.0832784,
-     "ann_return": 0.0203461,
-     "ann_vol": 0.454522,
-     "sharpe": 0.0447637,
+     "ann_return": 0.0235977,
+     "ann_vol": 0.489522,
+     "sharpe": 0.0482056,
      "max_dd": -0.710394,
-     "bars": 1495,
+     "bars": 1289,
      "n_trades": 23,
      "win_rate": 0.434783
     }
    },
+   "window_start": "2018-10-06 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.876749,
    "hold": "10D",
    "stale_guard": {
     "applied": false
@@ -300,12 +313,17 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": 0.748046,
-    "sharpe": 0.20463,
+    "sharpe": 0.218538,
     "max_dd": -0.772113,
-    "ann_return": 0.0813408,
+    "ann_return": 0.0927755,
     "n_trades": 43,
-    "sharpe_bull": 0.399335,
-    "sharpe_bear": 0.0447637
+    "pnl_coverage": 0.876749,
+    "pnl_window": [
+     "2018-10-06 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.400419,
+    "sharpe_bear": 0.0482056
    }
   },
   {
@@ -395,10 +413,11 @@
   "start": "2018-10-06 00:00:00+00:00",
   "end": "2026-10-24 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Señal fechada por publicación (vie 15:30 ET; feriados mié-vie -> lunes; overrides 2018-19 y 2025). Decisión en la vela diaria siguiente. P&L sobre spot con funding perp solo desde 2019-09. Contexto: los leveraged funds en CME están estructuralmente netos cortos (basis trade vs ETFs; short/OI último=0.49), por eso el nivel crudo mezcla carry y posicionamiento; el z52 lo normaliza por régimen. Controles: vol realizada 30d y funding Binance 7d (partial_all_controls).",
  "script": "research/round3/tests/K3-07.py",
  "tester": "H",
  "harness_version": "r3-h-1.0",
- "git_commit": "382b11e",
- "generated_at": "2026-10-28T19:43:43+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:54+00:00"
 }

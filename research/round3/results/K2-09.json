@@ -45,6 +45,7 @@
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "3D",
   "decision": "each_bar",
@@ -325,12 +326,12 @@
    "summary": {
     "kind": "continuous",
     "horizon": "3D",
-    "ic_overlap": -0.0201053,
-    "hac_t_overlap": -0.66174,
+    "ic_overlap": -0.020852,
+    "hac_t_overlap": -0.686307,
     "ic_nonoverlap": 0.0228241,
     "p_perm": 0.697151,
     "n_nonoverlap": 435,
-    "n_overlap": 31292,
+    "n_overlap": 31273,
     "n_effective": 435,
     "is_ic": 0.0452272,
     "oos_ic": -0.0214505,
@@ -338,7 +339,7 @@
     "partial_p_vol": 0.909545,
     "lookahead_suspicious": false,
     "phase_ok": false,
-    "ic_phase_mean": -0.019029,
+    "ic_phase_mean": -0.0198378,
     "ic_phase_min": -0.0755457,
     "ic_phase_max": 0.0231992,
     "n_phases": 72,
@@ -427,10 +428,11 @@
   "start": "2023-04-15 00:00:00+00:00",
   "end": "2026-02-21 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "PROXY heurístico cold/hot (etiquetas dawsbot sin Binance; solo ETH nativo directo). Sesgo de universo: etiquetas actuales, no point-in-time. Eventos cold->hot: 673 tx en 178 días de 1397. Clasificación por actividad saliente a EXT (90 d previos), sin etiqueta oficial. Sin internal transfers ni tokens (stablecoins) que son gran parte de los movimientos reales de exchanges.",
  "script": "research/round3/tests/K2-09.py",
  "tester": "T2 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "37d2b83",
- "generated_at": "2026-10-28T19:11:26+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:40:59+00:00"
 }

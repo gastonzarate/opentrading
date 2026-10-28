@@ -15,7 +15,8 @@
   "sign_matches_mechanism": true,
   "oos_ok": true,
   "vol_ok": false,
-  "pnl_ok": true
+  "pnl_ok": true,
+  "phase_ok": true
  },
  "override_reason": null,
  "research_only": false,
@@ -27,7 +28,10 @@
    "144h"
   ],
   "n_events": 120,
+  "n_raw": null,
+  "n_unique": null,
   "mean_car": -0.288834,
+  "n_without_placebo": null,
   "placebo_mean": -0.0156581,
   "p_placebo": 0.00019996,
   "hit_rate": 0.775,
@@ -41,6 +45,11 @@
   "max_dd": -2.16869,
   "ann_return": 7.26969,
   "n_trades": 120,
+  "pnl_coverage": null,
+  "pnl_window": [
+   null,
+   null
+  ],
   "sharpe_bull": 3.43999,
   "sharpe_bear": 3.42827
  },
@@ -741,8 +750,13 @@
  },
  "n": {
   "events": 120,
+  "events_raw": null,
+  "events_unique": null,
   "placebo_candidates": 4087290,
-  "trades": 120
+  "trades": 120,
+  "events_without_placebo": null,
+  "events_dup_instant": null,
+  "events_dup_bar": null
  },
  "variants_tested": [
   {
@@ -756,7 +770,10 @@
      "144h"
     ],
     "n_events": 120,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.288834,
+    "n_without_placebo": null,
     "placebo_mean": -0.0156581,
     "p_placebo": 0.00019996,
     "hit_rate": 0.775,
@@ -770,6 +787,11 @@
     "max_dd": -2.16869,
     "ann_return": 7.26969,
     "n_trades": 120,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 3.43999,
     "sharpe_bear": 3.42827
    }
@@ -785,7 +807,10 @@
      "72h"
     ],
     "n_events": 120,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.183393,
+    "n_without_placebo": null,
     "placebo_mean": -0.00861363,
     "p_placebo": 0.00019996,
     "hit_rate": 0.758333,
@@ -799,6 +824,11 @@
     "max_dd": -2.20314,
     "ann_return": 4.21965,
     "n_trades": 120,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 3.01936,
     "sharpe_bear": 2.77821
    }
@@ -814,7 +844,10 @@
      "144h"
     ],
     "n_events": 120,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.203355,
+    "n_without_placebo": null,
     "placebo_mean": -0.0157394,
     "p_placebo": 0.00019996,
     "hit_rate": 0.758333,
@@ -828,6 +861,11 @@
     "max_dd": -2.98347,
     "ann_return": 4.97916,
     "n_trades": 120,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 2.43547,
     "sharpe_bear": 2.59594
    }
@@ -843,7 +881,10 @@
      "144h"
     ],
     "n_events": 120,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.190135,
+    "n_without_placebo": null,
     "placebo_mean": -0.012897,
     "p_placebo": 0.00019996,
     "hit_rate": 0.825,
@@ -857,6 +898,11 @@
     "max_dd": -2.2044,
     "ann_return": 4.84507,
     "n_trades": 120,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 2.33501,
     "sharpe_bear": 3.10184
    }
@@ -872,7 +918,10 @@
      "144h"
     ],
     "n_events": 120,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.475742,
+    "n_without_placebo": null,
     "placebo_mean": -0.0155921,
     "p_placebo": 0.00019996,
     "hit_rate": 0.916667,
@@ -886,6 +935,11 @@
     "max_dd": -2.52558,
     "ann_return": 12.3564,
     "n_trades": 120,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 4.52796,
     "sharpe_bear": 6.01345
    }
@@ -901,7 +955,10 @@
      "312h"
     ],
     "n_events": 74,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.282894,
+    "n_without_placebo": null,
     "placebo_mean": -0.0173052,
     "p_placebo": 0.00019996,
     "hit_rate": 0.918919,
@@ -915,6 +972,11 @@
     "max_dd": -1.96731,
     "ann_return": 8.67721,
     "n_trades": 74,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 2.52825,
     "sharpe_bear": 6.9351
    }
@@ -942,10 +1004,11 @@
   "start": "2022-04-04 09:58:00.853000+00:00",
   "end": "2026-10-14 06:00:08.049000+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Cobertura limitada a 2022-02+ (el CMS no expone delistings previos); tokens sin par USDT/dump: [('BCD', 'HttpError'), ('BRD', 'HttpError'), ('CND', 'HttpError'), ('EZ', 'HttpError'), ('GO', 'HttpError'), ('GRS', 'HttpError'), ('HEGIC', 'HttpError'), ('IDRT', 'HttpError'), ('MDA', 'HttpError'), ('MTH', 'HttpError'), ('NAS', 'HttpError'), ('NAV', 'HttpError'), ('NCASH', 'HttpError'), ('NXS', 'HttpError'), ('QLC', 'HttpError'), ('QSP', 'HttpError'), ('RENBTC', 'HttpError'), ('SNM', 'HttpError'), ('SPARTA', 'HttpError'), ('VAI', 'HttpError'), ('WABI', 'HttpError'), ('YOYO', 'HttpError')]. Eventos agrupados por anuncio (cluster) con placebo de fecha común. Retorno anormal vs BTC. Pendiente a futuro: 2019-2021 vía Wayback de /support/announcement. HALLAZGO: ~60 % del CAR de la referencia [0h,144h] (-47 %) ocurre en la 1ª hora tras el anuncio (-19 % medio, no operable); desde +1h el drift sigue (-29 % en 5 días, hit 78 %) pero NO sobrevive la normalización por vol (p=0.088). Operabilidad: son microcaps ilíquidas, el short spot requiere margen/perp (solo algunos tienen perp) y el costo real supera el 0.08 % RT asumido; el Sharpe 3.4 es de eventos con n=120 en 38 anuncios (cluster).",
  "script": "research/round3/tests/K2-01.py",
  "tester": "T5",
  "harness_version": "r3-h-1.0",
- "git_commit": "dfcd39f",
- "generated_at": "2026-10-28T17:09:52+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:13:35+00:00"
 }

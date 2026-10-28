@@ -43,15 +43,21 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": -0.388637,
-  "sharpe": -0.222734,
+  "sharpe": -0.302155,
   "max_dd": -0.682305,
-  "ann_return": -0.0422595,
+  "ann_return": -0.0777806,
   "n_trades": 87,
-  "sharpe_bull": -0.140662,
-  "sharpe_bear": -0.32524
+  "pnl_coverage": 0.543316,
+  "pnl_window": [
+   "2021-10-30 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -0.183404,
+  "sharpe_bear": -0.432291
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "5D",
   "decision": "on_update",
@@ -293,12 +299,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7815
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 5472
    },
-   "bars": 3359,
+   "bars": 1825,
    "periods_per_year": 365.25,
-   "exposure": 0.129503,
+   "period": [
+    "2021-10-30 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.238356,
    "n_trades": 87,
    "win_rate": 0.517241,
    "avg_trade": -0.00446709,
@@ -306,32 +316,35 @@
    "cost_total": 0.0696,
    "funding_total": 0.00140434,
    "total": -0.388637,
-   "ann_return": -0.0422595,
-   "ann_vol": 0.189731,
-   "sharpe": -0.222734,
+   "ann_return": -0.0777806,
+   "ann_vol": 0.257419,
+   "sharpe": -0.302155,
    "max_dd": -0.682305,
    "by_regime": {
     "BULL": {
      "total": -0.123292,
-     "ann_return": -0.0270465,
-     "ann_vol": 0.19228,
-     "sharpe": -0.140662,
+     "ann_return": -0.0459984,
+     "ann_vol": 0.250803,
+     "sharpe": -0.183404,
      "max_dd": -0.540936,
-     "bars": 1665,
+     "bars": 979,
      "n_trades": 49,
      "win_rate": 0.530612
     },
     "BEAR": {
      "total": -0.265345,
-     "ann_return": -0.0648275,
-     "ann_vol": 0.199322,
-     "sharpe": -0.32524,
+     "ann_return": -0.114559,
+     "ann_vol": 0.265005,
+     "sharpe": -0.432291,
      "max_dd": -0.655449,
-     "bars": 1495,
+     "bars": 846,
      "n_trades": 38,
      "win_rate": 0.5
     }
    },
+   "window_start": "2021-10-30 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.543316,
    "hold": "5D",
    "stale_guard": {
     "applied": false
@@ -373,12 +386,17 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -0.388637,
-    "sharpe": -0.222734,
+    "sharpe": -0.302155,
     "max_dd": -0.682305,
-    "ann_return": -0.0422595,
+    "ann_return": -0.0777806,
     "n_trades": 87,
-    "sharpe_bull": -0.140662,
-    "sharpe_bear": -0.32524
+    "pnl_coverage": 0.543316,
+    "pnl_window": [
+     "2021-10-30 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.183404,
+    "sharpe_bear": -0.432291
    }
   },
   {
@@ -468,10 +486,11 @@
   "start": "2021-10-30 00:00:00+00:00",
   "end": "2026-10-24 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "OI semanal COT (no diario). n=286 semanas desde may-2021 (lanzamiento de MBT).",
  "script": "research/round3/tests/K3-08.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:20+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:56+00:00"
 }

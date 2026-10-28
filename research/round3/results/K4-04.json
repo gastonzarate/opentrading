@@ -43,15 +43,21 @@
   "n_phases": 3,
   "n_phases_total": 3,
   "pnl_total": -0.074924,
-  "sharpe": -0.337377,
+  "sharpe": -0.641554,
   "max_dd": -0.117805,
-  "ann_return": -0.0124221,
+  "ann_return": -0.0449359,
   "n_trades": 3,
+  "pnl_coverage": 0.276441,
+  "pnl_window": [
+   "2025-02-27 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
   "sharpe_bull": null,
-  "sharpe_bear": -0.457285
+  "sharpe_bear": -0.80158
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "3D",
   "decision": "each_bar",
@@ -265,9 +271,13 @@
   "pnl": {
    "cost_rt": 0.0008,
    "funding": null,
-   "bars": 2203,
+   "bars": 609,
    "periods_per_year": 365.25,
-   "exposure": 0.00181571,
+   "period": [
+    "2025-02-27 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.00656814,
    "n_trades": 3,
    "win_rate": 0.666667,
    "avg_trade": -0.0249747,
@@ -275,9 +285,9 @@
    "cost_total": 0.0024,
    "funding_total": 0.0,
    "total": -0.074924,
-   "ann_return": -0.0124221,
-   "ann_vol": 0.0368197,
-   "sharpe": -0.337377,
+   "ann_return": -0.0449359,
+   "ann_vol": 0.0700423,
+   "sharpe": -0.641554,
    "max_dd": -0.117805,
    "by_regime": {
     "BULL": {
@@ -286,21 +296,24 @@
      "ann_vol": 0.0,
      "sharpe": null,
      "max_dd": 0.0,
-     "bars": 805,
+     "bars": 219,
      "n_trades": 0,
      "win_rate": null
     },
     "BEAR": {
      "total": -0.074924,
-     "ann_return": -0.022824,
-     "ann_vol": 0.0499119,
-     "sharpe": -0.457285,
+     "ann_return": -0.0701692,
+     "ann_vol": 0.0875386,
+     "sharpe": -0.80158,
      "max_dd": -0.117805,
-     "bars": 1199,
+     "bars": 390,
      "n_trades": 3,
      "win_rate": 0.666667
     }
    },
+   "window_start": "2025-02-27 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.276441,
    "hold": "3D",
    "stale_guard": {
     "applied": false
@@ -342,12 +355,17 @@
     "n_phases": 3,
     "n_phases_total": 3,
     "pnl_total": -0.074924,
-    "sharpe": -0.337377,
+    "sharpe": -0.641554,
     "max_dd": -0.117805,
-    "ann_return": -0.0124221,
+    "ann_return": -0.0449359,
     "n_trades": 3,
+    "pnl_coverage": 0.276441,
+    "pnl_window": [
+     "2025-02-27 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
     "sharpe_bull": null,
-    "sharpe_bear": -0.457285
+    "sharpe_bear": -0.80158
    }
   },
   {
@@ -364,6 +382,7 @@
     "n_raw": 12,
     "n_unique": 12,
     "mean_car": -0.0467923,
+    "n_without_placebo": 0,
     "placebo_mean": 0.00193255,
     "p_placebo": 0.151924,
     "hit_rate": 0.666667,
@@ -373,12 +392,17 @@
     "volnorm_mean": -0.313928,
     "volnorm_p": 0.325837,
     "pnl_total": 0.24321,
-    "sharpe": 0.268513,
+    "sharpe": 0.605341,
     "max_dd": -0.348109,
-    "ann_return": 0.0403235,
+    "ann_return": 0.205156,
     "n_trades": 7,
-    "sharpe_bull": 0.673592,
-    "sharpe_bear": 0.33143
+    "pnl_coverage": 0.19655,
+    "pnl_window": [
+     "2025-03-07 00:00:00+00:00",
+     "2026-05-13 00:00:00+00:00"
+    ],
+    "sharpe_bull": 1.57096,
+    "sharpe_bear": 0.679215
    }
   }
  ],
@@ -400,10 +424,11 @@
   "start": "2025-02-27 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "PROXY top-250 (deficit v3.3 + 250 mayores deudores). Fuente: evento DeficitCreated del Pool v3.3 (1119 eventos, 104 dias, mediana ~0.4 USD/dia). Episodios materiales: 2025-10-10 (~60k USD, dia del crash), 2026-02-02 (~29k) y 2026-05-06 (~125M USD: 52,570 WETH, tx de contabilidad del deficit, NO un error de precio ni de decimales; corresponde al bad debt del exploit de KelpDAO/rsETH del ~2026-04-18 (estimaciones publicas ~123M USD, p. ej. LlamaRisk) y se registro en el Pool 2.5 semanas despues del exploit, tras liquidar las posiciones del atacante via un payload AIP; el evento on-chain llega TARDE respecto de la informacion publica). Muestra post-2025-02 solamente. Primaria declarada: serie continua log1p(deficit diario), 3D, short en AAVEUSDT. Variantes event-study solo si n>=5. USD solo para activos con precio (USDC/USDT/GHO/DAI/WETH/WBTC/wstETH/USDe/FRAX/LINK); los demas se omiten (NaN).",
  "script": "research/round3/tests/K4-04.py",
  "tester": "T1 (apoyo a T4)",
  "harness_version": "r3-h-1.0",
- "git_commit": "0d765a6",
- "generated_at": "2026-10-28T20:28:03+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:43:10+00:00"
 }

@@ -43,15 +43,21 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": 0.476142,
-  "sharpe": 0.385834,
+  "sharpe": 0.394536,
   "max_dd": -0.215606,
-  "ann_return": 0.0621934,
+  "ann_return": 0.0650306,
   "n_trades": 82,
-  "sharpe_bull": 0.319682,
+  "pnl_coverage": 0.956627,
+  "pnl_window": [
+   "2019-05-29 08:00:00+00:00",
+   "2026-09-25 09:00:00+00:00"
+  ],
+  "sharpe_bull": 0.323329,
   "sharpe_bear": 0.231396
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "2D",
   "decision": "on_update",
@@ -265,9 +271,13 @@
   "pnl": {
    "cost_rt": 0.0008,
    "funding": null,
-   "bars": 67111,
+   "bars": 64183,
    "periods_per_year": 8766.0,
-   "exposure": 0.0586342,
+   "period": [
+    "2019-05-29 08:00:00+00:00",
+    "2026-09-25 09:00:00+00:00"
+   ],
+   "exposure": 0.0613091,
    "n_trades": 82,
    "win_rate": 0.536585,
    "avg_trade": 0.00580661,
@@ -275,18 +285,18 @@
    "cost_total": 0.0656,
    "funding_total": 0.0,
    "total": 0.476142,
-   "ann_return": 0.0621934,
-   "ann_vol": 0.161192,
-   "sharpe": 0.385834,
+   "ann_return": 0.0650306,
+   "ann_vol": 0.164828,
+   "sharpe": 0.394536,
    "max_dd": -0.215606,
    "by_regime": {
     "BULL": {
      "total": 0.192368,
-     "ann_return": 0.0472246,
-     "ann_vol": 0.147724,
-     "sharpe": 0.319682,
+     "ann_return": 0.0483083,
+     "ann_vol": 0.149409,
+     "sharpe": 0.323329,
      "max_dd": -0.23901,
-     "bars": 35708,
+     "bars": 34907,
      "n_trades": 48,
      "win_rate": 0.458333
     },
@@ -301,6 +311,9 @@
      "win_rate": 0.6
     }
    },
+   "window_start": "2019-05-29 08:00:00+00:00",
+   "window_end": "2026-09-25 09:00:00+00:00",
+   "coverage": 0.956627,
    "hold": "2D",
    "stale_guard": {
     "applied": false
@@ -342,11 +355,16 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": 0.476142,
-    "sharpe": 0.385834,
+    "sharpe": 0.394536,
     "max_dd": -0.215606,
-    "ann_return": 0.0621934,
+    "ann_return": 0.0650306,
     "n_trades": 82,
-    "sharpe_bull": 0.319682,
+    "pnl_coverage": 0.956627,
+    "pnl_window": [
+     "2019-05-29 08:00:00+00:00",
+     "2026-09-25 09:00:00+00:00"
+    ],
+    "sharpe_bull": 0.323329,
     "sharpe_bear": 0.231396
    }
   },
@@ -376,11 +394,16 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -0.0148068,
-    "sharpe": -0.018358,
+    "sharpe": -0.0187756,
     "max_dd": -0.276118,
-    "ann_return": -0.00193405,
+    "ann_return": -0.00202304,
     "n_trades": 84,
-    "sharpe_bull": -0.255849,
+    "pnl_coverage": 0.95627,
+    "pnl_window": [
+     "2019-05-30 08:00:00+00:00",
+     "2026-09-25 09:00:00+00:00"
+    ],
+    "sharpe_bull": -0.258768,
     "sharpe_bear": -0.0479283
    }
   },
@@ -410,11 +433,16 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": 0.294615,
-    "sharpe": 0.385903,
+    "sharpe": 0.39669,
     "max_dd": -0.117889,
-    "ann_return": 0.0384824,
+    "ann_return": 0.0406637,
     "n_trades": 28,
-    "sharpe_bull": 0.489065,
+    "pnl_coverage": 0.946611,
+    "pnl_window": [
+     "2019-06-26 08:00:00+00:00",
+     "2026-09-25 09:00:00+00:00"
+    ],
+    "sharpe_bull": 0.494644,
     "sharpe_bear": 0.259511
    }
   },
@@ -444,11 +472,16 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -0.218652,
-    "sharpe": -0.174521,
+    "sharpe": -0.177677,
     "max_dd": -0.540477,
-    "ann_return": -0.0328422,
+    "ann_return": -0.0340408,
     "n_trades": 76,
-    "sharpe_bull": 0.57735,
+    "pnl_coverage": 0.965086,
+    "pnl_window": [
+     "2020-04-22 08:00:00+00:00",
+     "2026-09-25 09:00:00+00:00"
+    ],
+    "sharpe_bull": 0.585267,
     "sharpe_bear": -0.831986
    }
   }
@@ -480,10 +513,11 @@
   "start": "2019-05-29 08:00:00+00:00",
   "end": "2026-09-23 08:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "OI = volumen acumulado (proxy). Validación del proxy vs OI real en 88 snapshots Tardis: corr de la distancia al max-pain = 0.9538700923639181. n~85 eventos => poco poder. Con un proxy ruidoso, un null NO es prueba fuerte contra el mecanismo.",
  "script": "research/round3/tests/K1-09.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "54ec8b7",
- "generated_at": "2026-10-28T18:34:05+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:40:54+00:00"
 }
