@@ -195,3 +195,42 @@ def binance_perp_debuts() -> pd.DataFrame:
     df["spot_first"] = pd.to_datetime(spot, utc=True)
     df["spot_symbol"] = [x + "USDT" for x in spot_sym]
     return df
+
+
+TENDERLY = "https://gateway.tenderly.co/public/mainnet"  # RPC público; acepta rangos largos y devuelve blockTimestamp
+EVM_GOVERNORS = {  # token: [(address, nombre)]
+    "COMP": [("0xc0dA01a04C3f3E0be433606045bB7017A7323E38", "GovernorAlpha"), ("0xc0Da02939E1441F497fd74F78cE7Decb17B66529", "GovernorBravo")],
+    "UNI": [("0xC4e172459f1E7939D522503B81AFAaC1014CE6F6", "GovernorAlpha"), ("0x408ED6354d4973f66138C91495F2f2FCbd8724C3", "GovernorBravo")],
+    "ENS": [("0x323A76393544d5ecca80cd6ef2A560C6a395b7E3", "Governor")],
+    "GTC": [("0x9D4C63565D5618310271bF3F3c01b2954C1D1639", "GovernorBravo")],
+}
+TOPIC_QUEUED = "0x9a2e42fd6722813d69113e7d0079d3d940171428df7373df9c7f7617cfda2892"  # ProposalQueued(uint256,uint256)
+
+
+def _eth_logs(address: str, topic: str, a: int, b: int) -> list:
+    import requests
+    for attempt in range(5):
+        r = requests.post(TENDERLY, json={"jsonrpc": "2.0", "id": 1, "method": "eth_getLogs", "params": [
+            {"address": address, "fromBlock": hex(a), "toBlock": hex(b), "topics": [topic]}]}, timeout=90)
+        j = r.json()
+        if "result" in j:
+            return j["result"]
+        time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"eth_getLogs falló {address}: {str(j)[:200]}")
+
+
+def governance_queued() -> pd.DataFrame:
+    """Propuestas puestas en cola en el Timelock (voto aprobado, delay de ejecución corriendo).
+    t = blockTimestamp del evento ProposalQueued (instante público); eta = hora mínima de ejecución."""
+    def fetch():
+        rows = []
+        for tok, lst in EVM_GOVERNORS.items():
+            for addr, name in lst:
+                for lg in _eth_logs(addr, TOPIC_QUEUED, 9_000_000, 99_000_000):
+                    data = lg["data"][2:]
+                    rows.append({"token": tok, "governor": name, "proposal_id": str(int(data[:64], 16)),
+                                 "t": pd.Timestamp(int(lg["blockTimestamp"], 16), unit="s", tz="UTC"),
+                                 "eta": pd.Timestamp(min(int(data[64:128], 16), 4_000_000_000), unit="s", tz="UTC"), "block": int(lg["blockNumber"], 16)})
+        return pd.DataFrame(rows).sort_values("t").reset_index(drop=True)
+
+    return cached_frame("evm_gov", "queued_v1", fetch, ttl=24 * 3600, meta={"url": TENDERLY})
