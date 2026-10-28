@@ -1,0 +1,406 @@
+{
+ "schema_version": 1,
+ "id": "K3-21",
+ "block": "K3",
+ "title": "MSTR/Equity-Proxy Premium Divergence (proxy sin holdings)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.191162 (efecto 0.055593)"
+ ],
+ "checks": {
+  "p": 0.191162,
+  "p_adj_bonferroni": 0.573486,
+  "n_variants": 3,
+  "sign_matches_mechanism": false,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "z180",
+  "kind": "continuous",
+  "horizon": "5D",
+  "ic_overlap": 0.0523564,
+  "hac_t_overlap": 1.56797,
+  "ic_nonoverlap": 0.055593,
+  "p_perm": 0.191162,
+  "n_nonoverlap": 619,
+  "n_overlap": 3094,
+  "is_ic": 0.0411816,
+  "oos_ic": 0.0779097,
+  "partial_ic_vol": 0.0554292,
+  "partial_p_vol": 0.19936,
+  "lookahead_suspicious": false,
+  "pnl_total": -0.9982,
+  "sharpe": -0.261584,
+  "max_dd": -2.19657,
+  "ann_return": -0.108542,
+  "n_trades": 68,
+  "sharpe_bull": -0.307482,
+  "sharpe_bear": -0.224832
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "5D",
+  "decision": "each_bar",
+  "vol_window_bars": 30,
+  "range": [
+   "2018-05-05 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 3096,
+    "ic_overlap": 0.0356386,
+    "hac_t_overlap": 1.31382,
+    "overlap_bars_per_horizon": 3,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0354094,
+     "min": 0.0248704,
+     "max": 0.042612,
+     "k": 3
+    },
+    "ic_nonoverlap": 0.042612,
+    "p_perm": 0.210158,
+    "n_nonoverlap": 1032,
+    "perm_block": 10,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.0676439,
+    "oos": {
+     "is_ic": 0.0270133,
+     "oos_ic": 0.0640235,
+     "is_n": 619,
+     "oos_n": 413,
+     "oos_p_perm": 0.192761,
+     "split_at": "2023-06-05 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0088618,
+      0.157219,
+      -0.00836346,
+      -0.0606253,
+      0.0771367
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0428071,
+     "p_perm": 0.218556,
+     "n": 1032
+    },
+    "fwd_mean_by_quintile": [
+     -0.00342792,
+     0.00221401,
+     0.0023867,
+     0.00673624,
+     0.00234083
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "mstr_ret10"
+     ],
+     "ic": 0.0311246,
+     "p_perm": 0.354129,
+     "n": 1032
+    }
+   },
+   "5D": {
+    "horizon": "5D",
+    "n_overlap": 3094,
+    "ic_overlap": 0.0523564,
+    "hac_t_overlap": 1.56797,
+    "overlap_bars_per_horizon": 5,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0527772,
+     "min": 0.0381905,
+     "max": 0.0655707,
+     "k": 5
+    },
+    "ic_nonoverlap": 0.055593,
+    "p_perm": 0.191162,
+    "n_nonoverlap": 619,
+    "perm_block": 9,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.0822323,
+    "oos": {
+     "is_ic": 0.0411816,
+     "oos_ic": 0.0779097,
+     "is_n": 371,
+     "oos_n": 248,
+     "oos_p_perm": 0.228154,
+     "split_at": "2023-06-03 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -8.81196e-05,
+      0.16664,
+      0.0391251,
+      -0.0461558,
+      0.101018
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0554292,
+     "p_perm": 0.19936,
+     "n": 619
+    },
+    "fwd_mean_by_quintile": [
+     -0.00552614,
+     0.00908382,
+     0.00022006,
+     0.00664364,
+     0.00667314
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "mstr_ret10"
+     ],
+     "ic": 0.0401328,
+     "p_perm": 0.344131,
+     "n": 619
+    }
+   },
+   "10D": {
+    "horizon": "10D",
+    "n_overlap": 3089,
+    "ic_overlap": 0.0706831,
+    "hac_t_overlap": 1.56896,
+    "overlap_bars_per_horizon": 10,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0714637,
+     "min": 0.0556322,
+     "max": 0.0861259,
+     "k": 10
+    },
+    "ic_nonoverlap": 0.0845095,
+    "p_perm": 0.168766,
+    "n_nonoverlap": 309,
+    "perm_block": 7,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.121212,
+    "oos": {
+     "is_ic": 0.0827091,
+     "oos_ic": 0.0985869,
+     "is_n": 185,
+     "oos_n": 124,
+     "oos_p_perm": 0.327135,
+     "split_at": "2023-05-29 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0826723,
+      0.233663,
+      0.0472161,
+      -0.0557276,
+      0.115071
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0842974,
+     "p_perm": 0.180764,
+     "n": 309
+    },
+    "fwd_mean_by_quintile": [
+     -0.0107071,
+     0.00288824,
+     0.0161155,
+     0.0117265,
+     0.0146303
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "mstr_ret10"
+     ],
+     "ic": 0.0742035,
+     "p_perm": 0.226355,
+     "n": 309
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.0523564,
+   "ic_lag1": 0.0543389,
+   "signal_autocorr": 0.98984,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 7815
+   },
+   "bars": 3359,
+   "periods_per_year": 365.25,
+   "exposure": 0.436142,
+   "n_trades": 68,
+   "win_rate": 0.485294,
+   "avg_trade": -0.0146794,
+   "gross_total": -1.00984,
+   "cost_total": 0.0544,
+   "funding_total": 0.0660367,
+   "total": -0.9982,
+   "ann_return": -0.108542,
+   "ann_vol": 0.414942,
+   "sharpe": -0.261584,
+   "max_dd": -2.19657,
+   "by_regime": {
+    "BULL": {
+     "total": -0.61912,
+     "ann_return": -0.135816,
+     "ann_vol": 0.441704,
+     "sharpe": -0.307482,
+     "max_dd": -1.59973,
+     "bars": 1665,
+     "n_trades": 41,
+     "win_rate": 0.463415
+    },
+    "BEAR": {
+     "total": -0.37908,
+     "ann_return": -0.0926147,
+     "ann_vol": 0.411928,
+     "sharpe": -0.224832,
+     "max_dd": -0.958385,
+     "bars": 1495,
+     "n_trades": 27,
+     "win_rate": 0.518519
+    }
+   },
+   "hold": "5D"
+  }
+ },
+ "n": {
+  "observations_overlap": 3094,
+  "observations_nonoverlap": 619,
+  "trades": 68
+ },
+ "variants_tested": [
+  {
+   "name": "z180",
+   "description": "z 180 sesiones de ln(MSTR/BTC); contrarian",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "5D",
+    "ic_overlap": 0.0523564,
+    "hac_t_overlap": 1.56797,
+    "ic_nonoverlap": 0.055593,
+    "p_perm": 0.191162,
+    "n_nonoverlap": 619,
+    "n_overlap": 3094,
+    "is_ic": 0.0411816,
+    "oos_ic": 0.0779097,
+    "partial_ic_vol": 0.0554292,
+    "partial_p_vol": 0.19936,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.9982,
+    "sharpe": -0.261584,
+    "max_dd": -2.19657,
+    "ann_return": -0.108542,
+    "n_trades": 68,
+    "sharpe_bull": -0.307482,
+    "sharpe_bear": -0.224832
+   }
+  },
+  {
+   "name": "z90",
+   "description": "z 90 sesiones",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "5D",
+    "ic_overlap": 0.031824,
+    "hac_t_overlap": 0.983499,
+    "ic_nonoverlap": 0.04089,
+    "p_perm": 0.294741,
+    "n_nonoverlap": 646,
+    "n_overlap": 3227,
+    "is_ic": 0.0320249,
+    "oos_ic": 0.0621953,
+    "partial_ic_vol": 0.0407728,
+    "partial_p_vol": 0.304339,
+    "lookahead_suspicious": false
+   }
+  },
+  {
+   "name": "z180_resid",
+   "description": "z180 del residuo MSTR no explicado por BTC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "5D",
+    "ic_overlap": 0.0615132,
+    "hac_t_overlap": 1.7481,
+    "ic_nonoverlap": 0.0579999,
+    "p_perm": 0.174965,
+    "n_nonoverlap": 579,
+    "n_overlap": 2893,
+    "is_ic": 0.0598346,
+    "oos_ic": 0.0634628,
+    "partial_ic_vol": 0.0581916,
+    "partial_p_vol": 0.167566,
+    "lookahead_suspicious": false
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.191162,
+  "p_adj": 0.573486
+ },
+ "data_sources": [
+  {
+   "name": "Yahoo Finance chart MSTR",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/MSTR",
+   "range": "2017-08-17..2026-10-27"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-18..2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M fundingRate BTCUSDT",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
+   "range": "2019-09-10..2026-10-28"
+  },
+  {
+   "name": "SEC EDGAR 8-K MSTR (holdings) — intentado",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001050446.json",
+   "range": "403 sin UA con contacto"
+  }
+ ],
+ "date_range": {
+  "start": "2018-05-05 00:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "notes": "PROXY sin holdings (ver docstring). Premium real a NAV no testeado.",
+ "script": "research/round3/tests/K3-21.py",
+ "tester": "T3",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "3fe518e-dirty",
+ "generated_at": "2026-10-28T15:02:41+00:00"
+}

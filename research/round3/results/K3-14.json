@@ -1,0 +1,288 @@
+{
+ "schema_version": 1,
+ "id": "K3-14",
+ "block": "K3",
+ "title": "Macro-Blackout Vol Compression (densidad de eventos)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.568086 (efecto 0.015891)"
+ ],
+ "checks": {
+  "p": 0.568086,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "weighted_3d",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": 0.0142262,
+  "hac_t_overlap": 0.642129,
+  "ic_nonoverlap": 0.015891,
+  "p_perm": 0.568086,
+  "n_nonoverlap": 1119,
+  "n_overlap": 3356,
+  "is_ic": 0.0111848,
+  "oos_ic": 0.0247349,
+  "partial_ic_vol": 0.0103973,
+  "partial_p_vol": 0.731854,
+  "lookahead_suspicious": false
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": 1,
+  "primary": "3D",
+  "decision": "each_bar",
+  "vol_window_bars": 30,
+  "range": [
+   "2017-08-18 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 3356,
+    "ic_overlap": 0.0142262,
+    "hac_t_overlap": 0.642129,
+    "overlap_bars_per_horizon": 3,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0140798,
+     "min": 0.0126225,
+     "max": 0.015891,
+     "k": 3
+    },
+    "ic_nonoverlap": 0.015891,
+    "p_perm": 0.568086,
+    "n_nonoverlap": 1119,
+    "perm_block": 10,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.0542903,
+    "oos": {
+     "is_ic": 0.0111848,
+     "oos_ic": 0.0247349,
+     "is_n": 671,
+     "oos_n": 448,
+     "oos_p_perm": 0.594481,
+     "split_at": "2023-02-21 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0237557,
+      0.0128551,
+      0.0505076,
+      0.00865363,
+      0.0373319
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv",
+      "prior_abs_3D",
+      "prior_abs_5D"
+     ],
+     "ic": 0.0103973,
+     "p_perm": 0.731854,
+     "n": 1114
+    },
+    "fwd_mean_by_quintile": [
+     0.0861879,
+     0.0727438,
+     0.0525492,
+     0.0663151,
+     0.0682614
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "prior_abs_3D",
+      "prior_abs_5D"
+     ],
+     "ic": 0.0103973,
+     "p_perm": 0.731854,
+     "n": 1114
+    }
+   },
+   "5D": {
+    "horizon": "5D",
+    "n_overlap": 3354,
+    "ic_overlap": -0.0205306,
+    "hac_t_overlap": -0.90746,
+    "overlap_bars_per_horizon": 5,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0202099,
+     "min": -0.0543463,
+     "max": 0.0158208,
+     "k": 5
+    },
+    "ic_nonoverlap": -0.0543463,
+    "p_perm": 0.122775,
+    "n_nonoverlap": 671,
+    "perm_block": 9,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.0687807,
+    "oos": {
+     "is_ic": -0.0546342,
+     "oos_ic": -0.0535976,
+     "is_n": 402,
+     "oos_n": 269,
+     "oos_p_perm": 0.368126,
+     "split_at": "2023-02-18 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0329414,
+      -0.140349,
+      -0.0488249,
+      0.0160484,
+      -0.106508
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv",
+      "prior_abs_3D",
+      "prior_abs_5D"
+     ],
+     "ic": -0.0911761,
+     "p_perm": 0.0145971,
+     "n": 668
+    },
+    "fwd_mean_by_quintile": [
+     0.144223,
+     0.124645,
+     0.0879017,
+     0.117671,
+     0.102506
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "prior_abs_3D",
+      "prior_abs_5D"
+     ],
+     "ic": -0.0911761,
+     "p_perm": 0.0145971,
+     "n": 668
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.0142262,
+   "ic_lag1": -0.04725,
+   "signal_autocorr": 0.565183,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "vol_target": true
+ },
+ "n": {
+  "observations_overlap": 3356,
+  "observations_nonoverlap": 1119,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "weighted_3d",
+   "description": "densidad ponderada de eventos en (t,t+3d]",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0142262,
+    "hac_t_overlap": 0.642129,
+    "ic_nonoverlap": 0.015891,
+    "p_perm": 0.568086,
+    "n_nonoverlap": 1119,
+    "n_overlap": 3356,
+    "is_ic": 0.0111848,
+    "oos_ic": 0.0247349,
+    "partial_ic_vol": 0.0103973,
+    "partial_p_vol": 0.731854,
+    "lookahead_suspicious": false
+   }
+  },
+  {
+   "name": "count_3d",
+   "description": "conteo simple",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.00145456,
+    "hac_t_overlap": 0.0663505,
+    "ic_nonoverlap": -0.0026412,
+    "p_perm": 0.925615,
+    "n_nonoverlap": 1119,
+    "n_overlap": 3356,
+    "is_ic": -0.00549815,
+    "oos_ic": -0.0025953,
+    "partial_ic_vol": -0.0140017,
+    "partial_p_vol": 0.643871,
+    "lookahead_suspicious": false
+   }
+  },
+  {
+   "name": "blackout_5d",
+   "description": "1 si 0 eventos en 5D (vol baja)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.032816,
+    "hac_t_overlap": -1.36843,
+    "ic_nonoverlap": -0.0370221,
+    "p_perm": 0.209758,
+    "n_nonoverlap": 1119,
+    "n_overlap": 3356,
+    "is_ic": -0.0346972,
+    "oos_ic": -0.0359092,
+    "partial_ic_vol": -0.0189823,
+    "partial_p_vol": 0.521296,
+    "lookahead_suspicious": false
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.568086,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "FOMC/BLS (via ALFRED)/Deribit-CME expiry calendars",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "range": "2017..2026"
+  },
+  {
+   "name": "ALFRED vintage dates (NFP/CPI release days)",
+   "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=PAYEMS",
+   "range": "2017..2026"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-18..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2017-08-18 00:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "notes": "Fechas BLS desde ALFRED (bls.gov da 403). Objetivo = movimiento absoluto; sin P&L direccional.",
+ "script": "research/round3/tests/K3-14.py",
+ "tester": "T3",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "9b21f99",
+ "generated_at": "2026-10-28T15:04:29+00:00"
+}
