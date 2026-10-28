@@ -20,6 +20,7 @@ from _t2util import abs_proxy  # noqa: E402
 
 from harness import battery, verdict  # noqa: E402
 from harness.data import binance  # noqa: E402
+from harness.data import hl_wallets as hw  # noqa: E402
 
 ID, TITLE = "K1-25", "Convexidad de liquidación: leverage agregado en Hyperliquid [PROXY top-N, sin universo completo de wallets]"
 sample = pd.read_parquet("/Users/gaston/.cache/opentrading-research/t2/hl_sample.parquet")
@@ -56,7 +57,7 @@ for v in variants:
 doc = verdict.write_result(
     ID, TITLE, variants=variants, tester="T2",
     data_sources=[
-        {"name": "Hyperliquid leaderboard (stats-data): accountValue", "url": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard", "range": "snapshot actual"},
+        hw.snapshot_source(),  # fecha del snapshot del leaderboard (OT_DATA_END o snapshot_date)
         {"name": "Hyperliquid info API userFillsByTime", "url": "https://api.hyperliquid.xyz/info",
          "range": f"{len(used)} wallets, panel desde {tstart:%Y-%m-%d %H:%M} hasta {pxb.index[-1]:%Y-%m-%d}"},
         {"name": "Binance USDT-M klines 1h", "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/klines/", "range": "2025-06.."}],
