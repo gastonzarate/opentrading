@@ -44,7 +44,7 @@
    "48h"
   ],
   "n_events": 91,
-  "n_candidates": 62900,
+  "n_candidates": 62902,
   "match": [
    "regime",
    "hour",
@@ -59,7 +59,7 @@
   "strata_without_candidates": [],
   "median": 0.125813,
   "hit_rate": 0.0,
-  "t_vs_pool": -4.55845,
+  "t_vs_pool": -4.5581,
   "sign_test_p": 8.07794e-28,
   "vol_normalized": {
    "mean": 5.51194,
@@ -567,7 +567,7 @@
  },
  "n": {
   "events": 91,
-  "placebo_candidates": 62900,
+  "placebo_candidates": 62902,
   "trades": null
  },
  "variants_tested": [
@@ -691,6 +691,6 @@
  "script": "research/round3/tests/K3-05.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "27129a4-dirty",
- "generated_at": "2026-10-28T16:12:01+00:00"
+ "git_commit": "54ec8b7",
+ "generated_at": "2026-10-28T18:24:02+00:00"
 }
