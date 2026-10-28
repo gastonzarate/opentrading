@@ -126,3 +126,19 @@ def cme_front_basis():
     out["ann"] = out["basis"] * 365.0 / out["dte"].where(out["dte"] > 0)
     out["expiry"] = nxt
     return out.dropna(subset=["spot"])
+
+
+INDEX_ATTEMPTS = [
+    {"source": "CoinDesk Indices (CoinDesk 20 / CD5) — anuncios y metodología", "url": "https://indices.coindesk.com/insights-and-announcements",
+     "result": "200 OK pero sin anuncios de reconstitución con fechas ni histórico de constituyentes (0 coincidencias 'reconstitution'); CD20 rebalancea trimestral y CD5 trimestral según la home; el histórico de composición es dato licenciado", "price": "licencia de datos CoinDesk Indices (sin precio público)"},
+    {"source": "CoinDesk Data API (data-api.coindesk.com) — composición histórica", "url": "https://data-api.coindesk.com/index/cc/v1/historical/days",
+     "result": "HTTP 401 sin API key (tier gratuito no incluye constituyentes de índices)", "price": "plan de pago no cotizado públicamente"},
+    {"source": "Bitwise 10 Crypto Index (BITW) — holdings vía Wayback Machine", "url": "https://web.archive.org/cdx/search/cdx?url=bitwiseinvestments.com/crypto-funds/bitw",
+     "result": "40 snapshots 2021-11→2025-12, solo 13 con tabla de holdings legible (2022-05→2024-01) y huecos de 1-4 meses: ~8 cambios de constituyentes, la mayoría vaivenes Cosmos/Chainlink en el puesto 10; no se pueden fechar anuncio ni ejecución (rebalanceo mensual), sin fecha no hay event-study causal", "price": "gratis"},
+    {"source": "MarketVector Digital Assets — metodología e histórico", "url": "https://www.marketvector.com/indexes/digital-assets",
+     "result": "HTTP 403", "price": "n/d"},
+    {"source": "CF Benchmarks (CME CF indices) — constituyentes y calendario", "url": "https://www.cfbenchmarks.com/data/indices/BRR",
+     "result": "200 OK pero SPA con precios actuales de BRR; sin descarga histórica de composición ni calendario de rebalanceos de CF Digital Asset indices", "price": "datos históricos por licencia CF Benchmarks"},
+    {"source": "Grayscale/Bitwise/otros fondos indexados — comunicados de rebalanceo", "url": "https://bitwiseinvestments.com/crypto-funds/bitw",
+     "result": "la página muestra solo la cartera vigente (en snapshots recientes la tabla no se renderiza en Wayback); no hay feed de anuncios de rebalanceo", "price": "gratis"},
+]
