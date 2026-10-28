@@ -1,64 +1,78 @@
-"""K2-06 — Governance Proposal "Pass-to-Execute" Window (timelock).
+"""K2-06 — Ventana 'propuesta aprobada -> ejecución' (timelock) de gobernanza on-chain: Compound y Uniswap.
 
-Ficha: docs/research/round3/k2-timing-metadata.md §K2-06.
+Datos (RPC público de archivo, sin key; harness/data/evm_logs.py): eventos de los contratos Governor
+ · Compound GovernorAlpha 0xc0dA01a0… y GovernorBravo 0xc0Da0293…  · Uniswap GovernorBravo 0x408ED635…
+topic0 verificados empíricamente por conteo: ProposalQueued 0x9a2e42fd… (Alpha 34, Bravo 165, Uniswap 40) = ProposalExecuted 0x712ae138…
+(34/161/40); ProposalCreated 0x7d84a626… (en Bravo 212 creadas -> ~47 sin pasar); data de Created: word6=startBlock, word7=endBlock.
+Tally/Snapshot no sirven aquí: Tally exige key y Snapshot es off-chain (sin timelock).
+
 Diseño fijado ANTES de mirar resultados:
-- Eventos: ProposalQueued(id, eta) de los Governor on-chain de COMP (Alpha+Bravo), UNI (Alpha+Bravo), ENS y GTC.
-  t = blockTimestamp de la cola (voto aprobado y timelock corriendo; el delay es siempre 48 h => eta = t+48h).
-  Fuente: eth_getLogs (RPC público de Tenderly; BigQuery crypto_ethereum.logs costaría ~3 TB, descartado).
-  Causalidad: se usa el momento de la cola, no el fin del voto, aunque éste sea algo anterior (conservador).
-- Retorno anormal = log(token/USDT) - log(BTC/USDT), 1h spot Binance. Signo esperado +1 (el mercado reacciona
-  a la ejecución, no a la aprobación), entrada en el primer cierre 1h posterior (1h).
-- Primaria: [1h, 47h] (antes de la ejecución). Variantes: [1h,25h], [25h,47h], [47h,95h] (post-ejecución).
-- No se separa económica/cosmética (requiere clasificar texto de ~500 propuestas); no se testea contra propuestas
-  rechazadas (no hay cola). Limitación declarada.
+- Evento 'aprobada': ProposalQueued (pasó la votación y entró al timelock). available_at = hora del bloque de Queued. Entrada en el primer
+  cierre diario >= ese instante. Activo: token de gobernanza (COMP, UNI) relativo a BTC. expected_sign = +1 (posicionarse long en la ventana).
+  Ventana [0,+3d] (timelock de 2 días + 1 día tras la ejecución, ficha: 'ejecución+1d').
+- Control 'no pasó' (de la ficha): propuestas ProposalCreated sin Queued, anclas en el fin de la votación (endBlock); misma ventana.
+  Se reporta la diferencia aprobadas − fallidas con permutación de etiquetas.
+- Placebo principal: ventanas aleatorias del mismo token (mismo régimen BTC, sin tocar eventos), 5000 réplicas (pooled_event).
+- Variantes: (1) aprobadas [0,+3d] [primaria]; (2) aprobadas [0,+1d]; (3) fallidas [0,+3d]; (4) aprobadas [−2d,+1d] (diagnóstico ex ante no operable:
+  el voto se cierra horas/días antes del Queued).
+- Limitación: no se segmenta económica vs cosmética (requiere leer las calldatas); Aave (ABI distinto) no incluido; potencia limitada.
+- Tiempos de bloque por interpolación (error de minutos), irrelevante con velas diarias.
 """
-<<<<<<<< HEAD:research/round3/tests/K2-06.py
-import pathlib
-import sys
-========
 # RÉPLICA no oficial (T3 / apoyo a T5): el veredicto oficial de esta hipótesis es de otro tester (ver results/extra/*_T3-replica.json).
 # Re-correr este script escribiría results/<ID>.json (oficial); no hacerlo sin cambiar el destino.
 import _t3 as t
 import numpy as np
 import pandas as pd
 from harness.data import binance, evm_logs as ev
->>>>>>>> d23ec35:research/round3/tests/extra/K2-06_T3-replica.py
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-import pandas as pd  # noqa: E402
-
-from harness import verdict  # noqa: E402
-from t5 import panel, sources  # noqa: E402
-
-ID, TITLE = "K2-06", "Governance Pass-to-Execute (timelock) window"
-ev = sources.governance_queued()
-SYM = {"COMP": "COMPUSDT", "UNI": "UNIUSDT", "ENS": "ENSUSDT", "GTC": "GTCUSDT"}
-tasks = [(s, "1h", "spot", None, None) for s in SYM.values()] + [("BTCUSDT", "1h", "spot", None, None)]
-got, err = sources.prefetch_klines(tasks)
-btc = got.pop(("BTCUSDT", "spot"))
-prices = {tok: got[(s, "spot")] for tok, s in SYM.items() if (s, "spot") in got}
-ev = ev[ev["token"].isin(prices)].copy()
-# un solo evento por (token, t) y descartar los previos al primer dato del token
-ev = ev.drop_duplicates(["token", "t"])
-print("eventos:", len(ev), ev.groupby("token").size().to_dict(), "errores:", err)
-
-kw = dict(benchmark=btc, expected_sign=1, n_placebo=5000)
+SUPPORT = "T3 (apoyo a T5)"
+ID, TITLE = "K2-06", "Governance Proposal Pass-to-Execute Window (Compound, Uniswap)"
+LO, HI = 6_082_000, 23_000_000
+GOVS = [("COMP", "0xc0dA01a04C3f3E0be433606045bB7017A7323E38", 9_600_000, 12_300_000),
+        ("COMP", "0xc0Da02939E1441F497fd74F78cE7Decb17B66529", 12_200_000, HI),
+        ("UNI", "0x408ED6354d4973f66138C91495F2f2FCbd8724C3", 13_100_000, HI)]
+QUEUED = "0x9a2e42fd6722813d69113e7d0079d3d940171428df7373df9c7f7617cfda2892"
+CREATED = "0x7d84a6263ae0d98d3329bd7b46bb4e8d6f98cd35a7adb45c274c8b7fd5ebd5e0"
+w = lambda d, i: int(d[2 + 64 * i: 2 + 64 * (i + 1)], 16)  # noqa: E731
+passed, failed, qn, cn = [], [], 0, 0
+for tok, addr, lo, hi in GOVS:
+    q = ev.get_logs(addr, QUEUED, lo, hi)
+    c = ev.get_logs(addr, CREATED, lo, hi)
+    qn += len(q); cn += len(c)
+    q["ts"] = ev.block_times(q["block"], LO, HI) if len(q) else []
+    qids = set(q["data"].map(lambda d: w(d, 0))) if len(q) else set()
+    for _, r in q.iterrows():
+        passed.append({"key": tok, "avail": r["ts"]})
+    if len(c):
+        c["pid"] = c["data"].map(lambda d: w(d, 0))
+        c["end_block"] = c["data"].map(lambda d: w(d, 7))
+        nq = c[~c["pid"].isin(qids)]
+        nq_ts = ev.block_times(nq["end_block"].clip(upper=HI), LO, HI)  # fin de la votación (aprox.: endBlock)
+        failed += [{"key": tok, "avail": a} for a in nq_ts]
+passed, failed = pd.DataFrame(passed), pd.DataFrame(failed)
+bench = t.btc("1d")
+px = {tk: binance.klines(f"{tk}USDT", "1d", "spot")["close"] for tk in ("COMP", "UNI")}
+ok = lambda df: df[df["avail"] < px["COMP"].index[-1] - pd.Timedelta("20D")]  # noqa: E731
+passed, failed = ok(passed), ok(failed)
+v1 = t.pooled_event(passed, px, bench, 3, 1, seed=1)
 variants = [
-    {"name": "queued_1h_47h", "primary": True, "description": "[1h,47h] voto aprobado -> antes de ejecutar",
-     "result": panel.panel_event(prices, ev, "1h", "47h", **kw)},
-    {"name": "queued_1h_25h", "description": "[1h,25h]", "result": panel.panel_event(prices, ev, "1h", "25h", **kw)},
-    {"name": "queued_25h_47h", "description": "[25h,47h]", "result": panel.panel_event(prices, ev, "25h", "47h", **kw)},
-    {"name": "post_47h_95h", "description": "[47h,95h] tras ejecutar", "result": panel.panel_event(prices, ev, "47h", "95h", **kw)},
+    {"name": "passed_0_3d", "primary": True, "description": "token/BTC [Queued,+3d] (+1)", "result": v1},
+    {"name": "passed_0_1d", "description": "[Queued,+1d]", "result": t.pooled_event(passed, px, bench, 1, 1, seed=2)},
+    {"name": "failed_0_3d", "description": "control: fin de votación de propuestas que no pasaron [0,+3d]", "result": t.pooled_event(failed, px, bench, 3, 1, seed=3)},
+    {"name": "passed_m2_plus1d", "description": "DIAGNÓSTICO [−2d,+1d] alrededor de Queued (no operable)", "result": t.pooled_event(passed, px, bench, 3, 1, seed=4, start_days=-2)},
 ]
-for v in variants:
-    print(v["name"], verdict.summarize(v["result"]))
-doc = verdict.write_result(
-    ID, TITLE, variants=variants, tester="T5",
-    data_sources=[
-        {"name": "ProposalQueued logs (Compound/Uniswap/ENS/Gitcoin Governor) vía eth_getLogs", "url": sources.TENDERLY,
-         "range": f"{ev['t'].min():%Y-%m-%d}..{ev['t'].max():%Y-%m-%d} ({len(ev)} propuestas)"},
-        {"name": "Binance spot 1h {COMP,UNI,ENS,GTC}USDT + BTCUSDT", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
-         "range": "2020-..hoy"}],
-    notes=("Delay del timelock constante (48 h) en los 4 DAOs => ventana comparable. Eventos densos en COMP (322). "
-           "Aave, Maker y Lido omitidos (sin Governor con la misma firma de evento)."))
-print(doc["verdict"], doc["verdict_reasons"])
+# diferencia aprobadas - fallidas (permutación de etiquetas)
+a = v1["_events"]["car"].to_numpy()
+fb = variants[2]["result"].get("_events")
+diff_txt = "n/d"
+if fb is not None and len(fb) >= 8:
+    f = fb["car"].to_numpy(); obs = a.mean() - f.mean(); pool = np.r_[a, f]; rng = np.random.default_rng(3); cnt = 0
+    for _ in range(10000):
+        pm = rng.permutation(pool); cnt += abs(pm[:len(a)].mean() - pm[len(a):].mean()) >= abs(obs) - 1e-15
+    diff_txt = f"aprobadas {a.mean():+.4f} (n={len(a)}) vs fallidas {f.mean():+.4f} (n={len(f)}); diferencia {obs:+.4f}, p perm={(1 + cnt) / 10001:.3f}"
+t.finalize(ID, TITLE, variants, [
+    {"name": "RPC público de archivo: eventos ProposalQueued/Created de Governor Compound y Uniswap", "url": "https://rpc.mevblocker.io", "range": f"{passed['avail'].min():%Y-%m-%d}..{passed['avail'].max():%Y-%m-%d} ({qn} Queued, {cn} Created)"},
+    t.src(t.SRC_BINANCE, bench)],
+    notes=(f"{len(passed)} aprobadas y {len(failed)} fallidas con ventana disponible. Diferencia aprobadas−fallidas: {diff_txt}. Costo 2 patas (token/BTC). "
+           "Sin segmentación económica vs cosmética; Aave no incluido; sesgo de supervivencia: solo COMP y UNI (tokens vivos)."),
+    tester=SUPPORT)
