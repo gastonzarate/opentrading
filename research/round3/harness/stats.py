@@ -146,14 +146,27 @@ def ic_suite(frame: pd.DataFrame, horizon, *, controls: list[str] = (), n_perm: 
 
     offs = nonoverlap_offsets(df.index, horizon)
     off_ics = [spearman(df["signal"][m], df["fwd"][m]) for m in offs]
-    out["ic_nonoverlap_offsets"] = {"mean": float(np.nanmean(off_ics)), "min": float(np.nanmin(off_ics)),
-                                    "max": float(np.nanmax(off_ics)), "k": len(off_ics)}
+    oa = np.asarray(off_ics, float)
+    out["ic_nonoverlap_offsets"] = {"mean": float(np.nanmean(oa)) if np.isfinite(oa).any() else np.nan,
+                                    "min": float(np.nanmin(oa)) if np.isfinite(oa).any() else np.nan,
+                                    "max": float(np.nanmax(oa)) if np.isfinite(oa).any() else np.nan,
+                                    "k": len(off_ics)}
     nm = nonoverlap_mask(df.index, horizon)
     no = df[nm]
     pp = perm_pvalue(no["signal"], no["fwd"], n_perm=n_perm, block=block, seed=seed)
     out.update({"ic_nonoverlap": pp["ic"], "p_perm": pp["p"], "n_nonoverlap": pp["n"], "perm_block": pp["block"],
                 "n_perm": pp["n_perm"], "null_abs_ic_p95": pp.get("null_p95")})
     out["n_effective"] = n if sparse else pp["n"]
+    # La p sale de la fase 0 del greedy. Con datos finos y horizontes largos la fase puede decidir el
+    # resultado: exigir que la media de todas las fases tenga el mismo signo y >= la mitad del IC.
+    om, ic0 = out["ic_nonoverlap_offsets"]["mean"], pp["ic"]
+    k = out["ic_nonoverlap_offsets"]["k"]
+    if k <= 1 or not np.isfinite(ic0):
+        out["phase_ok"] = True
+    else:
+        out["phase_ok"] = bool(np.isfinite(om) and np.sign(om) == np.sign(ic0) and abs(om) >= 0.5 * abs(ic0))
+    out["phase_same_sign_share"] = float(np.mean(np.sign(oa[np.isfinite(oa)]) == np.sign(ic0))) \
+        if np.isfinite(oa).any() and np.isfinite(ic0) else np.nan
     s = split_ic(no["signal"], no["fwd"], oos_frac)
     k = s["is_n"]
     s["oos_p_perm"] = perm_pvalue(no["signal"][k:], no["fwd"][k:], n_perm=n_perm, seed=seed + 1)["p"]
