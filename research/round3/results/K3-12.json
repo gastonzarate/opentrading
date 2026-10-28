@@ -6,11 +6,11 @@
  "verdict": "REFUTADA",
  "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "null: p=0.141772 (efecto 0.00644522)"
+  "null: p=0.156969 (efecto 0.0064741)"
  ],
  "checks": {
-  "p": 0.141772,
-  "p_adj_bonferroni": 0.567088,
+  "p": 0.156969,
+  "p_adj_bonferroni": 0.627876,
   "n_variants": 4,
   "sign_matches_mechanism": true,
   "oos_ok": false,
@@ -27,24 +27,22 @@
    "-24h",
    "0h"
   ],
-  "n_events": 73,
-  "n_raw": 73,
-  "n_unique": 73,
-  "mean_car": 0.00644522,
-  "placebo_mean": 0.000730765,
-  "p_placebo": 0.141772,
-  "hit_rate": 0.60274,
+  "n_events": 72,
+  "mean_car": 0.0064741,
+  "placebo_mean": 0.000732139,
+  "p_placebo": 0.156969,
+  "hit_rate": 0.597222,
   "is_mean": 0.0104811,
-  "oos_mean": 0.000660441,
-  "oos_p": 0.863027,
-  "volnorm_mean": 0.304967,
-  "volnorm_p": 0.0419916,
-  "pnl_total": 0.433585,
-  "sharpe": 0.512633,
+  "oos_mean": 0.000532661,
+  "oos_p": 0.893021,
+  "volnorm_mean": 0.304893,
+  "volnorm_p": 0.0463907,
+  "pnl_total": 0.430165,
+  "sharpe": 0.509032,
   "max_dd": -0.15215,
-  "ann_return": 0.0472126,
-  "n_trades": 73,
-  "sharpe_bull": 0.280062,
+  "ann_return": 0.0468426,
+  "n_trades": 72,
+  "sharpe_bull": 0.270877,
   "sharpe_bear": 0.912336
  },
  "metrics": {
@@ -52,34 +50,31 @@
    "-24h",
    "0h"
   ],
-  "n_events": 73,
-  "n_raw": 73,
-  "n_unique": 73,
-  "n_duplicates_dropped": 0,
-  "n_candidates": 73447,
+  "n_events": 72,
+  "n_candidates": 73493,
   "match": [
    "regime",
    "hour"
   ],
   "expected_sign": 1,
-  "mean": 0.00644522,
-  "placebo_mean": 0.000730765,
-  "placebo_sd": 0.00392121,
-  "p_placebo": 0.141772,
-  "p_one_sided": 0.0733853,
+  "mean": 0.0064741,
+  "placebo_mean": 0.000732139,
+  "placebo_sd": 0.00404776,
+  "p_placebo": 0.156969,
+  "p_one_sided": 0.0777844,
   "strata_without_candidates": [],
-  "median": 0.00527635,
-  "hit_rate": 0.60274,
-  "t_vs_pool": 1.51792,
-  "sign_test_p": 0.100644,
+  "median": 0.00579999,
+  "hit_rate": 0.597222,
+  "t_vs_pool": 1.50407,
+  "sign_test_p": 0.124918,
   "vol_normalized": {
-   "mean": 0.304967,
-   "placebo_mean": 0.0281766,
-   "placebo_sd": 0.133518,
-   "p_placebo": 0.0419916,
-   "p_one_sided": 0.0223955,
+   "mean": 0.304893,
+   "placebo_mean": 0.0278891,
+   "placebo_sd": 0.137502,
+   "p_placebo": 0.0463907,
+   "p_one_sided": 0.025195,
    "strata_without_candidates": [],
-   "n": 73
+   "n": 72
   },
   "oos": {
    "is": {
@@ -93,13 +88,13 @@
     "strata_without_candidates": []
    },
    "oos": {
-    "n": 30,
+    "n": 29,
     "from": "2023-03-22 18:00:00+00:00",
-    "mean": 0.000660441,
-    "placebo_mean": 0.00129156,
-    "placebo_sd": 0.00410277,
-    "p_placebo": 0.863027,
-    "p_one_sided": 0.564487,
+    "mean": 0.000532661,
+    "placebo_mean": 0.0010791,
+    "placebo_sd": 0.00414722,
+    "p_placebo": 0.893021,
+    "p_one_sided": 0.55169,
     "strata_without_candidates": []
    }
   },
@@ -113,7 +108,7 @@
    "2023": 0.00599816,
    "2024": -0.00198044,
    "2025": 0.00125359,
-   "2026": -0.00374193
+   "2026": -0.00509326
   },
   "events": [
    {
@@ -475,11 +470,6 @@
     "anchor": "2026-09-16 18:00:00+00:00",
     "ret": -0.0156356,
     "regime": 1.0
-   },
-   {
-    "anchor": "2026-10-28 18:00:00+00:00",
-    "ret": 0.00436606,
-    "regime": 1.0
    }
   ],
   "kind": "event",
@@ -487,33 +477,33 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 16:00:00+00:00",
-    "events": 7817
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 7816
    },
-   "bars": 80504,
+   "bars": 80500,
    "periods_per_year": 8766.0,
-   "exposure": 0.0217629,
-   "n_trades": 73,
-   "win_rate": 0.60274,
-   "avg_trade": 0.00593952,
-   "gross_total": 0.509555,
-   "cost_total": 0.0584,
-   "funding_total": -0.0175697,
-   "total": 0.433585,
-   "ann_return": 0.0472126,
-   "ann_vol": 0.0920983,
-   "sharpe": 0.512633,
+   "exposure": 0.0214658,
+   "n_trades": 72,
+   "win_rate": 0.597222,
+   "avg_trade": 0.00597451,
+   "gross_total": 0.505122,
+   "cost_total": 0.0576,
+   "funding_total": -0.0173572,
+   "total": 0.430165,
+   "ann_return": 0.0468426,
+   "ann_vol": 0.0920228,
+   "sharpe": 0.509032,
    "max_dd": -0.15215,
    "by_regime": {
     "BULL": {
-     "total": 0.0969822,
-     "ann_return": 0.0212989,
-     "ann_vol": 0.0760507,
-     "sharpe": 0.280062,
+     "total": 0.0935622,
+     "ann_return": 0.0205499,
+     "ann_vol": 0.0758643,
+     "sharpe": 0.270877,
      "max_dd": -0.149977,
-     "bars": 39915,
-     "n_trades": 36,
-     "win_rate": 0.583333
+     "bars": 39911,
+     "n_trades": 35,
+     "win_rate": 0.571429
     },
     "BEAR": {
      "total": 0.353017,
@@ -529,15 +519,13 @@
   },
   "range": [
    "2017-09-20 18:00:00+00:00",
-   "2026-10-28 18:00:00+00:00"
+   "2026-09-16 18:00:00+00:00"
   ]
  },
  "n": {
-  "events": 73,
-  "events_raw": 73,
-  "events_unique": 73,
-  "placebo_candidates": 73447,
-  "trades": 73
+  "events": 72,
+  "placebo_candidates": 73493,
+  "trades": 72
  },
  "variants_tested": [
   {
@@ -550,24 +538,22 @@
      "-24h",
      "0h"
     ],
-    "n_events": 73,
-    "n_raw": 73,
-    "n_unique": 73,
-    "mean_car": 0.00644522,
-    "placebo_mean": 0.000730765,
-    "p_placebo": 0.141772,
-    "hit_rate": 0.60274,
+    "n_events": 72,
+    "mean_car": 0.0064741,
+    "placebo_mean": 0.000732139,
+    "p_placebo": 0.156969,
+    "hit_rate": 0.597222,
     "is_mean": 0.0104811,
-    "oos_mean": 0.000660441,
-    "oos_p": 0.863027,
-    "volnorm_mean": 0.304967,
-    "volnorm_p": 0.0419916,
-    "pnl_total": 0.433585,
-    "sharpe": 0.512633,
+    "oos_mean": 0.000532661,
+    "oos_p": 0.893021,
+    "volnorm_mean": 0.304893,
+    "volnorm_p": 0.0463907,
+    "pnl_total": 0.430165,
+    "sharpe": 0.509032,
     "max_dd": -0.15215,
-    "ann_return": 0.0472126,
-    "n_trades": 73,
-    "sharpe_bull": 0.280062,
+    "ann_return": 0.0468426,
+    "n_trades": 72,
+    "sharpe_bull": 0.270877,
     "sharpe_bear": 0.912336
    }
   },
@@ -581,24 +567,22 @@
      "-48h",
      "0h"
     ],
-    "n_events": 73,
-    "n_raw": 73,
-    "n_unique": 73,
-    "mean_car": 0.00386043,
-    "placebo_mean": 0.00136668,
-    "p_placebo": 0.666667,
-    "hit_rate": 0.60274,
+    "n_events": 72,
+    "mean_car": 0.00382341,
+    "placebo_mean": 0.00128862,
+    "p_placebo": 0.65147,
+    "hit_rate": 0.597222,
     "is_mean": 0.00652256,
-    "oos_mean": 4.47181e-05,
-    "oos_p": 0.664467,
-    "volnorm_mean": 0.18834,
-    "volnorm_p": 0.285543,
-    "pnl_total": 0.268731,
-    "sharpe": 0.221328,
+    "oos_mean": -0.000178785,
+    "oos_p": 0.659868,
+    "volnorm_mean": 0.186701,
+    "volnorm_p": 0.287143,
+    "pnl_total": 0.263358,
+    "sharpe": 0.217107,
     "max_dd": -0.340454,
-    "ann_return": 0.0292619,
-    "n_trades": 73,
-    "sharpe_bull": 0.134676,
+    "ann_return": 0.0286782,
+    "n_trades": 72,
+    "sharpe_bull": 0.124362,
     "sharpe_bear": 0.514224
    }
   },
@@ -612,24 +596,22 @@
      "-12h",
      "0h"
     ],
-    "n_events": 73,
-    "n_raw": 73,
-    "n_unique": 73,
-    "mean_car": 0.00522995,
-    "placebo_mean": 0.000549979,
-    "p_placebo": 0.115577,
-    "hit_rate": 0.60274,
+    "n_events": 72,
+    "mean_car": 0.00530955,
+    "placebo_mean": 0.000547324,
+    "p_placebo": 0.116177,
+    "hit_rate": 0.611111,
     "is_mean": 0.00701935,
-    "oos_mean": 0.00266514,
-    "oos_p": 0.5023,
-    "volnorm_mean": 0.330445,
-    "volnorm_p": 0.0239952,
-    "pnl_total": 0.331879,
-    "sharpe": 0.546706,
+    "oos_mean": 0.00277433,
+    "oos_p": 0.492102,
+    "volnorm_mean": 0.335735,
+    "volnorm_p": 0.0253949,
+    "pnl_total": 0.333288,
+    "sharpe": 0.54974,
     "max_dd": -0.153756,
-    "ann_return": 0.036138,
-    "n_trades": 73,
-    "sharpe_bull": 0.605337,
+    "ann_return": 0.0362932,
+    "n_trades": 72,
+    "sharpe_bull": 0.612359,
     "sharpe_bear": 0.578907
    }
   },
@@ -643,24 +625,22 @@
      "-24h",
      "0h"
     ],
-    "n_events": 73,
-    "n_raw": 73,
-    "n_unique": 73,
-    "mean_car": 0.00644522,
-    "placebo_mean": 0.00175993,
-    "p_placebo": 0.287942,
-    "hit_rate": 0.60274,
+    "n_events": 72,
+    "mean_car": 0.0064741,
+    "placebo_mean": 0.00175437,
+    "p_placebo": 0.275545,
+    "hit_rate": 0.597222,
     "is_mean": 0.0104811,
-    "oos_mean": 0.000660441,
-    "oos_p": 0.484303,
-    "volnorm_mean": 0.304967,
-    "volnorm_p": 0.0861828,
-    "pnl_total": 0.433585,
-    "sharpe": 0.512633,
+    "oos_mean": 0.000532661,
+    "oos_p": 0.485303,
+    "volnorm_mean": 0.304893,
+    "volnorm_p": 0.0871826,
+    "pnl_total": 0.430165,
+    "sharpe": 0.509032,
     "max_dd": -0.15215,
-    "ann_return": 0.0472126,
-    "n_trades": 73,
-    "sharpe_bull": 0.280062,
+    "ann_return": 0.0468426,
+    "n_trades": 72,
+    "sharpe_bull": 0.270877,
     "sharpe_bear": 0.912336
    }
   }
@@ -668,14 +648,14 @@
  "n_variants": 4,
  "multiple_comparisons": {
   "method": "bonferroni",
-  "p_raw": 0.141772,
-  "p_adj": 0.567088
+  "p_raw": 0.156969,
+  "p_adj": 0.627876
  },
  "data_sources": [
   {
    "name": "Calendario FOMC (Fed)",
    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "range": "2017-09-20..2026-10-28 (73 reuniones programadas)"
+   "range": "2017-09-20..2026-09-16 (72 reuniones programadas)"
   },
   {
    "name": "Calendario FOMC histórico (Fed)",
@@ -695,12 +675,12 @@
  ],
  "date_range": {
   "start": "2017-09-20 18:00:00+00:00",
-  "end": "2026-10-28 18:00:00+00:00"
+  "end": "2026-09-16 18:00:00+00:00"
  },
- "notes": "Event-study con 1 obs por reunión (no solapado por construcción). Statement 14:00 ET. Primaria: CAR +0.0064 vs placebo +0.0007 (p bilateral 0.142, unilateral 0.073); IS +0.0105 -> OOS (desde 2023-03-22) +0.0007. La CAR normalizada por vol da p=0.042, pero no compensa el null crudo ni el OOS nulo. Media por año: {'2017': -0.0063, '2018': 0.0011, '2019': 0.0066, '2020': 0.0461, '2021': -0.0051, '2022': 0.0163, '2023': 0.006, '2024': -0.002, '2025': 0.0013, '2026': -0.0037} (concentrado en 2020 y 2022). P&L long solo en la ventana; funding perp desde 2019-09, antes solo costo de 0.08 % RT.",
+ "notes": "Event-study con 1 obs por reunión (no solapado por construcción). Statement 14:00 ET. Primaria: CAR +0.0065 vs placebo +0.0007 (p bilateral 0.157, unilateral 0.078); IS +0.0105 -> OOS (desde 2023-03-22) +0.0005. La CAR normalizada por vol da p=0.046, pero no compensa el null crudo ni el OOS nulo. Media por año: {'2017': -0.0063, '2018': 0.0011, '2019': 0.0066, '2020': 0.0461, '2021': -0.0051, '2022': 0.0163, '2023': 0.006, '2024': -0.002, '2025': 0.0013, '2026': -0.0051} (concentrado en 2020 y 2022). P&L long solo en la ventana; funding perp desde 2019-09, antes solo costo de 0.08 % RT.",
  "script": "research/round3/tests/K3-12.py",
  "tester": "H",
  "harness_version": "r3-h-1.0",
- "git_commit": "382b11e",
- "generated_at": "2026-10-28T19:43:41+00:00"
+ "git_commit": "dff8062",
+ "generated_at": "2026-10-28T15:09:39+00:00"
 }
