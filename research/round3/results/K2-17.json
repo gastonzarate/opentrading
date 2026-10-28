@@ -71,6 +71,6 @@
  "notes": "Causalidad: si el snapshot es retroactivo, available_at (anuncio) llega después del desarme, y no hay operación posible; solo habría un test descriptivo ex post. Se puede curar manualmente si el TL lo pide.",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "b7e810d-dirty",
- "generated_at": "2026-10-28T16:48:12+00:00"
+ "git_commit": "78230c6",
+ "generated_at": "2026-10-28T16:48:28+00:00"
 }
