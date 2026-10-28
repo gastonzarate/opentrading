@@ -94,6 +94,6 @@ def _anchors(lo: int, hi: int, every: int = 50_000) -> pd.Series:
 
 def block_times(blocks: pd.Series, lo: int, hi: int) -> pd.DatetimeIndex:
     a = _anchors(lo, hi)
-    ts = a["ts"].astype("int64").to_numpy()
+    ts = pd.to_datetime(a["ts"], utc=True).dt.as_unit("ns").astype("int64").to_numpy()
     t = np.interp(blocks.to_numpy(dtype=float), a["block"].to_numpy(dtype=float), ts.astype(float))
     return pd.DatetimeIndex(pd.to_datetime(t.astype("int64"), unit="ns", utc=True)).as_unit("ns")
