@@ -43,11 +43,11 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": 0.476142,
-  "sharpe": 0.385839,
+  "sharpe": 0.385834,
   "max_dd": -0.215606,
-  "ann_return": 0.0621952,
+  "ann_return": 0.0621934,
   "n_trades": 82,
-  "sharpe_bull": 0.319691,
+  "sharpe_bull": 0.319682,
   "sharpe_bear": 0.231396
  },
  "metrics": {
@@ -265,9 +265,9 @@
   "pnl": {
    "cost_rt": 0.0008,
    "funding": null,
-   "bars": 67109,
+   "bars": 67111,
    "periods_per_year": 8766.0,
-   "exposure": 0.058636,
+   "exposure": 0.0586342,
    "n_trades": 82,
    "win_rate": 0.536585,
    "avg_trade": 0.00580661,
@@ -275,18 +275,18 @@
    "cost_total": 0.0656,
    "funding_total": 0.0,
    "total": 0.476142,
-   "ann_return": 0.0621952,
-   "ann_vol": 0.161195,
-   "sharpe": 0.385839,
+   "ann_return": 0.0621934,
+   "ann_vol": 0.161192,
+   "sharpe": 0.385834,
    "max_dd": -0.215606,
    "by_regime": {
     "BULL": {
      "total": 0.192368,
-     "ann_return": 0.0472273,
-     "ann_vol": 0.147728,
-     "sharpe": 0.319691,
+     "ann_return": 0.0472246,
+     "ann_vol": 0.147724,
+     "sharpe": 0.319682,
      "max_dd": -0.23901,
-     "bars": 35706,
+     "bars": 35708,
      "n_trades": 48,
      "win_rate": 0.458333
     },
@@ -342,11 +342,11 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": 0.476142,
-    "sharpe": 0.385839,
+    "sharpe": 0.385834,
     "max_dd": -0.215606,
-    "ann_return": 0.0621952,
+    "ann_return": 0.0621934,
     "n_trades": 82,
-    "sharpe_bull": 0.319691,
+    "sharpe_bull": 0.319682,
     "sharpe_bear": 0.231396
    }
   },
@@ -376,11 +376,11 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -0.0148068,
-    "sharpe": -0.0183583,
+    "sharpe": -0.018358,
     "max_dd": -0.276118,
-    "ann_return": -0.00193411,
+    "ann_return": -0.00193405,
     "n_trades": 84,
-    "sharpe_bull": -0.255856,
+    "sharpe_bull": -0.255849,
     "sharpe_bear": -0.0479283
    }
   },
@@ -410,11 +410,11 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": 0.294615,
-    "sharpe": 0.385909,
+    "sharpe": 0.385903,
     "max_dd": -0.117889,
-    "ann_return": 0.0384836,
+    "ann_return": 0.0384824,
     "n_trades": 28,
-    "sharpe_bull": 0.489078,
+    "sharpe_bull": 0.489065,
     "sharpe_bear": 0.259511
    }
   },
@@ -444,11 +444,11 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -0.218652,
-    "sharpe": -0.174524,
+    "sharpe": -0.174521,
     "max_dd": -0.540477,
-    "ann_return": -0.0328433,
+    "ann_return": -0.0328422,
     "n_trades": 76,
-    "sharpe_bull": 0.577369,
+    "sharpe_bull": 0.57735,
     "sharpe_bear": -0.831986
    }
   }
@@ -468,7 +468,7 @@
   {
    "name": "Tardis free dumps (validación del proxy)",
    "url": "https://datasets.tardis.dev/v1/deribit/options_chain/2024/03/01/OPTIONS.csv.gz",
-   "range": "45 snapshots comparados"
+   "range": "88 snapshots comparados"
   },
   {
    "name": "Binance spot klines 1h",
@@ -480,10 +480,10 @@
   "start": "2019-05-29 08:00:00+00:00",
   "end": "2026-09-23 08:00:00+00:00"
  },
- "notes": "OI = volumen acumulado (proxy). Validación del proxy vs OI real en 45 snapshots Tardis: corr de la distancia al max-pain = 0.9463168094749733. n~85 eventos => poco poder. Con un proxy ruidoso, un null NO es prueba fuerte contra el mecanismo.",
+ "notes": "OI = volumen acumulado (proxy). Validación del proxy vs OI real en 88 snapshots Tardis: corr de la distancia al max-pain = 0.9538700923639181. n~85 eventos => poco poder. Con un proxy ruidoso, un null NO es prueba fuerte contra el mecanismo.",
  "script": "research/round3/tests/K1-09.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "27129a4-dirty",
- "generated_at": "2026-10-28T16:26:50+00:00"
+ "git_commit": "54ec8b7",
+ "generated_at": "2026-10-28T18:34:05+00:00"
 }

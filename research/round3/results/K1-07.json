@@ -24,12 +24,12 @@
   "variant": "BTC_abs",
   "kind": "continuous",
   "horizon": "3D",
-  "ic_overlap": 0.275066,
-  "hac_t_overlap": 9.26721,
+  "ic_overlap": 0.275068,
+  "hac_t_overlap": 9.26753,
   "ic_nonoverlap": 0.316479,
   "p_perm": 0.00049975,
   "n_nonoverlap": 709,
-  "n_overlap": 48927,
+  "n_overlap": 48929,
   "n_effective": 709,
   "is_ic": 0.29338,
   "oos_ic": 0.408038,
@@ -51,14 +51,14 @@
   "vol_window_bars": 168,
   "range": [
    "2019-06-23 00:00:00+00:00",
-   "2026-10-28 16:00:00+00:00"
+   "2026-10-28 18:00:00+00:00"
   ],
   "horizons": {
    "1D": {
     "horizon": "1D",
-    "n_overlap": 48975,
-    "ic_overlap": 0.313509,
-    "hac_t_overlap": 16.568,
+    "n_overlap": 48977,
+    "ic_overlap": 0.313471,
+    "hac_t_overlap": 16.5664,
     "overlap_bars_per_horizon": 24,
     "decision_spacing": "0 days 01:00:00",
     "sparse_decisions": false,
@@ -129,9 +129,9 @@
    },
    "3D": {
     "horizon": "3D",
-    "n_overlap": 48927,
-    "ic_overlap": 0.275066,
-    "hac_t_overlap": 9.26721,
+    "n_overlap": 48929,
+    "ic_overlap": 0.275068,
+    "hac_t_overlap": 9.26753,
     "overlap_bars_per_horizon": 72,
     "decision_spacing": "0 days 01:00:00",
     "sparse_decisions": false,
@@ -202,9 +202,9 @@
    },
    "7D": {
     "horizon": "7D",
-    "n_overlap": 48831,
-    "ic_overlap": 0.239479,
-    "hac_t_overlap": 5.93497,
+    "n_overlap": 48833,
+    "ic_overlap": 0.239491,
+    "hac_t_overlap": 5.93539,
     "overlap_bars_per_horizon": 168,
     "decision_spacing": "0 days 01:00:00",
     "sparse_decisions": false,
@@ -275,8 +275,8 @@
    }
   },
   "lookahead_probe": {
-   "ic_lag0": 0.275066,
-   "ic_lag1": 0.272038,
+   "ic_lag0": 0.275068,
+   "ic_lag1": 0.272041,
    "signal_autocorr": 0.989521,
    "decay": false,
    "implausible": false,
@@ -284,7 +284,7 @@
   }
  },
  "n": {
-  "observations_overlap": 48927,
+  "observations_overlap": 48929,
   "observations_nonoverlap": 709,
   "observations_effective": 709,
   "sparse_decisions": false,
@@ -298,12 +298,12 @@
    "summary": {
     "kind": "continuous",
     "horizon": "3D",
-    "ic_overlap": 0.275066,
-    "hac_t_overlap": 9.26721,
+    "ic_overlap": 0.275068,
+    "hac_t_overlap": 9.26753,
     "ic_nonoverlap": 0.316479,
     "p_perm": 0.00049975,
     "n_nonoverlap": 709,
-    "n_overlap": 48927,
+    "n_overlap": 48929,
     "n_effective": 709,
     "is_ic": 0.29338,
     "oos_ic": 0.408038,
@@ -325,12 +325,12 @@
    "summary": {
     "kind": "continuous",
     "horizon": "3D",
-    "ic_overlap": 0.0360663,
+    "ic_overlap": 0.0360662,
     "hac_t_overlap": 1.30437,
     "ic_nonoverlap": 0.0298868,
     "p_perm": 0.397801,
     "n_nonoverlap": 709,
-    "n_overlap": 48927,
+    "n_overlap": 48929,
     "n_effective": 709,
     "is_ic": 0.070688,
     "oos_ic": -0.0475447,
@@ -344,11 +344,11 @@
     "n_phases": 72,
     "n_phases_total": 72,
     "pnl_total": -1.34589,
-    "sharpe": -0.549374,
+    "sharpe": -0.549365,
     "max_dd": -2.20469,
-    "ann_return": -0.175804,
+    "ann_return": -0.175799,
     "n_trades": 147,
-    "sharpe_bull": -0.986747,
+    "sharpe_bull": -0.98672,
     "sharpe_bear": -0.328265
    }
   },
@@ -359,12 +359,12 @@
    "summary": {
     "kind": "continuous",
     "horizon": "3D",
-    "ic_overlap": 0.221151,
-    "hac_t_overlap": 6.51189,
+    "ic_overlap": 0.221096,
+    "hac_t_overlap": 6.51043,
     "ic_nonoverlap": 0.250158,
     "p_perm": 0.00049975,
     "n_nonoverlap": 614,
-    "n_overlap": 42383,
+    "n_overlap": 42385,
     "n_effective": 614,
     "is_ic": 0.162228,
     "oos_ic": 0.432679,
@@ -405,12 +405,12 @@
  ],
  "date_range": {
   "start": "2019-06-23 00:00:00+00:00",
-  "end": "2026-10-28 16:00:00+00:00"
+  "end": "2026-10-28 18:00:00+00:00"
  },
  "notes": "IV de trades como proxy de la superficie (sin snapshots diarios de mark IV). Sin P&L en la primaria: categoría 'feature de vol para sizing' (sizing de riesgo en el bot), no trade direccional; contra retorno firmado es null. Control HAR+DVOL (auditoría independiente de R, review/K1-07_rerun.py, e446e1d; el 'rv' del harness sobre abs_proxy es el desvío del |r| a 7d, no el nivel): controlando por movimiento absoluto pasado a 1D/7D/30D más nivel de DVOL, IC parcial vs sum|r| fwd 3D (n=497 por fase, 3 fases): fase0 0.253, fase1 0.235, fase2 0.272 (p<0.001 en todas); IC bruto 0.308/0.354/0.304; OOS 0.41/0.44/0.35; OOS parcial 0.39/0.36/0.27. El movimiento de 7D por sí solo da IC 0.70 (clustering de vol) y la pendiente agrega ~0.25 de IC parcial.",
  "script": "research/round3/tests/K1-07.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "2ed3cfe-dirty",
- "generated_at": "2026-10-28T16:38:02+00:00"
+ "git_commit": "54ec8b7",
+ "generated_at": "2026-10-28T18:28:34+00:00"
 }
