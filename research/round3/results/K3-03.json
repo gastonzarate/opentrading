@@ -1,0 +1,378 @@
+{
+ "schema_version": 1,
+ "id": "K3-03",
+ "block": "K3",
+ "title": "Funding pre-expiry de opciones (Deribit) y reversión post-expiry",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.863568 (efecto 0.0196465)"
+ ],
+ "checks": {
+  "p": 0.863568,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": false,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "expiries-mensuales-z60",
+  "kind": "continuous",
+  "horizon": "12h",
+  "ic_overlap": 0.0196465,
+  "hac_t_overlap": 0.179065,
+  "ic_nonoverlap": 0.0196465,
+  "p_perm": 0.863568,
+  "n_nonoverlap": 83,
+  "n_overlap": 83,
+  "is_ic": -0.0207143,
+  "oos_ic": 0.0805195,
+  "partial_ic_vol": 0.0292767,
+  "partial_p_vol": 0.802099,
+  "lookahead_suspicious": false,
+  "pnl_total": -0.054086,
+  "sharpe": -0.252936,
+  "max_dd": -0.0878119,
+  "ann_return": -0.00757789,
+  "n_trades": 14,
+  "sharpe_bull": -0.617553,
+  "sharpe_bear": 0.237934
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "12h",
+  "decision": "each_bar",
+  "vol_window_bars": 720,
+  "range": [
+   "2019-11-29 08:00:00+00:00",
+   "2026-09-25 08:00:00+00:00"
+  ],
+  "horizons": {
+   "6h": {
+    "horizon": "6h",
+    "n_overlap": 83,
+    "ic_overlap": -0.0568196,
+    "hac_t_overlap": -0.538208,
+    "overlap_bars_per_horizon": 1,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0568196,
+     "min": -0.0568196,
+     "max": -0.0568196,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0568196,
+    "p_perm": 0.601199,
+    "n_nonoverlap": 83,
+    "perm_block": 4,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.214167,
+    "oos": {
+     "is_ic": -0.181122,
+     "oos_ic": 0.128495,
+     "is_n": 49,
+     "oos_n": 34,
+     "oos_p_perm": 0.466267,
+     "split_at": "2023-12-29 08:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.223039,
+      -0.159314,
+      -0.122549,
+      0.297059,
+      0.05
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0386738,
+     "p_perm": 0.69965,
+     "n": 83
+    },
+    "fwd_mean_by_quintile": [
+     -0.00117925,
+     0.0040621,
+     0.013311,
+     0.00108375,
+     -0.0016282
+    ]
+   },
+   "12h": {
+    "horizon": "12h",
+    "n_overlap": 83,
+    "ic_overlap": 0.0196465,
+    "hac_t_overlap": 0.179065,
+    "overlap_bars_per_horizon": 1,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0196465,
+     "min": 0.0196465,
+     "max": 0.0196465,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0196465,
+    "p_perm": 0.863568,
+    "n_nonoverlap": 83,
+    "perm_block": 4,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.215549,
+    "oos": {
+     "is_ic": -0.0207143,
+     "oos_ic": 0.0805195,
+     "is_n": 49,
+     "oos_n": 34,
+     "oos_p_perm": 0.624688,
+     "split_at": "2023-12-29 08:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.262255,
+      0.210784,
+      -0.120098,
+      0.276471,
+      0.0382353
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0292767,
+     "p_perm": 0.802099,
+     "n": 83
+    },
+    "fwd_mean_by_quintile": [
+     0.00132456,
+     -0.00568465,
+     0.00227289,
+     -0.0014098,
+     0.00117988
+    ]
+   },
+   "24h": {
+    "horizon": "24h",
+    "n_overlap": 83,
+    "ic_overlap": 0.0378657,
+    "hac_t_overlap": 0.321724,
+    "overlap_bars_per_horizon": 1,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0378657,
+     "min": 0.0378657,
+     "max": 0.0378657,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0378657,
+    "p_perm": 0.72014,
+    "n_nonoverlap": 83,
+    "perm_block": 4,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.212552,
+    "oos": {
+     "is_ic": -0.0240816,
+     "oos_ic": 0.155997,
+     "is_n": 49,
+     "oos_n": 34,
+     "oos_p_perm": 0.38031,
+     "split_at": "2023-12-29 08:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.159314,
+      0.191176,
+      -0.144608,
+      0.502941,
+      -0.0205882
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.060049,
+     "p_perm": 0.593203,
+     "n": 83
+    },
+    "fwd_mean_by_quintile": [
+     0.00192675,
+     -0.00917384,
+     0.00571419,
+     0.000865783,
+     0.00675343
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.0196465,
+   "ic_lag1": -0.058086,
+   "signal_autocorr": 0.0973107,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 7816
+   },
+   "bars": 62566,
+   "periods_per_year": 8766.0,
+   "exposure": 0.00268516,
+   "n_trades": 14,
+   "win_rate": 0.571429,
+   "avg_trade": -0.00386329,
+   "gross_total": -0.0449248,
+   "cost_total": 0.0112,
+   "funding_total": 0.00203877,
+   "total": -0.054086,
+   "ann_return": -0.00757789,
+   "ann_vol": 0.0299597,
+   "sharpe": -0.252936,
+   "max_dd": -0.0878119,
+   "by_regime": {
+    "BULL": {
+     "total": -0.0784741,
+     "ann_return": -0.0200625,
+     "ann_vol": 0.0324872,
+     "sharpe": -0.617553,
+     "max_dd": -0.0801752,
+     "bars": 34288,
+     "n_trades": 9,
+     "win_rate": 0.444444
+    },
+    "BEAR": {
+     "total": 0.0180302,
+     "ann_return": 0.00672678,
+     "ann_vol": 0.0282716,
+     "sharpe": 0.237934,
+     "max_dd": -0.0384463,
+     "bars": 23496,
+     "n_trades": 4,
+     "win_rate": 0.75
+    }
+   },
+   "hold": "12h"
+  }
+ },
+ "n": {
+  "observations_overlap": 83,
+  "observations_nonoverlap": 83,
+  "trades": 14
+ },
+ "variants_tested": [
+  {
+   "name": "expiries-mensuales-z60",
+   "description": "z60d del funding medio 24h pre-expiry (ultimo viernes de cada mes 08:00 UTC); short si z>1",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "12h",
+    "ic_overlap": 0.0196465,
+    "hac_t_overlap": 0.179065,
+    "ic_nonoverlap": 0.0196465,
+    "p_perm": 0.863568,
+    "n_nonoverlap": 83,
+    "n_overlap": 83,
+    "is_ic": -0.0207143,
+    "oos_ic": 0.0805195,
+    "partial_ic_vol": 0.0292767,
+    "partial_p_vol": 0.802099,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.054086,
+    "sharpe": -0.252936,
+    "max_dd": -0.0878119,
+    "ann_return": -0.00757789,
+    "n_trades": 14,
+    "sharpe_bull": -0.617553,
+    "sharpe_bear": 0.237934
+   }
+  },
+  {
+   "name": "solo-trimestrales",
+   "description": "idem, solo expiries trimestrales (mar/jun/sep/dic)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "12h",
+    "ic_overlap": 0.0405036,
+    "hac_t_overlap": 0.228524,
+    "ic_nonoverlap": 0.0405036,
+    "p_perm": 0.843078,
+    "n_nonoverlap": 28,
+    "n_overlap": 28,
+    "is_ic": 0.197059,
+    "oos_ic": -0.0839161,
+    "partial_ic_vol": 0.0574075,
+    "partial_p_vol": 0.792604,
+    "lookahead_suspicious": false,
+    "pnl_total": 0.0151198,
+    "sharpe": 0.106276,
+    "max_dd": -0.0355753,
+    "ann_return": 0.00211841,
+    "n_trades": 4,
+    "sharpe_bull": 0.141436,
+    "sharpe_bear": 0.064661
+   }
+  },
+  {
+   "name": "control-todos-los-dias-08UTC",
+   "description": "misma z a las 08:00 UTC de TODOS los dias (control sin calendario)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "12h",
+    "ic_overlap": -0.0276234,
+    "hac_t_overlap": -1.42826,
+    "ic_nonoverlap": -0.0276234,
+    "p_perm": 0.15942,
+    "n_nonoverlap": 2544,
+    "n_overlap": 2544,
+    "is_ic": -0.0423117,
+    "oos_ic": -0.0110954,
+    "partial_ic_vol": -0.0290412,
+    "partial_p_vol": 0.124938,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.209341,
+    "sharpe": -0.177229,
+    "max_dd": -0.456516,
+    "ann_return": -0.0293303,
+    "n_trades": 426,
+    "sharpe_bull": -0.31926,
+    "sharpe_bear": 0.287897
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.863568,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Binance UM fundingRate + klines 1h; calendario de expiries Deribit (ultimo viernes del mes 08:00 UTC, convencion documentada)",
+   "url": "https://docs.deribit.com/",
+   "range": "2019-10-25..2026-09-25"
+  }
+ ],
+ "date_range": {
+  "start": "2019-11-29 08:00:00+00:00",
+  "end": "2026-09-25 08:00:00+00:00"
+ },
+ "notes": "Primaria declarada: expiries mensuales, horizonte 12h, short si z>1. n eventos=83 (potencia baja, ~85). Permutacion de fechas de expiry (1000 reps, mismas n fechas 08:00 al azar): IC observado 0.020, p=0.856. 3 variantes. Calendario derivado de la convencion de Deribit; no se descargo get_instruments historico.",
+ "script": "research/round3/tests/K3-03.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "311b092",
+ "generated_at": "2026-10-28T15:14:49+00:00"
+}

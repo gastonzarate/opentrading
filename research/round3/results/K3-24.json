@@ -1,0 +1,425 @@
+{
+ "schema_version": 1,
+ "id": "K3-24",
+ "block": "K3",
+ "title": "Asimetría del funding por slot de settlement / sesión (reversión 1-8h)",
+ "verdict": "DÉBIL-REAL",
+ "verdict_auto": "DÉBIL-REAL",
+ "verdict_reasons": [
+  "p=0.00649675 con signo del mecanismo, pero: OOS no sostiene (IS=-0.0503569, OOS=-0.000794657)"
+ ],
+ "checks": {
+  "p": 0.00649675,
+  "p_adj_bonferroni": 0.0324837,
+  "n_variants": 5,
+  "sign_matches_mechanism": true,
+  "oos_ok": false,
+  "vol_ok": true,
+  "pnl_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "todos-slots-z30",
+  "kind": "continuous",
+  "horizon": "8h",
+  "ic_overlap": -0.0313457,
+  "hac_t_overlap": -2.82947,
+  "ic_nonoverlap": -0.0313457,
+  "p_perm": 0.00649675,
+  "n_nonoverlap": 7725,
+  "n_overlap": 7725,
+  "is_ic": -0.0503569,
+  "oos_ic": -0.000794657,
+  "partial_ic_vol": -0.0309954,
+  "partial_p_vol": 0.00449775,
+  "lookahead_suspicious": false,
+  "pnl_total": 1.29967,
+  "sharpe": 0.49771,
+  "max_dd": -0.499498,
+  "ann_return": 0.182094,
+  "n_trades": 1142,
+  "sharpe_bull": 0.496819,
+  "sharpe_bear": 0.578193
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "8h",
+  "decision": "each_bar",
+  "vol_window_bars": 720,
+  "range": [
+   "2019-10-10 08:00:00+00:00",
+   "2026-10-28 08:00:00+00:00"
+  ],
+  "horizons": {
+   "1h": {
+    "horizon": "1h",
+    "n_overlap": 7726,
+    "ic_overlap": -0.00627015,
+    "hac_t_overlap": -0.547356,
+    "overlap_bars_per_horizon": 1,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.00627015,
+     "min": -0.00627015,
+     "max": -0.00627015,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.00627015,
+    "p_perm": 0.58021,
+    "n_nonoverlap": 7726,
+    "perm_block": 20,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0220781,
+    "oos": {
+     "is_ic": -0.00210123,
+     "oos_ic": -0.0135541,
+     "is_n": 4635,
+     "oos_n": 3091,
+     "oos_p_perm": 0.461769,
+     "split_at": "2024-01-02 08:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0264222,
+      -0.00174509,
+      -0.0385523,
+      -0.00521776,
+      -0.0234319
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.00637184,
+     "p_perm": 0.58071,
+     "n": 7726
+    },
+    "fwd_mean_by_quintile": [
+     0.000218705,
+     8.53622e-05,
+     0.000185194,
+     -2.18009e-05,
+     2.94093e-05
+    ]
+   },
+   "4h": {
+    "horizon": "4h",
+    "n_overlap": 7726,
+    "ic_overlap": -0.0104422,
+    "hac_t_overlap": -0.917623,
+    "overlap_bars_per_horizon": 1,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0104422,
+     "min": -0.0104422,
+     "max": -0.0104422,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0104422,
+    "p_perm": 0.355322,
+    "n_nonoverlap": 7726,
+    "perm_block": 20,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0215974,
+    "oos": {
+     "is_ic": -0.010948,
+     "oos_ic": -0.00762196,
+     "is_n": 4635,
+     "oos_n": 3091,
+     "oos_p_perm": 0.690155,
+     "split_at": "2024-01-02 08:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.00260188,
+      -0.0146758,
+      -0.0187764,
+      -0.00597456,
+      -0.00537669
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0114272,
+     "p_perm": 0.31984,
+     "n": 7726
+    },
+    "fwd_mean_by_quintile": [
+     0.000529164,
+     0.000120214,
+     2.75327e-05,
+     -0.000172475,
+     -0.000376015
+    ]
+   },
+   "8h": {
+    "horizon": "8h",
+    "n_overlap": 7725,
+    "ic_overlap": -0.0313457,
+    "hac_t_overlap": -2.82947,
+    "overlap_bars_per_horizon": 1,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0313457,
+     "min": -0.0313457,
+     "max": -0.0313457,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0313457,
+    "p_perm": 0.00649675,
+    "n_nonoverlap": 7725,
+    "perm_block": 20,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0220396,
+    "oos": {
+     "is_ic": -0.0503569,
+     "oos_ic": -0.000794657,
+     "is_n": 4635,
+     "oos_n": 3090,
+     "oos_p_perm": 0.963018,
+     "split_at": "2024-01-02 08:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0258111,
+      -0.0602953,
+      -0.0595571,
+      0.00535529,
+      -0.00350532
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0309954,
+     "p_perm": 0.00449775,
+     "n": 7725
+    },
+    "fwd_mean_by_quintile": [
+     0.000909698,
+     0.000488549,
+     0.00065101,
+     -0.000145321,
+     -0.000452806
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.0313457,
+   "ic_lag1": -0.0326332,
+   "signal_autocorr": 0.631588,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 7816
+   },
+   "bars": 62566,
+   "periods_per_year": 8766.0,
+   "exposure": 0.311095,
+   "n_trades": 1142,
+   "win_rate": 0.49387,
+   "avg_trade": 0.00113806,
+   "gross_total": 1.95601,
+   "cost_total": 0.9136,
+   "funding_total": 0.257263,
+   "total": 1.29967,
+   "ann_return": 0.182094,
+   "ann_vol": 0.365864,
+   "sharpe": 0.49771,
+   "max_dd": -0.499498,
+   "by_regime": {
+    "BULL": {
+     "total": 0.65117,
+     "ann_return": 0.166477,
+     "ann_vol": 0.335085,
+     "sharpe": 0.496819,
+     "max_dd": -0.469904,
+     "bars": 34288,
+     "n_trades": 546,
+     "win_rate": 0.516484
+    },
+    "BEAR": {
+     "total": 0.533592,
+     "ann_return": 0.199075,
+     "ann_vol": 0.344306,
+     "sharpe": 0.578193,
+     "max_dd": -0.347526,
+     "bars": 23496,
+     "n_trades": 532,
+     "win_rate": 0.471805
+    }
+   },
+   "hold": "8h"
+  }
+ },
+ "n": {
+  "observations_overlap": 7725,
+  "observations_nonoverlap": 7725,
+  "trades": 1142
+ },
+ "variants_tested": [
+  {
+   "name": "todos-slots-z30",
+   "description": "z del funding vs su slot (30d), contrarian tras el slot, 8h",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "8h",
+    "ic_overlap": -0.0313457,
+    "hac_t_overlap": -2.82947,
+    "ic_nonoverlap": -0.0313457,
+    "p_perm": 0.00649675,
+    "n_nonoverlap": 7725,
+    "n_overlap": 7725,
+    "is_ic": -0.0503569,
+    "oos_ic": -0.000794657,
+    "partial_ic_vol": -0.0309954,
+    "partial_p_vol": 0.00449775,
+    "lookahead_suspicious": false,
+    "pnl_total": 1.29967,
+    "sharpe": 0.49771,
+    "max_dd": -0.499498,
+    "ann_return": 0.182094,
+    "n_trades": 1142,
+    "sharpe_bull": 0.496819,
+    "sharpe_bear": 0.578193
+   }
+  },
+  {
+   "name": "slot-00UTC-cierre-asia",
+   "description": "solo slot 00 UTC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "8h",
+    "ic_overlap": -0.0092825,
+    "hac_t_overlap": -0.473874,
+    "ic_nonoverlap": -0.0092825,
+    "p_perm": 0.638181,
+    "n_nonoverlap": 2575,
+    "n_overlap": 2575,
+    "is_ic": -0.0134916,
+    "oos_ic": 0.00627703,
+    "partial_ic_vol": -0.0077296,
+    "partial_p_vol": 0.694153,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.580655,
+    "sharpe": -0.41476,
+    "max_dd": -0.962192,
+    "ann_return": -0.0813544,
+    "n_trades": 783,
+    "sharpe_bull": -0.83109,
+    "sharpe_bear": -0.16103
+   }
+  },
+  {
+   "name": "slot-08UTC-apertura-EU",
+   "description": "solo slot 08 UTC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "8h",
+    "ic_overlap": -0.036731,
+    "hac_t_overlap": -1.92053,
+    "ic_nonoverlap": -0.036731,
+    "p_perm": 0.0544728,
+    "n_nonoverlap": 2575,
+    "n_overlap": 2575,
+    "is_ic": -0.0766297,
+    "oos_ic": 0.0193629,
+    "partial_ic_vol": -0.0375649,
+    "partial_p_vol": 0.0564718,
+    "lookahead_suspicious": false,
+    "pnl_total": 0.460013,
+    "sharpe": 0.321131,
+    "max_dd": -0.465503,
+    "ann_return": 0.0644515,
+    "n_trades": 779,
+    "sharpe_bull": 0.0992707,
+    "sharpe_bear": 0.520146
+   }
+  },
+  {
+   "name": "slot-16UTC-apertura-US",
+   "description": "solo slot 16 UTC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "8h",
+    "ic_overlap": -0.0463622,
+    "hac_t_overlap": -2.32993,
+    "ic_nonoverlap": -0.0463622,
+    "p_perm": 0.0184908,
+    "n_nonoverlap": 2575,
+    "n_overlap": 2575,
+    "is_ic": -0.0596605,
+    "oos_ic": -0.0236607,
+    "partial_ic_vol": -0.0457632,
+    "partial_p_vol": 0.0189905,
+    "lookahead_suspicious": false,
+    "pnl_total": 0.387511,
+    "sharpe": 0.231204,
+    "max_dd": -0.425512,
+    "ann_return": 0.0542934,
+    "n_trades": 871,
+    "sharpe_bull": 0.648975,
+    "sharpe_bear": -0.0307406
+   }
+  },
+  {
+   "name": "placebo-04-12-20",
+   "description": "mismo z (ultimo liquidado) evaluado en 04/12/20 UTC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "8h",
+    "ic_overlap": -0.0223038,
+    "hac_t_overlap": -2.55985,
+    "ic_nonoverlap": -0.0198616,
+    "p_perm": 0.0794603,
+    "n_nonoverlap": 7725,
+    "n_overlap": 61796,
+    "is_ic": -0.0272141,
+    "oos_ic": -0.00768497,
+    "partial_ic_vol": -0.0190866,
+    "partial_p_vol": 0.0874563,
+    "lookahead_suspicious": false
+   }
+  }
+ ],
+ "n_variants": 5,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.00649675,
+  "p_adj": 0.0324837
+ },
+ "data_sources": [
+  {
+   "name": "Binance UM fundingRate + klines 1h",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
+   "range": "2019-10-10..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2019-10-10 08:00:00+00:00",
+  "end": "2026-10-28 08:00:00+00:00"
+ },
+ "notes": "Primaria declarada: BTCUSDT, z30d por slot, todos los slots, contrarian a 8h, regla |z|>1. 5 variantes (slots por separado = prueba de asimetria por sesion, y placebo en horas sin marca). Lectura: el IC existe pero IS -0.050 vs OOS -0.001 (decae) y el placebo en horas sin settlement da -0.020 (p=0.08): es la señal de nivel de funding (#6-adyacente), no una asimetria de slot; solo el slot 16 UTC es significativo por separado. Util como feature, no como edge.",
+ "script": "research/round3/tests/K3-24.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "df9dbc7",
+ "generated_at": "2026-10-28T15:14:27+00:00"
+}

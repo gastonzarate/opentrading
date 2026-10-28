@@ -1,0 +1,392 @@
+{
+ "schema_version": 1,
+ "id": "K1-01",
+ "block": "K1",
+ "title": "Pendiente de la curva de funding (perp vs trimestral COIN-M anualizado)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.52074 (efecto -0.0190551)"
+ ],
+ "checks": {
+  "p": 0.52074,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "z30-fund-menos-basis",
+  "kind": "continuous",
+  "horizon": "2D",
+  "ic_overlap": -0.0188359,
+  "hac_t_overlap": -0.719785,
+  "ic_nonoverlap": -0.0190551,
+  "p_perm": 0.52074,
+  "n_nonoverlap": 1105,
+  "n_overlap": 6625,
+  "is_ic": -0.00765062,
+  "oos_ic": -0.0405293,
+  "partial_ic_vol": -0.0186355,
+  "partial_p_vol": 0.527236,
+  "lookahead_suspicious": false,
+  "pnl_total": -0.308944,
+  "sharpe": -0.511942,
+  "max_dd": -0.407616,
+  "ann_return": -0.0498125,
+  "n_trades": 37,
+  "sharpe_bull": -1.02815,
+  "sharpe_bear": 0.0590282
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "2D",
+  "decision": "each_bar",
+  "vol_window_bars": 720,
+  "range": [
+   "2020-09-10 00:00:00+00:00",
+   "2026-10-01 02:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 6625,
+    "ic_overlap": -0.0238214,
+    "hac_t_overlap": -1.19435,
+    "overlap_bars_per_horizon": 24,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0230286,
+     "min": -0.0290323,
+     "max": -0.0175662,
+     "k": 3
+    },
+    "ic_nonoverlap": -0.0224874,
+    "p_perm": 0.288356,
+    "n_nonoverlap": 2209,
+    "perm_block": 13,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.039773,
+    "oos": {
+     "is_ic": -0.0390884,
+     "oos_ic": 0.00186952,
+     "is_n": 1325,
+     "oos_n": 884,
+     "oos_p_perm": 0.955522,
+     "split_at": "2024-05-01 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.00281974,
+      -0.0882102,
+      -0.0285588,
+      -0.0296444,
+      0.0344911
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0224914,
+     "p_perm": 0.275362,
+     "n": 2209
+    },
+    "fwd_mean_by_quintile": [
+     0.000410376,
+     0.00371291,
+     0.00145533,
+     -0.00114967,
+     0.000386341
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "fund"
+     ],
+     "ic": -0.0277127,
+     "p_perm": 0.184908,
+     "n": 2209
+    }
+   },
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 6625,
+    "ic_overlap": -0.0188359,
+    "hac_t_overlap": -0.719785,
+    "overlap_bars_per_horizon": 48,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0323106,
+     "min": -0.0493341,
+     "max": -0.0170774,
+     "k": 6
+    },
+    "ic_nonoverlap": -0.0190551,
+    "p_perm": 0.52074,
+    "n_nonoverlap": 1105,
+    "perm_block": 10,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0592485,
+    "oos": {
+     "is_ic": -0.00765062,
+     "oos_ic": -0.0405293,
+     "is_n": 663,
+     "oos_n": 442,
+     "oos_p_perm": 0.377311,
+     "split_at": "2024-05-01 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0664336,
+      -0.0510501,
+      -0.088511,
+      -0.134396,
+      0.0478871
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0186355,
+     "p_perm": 0.527236,
+     "n": 1105
+    },
+    "fwd_mean_by_quintile": [
+     0.00640729,
+     0.00194483,
+     0.000795763,
+     -0.0012877,
+     0.00176382
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "fund"
+     ],
+     "ic": -0.0336539,
+     "p_perm": 0.268866,
+     "n": 1105
+    }
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 6625,
+    "ic_overlap": -0.0242123,
+    "hac_t_overlap": -0.812254,
+    "overlap_bars_per_horizon": 72,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0383284,
+     "min": -0.0685874,
+     "max": -0.0189469,
+     "k": 9
+    },
+    "ic_nonoverlap": -0.0594691,
+    "p_perm": 0.0944528,
+    "n_nonoverlap": 737,
+    "perm_block": 9,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0691307,
+    "oos": {
+     "is_ic": -0.0513986,
+     "oos_ic": -0.0712075,
+     "is_n": 442,
+     "oos_n": 295,
+     "oos_p_perm": 0.181409,
+     "split_at": "2024-05-02 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0797965,
+      -0.155203,
+      -0.0880097,
+      -0.149249,
+      -0.018455
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0588329,
+     "p_perm": 0.104948,
+     "n": 737
+    },
+    "fwd_mean_by_quintile": [
+     0.00739631,
+     0.00668536,
+     -0.00162979,
+     0.00420656,
+     -0.0022334
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "fund"
+     ],
+     "ic": -0.0536871,
+     "p_perm": 0.13943,
+     "n": 737
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.0188359,
+   "ic_lag1": -0.0183066,
+   "signal_autocorr": 0.838427,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2020-08-11 00:00:00+00:00",
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 6693
+   },
+   "bars": 54368,
+   "periods_per_year": 8766.0,
+   "exposure": 0.0238376,
+   "n_trades": 37,
+   "win_rate": 0.513514,
+   "avg_trade": -0.00834985,
+   "gross_total": -0.330909,
+   "cost_total": 0.0296,
+   "funding_total": 0.0515647,
+   "total": -0.308944,
+   "ann_return": -0.0498125,
+   "ann_vol": 0.0973011,
+   "sharpe": -0.511942,
+   "max_dd": -0.407616,
+   "by_regime": {
+    "BULL": {
+     "total": -0.290588,
+     "ann_return": -0.0942883,
+     "ann_vol": 0.091707,
+     "sharpe": -1.02815,
+     "max_dd": -0.31424,
+     "bars": 27016,
+     "n_trades": 21,
+     "win_rate": 0.428571
+    },
+    "BEAR": {
+     "total": 0.00496842,
+     "ann_return": 0.00193055,
+     "ann_vol": 0.0327055,
+     "sharpe": 0.0590282,
+     "max_dd": -0.0379657,
+     "bars": 22560,
+     "n_trades": 7,
+     "win_rate": 0.571429
+    }
+   },
+   "hold": "2D"
+  }
+ },
+ "n": {
+  "observations_overlap": 6625,
+  "observations_nonoverlap": 1105,
+  "trades": 37
+ },
+ "variants_tested": [
+  {
+   "name": "z30-fund-menos-basis",
+   "description": "z30d de (funding perp anualizado - base anualizada del trimestral frontal >=10d); short si z>2",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": -0.0188359,
+    "hac_t_overlap": -0.719785,
+    "ic_nonoverlap": -0.0190551,
+    "p_perm": 0.52074,
+    "n_nonoverlap": 1105,
+    "n_overlap": 6625,
+    "is_ic": -0.00765062,
+    "oos_ic": -0.0405293,
+    "partial_ic_vol": -0.0186355,
+    "partial_p_vol": 0.527236,
+    "lookahead_suspicious": false,
+    "pnl_total": -0.308944,
+    "sharpe": -0.511942,
+    "max_dd": -0.407616,
+    "ann_return": -0.0498125,
+    "n_trades": 37,
+    "sharpe_bull": -1.02815,
+    "sharpe_bear": 0.0590282
+   }
+  },
+  {
+   "name": "spread-crudo",
+   "description": "spread sin normalizar",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": 0.00183992,
+    "hac_t_overlap": 0.0681389,
+    "ic_nonoverlap": -0.0144324,
+    "p_perm": 0.61969,
+    "n_nonoverlap": 1119,
+    "n_overlap": 6712,
+    "is_ic": -0.00847063,
+    "oos_ic": -0.0544665,
+    "partial_ic_vol": -0.00948688,
+    "partial_p_vol": 0.745127,
+    "lookahead_suspicious": false
+   }
+  },
+  {
+   "name": "solo-basis",
+   "description": "solo la base anualizada (control: aporta el funding?)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": 0.0253284,
+    "hac_t_overlap": 0.836066,
+    "ic_nonoverlap": 0.0183255,
+    "p_perm": 0.561719,
+    "n_nonoverlap": 1119,
+    "n_overlap": 6712,
+    "is_ic": 0.0309482,
+    "oos_ic": -0.0073727,
+    "partial_ic_vol": 0.0180705,
+    "partial_p_vol": 0.592204,
+    "lookahead_suspicious": false
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.52074,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Binance COIN-M BTCUSD trimestrales vencidos (klines 1h) + BTCUSD_PERP klines + fundingRate",
+   "url": "https://data.binance.vision/?prefix=data/futures/cm/monthly/klines/",
+   "range": "2020-08-12..2026-10-01",
+   "notes": "Octubre 2026 de contratos vivos no esta en vision mensual; la muestra termina al ultimo mes cerrado de cada contrato."
+  }
+ ],
+ "date_range": {
+  "start": "2020-09-10 00:00:00+00:00",
+  "end": "2026-10-01 02:00:00+00:00"
+ },
+ "notes": "Primaria declarada: z30d del spread (funding anualizado perp - base anualizada del trimestral frontal con >=10 dias), horizonte 2D, short si z>2. Decision diaria 00:00 UTC. 3 variantes. Solo COIN-M (BTC); los trimestrales USDT-M no se probaron.",
+ "script": "research/round3/tests/K1-01.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "311b092",
+ "generated_at": "2026-10-28T15:21:12+00:00"
+}
