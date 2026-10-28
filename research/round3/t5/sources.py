@@ -234,3 +234,37 @@ def governance_queued() -> pd.DataFrame:
         return pd.DataFrame(rows).sort_values("t").reset_index(drop=True)
 
     return cached_frame("evm_gov", "queued_v1", fetch, ttl=24 * 3600, meta={"url": TENDERLY})
+
+
+GIT_REPOS = {  # token -> repo (release tags como señal de cadencia)
+    "ETH": "ethereum/go-ethereum", "SOL": "anza-xyz/agave", "AVAX": "ava-labs/avalanchego", "ADA": "IntersectMBO/cardano-node",
+    "NEAR": "near/nearcore", "ATOM": "cosmos/cosmos-sdk", "BNB": "bnb-chain/bsc", "MATIC": "0xPolygon/bor",
+    "LINK": "smartcontractkit/chainlink", "ALGO": "algorand/go-algorand", "LTC": "litecoin-project/litecoin",
+    "DOGE": "dogecoin/dogecoin", "XRP": "XRPLF/rippled", "FIL": "filecoin-project/lotus", "TRX": "tronprotocol/java-tron",
+    "XLM": "stellar/stellar-core", "ETC": "etclabscore/core-geth", "ARB": "OffchainLabs/nitro",
+}
+
+
+def git_tag_dates(repo: str) -> pd.DataFrame:
+    """Tags de un repo público de GitHub con su fecha (clon bare 'treeless', sin API ni token). Columna `tag`,
+    índice = creatordate del tag (annotated: fecha del tagger; lightweight: fecha del commit)."""
+    import subprocess
+
+    from harness.paths import CACHE_ROOT
+
+    def fetch():
+        d = CACHE_ROOT / "git" / repo.replace("/", "__")
+        if not (d / "HEAD").exists():
+            d.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["git", "clone", "--bare", "--filter=tree:0", "--quiet", f"https://github.com/{repo}.git", str(d)],
+                           check=True, timeout=1800)
+        else:
+            subprocess.run(["git", "-C", str(d), "fetch", "--tags", "--quiet", "origin"], check=False, timeout=600)
+        out = subprocess.run(["git", "-C", str(d), "for-each-ref", "--format=%(refname:short)|%(creatordate:iso-strict)", "refs/tags"],
+                             check=True, capture_output=True, text=True).stdout
+        rows = [l.split("|", 1) for l in out.splitlines() if "|" in l]
+        df = pd.DataFrame(rows, columns=["tag", "ts"])
+        df["available_at"] = pd.to_datetime(df["ts"], utc=True, errors="coerce")
+        return df.dropna(subset=["available_at"]).set_index("available_at").sort_index()[["tag"]]
+
+    return cached_frame("git_tags", repo.replace("/", "__"), fetch, ttl=7 * 24 * 3600, meta={"url": f"https://github.com/{repo}"})
