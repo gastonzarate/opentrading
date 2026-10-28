@@ -602,6 +602,7 @@ def test_event_placebo_partially_empty_strata_excluded_from_p():
     ev03 = pd.date_range("2021-01-08 03:00", periods=20, freq="9D", tz="UTC")
     r = battery.event(c, ev14.append(ev03), "0h", "4h", expected_sign=1, match=("hour",), n_placebo=500)
     assert r["n_events"] == 220 and r["n_tested"] == 20 and r["n_without_placebo"] == 200
+    assert r["n_events_no_placebo"] == 200
     assert r["strata_without_candidates"] == ["14"] and "200 eventos sin placebo" in r["note"]
     car03 = [e["ret"] for e in r["events"] if pd.Timestamp(e["anchor"]).hour == 3]
     assert r["mean_tested"] == pytest.approx(np.mean(car03))
