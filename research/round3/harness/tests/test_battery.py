@@ -382,3 +382,30 @@ def test_phase_check_only_for_continuous():
     r = battery.event(close, ev, "-24h", "0h", expected_sign=1, n_placebo=300)
     s = verdict.summarize(r)
     assert "phase_ok" not in s and verdict.auto_verdict(r)[2].get("phase_ok", True) is True
+
+
+def test_event_duplicate_anchors_are_deduplicated(tmp_path, monkeypatch):
+    """Mismo instante anunciado en 2-3 artículos cuenta una sola vez (auditoría R de K2-03)."""
+    rng = np.random.default_rng(13)
+    n = 24 * 365 * 2
+    idx = pd.date_range("2020-01-01", periods=n, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(n))), index=idx)
+    ev = pd.date_range("2020-02-03 14:00", periods=30, freq="19D", tz="UTC")
+    dup = ev.append(ev[:10]).append(ev[:4])  # 10 dobles y 4 triples, desordenados
+    base = battery.event(close, ev, "0h", "24h", expected_sign=1, n_placebo=500, seed=3)
+    r = battery.event(close, dup[::-1], "0h", "24h", expected_sign=1, n_placebo=500, seed=3)
+    assert (r["n_raw"], r["n_unique"], r["n_events"], r["n_duplicates_dropped"]) == (44, 30, 30, 14)
+    for k in ("mean", "placebo_mean", "p_placebo", "hit_rate"):
+        assert r[k] == pytest.approx(base[k])
+    assert r["vol_normalized"]["p_placebo"] == pytest.approx(base["vol_normalized"]["p_placebo"])
+    assert r["pnl"]["n_trades"] == base["pnl"]["n_trades"] == 30
+    assert r["pnl"]["total"] == pytest.approx(base["pnl"]["total"])
+    assert base["n_raw"] == base["n_unique"] == 30
+    monkeypatch.setenv("OT_RESULTS_DIR", str(tmp_path))
+    doc = verdict.write_result("K2-99", "dup", variants=[{"name": "a", "result": r, "primary": True}],
+                               data_sources=[{"name": "s", "url": "file://x", "range": ""}], notes="base")
+    assert doc["n"]["events_raw"] == 44 and doc["n"]["events_unique"] == 30
+    assert "14 anclas duplicadas" in doc["notes"]
+    doc0 = verdict.write_result("K2-98", "nodup", variants=[{"name": "a", "result": base, "primary": True}],
+                                data_sources=[{"name": "s", "url": "file://x", "range": ""}], notes="base")
+    assert doc0["notes"] == "base"
