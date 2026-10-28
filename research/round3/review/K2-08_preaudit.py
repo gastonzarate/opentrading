@@ -94,6 +94,25 @@ X = sm.add_constant(pd.DataFrame({"tge": (R.grp == "TGE").astype(float), "range_
 f = sm.OLS(R.ar_w, X).fit(cov_type="HC1")
 print("\n[3] AR ~ TGE + rango_h1 + vol BTC 24h:", {k: (round(f.params[k], 4), round(f.pvalues[k], 4)) for k in f.params.index}, f"n={len(R)}")
 
+# 3b. Regresión en la definición oficial (universo de T1, retorno simple, HC3, sin winsor)
+a_wl = a[a.title.str.match(r"^Binance Will List ")].sort_values("release").drop_duplicates("sym")
+extra = []
+for _, r in a_wl[a_wl.sym.isin(set(tge.sym))].iterrows():
+    k = spot(r.sym)
+    if k is None:
+        continue
+    t0 = k.index[0] - H
+    e, x = t0 + H, t0 + 73 * H
+    if r.release <= t0 + H and x in k.index and x in btc.index and not ((E.grp == "TGE") & (E.sym == r.sym) & (E.t == t0)).any():
+        h1 = k.iloc[0]
+        extra.append({"grp": "WL", "sym": r.sym, "t": t0, "ar": k.at[x, "close"] / k.at[e, "close"] - btc.at[x, "close"] / btc.at[e, "close"],
+                      "range_h1": h1["high"] / h1["low"] - 1, "btc_vol24": np.log(btc["close"].loc[t0 - 24 * H:t0]).diff().std() * np.sqrt(24)})
+R2 = pd.concat([E, pd.DataFrame(extra)], ignore_index=True)
+R2 = R2[R2.t >= pd.Timestamp("2024-04-01", tz="UTC")]
+X2 = sm.add_constant(pd.DataFrame({"tge": (R2.grp == "TGE").astype(float), "range_h1": R2.range_h1, "btc_vol24": R2.btc_vol24}))
+f2 = sm.OLS(R2.ar, X2).fit(cov_type="HC3")
+print("[3b] oficial (simple, universo T1, HC3):", {k: (round(f2.params[k], 4), round(f2.pvalues[k], 4)) for k in f2.params.index}, f"n={len(R2)}")
+
 # 5. OOS por mitad temporal (TGE)
 half = T.t.iloc[len(T) // 2]
 print(f"\n[5] TGE IS (< {half:%Y-%m-%d}) {T[T.t < half].ar.mean():+.2%} n={(T.t < half).sum()} | OOS {T[T.t >= half].ar.mean():+.2%} n={(T.t >= half).sum()}")
@@ -124,7 +143,8 @@ P = pd.DataFrame(trades)
 print(f"\n[4] Perps: n={len(P)} | bruto medio {P.gross.mean():+.2%} | funding medio {P.funding.mean():+.3%} "
       f"(min {P.funding.min():+.2%}, max {P.funding.max():+.2%})")
 for slip in (0.0, 0.005, 0.01):
-    net = P.gross + P.funding - 0.0016 - 2 * slip
+    cst = 0.0016 + 2 * slip + 2 * 0.0005
+    net = P.gross + P.funding - cst
     by_m = net.groupby(P.t.dt.strftime("%Y-%m")).mean()
     t_m = by_m.mean() / by_m.std(ddof=1) * np.sqrt(len(by_m))
     # Sharpe por base de tiempo: cartera equiponderada horaria; costos aplicados en la hora de entrada y de salida
@@ -132,15 +152,16 @@ for slip in (0.0, 0.005, 0.01):
     cost = pd.DataFrame(0.0, index=hp.index, columns=hp.columns)
     for c in hp.columns:
         s = hp[c].dropna()
-        cost.at[s.index[0], c] -= (0.0016 + 2 * slip) / 2
-        cost.at[s.index[-1], c] -= (0.0016 + 2 * slip) / 2
+        cost.at[s.index[0], c] -= cst / 2
+        cost.at[s.index[-1], c] -= cst / 2
     port = (hp + cost).mean(axis=1, skipna=True)
     full = pd.Series(0.0, index=pd.date_range(port.index.min(), port.index.max(), freq="1h"))
     full.loc[port.index] = port.fillna(0)
     d = (1 + full).resample("1D").prod() - 1
     sh = d.mean() / d.std() * np.sqrt(365)
+    pt = net.mean() / net.std() * np.sqrt(len(P) / ((P.t.max() - P.t.min()).days / 365.25))
     print(f"    slip {slip * 1e4:>3.0f} bp/lado: neto medio {net.mean():+.2%} mediana {net.median():+.2%} >0 {(net > 0).mean():.0%} "
-          f"peor {net.min():+.1%} | t por mes {t_m:.2f} ({len(by_m)} meses) | Sharpe tiempo {sh:.2f} (con funding)")
+          f"peor {net.min():+.1%} p5 {net.quantile(0.05):+.1%} | maxDD cartera {((1 + d).cumprod() / (1 + d).cumprod().cummax() - 1).min():+.1%} | t por mes {t_m:.2f} ({len(by_m)} meses) | Sharpe tiempo {sh:.2f} (con funding) | Sharpe por trade estilo T1 {pt:.2f}")
 
 # 6. Solapamiento con K2-11
 d = sources.binance_perp_debuts()
