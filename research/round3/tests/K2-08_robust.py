@@ -101,5 +101,5 @@ except Exception as ex:
     out["overlap_k2_11"] = {"error": str(ex)[:200]}
 perp_before = int(sum((prices_p[r.token].index[0] - pd.Timedelta("1h")) < r.t - pd.Timedelta("1h") for r in E_p.itertuples()))
 out["perp_listed_before_spot"] = perp_before
-json.dump(out, open(pathlib.Path(__file__).resolve().parents[1] / "results" / "K2-08_robustness.json", "w"), indent=1, default=str)
+json.dump(out, open(pathlib.Path(__file__).resolve().parents[1] / "results" / "extra" / "K2-08_robustness.json", "w"), indent=1, default=str)
 print(json.dumps(out, indent=1, default=str)[:4500])
