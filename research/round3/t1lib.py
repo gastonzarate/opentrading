@@ -446,3 +446,36 @@ def aave_user_series(users: list[str], group: int = 5, start: str = "2023-01-28"
             return pd.DataFrame(rows, columns=["ts", "user", "collateral_usd", "debt_usd", "lt", "ltv", "hf"])
         parts.append(cached_frame("t1", f"aave_uad/{start}/{g[0]}_{len(g)}", fetch, meta={"url": "Aave V3 Pool.getUserAccountData via eth_call historico"}))
     return pd.concat(parts, ignore_index=True)
+
+
+# ----------------------------------------------------------------- Binance CMS: eventos de mantenimiento / upgrade con hora de inicio parseada del cuerpo
+def cms_text(code: str) -> str:
+    """Cuerpo del articulo (JSON del CMS nuevo o HTML del viejo) como texto plano."""
+    import json, re
+    from harness.http import get_json
+    d = get_json("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query", params={"articleCode": code})
+    body = d["data"]["body"] or ""
+    try:
+        def walk(n):
+            if isinstance(n, dict):
+                return n.get("text", "") if n.get("node") == "text" else "".join(walk(c) for c in n.get("child", []))
+            return ""
+        return walk(json.loads(body))
+    except Exception:
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
+
+
+_DT = None
+
+
+def parse_first_utc(text: str):
+    """Primer instante 'YYYY-MM-DD HH:MM' (o 'YYYY/MM/DD HH:MM') del texto, interpretado en UTC salvo que diga UTC+N. None si no hay."""
+    import re
+    m = re.search(r"(20\d\d)[-/.](\d{1,2})[-/.](\d{1,2})\s*,?\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*(?:\(?\s*(?:UTC|GMT)\s*([+-]\s*\d{1,2})?)?", text)
+    if not m:
+        return None
+    y, mo, d, h, mi, off = m.groups()
+    t = pd.Timestamp(int(y), int(mo), int(d), int(h), int(mi), tz="UTC")
+    if off:
+        t = t - pd.Timedelta(hours=int(off.replace(" ", "")))
+    return t
