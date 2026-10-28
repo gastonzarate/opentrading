@@ -8,7 +8,9 @@ Criterios automáticos (BACKTEST-PROTOCOL.md §Veredictos), sobre la variante PR
   (parcial mismo signo y >= 0.5× el IC crudo; en eventos: CAR normalizada por vol con
   p<0.05) y P&L neto > 0.
 - DÉBIL-REAL: p bruto < 0.05 con el signo del mecanismo pero falla alguno de los otros.
-- REFUTADA: el resto (null limpio, solo ventanas solapadas, signo invertido, placebo igual).
+- REFUTADA: el resto (null limpio, solo ventanas solapadas, signo invertido, placebo igual, o
+  `phase_ok` falso: la media del IC sobre todas las fases del no solapado no tiene el signo del IC
+  de la fase 0 o es < 0.5× su módulo).
 El tester puede sobrescribir con `override=` + `override_reason=` (queda registrado).
 
 Regenerar todos los .md desde los JSON (p. ej. tras un merge con conflictos):
@@ -90,7 +92,9 @@ def summarize(res: dict) -> dict:
              "is_ic": h.get("oos", {}).get("is_ic"), "oos_ic": h.get("oos", {}).get("oos_ic"),
              "partial_ic_vol": (h.get("partial") or {}).get("ic"),
              "partial_p_vol": (h.get("partial") or {}).get("p_perm"),
-             "lookahead_suspicious": (res.get("lookahead_probe") or {}).get("suspicious")}
+             "lookahead_suspicious": (res.get("lookahead_probe") or {}).get("suspicious"),
+             "phase_ok": h.get("phase_ok", True), "ic_phase_mean": (h.get("ic_nonoverlap_offsets") or {}).get("mean"),
+             "n_phases": (h.get("ic_nonoverlap_offsets") or {}).get("k")}
     p = res.get("pnl")
     if p:
         s.update({"pnl_total": p.get("total"), "sharpe": p.get("sharpe"), "max_dd": p.get("max_dd"),
@@ -129,6 +133,11 @@ def auto_verdict(res: dict, n_variants: int = 1, expected_sign: int | None = Non
               "oos_ok": bool(oos_ok), "vol_ok": bool(vol_ok), "pnl_ok": bool(pnl_ok)}
     if p < 0.05 and not sign_ok:
         return REFUTED, [f"efecto significativo (p={p}) con signo INVERTIDO respecto del mecanismo"], checks
+    phase_ok = s.get("phase_ok", True) is not False
+    checks["phase_ok"] = bool(phase_ok)
+    if p < 0.05 and not phase_ok:
+        return REFUTED, [f"IC de la fase 0 ({eff}, p={p}) no representativo: media de {s.get('n_phases')} fases "
+                         f"= {s.get('ic_phase_mean')}"], checks
     if p >= 0.05:
         if overlap_sig:
             reasons.append(f"solo aparece en ventanas solapadas (HAC t={s['hac_t_overlap']}); no solapado p={p}")

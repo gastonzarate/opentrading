@@ -295,3 +295,30 @@ def test_stale_guard_business_days_keeps_mondays():
     g = r["pnl"]["stale_guard"]
     assert pd.Timedelta(g["max_age"]) == pd.Timedelta("3.3D")
     assert g["stale_decisions"] == 0 and r["pnl"]["exposure"] >= 0.99
+
+
+def _fake_continuous(ic0, p, phase_mean, k=72, sign=-1):
+    h = {"ic_overlap": ic0 / 2, "hac_t_overlap": 1.0, "ic_nonoverlap": ic0, "p_perm": p, "n_nonoverlap": 300,
+         "n_overlap": 20000, "oos": {"is_ic": ic0, "oos_ic": ic0}, "partial": {"ic": ic0, "p_perm": p},
+         "ic_nonoverlap_offsets": {"mean": phase_mean, "min": -0.12, "max": 0.11, "k": k}}
+    h["phase_ok"] = bool(k <= 1 or (np.sign(phase_mean) == np.sign(ic0) and abs(phase_mean) >= 0.5 * abs(ic0)))
+    return {"kind": "continuous", "primary": "3D", "expected_sign": sign, "horizons": {"3D": h},
+            "pnl": {"total": 0.5, "sharpe": 0.8}}
+
+
+def test_phase_lucky_ic_is_refuted():
+    """Caso K1-17 ETH (auditoría R): fase 0 = -0.119 (p=0.015) pero media de 72 fases +0.005."""
+    v, reasons, checks = verdict.auto_verdict(_fake_continuous(-0.119, 0.015, 0.005))
+    assert v == verdict.REFUTED and "no representativo" in reasons[0] and checks["phase_ok"] is False
+    v2, _, c2 = verdict.auto_verdict(_fake_continuous(-0.119, 0.015, -0.09))
+    assert v2 == verdict.EDGE and c2["phase_ok"] is True
+
+
+def test_phase_ok_on_real_battery():
+    close, z, _ = _market(n=24 * 400, b=0.0015, freq="1h", seed=21)
+    res = battery.continuous(z, close, ["1D"], expected_sign=1, n_perm=300)
+    h = res["horizons"]["1D"]
+    assert h["ic_nonoverlap_offsets"]["k"] == 24 and h["phase_ok"] and h["phase_same_sign_share"] > 0.9
+    noise = pd.Series(_ar1(len(close), 0.999, np.random.default_rng(5)), index=close.index)
+    hn = battery.continuous(noise, close, ["1D"], expected_sign=1, n_perm=300)["horizons"]["1D"]
+    assert hn["ic_nonoverlap_offsets"]["k"] == 24 and "phase_ok" in hn

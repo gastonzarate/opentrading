@@ -116,7 +116,7 @@ def nonoverlap_mask(times, horizon, start: int = 0) -> np.ndarray:
     return mask
 
 
-def nonoverlap_offsets(times, horizon, max_offsets: int = 20) -> list[np.ndarray]:
+def nonoverlap_offsets(times, horizon, max_offsets: int = 200) -> list[np.ndarray]:
     """Máscaras no solapadas arrancando en cada una de las obs dentro del primer horizonte
     (para ver que el IC no depende de la fase elegida)."""
     t = utc_index(times)
