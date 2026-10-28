@@ -99,6 +99,10 @@ Ver `tests/K3-07.py` (señal semanal publicada con retraso, `decision="on_update
 `decision="each_bar"` (default) para señales que se actualizan cada barra;
 `decision="on_update"` para datos esporádicos (semanales/mensuales): se evalúa en la primera
 barra posterior a cada publicación, así las observaciones no se repiten.
+Con datos esporádicos: (a) el greedy no solapado descarta las decisiones que caen a menos de
+un horizonte de la anterior (semanas con feriado o atrasos), así que reportá también `n_overlap`
+como muestra efectiva; (b) pasá `hold` un poco mayor que la frecuencia (p. ej. `hold="10D"` para
+datos semanales) para que el P&L no arrastre una posición vieja cuando el dato deja de salir.
 
 `battery.event(close, events, start_off, end_off, expected_sign=±1, match=("regime","hour"))`:
 CAR por evento, placebo de fechas aleatorias (mismo n, mismo régimen y hora; ventanas que no
