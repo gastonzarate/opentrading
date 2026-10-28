@@ -6,7 +6,7 @@
  "verdict": "REFUTADA",
  "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "sin métrica primaria calculable (muestra insuficiente)"
+  "NO-EVALUABLE: sin métrica primaria calculable (muestra insuficiente)"
  ],
  "checks": {
   "kind": "event",
@@ -15,6 +15,7 @@
   "n_raw": 4,
   "n_unique": 4,
   "mean_car": null,
+  "n_without_placebo": null,
   "placebo_mean": null,
   "p_placebo": null,
   "hit_rate": null,
@@ -24,7 +25,7 @@
   "volnorm_mean": null,
   "volnorm_p": null
  },
- "override_reason": null,
+ "override_reason": "❌ REFUTADA por falta de potencia (n=4 pausas distintas de OP Stack: SuperchainConfig/OptimismPortal OP y Base, eth_getLogs Paused/Unpaused 2023-2026; n<5 impide la métrica primaria). No es evidencia contra el mecanismo.",
  "research_only": false,
  "primary": {
   "variant": "pause_72h",
@@ -34,6 +35,7 @@
   "n_raw": 4,
   "n_unique": 4,
   "mean_car": null,
+  "n_without_placebo": null,
   "placebo_mean": null,
   "p_placebo": null,
   "hit_rate": null,
@@ -50,7 +52,8 @@
   "n_unique": 4,
   "n_dup_instant": 0,
   "n_dup_bar": 0,
-  "kind": "event"
+  "kind": "event",
+  "data_end": null
  },
  "n": {
   "events": 4,
@@ -58,6 +61,7 @@
   "events_unique": 4,
   "placebo_candidates": null,
   "trades": null,
+  "events_without_placebo": null,
   "events_dup_instant": 0,
   "events_dup_bar": 0
  },
@@ -73,6 +77,7 @@
     "n_raw": 4,
     "n_unique": 4,
     "mean_car": null,
+    "n_without_placebo": null,
     "placebo_mean": null,
     "p_placebo": null,
     "hit_rate": null,
@@ -97,6 +102,7 @@
     "n_raw": 5,
     "n_unique": 5,
     "mean_car": -0.0490618,
+    "n_without_placebo": 0,
     "placebo_mean": -0.00308768,
     "p_placebo": 0.27091,
     "hit_rate": 0.4,
@@ -106,12 +112,17 @@
     "volnorm_mean": -0.522497,
     "volnorm_p": 0.31123,
     "pnl_total": -0.246268,
-    "sharpe": -0.653622,
+    "sharpe": -0.98378,
     "max_dd": -0.285558,
-    "ann_return": -0.0558533,
+    "ann_return": -0.126526,
     "n_trades": 5,
-    "sharpe_bull": -0.602936,
-    "sharpe_bear": -0.734716
+    "pnl_coverage": 0.441415,
+    "pnl_window": [
+     "2023-06-06 19:00:00+00:00",
+     "2025-05-17 16:00:00+00:00"
+    ],
+    "sharpe_bull": -0.817481,
+    "sharpe_bear": -1.0523
    }
   }
  ],
@@ -137,10 +148,11 @@
   "start": null,
   "end": null
  },
+ "data_end": null,
  "notes": "REFUTADA por falta de potencia (n=4 pausas; n<5 impide la métrica primaria). No es evidencia contra el mecanismo. SUB-POWERED: 4 pausas y 5 despausas distintas. Las pausas OP Stack observadas son sobre todo mantenimiento/upgrade coordinado, no incidentes.",
  "script": "research/round3/tests/K4-14.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:13:37+00:00"
+ "git_commit": "0e997f0",
+ "generated_at": "2026-10-28T22:27:52+00:00"
 }
