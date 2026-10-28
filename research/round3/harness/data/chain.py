@@ -356,3 +356,26 @@ def aave_reserve_series(sym: str, freq: str = "4h", start: str = "2023-01-05") -
     out["variable_borrow_rate"] = df["raw"].map(lambda r: word(r, 6)) / 1e27
     out["utilization"] = out["total_var_debt"] / out["total_atoken"]
     return out.dropna()
+
+
+# ------------------------------------------------------------------ Chainlink (proxy.latestRoundData)
+CHAINLINK = {  # proxy en Ethereum mainnet, decimales
+    "ETH/USD": ("0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419", 8),
+    "BTC/USD": ("0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c", 8),
+    "stETH/ETH": ("0x86392dC19c0b719886221c78AB11eb8Cf5c52812", 18),
+    "stETH/USD": ("0xCfE54B5cD566aB89272946F602D76Ea879CAb4a8", 8),
+}
+
+
+def chainlink_series(feed: str, freq: str = "1h", start: str = "2021-08-06") -> pd.DataFrame:
+    """Estado de un feed Chainlink en cada marca de la grilla: price, updated_at (UTC), age (s desde el último update).
+    Index = grilla. Se conoce en el último bloque <= marca."""
+    proxy, dec = CHAINLINK[feed]
+    raw = call_series(f"chainlink_{feed.replace('/', '_')}", proxy, "0xfeaf968c", freq, start)
+    out = pd.DataFrame(index=raw.index)
+    out["price"] = raw["raw"].map(lambda r: word(r, 1)) / 10 ** dec
+    upd = raw["raw"].map(lambda r: word(r, 3))
+    out["updated_at"] = pd.to_datetime(upd, unit="s", utc=True)
+    out["age_s"] = (raw["ts_block"] - out["updated_at"]).dt.total_seconds()
+    out["round_id"] = raw["raw"].map(lambda r: word(r, 0))
+    return out.dropna(subset=["price"])
