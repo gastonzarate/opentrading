@@ -126,9 +126,10 @@ def auto_verdict(res: dict, n_variants: int = 1, expected_sign: int | None = Non
         vol_txt = f"IC parcial|vol={part}"
         overlap_sig = s["hac_t_overlap"] is not None and abs(s["hac_t_overlap"]) >= 2
     if eff is None or p is None:
+        # "No evaluable" no es una refutación: el prefijo NO-EVALUABLE obliga a revisión individual.
         if s["kind"] == "event" and res.get("note"):
-            return REFUTED, [f"no evaluable: {res['note']}"], s
-        return REFUTED, ["sin métrica primaria calculable (muestra insuficiente)"], s
+            return REFUTED, [f"NO-EVALUABLE: {res['note']}"], s
+        return REFUTED, ["NO-EVALUABLE: sin métrica primaria calculable (muestra insuficiente)"], s
     p_adj = min(1.0, p * max(1, n_variants))
     sign_ok = np.sign(eff) == sign
     oos_ok = (is_v is not None and oos_v is not None and np.sign(oos_v) == np.sign(eff)
@@ -339,6 +340,8 @@ def md_line(doc: dict) -> str:
     if p.get("sharpe") is not None:
         key += f" · Sharpe {_fmt(p.get('sharpe'), 2)} (BULL {_fmt(p.get('sharpe_bull'), 2)} / BEAR {_fmt(p.get('sharpe_bear'), 2)})"
     v = doc["verdict"]
+    if any(str(r).startswith("NO-EVALUABLE") for r in doc.get("verdict_reasons") or []) and not doc.get("override_reason"):
+        key = "⚠ NO-EVALUABLE (revisión individual) · " + key
     return (f"| [{doc['id']}]({doc['id']}.json) | {doc['title']} | {EMOJI[v]} {v} | {key} | "
             f"{doc.get('n_variants', 0)} | {str(doc.get('generated_at', ''))[:10]} |")
 

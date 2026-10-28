@@ -586,12 +586,13 @@ def test_event_placebo_all_strata_empty(tmp_path, monkeypatch):
     assert r["n_tested"] == 0 and r["n_without_placebo"] == r["n_events"] == 200
     assert r["mean"] is not None  # la CAR observada se sigue reportando
     v, reasons, _ = verdict.auto_verdict(r)
-    assert v == verdict.REFUTED and "placebo vacío" in reasons[0]
+    assert v == verdict.REFUTED and reasons[0].startswith("NO-EVALUABLE:") and "placebo vacío" in reasons[0]
     monkeypatch.setenv("OT_RESULTS_DIR", str(tmp_path))
     doc = verdict.write_result("K2-96", "empty", variants=[{"name": "a", "result": r, "primary": True}],
                                data_sources=[{"name": "s", "url": "file://x", "range": ""}], notes="base")
     assert doc["primary"]["p_placebo"] is None and "placebo vacío" in doc["notes"]
     assert doc["n"]["events_without_placebo"] == 200
+    assert "⚠ NO-EVALUABLE" in (tmp_path / "K2.md").read_text()
 
 
 def test_event_placebo_partially_empty_strata_excluded_from_p():
@@ -602,6 +603,7 @@ def test_event_placebo_partially_empty_strata_excluded_from_p():
     ev03 = pd.date_range("2021-01-08 03:00", periods=20, freq="9D", tz="UTC")
     r = battery.event(c, ev14.append(ev03), "0h", "4h", expected_sign=1, match=("hour",), n_placebo=500)
     assert r["n_events"] == 220 and r["n_tested"] == 20 and r["n_without_placebo"] == 200
+    assert r["n_events_no_placebo"] == 200
     assert r["strata_without_candidates"] == ["14"] and "200 eventos sin placebo" in r["note"]
     car03 = [e["ret"] for e in r["events"] if pd.Timestamp(e["anchor"]).hour == 3]
     assert r["mean_tested"] == pytest.approx(np.mean(car03))

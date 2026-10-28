@@ -141,6 +141,7 @@ def event_study(
         m_all = float(np.mean(ev_vals)) if len(ev_vals) else np.nan
         null, tested, missing = _placebo_means(ek_, ck_, cd_vals, n_placebo, rng_)
         base = {"mean": m_all, "n_tested": int(tested.sum()), "n_without_placebo": int((~tested).sum()),
+                "n_events_no_placebo": int((~tested).sum()),  # alias (nombre usado por R)
                 "strata_without_candidates": [str(x) for x in missing]}
         if null is None or not np.isfinite(null).any():
             base.update({"mean_tested": None, "placebo_mean": None, "placebo_sd": None, "p_placebo": None,
