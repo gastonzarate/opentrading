@@ -3430,10 +3430,10 @@
   "start": "2017-09-30 01:58:14+00:00",
   "end": "2026-08-24 12:00:15+00:00"
  },
- "notes": "660 presentaciones (183 ETF/trusts, 477 corporativas). Sin latencia vs medios (no hay timestamps de difusión): se mide la reacción al instante de EDGAR. Materialidad no clasificada (filings rutinarios diluyen). Dockets y 19b-4 fuera de alcance. Resolución 15m: [0,15m] incluye la vela en curso del evento. [harness] anclas duplicadas descartadas: 1 por mismo instante y 15 por misma vela (n_raw=660, n_unique=644).",
+ "notes": "660 presentaciones (183 ETF/trusts, 477 corporativas). Sin latencia vs medios (no hay timestamps de difusión): se mide la reacción al instante de EDGAR. Materialidad no clasificada (filings rutinarios diluyen). Dockets y 19b-4 fuera de alcance. Resolución 15m: [0,15m] incluye la vela en curso del evento. La variante [0,4h] sin día de la semana da p=0.0002 pero es artefacto del placebo (mezcla fines de semana, que EDGAR no tiene); con emparejamiento por día de la semana los estratos quedan vacíos (placebo sin candidatos, p degenerado) y la de 60 min da p=0.33. [harness] anclas duplicadas descartadas: 1 por mismo instante y 15 por misma vela (n_raw=660, n_unique=644).",
  "script": "research/round3/tests/K2-18.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "b9e7bec-dirty",
- "generated_at": "2026-10-28T22:18:11+00:00"
+ "git_commit": "3d6e1ad",
+ "generated_at": "2026-10-28T22:18:26+00:00"
 }
