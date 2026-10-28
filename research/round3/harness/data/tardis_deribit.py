@@ -16,7 +16,7 @@ import zlib
 import pandas as pd
 
 from ..cache import cached_frame
-from ..http import NotFound, session
+from ..http import HttpError, NotFound, session
 
 BASE = "https://datasets.tardis.dev/v1/deribit/options_chain"
 WINDOW_S = 120
@@ -30,7 +30,10 @@ def _fetch(day: pd.Timestamp) -> pd.DataFrame:
             raise NotFound(url)
         if r.status_code != 429 or not wait:
             break
+        ra = float(r.headers.get("retry-after", 0) or 0)
         r.close()
+        if ra > 900:  # cuota diaria de transferencia agotada: no tiene sentido esperar
+            raise HttpError(f"Tardis 429: cuota de transferencia anónima agotada, reintentar en {ra:.0f}s ({day:%Y-%m-%d})")
         time.sleep(wait)  # Tardis limita el ritmo de descargas anónimas
     r.raise_for_status()
     dec = zlib.decompressobj(16 + zlib.MAX_WBITS)
@@ -79,6 +82,9 @@ def all_snapshots(start="2019-04-01", end=None) -> dict:
             out[d] = snapshot(d)
         except NotFound:
             pass
+        except HttpError as e:  # cuota agotada: devolver lo que haya en caché, avisando
+            print(f"[tardis_deribit] {e}", flush=True)
+            break
     return out
 
 

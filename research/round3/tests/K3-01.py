@@ -49,7 +49,9 @@ def build(pick):
         if oi["oi"].sum() <= 0:
             continue
         # spot = último cierre 5m con fin <= 00:00 del día
-        sp = px[px.index <= d]
+        d0 = pd.Timestamp(d)
+        d0 = d0.tz_localize("UTC") if d0.tzinfo is None else d0
+        sp = px[px.index <= d0]
         if sp.empty:
             continue
         spot = float(sp.iloc[-1])
