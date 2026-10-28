@@ -403,3 +403,45 @@ def lido_withdrawals() -> tuple[pd.DataFrame, pd.DataFrame]:
     for d in (rq, fn):
         d["ts"] = block_ts(d["block"]).array
     return rq.dropna(subset=["ts"]).set_index("ts").sort_index(), fn.dropna(subset=["ts"]).set_index("ts").sort_index()
+
+
+def rpc_batch(method: str, params_list: list[list], batch: int = 100, url: str = BATCH_RPC) -> list:
+    out: list = []
+    for i in range(0, len(params_list), batch):
+        part = params_list[i:i + batch]
+        payload = [{"jsonrpc": "2.0", "id": k, "method": method, "params": p} for k, p in enumerate(part)]
+        delay = 1.0
+        for a in range(8):
+            try:
+                r = _post(url, payload, timeout=120); j = r.json()
+                if isinstance(j, dict) or r.status_code == 429:
+                    raise RpcError(str(j)[:100])
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(delay); delay = min(delay * 2, 30)
+        else:
+            raise RpcError("rpc_batch agotó reintentos")
+        res = {x["id"]: x.get("result") for x in j}
+        out += [res.get(k) for k in range(len(part))]
+    return out
+
+
+L1_BRIDGES = {  # escrow de ETH en L1
+    "arbitrum": ["0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"],
+    "optimism": ["0xbEb5Fc579115071764c7423A4f12eDde41f106Ed", "0x322b47FF1fa8d5611f761e3E275c45B71B294d43"],  # OptimismPortal + ETHLockbox
+    "base": ["0x49048044D57e1C92A77f79988d21Fa8fAF74E97e"],
+}
+
+
+def eth_balance_series(name: str, addrs: list[str], freq: str = "6h", start: str = "2022-09-01") -> pd.Series:
+    """Suma de ETH (wei/1e18) de `addrs` en la grilla. Index = grilla (se conoce en el último bloque <= marca)."""
+    def fetch():
+        sb = sample_blocks(freq, start)
+        tot = np.zeros(len(sb))
+        for a in addrs:
+            res = rpc_batch("eth_getBalance", [[a, hex(int(b))] for b in sb["block"]])
+            tot += np.array([int(r, 16) / 1e18 if isinstance(r, str) else np.nan for r in res])
+        df = sb.copy(); df["eth"] = tot
+        return df
+    df = cached_frame("eth_balance", f"{name}_{freq}_{start}", fetch, ttl=86400 * 3650, meta={"url": BATCH_RPC, "addrs": ",".join(addrs)})
+    return df["eth"]
