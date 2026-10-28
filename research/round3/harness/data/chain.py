@@ -20,6 +20,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 
@@ -177,7 +178,7 @@ def block_ts(blocks: pd.Series | list[int]) -> pd.Series:
     """Timestamp UTC de cada número de bloque (>= London) usando eth_blocks()."""
     b = eth_blocks()
     s = pd.Series(blocks)
-    return pd.Series(b["ts"].reindex(s.values).values, index=s.index)
+    return pd.Series(b["ts"].reindex(s.values).array, index=s.index)
 
 
 # ------------------------------------------------------------------ helpers de mercado
@@ -206,3 +207,60 @@ def alt_minus_btc(interval: str = "1d", alts=ALTS) -> pd.Series:
             log.warning("sin %s: %s", s, e)
     r = pd.DataFrame(rets).reindex(btc.index).mean(axis=1) - btc.apply("log").diff()
     return r.fillna(0).cumsum().apply("exp").rename("alts_minus_btc")
+
+
+def topic(sig: str) -> str:
+    """topic0 = keccak256(firma del evento)."""
+    from Crypto.Hash import keccak
+    return "0x" + keccak.new(digest_bits=256, data=sig.encode()).hexdigest()
+
+
+# ------------------------------------------------------------------ Aave V3 (Ethereum mainnet)
+AAVE_V3_POOL = "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+AAVE_V3_FIRST_BLOCK = 16_291_127
+TOKENS = {  # address -> (symbol, decimals, USD proxy: 'usd' | par de Binance | ('ETH', ratio))
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": ("USDC", 6, "usd"),
+    "0xdac17f958d2ee523a2206206994597c13d831ec7": ("USDT", 6, "usd"),
+    "0x6b175474e89094c44da98b954eedeac495271d0f": ("DAI", 18, "usd"),
+    "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f": ("GHO", 18, "usd"),
+    "0x4c9edd5852cd905f086c759e8383e09bff1e68b3": ("USDe", 18, "usd"),
+    "0x853d955acef822db058eb8505911ed77f175b99e": ("FRAX", 18, "usd"),
+    "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": ("WETH", 18, "ETHUSDT"),
+    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": ("WBTC", 8, "BTCUSDT"),
+    "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0": ("wstETH", 18, "ETHUSDT*1.15"),
+    "0x514910771af9ca656af840dff83e8264ecf986ca": ("LINK", 18, "LINKUSDT"),
+}
+
+
+def aave_liquidations() -> pd.DataFrame:
+    """LiquidationCall del pool Aave V3 mainnet. Índice = timestamp del bloque (available_at)."""
+    T = topic("LiquidationCall(address,address,address,uint256,uint256,address,bool)")
+    lg = get_logs(AAVE_V3_POOL, T, AAVE_V3_FIRST_BLOCK, None, "aave3_liquidationcall")
+    w = lg["data"].map(hex_words)
+    lg["debt_to_cover"] = w.map(lambda x: x[0])
+    lg["collateral_amt"] = w.map(lambda x: x[1])
+    lg["collateral"] = lg["t1"].map(topic_addr)
+    lg["debt"] = lg["t2"].map(topic_addr)
+    lg["user"] = lg["t3"].map(topic_addr)
+    lg["ts"] = block_ts(lg["block"]).array
+    return lg.dropna(subset=["ts"]).set_index("ts").sort_index()
+
+
+def usd_value(df: pd.DataFrame, col: str, token_col: str, prices: dict[str, pd.Series]) -> pd.Series:
+    """USD aproximado de cantidades `col` del token `token_col` en el momento del evento (df indexado por ts).
+    prices: {'ETHUSDT': close 1h, 'BTCUSDT': ..., 'LINKUSDT': ...}. Tokens desconocidos -> NaN."""
+    out = pd.Series(np.nan, index=df.index, dtype="float64")
+    for addr, (sym, dec, proxy) in TOKENS.items():
+        m = (df[token_col] == addr).to_numpy()
+        if not m.any():
+            continue
+        amt = df.loc[m, col].astype("float64") / 10 ** dec
+        if proxy == "usd":
+            out[m] = amt
+            continue
+        ratio = 1.0
+        if "*" in proxy:
+            proxy, r = proxy.split("*"); ratio = float(r)
+        p = prices[proxy].reindex(df.index[m], method="ffill")
+        out[m] = amt.to_numpy() * p.to_numpy() * ratio
+    return out
