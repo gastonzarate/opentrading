@@ -33,6 +33,7 @@ ETH_RPCS = ["https://rpc.mevblocker.io", "https://gateway.tenderly.co/public/mai
 CHUNK_BLOCKS = 500_000
 LEDGER = CACHE_ROOT / "bq-ledger.csv"
 TESTER = "T4"
+MIN_GAP = {"https://arb1.arbitrum.io/rpc": 0.7}
 _rr = itertools.count()
 _lock = threading.Lock()
 _last = {}
@@ -44,14 +45,14 @@ class RpcError(Exception):
 
 def _post(url: str, payload, timeout=60):
     with _lock:
-        w = _last.get(url, 0) + 0.12 - time.monotonic()
+        w = _last.get(url, 0) + MIN_GAP.get(url, 0.12) - time.monotonic()
         if w > 0:
             time.sleep(w)
         _last[url] = time.monotonic()
     return requests.post(url, json=payload, timeout=timeout)
 
 
-def rpc(method: str, params: list, rpcs: list[str] | None = None, retries: int = 6):
+def rpc(method: str, params: list, rpcs: list[str] | None = None, retries: int = 12):
     rpcs = rpcs or ETH_RPCS
     delay, last = 1.0, None
     for a in range(retries):
@@ -63,11 +64,12 @@ def rpc(method: str, params: list, rpcs: list[str] | None = None, retries: int =
             time.sleep(delay); delay = min(delay * 2, 30); continue
         if "error" in r:
             msg = str(r["error"])
-            if any(k in msg.lower() for k in ("range", "limit", "too many", "more than", "exceed", "10000", "response size")) \
-                    and "rate" not in msg.lower():
+            ml = msg.lower()
+            if any(k in ml for k in ("range", "limit", "more than", "exceed", "10000", "response size")) \
+                    and not any(k in ml for k in ("rate", "429", "too many requests")):
                 raise RpcError("RANGE:" + msg[:200])
             last = msg[:160]
-            time.sleep(delay); delay = min(delay * 2, 30); continue
+            time.sleep(delay); delay = min(delay * 2, 60); continue
         return r["result"]
     raise RpcError(f"{method} agotó reintentos: {last}")
 
@@ -379,3 +381,87 @@ def chainlink_series(feed: str, freq: str = "1h", start: str = "2021-08-06") -> 
     out["age_s"] = (raw["ts_block"] - out["updated_at"]).dt.total_seconds()
     out["round_id"] = raw["raw"].map(lambda r: word(r, 0))
     return out.dropna(subset=["price"])
+
+
+# ------------------------------------------------------------------ Lido withdrawal queue
+LIDO_WQ = "0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1"
+LIDO_WQ_FIRST_BLOCK = 17_150_000
+
+
+def lido_withdrawals() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(requests, finalizations) indexados por timestamp de bloque.
+    requests: eth (stETH pedido, ~ETH), shares; finalizations: eth_locked, from_id, to_id."""
+    tr = topic("WithdrawalRequested(uint256,address,address,uint256,uint256)")
+    tf = topic("WithdrawalsFinalized(uint256,uint256,uint256,uint256,uint256)")
+    rq = get_logs(LIDO_WQ, tr, LIDO_WQ_FIRST_BLOCK, None, "lido_wq_requested")
+    fn = get_logs(LIDO_WQ, tf, LIDO_WQ_FIRST_BLOCK, None, "lido_wq_finalized")
+    w = rq["data"].map(hex_words)
+    rq["eth"] = w.map(lambda x: x[0]) / 1e18
+    rq["shares"] = w.map(lambda x: x[1]) / 1e18
+    rq["id"] = rq["t1"].map(lambda t: int(t, 16))
+    w = fn["data"].map(hex_words)
+    fn["eth_locked"] = w.map(lambda x: x[0]) / 1e18
+    fn["from_id"] = fn["t1"].map(lambda t: int(t, 16)); fn["to_id"] = fn["t2"].map(lambda t: int(t, 16))
+    for d in (rq, fn):
+        d["ts"] = block_ts(d["block"]).array
+    return rq.dropna(subset=["ts"]).set_index("ts").sort_index(), fn.dropna(subset=["ts"]).set_index("ts").sort_index()
+
+
+def rpc_batch(method: str, params_list: list[list], batch: int = 100, url: str = BATCH_RPC) -> list:
+    out: list = []
+    for i in range(0, len(params_list), batch):
+        part = params_list[i:i + batch]
+        payload = [{"jsonrpc": "2.0", "id": k, "method": method, "params": p} for k, p in enumerate(part)]
+        delay = 1.0
+        for a in range(8):
+            try:
+                r = _post(url, payload, timeout=120); j = r.json()
+                if isinstance(j, dict) or r.status_code == 429:
+                    raise RpcError(str(j)[:100])
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(delay); delay = min(delay * 2, 30)
+        else:
+            raise RpcError("rpc_batch agotó reintentos")
+        res = {x["id"]: x.get("result") for x in j}
+        out += [res.get(k) for k in range(len(part))]
+    return out
+
+
+L1_BRIDGES = {  # escrow de ETH en L1
+    "arbitrum": ["0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"],
+    "optimism": ["0xbEb5Fc579115071764c7423A4f12eDde41f106Ed", "0x322b47FF1fa8d5611f761e3E275c45B71B294d43"],  # OptimismPortal + ETHLockbox
+    "base": ["0x49048044D57e1C92A77f79988d21Fa8fAF74E97e"],
+}
+
+
+def eth_balance_series(name: str, addrs: list[str], freq: str = "6h", start: str = "2022-09-01") -> pd.Series:
+    """Suma de ETH (wei/1e18) de `addrs` en la grilla. Index = grilla (se conoce en el último bloque <= marca)."""
+    def fetch():
+        sb = sample_blocks(freq, start)
+        tot = np.zeros(len(sb))
+        for a in addrs:
+            res = rpc_batch("eth_getBalance", [[a, hex(int(b))] for b in sb["block"]])
+            tot += np.array([int(r, 16) / 1e18 if isinstance(r, str) else np.nan for r in res])
+        df = sb.copy(); df["eth"] = tot
+        return df
+    df = cached_frame("eth_balance", f"{name}_{freq}_{start}", fetch, ttl=86400 * 3650, meta={"url": BATCH_RPC, "addrs": ",".join(addrs)})
+    return df["eth"]
+
+
+# ------------------------------------------------------------------ Arbitrum One: retiros L2->L1 (ArbSys)
+ARB_RPC = ["https://arb1.arbitrum.io/rpc"]
+ARBSYS = "0x0000000000000000000000000000000000000064"
+ARB_NITRO_BLOCK = 22_207_817
+
+
+def arb_withdrawals() -> pd.DataFrame:
+    """L2ToL1Tx de ArbSys (retiros iniciados en Arbitrum One). Índice = timestamp L2 del evento (available_at).
+    callvalue_eth = ETH enviado en el retiro (puede ser 0 para mensajes)."""
+    T = topic("L2ToL1Tx(address,address,uint256,uint256,uint256,uint256,uint256,uint256,bytes)")
+    lg = get_logs(ARBSYS, T, ARB_NITRO_BLOCK, None, "arb_l2tol1tx", rpcs=ARB_RPC, sub_chunk=100_000)
+    w = lg["data"].map(hex_words)
+    lg["ts"] = pd.to_datetime(w.map(lambda x: x[3]), unit="s", utc=True)
+    lg["callvalue_eth"] = w.map(lambda x: x[4]) / 1e18
+    lg["dest"] = lg["t1"].map(topic_addr)
+    return lg.set_index("ts").sort_index()
