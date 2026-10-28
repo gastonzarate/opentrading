@@ -465,3 +465,60 @@ def arb_withdrawals() -> pd.DataFrame:
     lg["callvalue_eth"] = (w.map(lambda x: x[4]) / 1e18).astype("float64")
     lg["dest"] = lg["t1"].map(topic_addr)
     return lg.set_index("ts").sort_index()
+
+
+def aave_borrows() -> pd.DataFrame:
+    """Borrow del pool Aave V3 mainnet (deuda a nombre de onBehalfOf). Índice = ts del bloque."""
+    T = topic("Borrow(address,address,address,uint256,uint8,uint256,uint16)")
+    lg = get_logs(AAVE_V3_POOL, T, AAVE_V3_FIRST_BLOCK, None, "aave3_borrow")
+    w = lg["data"].map(hex_words)
+    lg["amount"] = w.map(lambda x: x[1]).astype("float64")
+    lg["reserve"] = lg["t1"].map(topic_addr)
+    lg["user"] = lg["t2"].map(topic_addr)
+    lg["ts"] = block_ts(lg["block"]).array
+    return lg.dropna(subset=["ts"]).set_index("ts").sort_index()
+
+
+def aave_user_snapshots(freq: str = "2D", start: str = "2023-02-01", min_borrowed_usd: float = 5e6, log_every: int = 20) -> pd.DataFrame:
+    """Pool.getUserAccountData(user) histórico para los prestatarios 'grandes' conocidos en cada fecha.
+
+    Conjunto en la fecha t (causal): usuarios cuyo total prestado acumulado (Σ Borrow USD) hasta t es >= min_borrowed_usd.
+    Una fila por (snapshot, usuario): coll_usd, debt_usd, lt_bps, hf (inf si no hay deuda). Cacheado por mes (reanudable).
+    """
+    from . import binance
+    b = aave_borrows()
+    prices = {"ETHUSDT": binance.klines("ETHUSDT", "1h", "spot")["close"], "BTCUSDT": binance.klines("BTCUSDT", "1h", "spot")["close"],
+              "LINKUSDT": binance.klines("LINKUSDT", "1h", "spot")["close"]}
+    b["usd"] = usd_value(b, "amount", "reserve", prices).fillna(0.0)
+    sb = sample_blocks(freq, start)
+    sel = topic("getUserAccountData(address)")[:10]
+    cum = b.groupby([b.index.floor("D"), "user"])["usd"].sum().unstack(fill_value=0.0).sort_index().cumsum()
+    months = sorted({t.strftime("%Y-%m") for t in sb.index})
+    out = []
+    for mth in months:
+        grid = sb[[t.strftime("%Y-%m") == mth for t in sb.index]]
+
+        def fetch(grid=grid):
+            rows = []
+            for ts, r in grid.iterrows():
+                d = ts.floor("D") - pd.Timedelta("1D")  # el acumulado incluye hasta el día previo completo
+                if d < cum.index[0]:
+                    continue
+                c = cum.loc[:d].iloc[-1]
+                users = c[c >= min_borrowed_usd].index.tolist()
+                if not users:
+                    continue
+                res = eth_call_batch([(AAVE_V3_POOL, sel + "0" * 24 + u[2:], int(r["block"])) for u in users])
+                for u, x in zip(users, res):
+                    if not isinstance(x, str) or len(x) < 2 + 64 * 6:
+                        continue
+                    rows.append((ts, u, word(x, 0) / 1e8, word(x, 1) / 1e8, word(x, 3), word(x, 5)))
+            df = pd.DataFrame(rows, columns=["ts", "user", "coll_usd", "debt_usd", "lt_bps", "hf_raw"])
+            df["hf"] = df["hf_raw"] / 1e18
+            return df.drop(columns="hf_raw")
+        df = cached_frame("aave_uad", f"{freq}_{int(min_borrowed_usd)}_{mth}", fetch,
+                          ttl=None if mth < pd.Timestamp.now(tz="UTC").strftime("%Y-%m") else 6 * 3600,
+                          meta={"url": "Aave V3 Pool.getUserAccountData eth_call histórico " + BATCH_RPC})
+        log.warning("aave_uad %s listo (%d filas)", mth, len(df))
+        out.append(df)
+    return pd.concat(out, ignore_index=True)

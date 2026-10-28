@@ -1,0 +1,152 @@
+{
+ "schema_version": 1,
+ "id": "K4-04",
+ "block": "K4",
+ "title": "Bad-Debt / Insolvency Flag Spillover",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "sin métrica primaria calculable (muestra insuficiente)"
+ ],
+ "checks": {
+  "kind": "event",
+  "window": null,
+  "n_events": 0,
+  "mean_car": null,
+  "placebo_mean": null,
+  "p_placebo": null,
+  "hit_rate": null,
+  "is_mean": null,
+  "oos_mean": null,
+  "oos_p": null,
+  "volnorm_mean": null,
+  "volnorm_p": null
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "ev50k",
+  "kind": "event",
+  "window": null,
+  "n_events": 0,
+  "mean_car": null,
+  "placebo_mean": null,
+  "p_placebo": null,
+  "hit_rate": null,
+  "is_mean": null,
+  "oos_mean": null,
+  "oos_p": null,
+  "volnorm_mean": null,
+  "volnorm_p": null
+ },
+ "metrics": {
+  "error": "eventos insuficientes (n=0)",
+  "n_events": 0,
+  "kind": "event"
+ },
+ "n": {
+  "events": 0,
+  "placebo_candidates": null,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "ev50k",
+   "description": "salto bad debt >= USD 50k (n=0), CAR AAVE [0,120h]",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": null,
+    "n_events": 0,
+    "mean_car": null,
+    "placebo_mean": null,
+    "p_placebo": null,
+    "hit_rate": null,
+    "is_mean": null,
+    "oos_mean": null,
+    "oos_p": null,
+    "volnorm_mean": null,
+    "volnorm_p": null
+   }
+  },
+  {
+   "name": "ev200k",
+   "description": "salto >= USD 200k (n=0)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": null,
+    "n_events": 0,
+    "mean_car": null,
+    "placebo_mean": null,
+    "p_placebo": null,
+    "hit_rate": null,
+    "is_mean": null,
+    "oos_mean": null,
+    "oos_p": null,
+    "volnorm_mean": null,
+    "volnorm_p": null
+   }
+  },
+  {
+   "name": "ratio_z",
+   "description": "z45 snapshots del ratio bad-debt/deuda vs AAVE 1D/3D/5D",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.0280075,
+    "hac_t_overlap": -0.693415,
+    "ic_nonoverlap": -0.0425513,
+    "p_perm": 0.37954,
+    "n_nonoverlap": 432,
+    "n_overlap": 1295,
+    "n_effective": 432,
+    "is_ic": 0.0281342,
+    "oos_ic": -0.0297621,
+    "partial_ic_vol": -0.0447013,
+    "partial_p_vol": 0.353882,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0279634,
+    "ic_phase_min": -0.0425513,
+    "ic_phase_max": -0.00690561,
+    "n_phases": 3,
+    "n_phases_total": 3
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": null,
+  "p_adj": null
+ },
+ "data_sources": [
+  {
+   "name": "Aave V3 Pool.getUserAccountData (eth_call histórico, RPC público) para prestatarios >= USD 5 M",
+   "url": "https://aave.com/docs/aave-v3/smart-contracts/view-contracts",
+   "range": "2023-02-05..2026-10-27 (681 snapshots)"
+  },
+  {
+   "name": "Binance spot AAVEUSDT 1h / 1d",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/AAVEUSDT/",
+   "range": "2020-10-15..2026-10-28"
+  },
+  {
+   "name": "Chaos Labs / Gauntlet risk dashboards",
+   "url": "https://community.chaoslabs.xyz/aave/risk/overview",
+   "range": "no usado: gated"
+  }
+ ],
+ "date_range": {
+  "start": null,
+  "end": null
+ },
+ "notes": "INCONCLUSO, no refuta el mecanismo: cero eventos observables (el harness devuelve REFUTADA por n<5). SUB-POWERED. Eventos ≥50k: 0, ≥200k: 0; bad debt máx observada USD 8. Proxy de posiciones insolventes entre snapshots (2 días), no el deficit contable del protocolo.",
+ "script": "research/round3/tests/K4-04.py",
+ "tester": "T4",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "01d8843-dirty",
+ "generated_at": "2026-10-28T19:57:34+00:00"
+}
