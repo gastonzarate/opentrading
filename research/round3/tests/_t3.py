@@ -226,4 +226,5 @@ def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placeb
                   "n_trades": int(n), "max_dd": float(np.min(np.cumsum(net) - np.maximum.accumulate(np.cumsum(net)))),
                   "ann_return": float(net.sum() / span_y), "by_regime": {}, "note": "P&L par token/benchmark, 2 patas x 0.08 % RT, tamaño fijo, por evento (aprox.)"}
     out["range"] = [str(ev["t"].iloc[0]), str(ev["t"].iloc[-1])]
+    out["_events"] = ev  # por evento (clave con _ no se serializa)
     return out
