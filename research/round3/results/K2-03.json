@@ -1,0 +1,397 @@
+{
+ "schema_version": 1,
+ "id": "K2-03",
+ "block": "K2",
+ "title": "Mantenimiento programado de Binance y volatilidad en otro venue (Bybit BTCUSDT)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.143928 (efecto 0.0158965)"
+ ],
+ "checks": {
+  "p": 0.143928,
+  "p_adj_bonferroni": 0.431784,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": "REFUTADA por falta de potencia (n=38 mantenimientos con hora parseada): vol de Bybit +19% sobre el placebo en [0,+2h] (p=0.14) y +21% en [0,+6h] (p=0.07), sin significancia; con n<60 solo se detectarian efectos grandes.",
+ "research_only": false,
+ "primary": {
+  "variant": "vol [0,+2h]",
+  "kind": "event",
+  "window": [
+   "0h",
+   "2h"
+  ],
+  "n_events": 38,
+  "mean_car": 0.0158965,
+  "placebo_mean": 0.0133809,
+  "p_placebo": 0.143928,
+  "hit_rate": 1.0,
+  "is_mean": 0.0162148,
+  "oos_mean": 0.0154588,
+  "oos_p": 0.0249875,
+  "volnorm_mean": 2.2621,
+  "volnorm_p": 0.949025
+ },
+ "metrics": {
+  "window": [
+   "0h",
+   "2h"
+  ],
+  "n_events": 38,
+  "n_candidates": 230102,
+  "match": [
+   "regime",
+   "hour"
+  ],
+  "expected_sign": 1,
+  "mean": 0.0158965,
+  "placebo_mean": 0.0133809,
+  "placebo_sd": 0.00173638,
+  "p_placebo": 0.143928,
+  "p_one_sided": 0.0864568,
+  "strata_without_candidates": [],
+  "median": 0.015283,
+  "hit_rate": 1.0,
+  "t_vs_pool": 0.384892,
+  "sign_test_p": 7.27596e-12,
+  "vol_normalized": {
+   "mean": 2.2621,
+   "placebo_mean": 2.24752,
+   "placebo_sd": 0.215241,
+   "p_placebo": 0.949025,
+   "p_one_sided": 0.445777,
+   "strata_without_candidates": [],
+   "n": 38
+  },
+  "oos": {
+   "is": {
+    "n": 22,
+    "from": "2020-04-25 02:00:00+00:00",
+    "mean": 0.0162148,
+    "placebo_mean": 0.0156227,
+    "placebo_sd": 0.00274593,
+    "p_placebo": 0.825087,
+    "p_one_sided": 0.372814,
+    "strata_without_candidates": []
+   },
+   "oos": {
+    "n": 16,
+    "from": "2023-09-19 06:00:00+00:00",
+    "mean": 0.0154588,
+    "placebo_mean": 0.0110719,
+    "placebo_sd": 0.00180374,
+    "p_placebo": 0.0249875,
+    "p_one_sided": 0.0244878,
+    "strata_without_candidates": []
+   }
+  },
+  "by_year": {
+   "2020": 0.0153737,
+   "2021": 0.0196891,
+   "2022": 0.0190262,
+   "2023": 0.00850236,
+   "2024": 0.0168468,
+   "2026": 0.0143128
+  },
+  "events": [
+   {
+    "anchor": "2020-04-25 02:00:00+00:00",
+    "ret": 0.00727046,
+    "regime": null
+   },
+   {
+    "anchor": "2020-06-28 02:00:00+00:00",
+    "ret": 0.00573983,
+    "regime": null
+   },
+   {
+    "anchor": "2020-11-30 06:00:00+00:00",
+    "ret": 0.0187679,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-11-30 06:00:00+00:00",
+    "ret": 0.0187679,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-12-24 02:00:00+00:00",
+    "ret": 0.0263223,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-02-10 06:15:00+00:00",
+    "ret": 0.0194883,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-03-02 01:00:00+00:00",
+    "ret": 0.0339029,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-03-06 02:00:00+00:00",
+    "ret": 0.0161111,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-04-20 02:00:00+00:00",
+    "ret": 0.0310484,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-04-25 04:00:00+00:00",
+    "ret": 0.0111262,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-08-13 02:00:00+00:00",
+    "ret": 0.0149879,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-08-13 02:00:00+00:00",
+    "ret": 0.0149879,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-09-29 07:00:00+00:00",
+    "ret": 0.0158602,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2022-05-09 07:00:00+00:00",
+    "ret": 0.0268036,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2022-06-02 06:00:00+00:00",
+    "ret": 0.0123727,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2022-07-01 08:00:00+00:00",
+    "ret": 0.0271418,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2022-11-07 03:00:00+00:00",
+    "ret": 0.00978688,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-02-01 02:00:00+00:00",
+    "ret": 0.0056929,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-03-01 23:45:00+00:00",
+    "ret": 0.0140488,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-05-16 06:00:00+00:00",
+    "ret": 0.0116729,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-07-04 06:00:00+00:00",
+    "ret": 0.00836484,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-08-07 02:00:00+00:00",
+    "ret": 0.0064594,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-09-19 06:00:00+00:00",
+    "ret": 0.00477535,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-02-23 05:00:00+00:00",
+    "ret": 0.00722103,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-04-23 06:30:00+00:00",
+    "ret": 0.0125948,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-05-16 09:00:00+00:00",
+    "ret": 0.00619847,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-08-06 07:00:00+00:00",
+    "ret": 0.0339539,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-08-06 07:00:00+00:00",
+    "ret": 0.0339539,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-08-14 09:30:00+00:00",
+    "ret": 0.0157067,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-08-28 07:15:00+00:00",
+    "ret": 0.0203606,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-09-16 07:15:00+00:00",
+    "ret": 0.0100363,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-09-19 09:30:00+00:00",
+    "ret": 0.018653,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-10-04 06:00:00+00:00",
+    "ret": 0.0110578,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-10-08 06:00:00+00:00",
+    "ret": 0.0155781,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2026-06-30 01:00:00+00:00",
+    "ret": 0.0165172,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2026-06-30 01:00:00+00:00",
+    "ret": 0.0165172,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2026-06-30 01:00:00+00:00",
+    "ret": 0.0165172,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2026-09-22 06:00:00+00:00",
+    "ret": 0.00769956,
+    "regime": 1.0
+   }
+  ],
+  "kind": "event",
+  "range": [
+   "2020-04-25 02:00:00+00:00",
+   "2026-09-22 06:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 38,
+  "placebo_candidates": 230102,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "vol [0,+2h]",
+   "description": "suma de |ret 15m| de Bybit BTCUSDT en [inicio, +2h] vs placebo mismo regimen y hora UTC",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "2h"
+    ],
+    "n_events": 38,
+    "mean_car": 0.0158965,
+    "placebo_mean": 0.0133809,
+    "p_placebo": 0.143928,
+    "hit_rate": 1.0,
+    "is_mean": 0.0162148,
+    "oos_mean": 0.0154588,
+    "oos_p": 0.0249875,
+    "volnorm_mean": 2.2621,
+    "volnorm_p": 0.949025
+   }
+  },
+  {
+   "name": "vol [0,+6h]",
+   "description": "ventana 6h",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "6h"
+    ],
+    "n_events": 38,
+    "mean_car": 0.0498119,
+    "placebo_mean": 0.0410372,
+    "p_placebo": 0.067966,
+    "hit_rate": 1.0,
+    "is_mean": 0.0511414,
+    "oos_mean": 0.0479839,
+    "oos_p": 0.0089955,
+    "volnorm_mean": 4.20376,
+    "volnorm_p": 0.531734
+   }
+  },
+  {
+   "name": "vol [-2h,0]",
+   "description": "ventana previa (control: antes del inicio)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-2h",
+     "0h"
+    ],
+    "n_events": 38,
+    "mean_car": 0.01504,
+    "placebo_mean": 0.0138383,
+    "p_placebo": 0.504248,
+    "hit_rate": 1.0,
+    "is_mean": 0.0181459,
+    "oos_mean": 0.0107693,
+    "oos_p": 0.989005,
+    "volnorm_mean": 2.12224,
+    "volnorm_p": 0.343828
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.143928,
+  "p_adj": 0.431784
+ },
+ "data_sources": [
+  {
+   "name": "Binance CMS catalogo 49 (anuncios 'System Upgrade/Maintenance', hora de inicio parseada del cuerpo) + Bybit v5 kline 15m BTCUSDT",
+   "url": "https://www.binance.com/en/support/announcement",
+   "range": "2020-04-25..2026-09-22",
+   "notes": "Las status pages Atlassian solo retienen ~6 semanas (Coinbase 200 incidentes desde 2026-09-10; scheduled-maintenances 50 desde 2025-06); Wayback sin snapshots utiles."
+  }
+ ],
+ "date_range": {
+  "start": "2020-04-25 02:00:00+00:00",
+  "end": "2026-09-22 06:00:00+00:00"
+ },
+ "notes": "Eventos: 38 anuncios de upgrade/mantenimiento de Binance (2019-06 a hoy), filtrados a los anunciados antes de empezar; la hora de inicio se parsea del cuerpo (regex), la duracion real se desconoce, se usa [0,+2h]. Medida: |ret| acumulado en 15m de Bybit linear BTCUSDT (vol realizada) con placebo del mismo regimen y hora UTC. No es direccional. Primaria declarada: [0,+2h], efecto esperado +. 3 variantes. Status pages de Coinbase/Kraken/Gemini: ver K2-04.",
+ "script": "research/round3/tests/K2-03.py",
+ "tester": "T1 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "551318a",
+ "generated_at": "2026-10-28T18:19:35+00:00"
+}

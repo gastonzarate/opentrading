@@ -471,10 +471,10 @@
   "start": "2023-04-15 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
- "notes": "Reconstruccion parcial: solo los 250 mayores deudores por volumen acumulado de Borrow en toda la historia (cubre ~76% del volumen de Borrow). SESGO DE SELECCION: el universo se eligio con informacion posterior a la fecha de cada observacion (no point-in-time); el estado HF de cada usuario si es observable en t. La densidad asume que todo el colateral cae junto (-5%/-10%) y no distingue activos. Primaria declarada: densidad 5%, z90d, decil alto (z>1.28), short ETH a 2D. 3 variantes.",
+ "notes": "PROXY top-250. Reconstruccion parcial: solo los 250 mayores deudores por volumen acumulado de Borrow en toda la historia (cubre ~76% del volumen de Borrow). SESGO DE SELECCION: el universo se eligio con informacion posterior a la fecha de cada observacion (no point-in-time); el estado HF de cada usuario si es observable en t. La densidad asume que todo el colateral cae junto (-5%/-10%) y no distingue activos. Primaria declarada: densidad 5%, z90d, decil alto (z>1.28), short ETH a 2D. 3 variantes.",
  "script": "research/round3/tests/K4-01.py",
  "tester": "T1 (apoyo a T4)",
  "harness_version": "r3-h-1.0",
- "git_commit": "9a66b2a",
- "generated_at": "2026-10-28T17:53:24+00:00"
+ "git_commit": "99e39c0",
+ "generated_at": "2026-10-28T17:59:28+00:00"
 }

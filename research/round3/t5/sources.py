@@ -234,3 +234,119 @@ def governance_queued() -> pd.DataFrame:
         return pd.DataFrame(rows).sort_values("t").reset_index(drop=True)
 
     return cached_frame("evm_gov", "queued_v1", fetch, ttl=24 * 3600, meta={"url": TENDERLY})
+
+
+GIT_REPOS = {  # token -> repo (release tags como señal de cadencia)
+    "ETH": "ethereum/go-ethereum", "SOL": "anza-xyz/agave", "AVAX": "ava-labs/avalanchego", "ADA": "IntersectMBO/cardano-node",
+    "NEAR": "near/nearcore", "ATOM": "cosmos/cosmos-sdk", "BNB": "bnb-chain/bsc", "MATIC": "0xPolygon/bor",
+    "LINK": "smartcontractkit/chainlink", "ALGO": "algorand/go-algorand", "LTC": "litecoin-project/litecoin",
+    "DOGE": "dogecoin/dogecoin", "XRP": "XRPLF/rippled", "FIL": "filecoin-project/lotus", "TRX": "tronprotocol/java-tron",
+    "XLM": "stellar/stellar-core", "ETC": "etclabscore/core-geth", "ARB": "OffchainLabs/nitro",
+}
+
+
+def git_tag_dates(repo: str) -> pd.DataFrame:
+    """Tags de un repo público de GitHub con su fecha (clon bare 'treeless', sin API ni token). Columna `tag`,
+    índice = creatordate del tag (annotated: fecha del tagger; lightweight: fecha del commit)."""
+    import subprocess
+
+    from harness.paths import CACHE_ROOT
+
+    def fetch():
+        d = CACHE_ROOT / "git" / repo.replace("/", "__")
+        if not (d / "HEAD").exists():
+            d.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["git", "clone", "--bare", "--filter=tree:0", "--quiet", f"https://github.com/{repo}.git", str(d)],
+                           check=True, timeout=1800)
+        else:
+            subprocess.run(["git", "-C", str(d), "fetch", "--tags", "--quiet", "origin"], check=False, timeout=600)
+        out = subprocess.run(["git", "-C", str(d), "for-each-ref", "--format=%(refname:short)|%(creatordate:iso-strict)", "refs/tags"],
+                             check=True, capture_output=True, text=True).stdout
+        rows = [l.split("|", 1) for l in out.splitlines() if "|" in l]
+        df = pd.DataFrame(rows, columns=["tag", "ts"])
+        df["available_at"] = pd.to_datetime(df["ts"], utc=True, errors="coerce")
+        return df.dropna(subset=["available_at"]).set_index("available_at").sort_index()[["tag"]]
+
+    return cached_frame("git_tags", repo.replace("/", "__"), fetch, ttl=7 * 24 * 3600, meta={"url": f"https://github.com/{repo}"})
+
+
+NPM_PACKAGES = {  # token -> paquetes oficiales (SDK / librería cliente) del protocolo
+    "SOL": ["@solana/web3.js", "@solana/spl-token"], "NEAR": ["near-api-js"], "LINK": ["@chainlink/contracts"],
+    "UNI": ["@uniswap/sdk-core", "@uniswap/v3-sdk", "@uniswap/universal-router-sdk"], "AAVE": ["@aave/contract-helpers", "@aave/core-v3"],
+    "DOT": ["@polkadot/api"], "AVAX": ["@avalabs/avalanchejs"], "XRP": ["xrpl"], "XLM": ["@stellar/stellar-sdk"],
+    "ALGO": ["algosdk"], "ENS": ["@ensdomains/ensjs"], "ARB": ["@arbitrum/sdk"], "OP": ["@eth-optimism/sdk"],
+    "MATIC": ["@maticnetwork/maticjs"], "INJ": ["@injectivelabs/sdk-ts"], "SUI": ["@mysten/sui"], "TON": ["@ton/ton"],
+    "TRX": ["tronweb"], "APT": ["@aptos-labs/ts-sdk"], "ATOM": ["@cosmjs/stargate"], "COMP": ["@compound-finance/compound-js"],
+    "SNX": ["@synthetixio/contracts"], "CRV": ["@curvefi/api"], "LDO": ["@lidofinance/lido-ethereum-sdk"], "GRT": ["@graphprotocol/graph-ts"],
+    "ETH": ["ethers", "viem", "web3"], "FIL": ["@filecoin-shipyard/lotus-client-rpc"], "SEI": ["@sei-js/cosmjs"],
+}
+
+
+def npm_major_releases() -> pd.DataFrame:
+    """Releases mayores estables (X.0.0, X>=1) de paquetes npm oficiales. t = time[version] del registro
+    (instante de publicación en npm, público e inmutable)."""
+    import re
+    import urllib.parse
+
+    def fetch():
+        rows = []
+        for tok, pkgs in NPM_PACKAGES.items():
+            for pkg in pkgs:
+                try:
+                    j = get_json("https://registry.npmjs.org/" + urllib.parse.quote(pkg, safe="@"))
+                except Exception:
+                    continue
+                for ver, ts in j.get("time", {}).items():
+                    m = re.fullmatch(r"(\d+)\.0\.0", ver)
+                    if m and int(m.group(1)) >= 1:
+                        rows.append({"token": tok, "package": pkg, "version": ver, "t": pd.Timestamp(ts)})
+        df = pd.DataFrame(rows)
+        df["t"] = pd.to_datetime(df["t"], utc=True)
+        return df.sort_values("t").reset_index(drop=True)
+
+    return cached_frame("npm", "major_releases_v1", fetch, ttl=24 * 3600, meta={"url": "https://registry.npmjs.org/"})
+
+
+SNAPSHOT_SPACES = {  # token -> space de Snapshot
+    "AAVE": "aave.eth", "UNI": "uniswapgovernance.eth", "ENS": "ens.eth", "COMP": "comp-vote.eth", "BAL": "balancer.eth",
+    "GTC": "gitcoindao.eth", "LDO": "lido-snapshot.eth", "SUSHI": "sushigov.eth", "1INCH": "1inch.eth", "ARB": "arbitrumfoundation.eth",
+    "OP": "opcollective.eth", "DYDX": "dydxgov.eth", "APE": "apecoin.eth", "CAKE": "cakevote.eth", "GMX": "gmx.eth",
+    "STG": "stgdao.eth", "SNX": "synthetixio.eth", "CRV": "curve.eth", "CVX": "cvx.eth", "SSV": "mainnet.ssvnetwork.eth",
+    "YFI": "yearn", "FXS": "frax.eth", "RPL": "rocketpool-dao.eth", "MASK": "masknetwork.eth", "SAFE": "safe.eth",
+}
+SNAPSHOT_URL = "https://hub.snapshot.org/graphql"
+
+
+def snapshot_proposals() -> pd.DataFrame:
+    """Propuestas cerradas de Snapshot (voter count final conocido en `end`). Columnas: token, space, id, created,
+    start, end, votes, scores_total, n_choices, state. Índice posicional; t = end (cuando el turnout final es público)."""
+    import requests
+
+    def fetch():
+        rows = []
+        for tok, space in SNAPSHOT_SPACES.items():
+            skip = 0
+            while True:
+                q = ('{ proposals(first: 1000, skip: %d, where: {space: "%s", state: "closed"}, orderBy: "created", orderDirection: asc)'
+                     ' { id created start end votes scores_total choices state } }') % (skip, space)
+                for attempt in range(6):
+                    r = requests.post(SNAPSHOT_URL, json={"query": q}, headers={"User-Agent": "opentrading-research/round3"}, timeout=60)
+                    if r.status_code == 200 and "errors" not in r.json():
+                        break
+                    time.sleep(3 * (attempt + 1))
+                else:
+                    break
+                lst = r.json()["data"]["proposals"]
+                rows += [{"token": tok, "space": space, "id": p["id"], "created": p["created"], "start": p["start"], "end": p["end"],
+                          "votes": p["votes"], "scores_total": p["scores_total"], "n_choices": len(p["choices"])} for p in lst]
+                if len(lst) < 1000:
+                    break
+                skip += 1000
+                time.sleep(1)
+            time.sleep(0.5)
+        df = pd.DataFrame(rows)
+        for c in ("created", "start", "end"):
+            df[c] = pd.to_datetime(df[c], unit="s", utc=True)
+        return df.sort_values("end").reset_index(drop=True)
+
+    return cached_frame("snapshot", "proposals_v1", fetch, ttl=24 * 3600, meta={"url": SNAPSHOT_URL})
