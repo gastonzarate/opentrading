@@ -3,6 +3,8 @@ import numpy as np, pandas as pd
 from harness import battery, verdict
 from harness.data import binance, chain
 
+ID, TITLE = "K4-19"  # verificacion cruzada de T1 (la hipotesis la cerro T4; no escribir en results/)
+_UNUSED = None
 ID, TITLE = "K4-19", "Desbalance de reservas en pool Uniswap v3 USDC/WETH 0.05% como flujo direccional previo al CEX"
 POOL = "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640"
 pad = POOL[2:].lower().rjust(64, "0")
