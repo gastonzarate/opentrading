@@ -57,8 +57,7 @@ doc = verdict.write_result(
          "range": f"{len(ev)} expiries (abs), {len(ev_dv)} (DVOL)"}],
     notes=(f"n={p.get('n_events')} expiries mensuales (primaria). DVOL es IV 30d constante: el roll del expiry puede mover el índice "
            "mecánicamente; sin IV de la serie corta no se mide el VRP puro de la ficha. Sin P&L. "
-           f"VARIANTE SECUNDARIA (no primaria, Bonferroni n=4): DVOL cae {variants[1]['result']['mean']:+.4f} en 24h tras el expiry vs placebo "
-           f"{variants[1]['result']['placebo_mean']:+.4f} (p={variants[1]['result']['p_placebo']:.4f}, OOS mismo signo); es consistente con vol-crush "
-           "pero puede ser artefacto mecánico del roll del DVOL (30d interpolado) y NO se traduce en menor movimiento realizado "
-           "(variante primaria null). Útil como feature de IV, no como señal de precio."))
+           f"VARIANTE SECUNDARIA (no primaria, Bonferroni n=4): DVOL {variants[1]['result']['mean']:+.4f} en 24h tras el expiry vs placebo "
+           f"{variants[1]['result']['placebo_mean']:+.4f} (p={variants[1]['result']['p_placebo']:.4f}, OOS mismo signo). "
+           "Feature IV: mayormente real (≈¾), ≈¼ compatible con roll; no edge de precio (ver review/K3-05_dvol_rerun.py de R, 61ccd5d)."))
 print(doc["verdict"], doc["verdict_reasons"])

@@ -57,6 +57,6 @@ doc = verdict.write_result(
          "range": f"{px.index[0]:%Y-%m-%d}..{px.index[-1]:%Y-%m-%d}"}],
     notes=("GMX v2 OI es de un solo mercado BTC (WBTC.b-USDC) y de tamaño modesto (decenas de M USD); existen otros "
            "mercados BTC en GMX no agregados. gTrade y GLP v1 no incluidos. "
-          f"Variante secundaria ETH: IC no solapado {verdict.summarize(v2['result'])['ic_nonoverlap']} (p={verdict.summarize(v2['result'])['p_perm']}) con signo contrarian, "
-          "OOS mismo signo, pero IC solapado ~0, P&L de la regla negativo y p_adj Bonferroni(3)≈0.06: no cuenta como EDGE; candidato a re-test forward."))
+          "Variante secundaria ETH: el IC de la fase 0 no es representativo (media de 72 fases +0.005, rango [-0.12, +0.11]; auditoría de R, review/K1-17_rerun.py, 61ccd5d). No es candidato. "
+          f"Ref fase 0: IC {verdict.summarize(v2['result'])['ic_nonoverlap']} (p={verdict.summarize(v2['result'])['p_perm']}), P&L de la regla negativo."))
 print(doc["verdict"], doc["verdict_reasons"])

@@ -15,7 +15,8 @@
   "sign_matches_mechanism": true,
   "oos_ok": true,
   "vol_ok": false,
-  "pnl_ok": false
+  "pnl_ok": false,
+  "phase_ok": true
  },
  "override_reason": null,
  "research_only": false,
@@ -43,7 +44,7 @@
    "120h"
   ],
   "n_events": 31,
-  "n_candidates": 65478,
+  "n_candidates": 65480,
   "match": [
    "regime",
    "hour",
@@ -58,7 +59,7 @@
   "strata_without_candidates": [],
   "median": 0.351215,
   "hit_rate": 1.0,
-  "t_vs_pool": -2.59331,
+  "t_vs_pool": -2.59311,
   "sign_test_p": 9.31323e-10,
   "vol_normalized": {
    "mean": 9.5999,
@@ -266,7 +267,7 @@
  },
  "n": {
   "events": 31,
-  "placebo_candidates": 65478,
+  "placebo_candidates": 65480,
   "trades": null
  },
  "variants_tested": [
@@ -385,6 +386,6 @@
  "script": "research/round3/tests/K3-02.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "42a5f3e",
- "generated_at": "2026-10-28T14:53:10+00:00"
+ "git_commit": "27129a4-dirty",
+ "generated_at": "2026-10-28T16:12:01+00:00"
 }
