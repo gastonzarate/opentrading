@@ -1,6 +1,6 @@
 """K1-25 — Convexidad de liquidación: leverage efectivo agregado en Hyperliquid, PROXY top-N (sin universo completo de wallets).
 
-Ficha: docs/research/round3/k1-derivados.md §K1-25. Mismo panel y limitaciones que K1-15 (ver su docstring).
+Ficha: docs/research/round3/k1-derivados.md §K1-25. Mismo panel (>=100 wallets) y limitaciones que K1-15 (ver su docstring).
 Proxy de leverage efectivo = nocional bruto del panel (|pos|*precio, BTC+ETH) / equity ACTUAL de las wallets (accountValue del
 leaderboard): el denominador es constante (el margen histórico no es observable), así que la serie es nocional bruto normalizado.
 Diseño fijado ANTES de mirar resultados:

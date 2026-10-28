@@ -6,7 +6,7 @@ from harness.cache import cache_file
 from harness.data import hl_wallets as hw
 
 
-def load_panel(coin, px_h, min_wallets=40, max_hours_gap=None):
+def load_panel(coin, px_h, min_wallets=100, max_hours_gap=None):
     """Devuelve (pos DataFrame horario [t x wallet] en unidades del coin, wallets usadas, Tstart).
     Panel FIJO: wallets cuyo primer fill (T0) es <= Tstart; Tstart = primer instante con >= min_wallets cubiertas."""
     sample = pd.read_parquet("/Users/gaston/.cache/opentrading-research/t2/hl_sample.parquet")

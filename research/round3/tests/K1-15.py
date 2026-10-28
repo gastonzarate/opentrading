@@ -5,7 +5,7 @@ las posiciones de N wallets del leaderboard con userFillsByTime (método §4g L7
 Limitaciones declaradas: (1) panel de N wallets elegidas por estado ACTUAL (accountValue y volumen mensual): sesgo de supervivencia;
 (2) la API solo da las ~10k fills más recientes por wallet: ventana corta (la del panel fijo común); (3) posiciones sin movimiento no se ven.
 Diseño fijado ANTES de mirar resultados:
-- Panel fijo: wallets cubiertas desde Tstart (>=40 wallets). Por hora y por coin (BTC): top-5 share del OI long menos top-5 share del OI short
+- Panel fijo: wallets cubiertas desde Tstart (>=100 wallets; una corrida interina con 40 wallets dio el mismo resultado cualitativo y se amplió el panel para más poder). Por hora y por coin (BTC): top-5 share del OI long menos top-5 share del OI short
   (nocional USD con el precio de Binance perp 1h). z causal 14d (336 h). Lado concentrado = crowded => retorno fwd en su contra:
   señal alta (long más concentrado) => retorno fwd NEGATIVO (expected_sign=-1).
 - Primaria: BTC, horizontes 4h/1D/2D (primaria 1D), IC parcial controlando rv y OI total del panel. Regla: short si z>1, long si z<-1, hold 1D.
