@@ -1,8 +1,8 @@
 """K3-10 — Cierres de CME (calendario real 'CME Globex Crypto' de pandas_market_calendars): reconciliación a la reapertura.
 
 v2 (tras revisión del TL): el calendario ya no es el federal US. Se usa pandas_market_calendars 5.5.0, calendario
-'CME Globex Crypto' (fuente pública; cmegroup.com bloquea scraping): 21 cierres completos 2017-2026 (Navidad, Año Nuevo,
-Good Friday -> CERRADO; Columbus/Veterans -> ABIERTOS) y 47 cierres tempranos (MLK, Presidents, Memorial, 4 de julio, Labor
+'CME Globex Crypto' (fuente pública; cmegroup.com bloquea scraping): 21 cierres completos 2017-2026 (Navidad, Año Nuevo;
+Good Friday cerrado solo en 2018-20 y 2022, con cierre temprano 10:15 CT en 2021 y 2023-26; Columbus/Veterans abiertos) y 47 cierres tempranos (MLK, Presidents, Memorial, 4 de julio, Labor
 Day, Thanksgiving...). Cada hueco entre el cierre de una sesión y la apertura de la siguiente que no sea el fin de semana
 normal (viernes -> domingo) es un evento 'holiday gap'.
 
@@ -69,7 +69,7 @@ doc = t.verdict.write_result(ID, TITLE, variants=variants, tester=t.TESTER, over
     data_sources=[{"name": "pandas_market_calendars 'CME Globex Crypto' (calendario público de la bolsa)", "url": "https://pandas-market-calendars.readthedocs.io/en/latest/calendars.html", "range": "2017-12..2026-10"},
                   {"name": "CME holiday calendar (oficial) — intentado", "url": "https://www.cmegroup.com/tools-information/holiday-calendar.html", "range": "timeout/403"},
                   t.src(t.SRC_BINANCE, c1h), t.src(t.SRC_FUND, fr)],
-    notes=(f"{len(sig_h)} huecos de feriado ({len(sig_full)} cierres completos; Good Friday cerrado, Columbus/Veterans abiertos). Placebo fines de semana normales "
+    notes=(f"{len(sig_h)} huecos de feriado ({len(sig_full)} cierres completos; Good Friday cerrado solo en 2018-20 y 2022 (cierre temprano 10:15 CT en 2021 y 2023-26; esos 5 huecos viernes->domingo caen en el filtro de fin de semana y quedan fuera); Columbus/Veterans abiertos; CME cripto 24/7 desde 2026-05-29). Placebo fines de semana normales "
            f"(n={len(sig_w)}): IC feriado={ic_real:.3f}, null={null.mean():.3f}±{null.std():.3f}, p={p_plc:.3f}. Power limitado. v1 usaba feriados federales US (reemplazado)."))
 print(ID, doc["verdict"], doc["verdict_reasons"])
 for v in variants:

@@ -64,11 +64,7 @@ def vol_continuous(signal, close, horizons, bars_per_h, **kw):
 def finalize(hid, title, variants, data_sources, notes, vol_type=False, **kw):
     """write_result; si la hipótesis es de volatilidad (sin P&L direccional) y TODO lo demás pasa, EDGE por override."""
     auto, reasons, checks = verdict.auto_verdict(next(v for v in variants if v.get("primary"))["result"], len(variants))
-    override = reason = None
-    if vol_type and auto == verdict.WEAK and checks.get("p_adj_bonferroni", 1) < 0.05 and checks.get("sign_matches_mechanism") \
-            and checks.get("oos_ok") and checks.get("vol_ok") and not checks.get("pnl_ok"):
-        override, reason = verdict.EDGE, ("hipótesis de volatilidad/régimen: no hay regla direccional con P&L; el resto de "
-                                          "criterios (Bonferroni, signo, OOS, control de vol previa) se cumple")
+    override = reason = None  # techo 🟡 sin P&L neto > 0 (decisión TL): vol_type ya no convierte a ✅
     tester = kw.pop("tester", TESTER)
     if "override" in kw:
         override, reason = kw.pop("override"), kw.pop("override_reason")

@@ -68,6 +68,7 @@ t.finalize(ID, TITLE, variants, [
     {"name": "PyPI JSON API", "url": "https://pypi.org/pypi/web3/json", "range": "2016..2026"},
     {"name": "crates.io API", "url": "https://crates.io/api/v1/crates/solana-sdk", "range": "2016..2026"},
     t.src(t.SRC_BINANCE, bench)],
-    notes=(f"{len(majors)} major bumps en {majors['key'].nunique()} tokens ({npk} paquetes con datos); {len(minors)} minor bumps como control. "
+    notes=("Sesgo de supervivencia: tokens elegidos con información de hoy (existen y cotizan en Binance); universo point-in-time no armado (barato solo con listados históricos de Binance). Costo: 2 patas (0.16 % RT). "
+           f"{len(majors)} major bumps en {majors['key'].nunique()} tokens ({npk} paquetes con datos); {len(minors)} minor bumps como control. "
            f"Fallos de descarga: {failed}. P&L aproximado par token/BTC. Mapa paquete↔token manual (sesgo de selección posible: se eligieron SDKs primarios sin mirar retornos)."),
     tester=SUPPORT)

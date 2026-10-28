@@ -59,7 +59,8 @@ def daily(symbol: str, start: str = "2017-01-01") -> pd.DataFrame:
     raw["close_at"] = (day + pd.Timedelta("16h")).tz_localize(ET, ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
     raw = raw.dropna(subset=["close_at"]).set_index("close_at").sort_index()
     raw.index = raw.index.as_unit("ns")
-    raw = raw[raw.index <= pd.Timestamp.now(tz="UTC")]  # excluye la sesión en curso
+    grace = pd.Timedelta("1h") if symbol.endswith("=F") else pd.Timedelta(0)  # futuros CME cierran 17:00 ET (1 h después de la hora de bolsa)
+    raw = raw[raw.index + grace <= pd.Timestamp.now(tz="UTC")]  # excluye la sesión en curso
     raw["open_at"] = raw["open_at"].dt.as_unit("ns")
     return raw.drop(columns=["session"])
 
