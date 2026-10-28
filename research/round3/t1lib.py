@@ -412,3 +412,37 @@ def multi_event_study(events: pd.DataFrame, closes: dict[str, pd.Series], bench:
     out["range"] = [str(ev["ts"].iloc[0]), str(ev["ts"].iloc[-1])]
     out["events"] = [{"asset": a, "anchor": str(t), "ret": float(r)} for a, t, r in zip(ev["asset"], ev["ts"], ev["ar"])]
     return out
+
+
+# ----------------------------------------------------------------- Aave v3: getUserAccountData diario de los mayores deudores (K4-01 / K4-04)
+def aave_users_top(n: int = 250) -> list[str]:
+    """Mayores deudores por volumen acumulado de Borrow (USD aprox.) en Aave v3 mainnet; ver tests/K4-01.py (nota de sesgo de seleccion)."""
+    return pd.read_parquet("/tmp/aave_top_borrowers.parquet").index.tolist()[:n]
+
+
+def aave_user_series(users: list[str], group: int = 5, start: str = "2023-01-28") -> pd.DataFrame:
+    """getUserAccountData(user) a las 00:00 UTC de cada dia (ultimo bloque <= marca). Devuelve long: ts, user, collateral_usd, debt_usd, lt, ltv, hf.
+    Base de Aave en USD con 8 decimales. Cacheado por grupo de usuarios."""
+    from harness.data import chain
+    sb = chain.sample_blocks("1D", start)
+    sel = "0xbf92857c"
+    parts = []
+    for i in range(0, len(users), group):
+        g = users[i:i + group]
+
+        def fetch(g=g):
+            calls, meta = [], []
+            for u in g:
+                data = sel + u[2:].lower().rjust(64, "0")
+                for t, b in zip(sb.index, sb["block"]):
+                    calls.append((chain.AAVE_V3_POOL, data, int(b))); meta.append((t, u))
+            res = chain.eth_call_batch(calls)
+            rows = []
+            for (t, u), r in zip(meta, res):
+                if not isinstance(r, str) or len(r) < 2 + 64 * 6:
+                    continue
+                w = [int(r[2 + 64 * k: 66 + 64 * k], 16) for k in range(6)]
+                rows.append((t, u, w[0] / 1e8, w[1] / 1e8, w[3] / 1e4, w[4] / 1e4, w[5] / 1e18 if w[5] < 2 ** 255 else np.inf))
+            return pd.DataFrame(rows, columns=["ts", "user", "collateral_usd", "debt_usd", "lt", "ltv", "hf"])
+        parts.append(cached_frame("t1", f"aave_uad/{start}/{g[0]}_{len(g)}", fetch, meta={"url": "Aave V3 Pool.getUserAccountData via eth_call historico"}))
+    return pd.concat(parts, ignore_index=True)
