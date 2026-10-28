@@ -113,6 +113,8 @@ def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps:
     (clave `horizons`) para que verdict.write_result lo acepte. signals: indice=ts de decision (available_at), columnas=activos.
     closes: cierres horarios por activo. horizon = horizon_steps * step."""
     from scipy import stats as sps
+    from harness.align import cut_to_data_end
+    signals, closes, rv, regime_close, funding = (cut_to_data_end(x) for x in (signals, closes, rv, regime_close, funding))
     h = pd.Timedelta(step) * horizon_steps
     hz = f"{int(h / pd.Timedelta('1h'))}h"
     idx = signals.index

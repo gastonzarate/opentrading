@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats as sps
 
-from harness.align import asof, realized_vol, regime as _regime, to_daily_close, utc_index
+from harness.align import asof, cut_to_data_end, realized_vol, regime as _regime, to_daily_close, utc_index
 from harness.events import window_returns
 from harness.pnl import DEFAULT_COST_RT
 
@@ -43,6 +43,8 @@ def panel_event(
     invierte el signo esperado por evento (p. ej. entra/sale)."""
     s, e = pd.Timedelta(start_off), pd.Timedelta(end_off)
     win = e - s
+    prices = {k: cut_to_data_end(_clean(v)) for k, v in prices.items()}
+    benchmark = cut_to_data_end(_clean(benchmark)) if benchmark is not None else None
     bench = _clean(benchmark) if benchmark is not None else None
     reg_src = to_daily_close(bench if bench is not None else _clean(next(iter(prices.values()))))
     regime = _regime(reg_src, 200)
@@ -51,6 +53,7 @@ def panel_event(
     cand = {}
     ev = events.copy()
     ev["t"] = utc_index(pd.DatetimeIndex(ev["t"]))
+    ev = ev[ev["t"].isin(cut_to_data_end(pd.DatetimeIndex(ev["t"])))]
     if sign_col is None:
         ev["_side"] = 1.0
         sign_col = "_side"

@@ -155,7 +155,9 @@ def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placeb
     Si events trae columna 'sign' (+1 alta / −1 baja) el CAR se multiplica por ese signo (long entrantes / short salientes).
     Devuelve un dict compatible con verdict (kind='event').
     """
-    from harness.align import regime as _reg
+    from harness.align import cut_to_data_end, regime as _reg
+    series_by_key = {k: cut_to_data_end(v) for k, v in series_by_key.items()}
+    bench = cut_to_data_end(bench)
     rng = np.random.default_rng(seed)
     reg = _reg(bench, 200)
     H = pd.Timedelta(days=h_days)
