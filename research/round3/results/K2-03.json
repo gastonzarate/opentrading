@@ -51,7 +51,7 @@
   "n_dup_instant": 5,
   "n_dup_bar": 0,
   "n_duplicates_dropped": 5,
-  "n_candidates": 230107,
+  "n_candidates": 230111,
   "match": [
    "regime",
    "hour"
@@ -65,7 +65,7 @@
   "strata_without_candidates": [],
   "median": 0.0140488,
   "hit_rate": 1.0,
-  "t_vs_pool": -0.0853235,
+  "t_vs_pool": -0.0853182,
   "sign_test_p": 2.32831e-10,
   "vol_normalized": {
    "mean": 2.24077,
@@ -283,7 +283,7 @@
   "events": 33,
   "events_raw": 38,
   "events_unique": 33,
-  "placebo_candidates": 230107,
+  "placebo_candidates": 230111,
   "trades": null,
   "events_dup_instant": 5,
   "events_dup_bar": 0
@@ -384,6 +384,6 @@
  "script": "research/round3/tests/K2-03.py",
  "tester": "T1 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "0d765a6",
- "generated_at": "2026-10-28T20:28:19+00:00"
+ "git_commit": "932efb1",
+ "generated_at": "2026-10-28T20:40:50+00:00"
 }

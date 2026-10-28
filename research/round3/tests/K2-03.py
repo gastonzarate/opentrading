@@ -12,12 +12,14 @@ exc = r"complete|completed|resume|resumed|already|app version|client version|mai
 m = a[a.title.str.contains(inc, case=False, regex=True) & ~a.title.str.contains(exc, case=False, regex=True) & (a.release >= "2019-06-01")].copy()
 rows = []
 for _, r in m.iterrows():
-    st = None
-    for attempt in range(6):                                   # el CMS limita por 429: reintenta (un fallo silencioso pierde un evento)
+    st, fetched = None, False
+    for attempt in range(6):                                   # el CMS limita por 429: reintenta; si no responde, FALLA (nunca descarta en silencio)
         try:
-            st = t1lib.parse_first_utc(t1lib.cms_text(r.code)); break
+            st = t1lib.parse_first_utc(t1lib.cms_text(r.code)); fetched = True; break
         except Exception:
             time.sleep(5 * (attempt + 1))
+    if not fetched:
+        raise RuntimeError(f"CMS sin respuesta tras reintentos para {r.code}: evento no puede descartarse en silencio")
     rows.append((r.release, r.title, st))
 ev = pd.DataFrame(rows, columns=["release", "title", "start"]).dropna()
 ev = ev[ev["start"] >= ev["release"] - pd.Timedelta("5min")]            # solo ventanas anunciadas antes de empezar
