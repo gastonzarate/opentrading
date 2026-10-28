@@ -30,7 +30,7 @@ from ..cache import cached_frame
 from ..paths import data_dir
 
 GB = 1024 ** 3
-QUOTAS_GB = {"T4": 400.0, "T5": 400.0}
+QUOTAS_GB = {"T4": 400.0, "T5": 400.0, "T2-for-T5": 250.0}  # T2-for-T5: 250 GB cedidos por el TL del cupo de T5 (K2-09)
 DEFAULT_QUOTA_GB = 50.0
 TOTAL_CAP_GB = 1000.0
 LEDGER_COLS = ["date", "tester", "id", "gb", "dry_run_gb", "cache_hit", "job_id", "note"]
