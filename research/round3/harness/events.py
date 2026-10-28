@@ -39,18 +39,30 @@ def _strata(times: pd.DatetimeIndex, reg: np.ndarray | None, match: tuple[str, .
 
 
 def _placebo_means(ev_keys, cand_keys, cand_vals, n_rep, rng):
-    """Para cada réplica, sortea un candidato del mismo estrato por evento y promedia."""
+    """Para cada réplica, sortea un candidato del mismo estrato por evento y promedia.
+
+    Los eventos cuyo estrato no tiene candidatos NO se emparejan contra otro estrato: quedan fuera
+    del test (se devuelve la máscara `tested`). Si ningún evento tiene candidatos, null=None."""
+    ev_keys = np.asarray(ev_keys, dtype=object)
+    cand_keys = np.asarray(cand_keys, dtype=object)
+    cand_vals = np.asarray(cand_vals, dtype=float)
+    ok_c = np.isfinite(cand_vals)
+    cand_keys, cand_vals = cand_keys[ok_c], cand_vals[ok_c]
+    tested = np.zeros(len(ev_keys), dtype=bool)
     total = np.zeros(n_rep)
     missing = []
     for k in pd.unique(ev_keys):
-        k_ev = int(np.sum(ev_keys == k))
+        sel = ev_keys == k
         pool = cand_vals[cand_keys == k]
         if len(pool) == 0:
             missing.append(k)
-            pool = cand_vals  # sin candidatos en el estrato: cae al pool completo (se reporta)
-        draws = pool[rng.integers(0, len(pool), size=(n_rep, k_ev))]
+            continue
+        tested |= sel
+        draws = pool[rng.integers(0, len(pool), size=(n_rep, int(sel.sum())))]
         total += draws.sum(axis=1)
-    return total / len(ev_keys), missing
+    if not tested.any():
+        return None, tested, missing
+    return total / tested.sum(), tested, missing
 
 
 def event_study(
@@ -125,13 +137,27 @@ def event_study(
     ck = _strata(cand, reg_cd, match)
 
     def _test(ev_vals, cd_vals, ek_, ck_, rng_):
-        m = float(np.mean(ev_vals))
-        null, missing = _placebo_means(ek_, ck_, cd_vals, n_placebo, rng_)
+        ev_vals = np.asarray(ev_vals, dtype=float)
+        m_all = float(np.mean(ev_vals)) if len(ev_vals) else np.nan
+        null, tested, missing = _placebo_means(ek_, ck_, cd_vals, n_placebo, rng_)
+        base = {"mean": m_all, "n_tested": int(tested.sum()), "n_without_placebo": int((~tested).sum()),
+                "strata_without_candidates": [str(x) for x in missing]}
+        if null is None or not np.isfinite(null).any():
+            base.update({"mean_tested": None, "placebo_mean": None, "placebo_sd": None, "p_placebo": None,
+                         "p_one_sided": None, "note": "[harness] placebo vacío: estratos sin candidatos"})
+            return base
+        null = null[np.isfinite(null)]
+        m = float(np.mean(ev_vals[tested]))  # el p compara solo eventos con placebo de su estrato
         center = float(np.mean(null))
-        p_two = (1 + np.sum(np.abs(null - center) >= abs(m - center) - 1e-15)) / (1 + n_placebo)
-        p_one = (1 + np.sum(expected_sign * null >= expected_sign * m - 1e-15)) / (1 + n_placebo)
-        return {"mean": m, "placebo_mean": center, "placebo_sd": float(np.std(null)), "p_placebo": float(p_two),
-                "p_one_sided": float(p_one), "strata_without_candidates": [str(x) for x in missing]}
+        k = len(null)
+        p_two = (1 + np.sum(np.abs(null - center) >= abs(m - center) - 1e-15)) / (1 + k)
+        p_one = (1 + np.sum(expected_sign * null >= expected_sign * m - 1e-15)) / (1 + k)
+        base.update({"mean_tested": m, "placebo_mean": center, "placebo_sd": float(np.std(null)),
+                     "p_placebo": float(p_two), "p_one_sided": float(p_one)})
+        if missing:
+            base["note"] = (f"[harness] {int((~tested).sum())} eventos sin placebo (estratos sin candidatos: "
+                            f"{', '.join(map(str, missing))}); excluidos del p")
+        return base
 
     evr = ev_ret.to_numpy()
     out = {"window": [str(start_off), str(end_off)], "n_events": n, "n_raw": n_raw, "n_unique": n_unique,
