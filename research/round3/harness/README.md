@@ -124,6 +124,16 @@ CAR por evento, placebo de fechas aleatorias (mismo n, mismo régimen y hora; ve
 tocan eventos), p bilateral, test de signo, CAR normalizada por vol, OOS 60/40 con placebo del
 mismo sub-período, media por año y P&L de la regla "posición durante la ventana".
 
+## Corte de datos reproducible (`OT_DATA_END`)
+
+```bash
+OT_DATA_END=2026-10-28T00:00Z python research/round3/tests/K3-07.py
+```
+
+`battery.continuous` y `battery.event` recortan precio, señal, controles, funding y eventos a
+`ts <= OT_DATA_END` antes de calcular; el JSON registra `data_end`. Sin la variable no cambia nada.
+Paneles propios que no pasan por battery: `harness.cut_to_data_end(serie)` / `harness.data_end()`.
+
 ## Veredicto
 
 `verdict.write_result(ID, título, variants=[...], data_sources=[...], notes=...)`:

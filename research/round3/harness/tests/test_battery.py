@@ -503,3 +503,46 @@ def test_pnl_window_coverage_half():
     close, z, _ = _market(n=2000, seed=31)
     p = battery.continuous(z.iloc[1000:], close, ["1D"], expected_sign=1, n_perm=50, rule=np.sign)["pnl"]
     assert p["coverage"] == pytest.approx(0.5) and p["window_start"] == str(close.index[1000])
+
+
+def test_data_end_cut_continuous_and_event(tmp_path, monkeypatch):
+    """OT_DATA_END recorta precio, señal, controles y funding; resultado idéntico a recortar a mano.
+    Sin la variable no cambia nada. El JSON registra data_end."""
+    import harness
+    close, z, _ = _market(n=1200, seed=41)
+    fund = pd.Series(0.0001, index=pd.date_range(close.index[0], close.index[-1], freq="8h"))
+    ctrl = {"c1": z.rolling(5).mean()}
+    end = close.index[800]
+    kw = dict(expected_sign=1, n_perm=200, rule=np.sign)
+    monkeypatch.delenv("OT_DATA_END", raising=False)
+    assert harness.data_end() is None and harness.cut_to_data_end(z) is z
+    full = battery.continuous(z, close, ["1D"], controls=ctrl, funding=fund, **kw)
+    manual = battery.continuous(z[z.index <= end], close[close.index <= end], ["1D"],
+                                controls={"c1": ctrl["c1"][ctrl["c1"].index <= end]},
+                                funding=fund[fund.index <= end], **kw)
+    monkeypatch.setenv("OT_DATA_END", end.strftime("%Y-%m-%dT%H:%MZ"))
+    assert harness.data_end() == end
+    cut = battery.continuous(z, close, ["1D"], controls=ctrl, funding=fund, **kw)
+    assert cut["data_end"] == str(end) and full["data_end"] is None
+    for k in ("ic_nonoverlap", "p_perm", "n_overlap"):
+        assert cut["horizons"]["1D"][k] == pytest.approx(manual["horizons"]["1D"][k])
+    assert cut["pnl"]["total"] == pytest.approx(manual["pnl"]["total"])
+    assert cut["pnl"]["sharpe"] == pytest.approx(manual["pnl"]["sharpe"])
+    assert pd.Timestamp(cut["range"][1]) <= end < pd.Timestamp(full["range"][1])
+    # eventos: los que no tienen la ventana completa antes del corte se descartan
+    rng = np.random.default_rng(17)
+    n = 24 * 365 * 2
+    idx = pd.date_range("2020-01-01", periods=n, freq="1h", tz="UTC")
+    px = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(n))), index=idx)
+    ev = pd.date_range("2020-02-03 14:00", periods=40, freq="17D", tz="UTC")
+    eend = ev[29] + pd.Timedelta("1h")
+    monkeypatch.setenv("OT_DATA_END", eend.isoformat())
+    re = battery.event(px, ev, "-24h", "0h", expected_sign=1, n_placebo=200)
+    monkeypatch.delenv("OT_DATA_END")
+    rm = battery.event(px[px.index <= eend], ev[:30], "-24h", "0h", expected_sign=1, n_placebo=200)
+    assert re["n_events"] == rm["n_events"] == 30 and re["data_end"] == str(eend)
+    assert re["mean"] == pytest.approx(rm["mean"]) and re["p_placebo"] == pytest.approx(rm["p_placebo"])
+    monkeypatch.setenv("OT_RESULTS_DIR", str(tmp_path))
+    doc = verdict.write_result("K1-93", "cut", variants=[{"name": "a", "result": cut, "primary": True}],
+                               data_sources=[{"name": "s", "url": "file://x", "range": ""}])
+    assert doc["data_end"] == str(end)

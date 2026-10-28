@@ -12,6 +12,8 @@ Con esto el look-ahead solo puede entrar si el tester estampa mal `available_at`
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -133,3 +135,25 @@ def nonoverlap_offsets(times, horizon, max_offsets: int = 200) -> list[np.ndarra
     first = int(np.searchsorted(t.asi8, t.asi8[0] + pd.Timedelta(horizon).value, side="left"))
     starts = np.unique(np.linspace(0, max(first - 1, 0), num=min(max(first, 1), max_offsets)).astype(int))
     return [nonoverlap_mask(t, horizon, s) for s in starts]
+
+
+def data_end() -> pd.Timestamp | None:
+    """Corte global de datos (variable de entorno OT_DATA_END, p. ej. '2026-10-28T00:00Z').
+    None si no está definida. Usar `cut_to_data_end` en paneles propios que no pasan por battery."""
+    v = os.environ.get("OT_DATA_END")
+    if not v:
+        return None
+    t = pd.Timestamp(v)
+    return (t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")).as_unit("ns")
+
+
+def cut_to_data_end(obj, end: pd.Timestamp | None = None):
+    """Recorta una Series/DataFrame/DatetimeIndex indexada por available_at a ts <= OT_DATA_END.
+    Sin corte definido devuelve el objeto sin cambios."""
+    end = data_end() if end is None else end
+    if end is None or obj is None:
+        return obj
+    if isinstance(obj, pd.DatetimeIndex):
+        return obj[utc_index(obj) <= end]
+    idx = utc_index(obj.index)
+    return obj[np.asarray(idx <= end)]

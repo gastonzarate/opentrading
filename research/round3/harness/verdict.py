@@ -277,6 +277,7 @@ def write_result(
         "multiple_comparisons": {"method": "bonferroni", "p_raw": checks.get("p"), "p_adj": checks.get("p_adj_bonferroni")},
         "data_sources": data_sources,
         "date_range": {"start": rng[0] if rng else None, "end": rng[1] if rng else None},
+        "data_end": res.get("data_end"),
         "notes": notes,
         "script": script or _script_path(),
         "tester": tester,
