@@ -335,3 +335,80 @@ def tardis_day1_liquidations(exchange: str = "binance-futures", symbol: str = "B
         else:
             out["missing"] += 1
     return out
+
+
+# ----------------------------------------------------------------- event-study multi-activo (retorno anormal vs benchmark), mismo formato que battery.event
+def multi_event_study(events: pd.DataFrame, closes: dict[str, pd.Series], bench: pd.Series, start_off: str, end_off: str, *, expected_sign: int,
+                      n_placebo: int = 2000, seed: int = 0, cost_rt: float = 0.0016, bench_alt: pd.Series | None = None, vol_bars: int = 24 * 7) -> dict:
+    """events: DataFrame[asset, ts]. AR = log-retorno del activo - log-retorno del benchmark en [ts+start, ts+end] (benchmark: bench; para el
+    propio benchmark se usa bench_alt). Placebo: instantes de la misma serie del mismo activo, misma hora UTC, fuera de +-ventana de cualquier
+    evento de ese activo, sorteados con reemplazo (n_placebo replicas). Costo cost_rt por trade (2 patas: activo vs benchmark)."""
+    s, e = pd.Timedelta(start_off), pd.Timedelta(end_off)
+    rng = np.random.default_rng(seed)
+
+    def win_ret(c, anchors):
+        idx = c.index; a = pd.DatetimeIndex(anchors)
+        p0 = c.reindex(c.index.union(a + s), method="ffill").reindex(a + s).to_numpy(); p1 = c.reindex(c.index.union(a + e), method="ffill").reindex(a + e).to_numpy()
+        r = np.log(p1 / p0); r[((a + s) < idx[0]) | ((a + e) > idx[-1])] = np.nan
+        return r
+
+    rows, cand_by_asset = [], {}
+    for asset, c in closes.items():
+        b = bench_alt if (asset in ("BTCUSDT",) and bench_alt is not None) else bench
+        grid = c.index[(c.index + s >= c.index[0]) & (c.index + e <= c.index[-1])]
+        ar_grid = win_ret(c, grid) - win_ret(b, grid)
+        evs = pd.DatetimeIndex(events.loc[events["asset"] == asset, "ts"]).sort_values()
+        ar_ev = win_ret(c, evs) - win_ret(b, evs) if len(evs) else np.array([])
+        # candidatos: fuera de +-ventana de eventos del activo
+        win = e - s
+        ok = np.ones(len(grid), bool)
+        for t in evs:
+            ok &= ~((grid >= t + s - win) & (grid <= t + e + win))
+        cand = pd.DataFrame({"ts": grid[ok], "ar": ar_grid[ok]}).dropna()
+        cand_by_asset[asset] = cand
+        for t, r in zip(evs, ar_ev):
+            if np.isfinite(r):
+                rv = np.log(c).diff().rolling(vol_bars).std().reindex(c.index.union([t]), method="ffill").get(t, np.nan)
+                rows.append((asset, t, float(r), float(rv) * np.sqrt(max(1.0, win / pd.Timedelta("1h")))))
+    ev = pd.DataFrame(rows, columns=["asset", "ts", "ar", "volscale"]).sort_values("ts").reset_index(drop=True)
+    n = len(ev)
+    if n < 5:
+        return {"kind": "event", "error": f"eventos insuficientes (n={n})", "n_events": n}
+
+    def test(sub, norm=False, lo=None, hi=None):
+        vals = (sub["ar"] / sub["volscale"]).to_numpy() if norm else sub["ar"].to_numpy()
+        m = float(np.mean(vals)); tot = np.zeros(n_placebo)
+        for asset, g in sub.groupby("asset"):
+            cd = cand_by_asset[asset]
+            if lo is not None: cd = cd[(cd["ts"] >= lo) & (cd["ts"] < hi)]
+            hours = g["ts"].dt.hour.to_numpy()
+            for h in np.unique(hours):
+                k = int((hours == h).sum()); pool = cd[cd["ts"].dt.hour == h]["ar"].to_numpy() if not norm else None
+                if norm:
+                    c = closes[asset]; rv = np.log(c).diff().rolling(vol_bars).std().reindex(cd["ts"]).to_numpy() * np.sqrt(max(1.0, (e - s) / pd.Timedelta("1h")))
+                    sel = (cd["ts"].dt.hour == h).to_numpy() & np.isfinite(rv) & (rv > 0); pool = (cd["ar"].to_numpy()[sel] / rv[sel])
+                if len(pool) == 0: pool = cd["ar"].to_numpy()
+                tot += pool[rng.integers(0, len(pool), size=(n_placebo, k))].sum(axis=1)
+        null = tot / len(sub); center = float(null.mean())
+        p_two = float((1 + np.sum(np.abs(null - center) >= abs(m - center) - 1e-15)) / (1 + n_placebo))
+        p_one = float((1 + np.sum(expected_sign * null >= expected_sign * m - 1e-15)) / (1 + n_placebo))
+        return {"mean": m, "placebo_mean": center, "placebo_sd": float(null.std()), "p_placebo": p_two, "p_one_sided": p_one, "n": int(len(sub))}
+
+    out = {"kind": "event", "window": [start_off, end_off], "n_events": n, "expected_sign": expected_sign, "assets": sorted(ev["asset"].unique().tolist())}
+    out.update(test(ev))
+    out["median"] = float(ev["ar"].median()); out["hit_rate"] = float(np.mean(np.sign(ev["ar"]) == expected_sign))
+    k = int(n * 0.6); split = ev["ts"].iloc[k] if k < n else ev["ts"].iloc[-1] + pd.Timedelta(1, "ns")
+    first, last = ev.iloc[:k], ev.iloc[k:]
+    t_min, t_max = ev["ts"].min() - pd.Timedelta(days=4000), ev["ts"].max() + pd.Timedelta(days=4000)
+    out["oos"] = {"is": test(first, lo=t_min, hi=split) if len(first) >= 3 else {"n": len(first), "mean": None},
+                  "oos": test(last, lo=split, hi=t_max) if len(last) >= 3 else {"n": len(last), "mean": None}}
+    out["vol_normalized"] = test(ev[ev["volscale"] > 0], norm=True)
+    out["by_asset"] = {a: float(g["ar"].mean()) for a, g in ev.groupby("asset")}
+    net = expected_sign * ev["ar"].to_numpy() - cost_rt
+    yrs = max((ev["ts"].max() - ev["ts"].min()).days / 365.25, 0.25)
+    out["pnl"] = {"total": float(net.sum()), "sharpe": float(net.mean() / net.std() * np.sqrt(n / yrs)) if net.std() > 0 else None, "n_trades": int(n),
+                  "mean_net_per_trade": float(net.mean()), "win_rate": float((net > 0).mean()), "max_dd": None, "ann_return": float(net.sum() / yrs),
+                  "note": f"posicion activo-vs-benchmark durante la ventana; costo {cost_rt:.2%} RT por trade (2 patas)"}
+    out["range"] = [str(ev["ts"].iloc[0]), str(ev["ts"].iloc[-1])]
+    out["events"] = [{"asset": a, "anchor": str(t), "ret": float(r)} for a, t, r in zip(ev["asset"], ev["ts"], ev["ar"])]
+    return out
