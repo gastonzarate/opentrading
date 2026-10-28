@@ -1,0 +1,175 @@
+{
+ "schema_version": 1,
+ "id": "K2-02",
+ "block": "K2",
+ "title": "Listing Teaser-to-Trade Gap",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "sin métrica primaria calculable (muestra insuficiente)"
+ ],
+ "checks": {
+  "kind": "event",
+  "window": null,
+  "n_events": 7,
+  "n_raw": null,
+  "n_unique": null,
+  "mean_car": null,
+  "placebo_mean": null,
+  "p_placebo": null,
+  "hit_rate": null,
+  "is_mean": null,
+  "oos_mean": null,
+  "oos_p": null,
+  "volnorm_mean": null,
+  "volnorm_p": null
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "abnormal_vs_cohort",
+  "kind": "event",
+  "window": null,
+  "n_events": 7,
+  "n_raw": null,
+  "n_unique": null,
+  "mean_car": null,
+  "placebo_mean": null,
+  "p_placebo": null,
+  "hit_rate": null,
+  "is_mean": null,
+  "oos_mean": null,
+  "oos_p": null,
+  "volnorm_mean": null,
+  "volnorm_p": null
+ },
+ "metrics": {
+  "kind": "event",
+  "error": "eventos insuficientes (n=7)",
+  "n_events": 7,
+  "expected_sign": 1
+ },
+ "n": {
+  "events": 7,
+  "events_raw": null,
+  "events_unique": null,
+  "placebo_candidates": null,
+  "trades": null,
+  "events_dup_instant": null,
+  "events_dup_bar": null
+ },
+ "variants_tested": [
+  {
+   "name": "abnormal_vs_cohort",
+   "description": "A_e = R_e − cohorte del mes, sign-flip",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": null,
+    "n_events": 7,
+    "n_raw": null,
+    "n_unique": null,
+    "mean_car": null,
+    "placebo_mean": null,
+    "p_placebo": null,
+    "hit_rate": null,
+    "is_mean": null,
+    "oos_mean": null,
+    "oos_p": null,
+    "volnorm_mean": null,
+    "volnorm_p": null
+   }
+  },
+  {
+   "name": "raw_vs_zero",
+   "description": "R crudo vs 0 (sin cohorte)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "anuncio",
+     "apertura Binance"
+    ],
+    "n_events": 72,
+    "n_raw": null,
+    "n_unique": null,
+    "mean_car": 0.0209318,
+    "placebo_mean": 0.0,
+    "p_placebo": 0.182282,
+    "hit_rate": 0.583333,
+    "is_mean": 0.021243,
+    "oos_mean": 0.0204703,
+    "oos_p": 0.457109,
+    "volnorm_mean": 0.163081,
+    "volnorm_p": 0.180964,
+    "pnl_total": 1.44949,
+    "sharpe": 0.491776,
+    "max_dd": -0.534744,
+    "ann_return": 0.200692,
+    "n_trades": 72,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "windows_ge_3h",
+   "description": "A_e solo ventanas ≥3 h",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": null,
+    "n_events": 7,
+    "n_raw": null,
+    "n_unique": null,
+    "mean_car": null,
+    "placebo_mean": null,
+    "p_placebo": null,
+    "hit_rate": null,
+    "is_mean": null,
+    "oos_mean": null,
+    "oos_p": null,
+    "volnorm_mean": null,
+    "volnorm_p": null
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": null,
+  "p_adj": null
+ },
+ "data_sources": [
+  {
+   "name": "Binance CMS: anuncios 'Binance Will List' (con expected_total)",
+   "url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=48",
+   "range": "251 anuncios de 2290 del catálogo"
+  },
+  {
+   "name": "Precios horarios en MEXC/KuCoin/Gate/Bybit (APIs públicas)",
+   "url": "https://api.mexc.com/api/v3/klines",
+   "range": "72 eventos con venue alterno"
+  },
+  {
+   "name": "Binance spot klines (apertura)",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
+   "range": "2017-08-18..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": null,
+  "end": null
+ },
+ "data_end": null,
+ "notes": "Catálogo 48: 251 'Binance Will List' de 2290 artículos. 171 con símbolo y apertura 1-72 h tras el anuncio; 72 con venue alterno e historia previa (descartes por motivo: {'sin venue alterno con historia previa': 99, 'sin símbolo': 37, 'gap fuera de 1-72 h': 32, 'sin klines Binance': 11}); eventos con cohorte ≥3: 7. Venues: {'mexc': 57, 'kucoin': 8, 'bybit': 7}. Ventana media 4.5 h. Retorno crudo medio +0.0209; cohorte -0.0052. Con costo 0.4 % RT el retorno anormal medio queda None. SESGO DE SUPERVIVENCIA (solo pares aún listados en el venue alterno) y heterogeneidad de venue: ver docstring.",
+ "script": "research/round3/tests/K2-02.py",
+ "tester": "T3 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "36c4207-dirty",
+ "generated_at": "2026-10-28T22:35:47+00:00"
+}
