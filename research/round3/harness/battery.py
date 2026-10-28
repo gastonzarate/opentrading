@@ -15,7 +15,8 @@ import numpy as np
 import pandas as pd
 
 from . import pnl as _pnl
-from .align import asof, decision_times, forward_return, realized_vol, regime as _regime, to_daily_close, utc_index
+from .align import (asof, cut_to_data_end, data_end, decision_times, forward_return, realized_vol,
+                    regime as _regime, to_daily_close, utc_index)
 from .events import event_study
 from .stats import ic_suite, lookahead_probe
 
@@ -72,6 +73,9 @@ def continuous(
     """
     if expected_sign not in (1, -1):
         raise ValueError("expected_sign debe ser +1 o -1 (dirección que predice el mecanismo)")
+    dend = data_end()
+    close, signal, funding, regime_close = (cut_to_data_end(x, dend) for x in (close, signal, funding, regime_close))
+    controls = {k: cut_to_data_end(v, dend) for k, v in (controls or {}).items()}
     c = close.dropna().sort_index()
     c.index = utc_index(c.index)
     bars = c.index
@@ -95,7 +99,8 @@ def continuous(
     primary = primary or horizons[0]
     if primary not in horizons:
         raise ValueError("primary debe estar en horizons")
-    out: dict = {"kind": "continuous", "expected_sign": expected_sign, "primary": primary, "decision": decision,
+    out: dict = {"kind": "continuous", "data_end": str(dend) if dend is not None else None,
+                 "expected_sign": expected_sign, "primary": primary, "decision": decision,
                  "vol_window_bars": vol_window, "range": [str(dts[0]), str(dts[-1])] if len(dts) else None,
                  "horizons": {}}
     for h in horizons:
@@ -176,6 +181,9 @@ def event(
     Si start_off < 0 (entrar antes del evento) el evento debe ser conocido de antemano
     (calendario publicado). Para eventos no anticipables usar start_off >= 0.
     """
+    dend = data_end()
+    close, funding, regime_close = (cut_to_data_end(x, dend) for x in (close, funding, regime_close))
+    events = cut_to_data_end(pd.DatetimeIndex(events), dend)
     c = close.dropna().sort_index()
     c.index = utc_index(c.index)
     step = pd.Timedelta(int(np.median(np.diff(c.index.asi8))))
@@ -184,6 +192,7 @@ def event(
     res = event_study(c, events, start_off, end_off, expected_sign=expected_sign, regime=reg, match=match,
                       n_placebo=n_placebo, vol_window=vw, seed=seed)
     res["kind"] = "event"
+    res["data_end"] = str(dend) if dend is not None else None
     if "error" in res:
         return res
     ev = pd.DatetimeIndex([e["anchor"] for e in res["events"]])
