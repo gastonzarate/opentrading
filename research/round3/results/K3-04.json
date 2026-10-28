@@ -38,7 +38,10 @@
   "lookahead_suspicious": false,
   "phase_ok": true,
   "ic_phase_mean": 0.110543,
+  "ic_phase_min": 0.110543,
+  "ic_phase_max": 0.110543,
   "n_phases": 1,
+  "n_phases_total": 1,
   "pnl_total": 0.76621,
   "sharpe": 0.522717,
   "max_dd": -0.272433,
@@ -79,6 +82,13 @@
     "n_perm": 5000,
     "null_abs_ic_p95": 0.190115,
     "n_effective": 105,
+    "phase": {
+     "mean": 0.0259278,
+     "min": 0.0259278,
+     "max": 0.0259278,
+     "n": 1,
+     "n_total": 1
+    },
     "phase_ok": true,
     "phase_same_sign_share": 1.0,
     "oos": {
@@ -136,6 +146,13 @@
     "n_perm": 5000,
     "null_abs_ic_p95": 0.210742,
     "n_effective": 105,
+    "phase": {
+     "mean": 0.110543,
+     "min": 0.110543,
+     "max": 0.110543,
+     "n": 1,
+     "n_total": 1
+    },
     "phase_ok": true,
     "phase_same_sign_share": 1.0,
     "oos": {
@@ -193,6 +210,13 @@
     "n_perm": 5000,
     "null_abs_ic_p95": 0.202768,
     "n_effective": 105,
+    "phase": {
+     "mean": 0.140618,
+     "min": 0.140618,
+     "max": 0.140618,
+     "n": 1,
+     "n_total": 1
+    },
     "phase_ok": true,
     "phase_same_sign_share": 1.0,
     "oos": {
@@ -317,7 +341,10 @@
     "lookahead_suspicious": false,
     "phase_ok": true,
     "ic_phase_mean": 0.110543,
+    "ic_phase_min": 0.110543,
+    "ic_phase_max": 0.110543,
     "n_phases": 1,
+    "n_phases_total": 1,
     "pnl_total": 0.76621,
     "sharpe": 0.522717,
     "max_dd": -0.272433,
@@ -348,7 +375,10 @@
     "lookahead_suspicious": false,
     "phase_ok": true,
     "ic_phase_mean": 0.0880676,
-    "n_phases": 1
+    "ic_phase_min": 0.0880676,
+    "ic_phase_max": 0.0880676,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   },
   {
@@ -417,6 +447,6 @@
  "script": "research/round3/tests/K3-04.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "9c76633",
- "generated_at": "2026-10-28T15:16:59+00:00"
+ "git_commit": "57c515e-dirty",
+ "generated_at": "2026-10-28T15:19:08+00:00"
 }

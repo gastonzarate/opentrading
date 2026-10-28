@@ -23,6 +23,20 @@ SERIES = {"nfp": "PAYEMS", "cpi": "CPIAUCNS"}  # CPIAUCNS (no ajustado) no se re
 ET = "America/New_York"
 
 
+def dedupe_month(d: pd.Series, kind: str) -> pd.Series:
+    """Una publicación por mes calendario. ALFRED lista también vintages que no son releases (revisiones, benchmark,
+    ajustes estacionales). NFP: preferir viernes y luego la más temprana. CPI: la ÚLTIMA fecha del mes (la vintage espuria
+    2026-09-01 precede al release real del 2026-09-11)."""
+    g = pd.DataFrame({"d": pd.to_datetime(pd.Series(d).to_numpy())})
+    g["m"] = g["d"].dt.to_period("M")
+    if kind == "nfp":
+        g["fri"] = g["d"].dt.dayofweek == 4
+        out = g.sort_values(["m", "fri", "d"], ascending=[True, False, True]).groupby("m").head(1)["d"]
+    else:
+        out = g.sort_values(["m", "d"]).groupby("m").tail(1)["d"]
+    return pd.Series(pd.to_datetime(out.sort_values().to_numpy()))
+
+
 def release_times(kind: str, first_year: int = 2017) -> pd.DatetimeIndex:
     """Instantes UTC (08:30 ET) de publicación de NFP ('nfp') o CPI ('cpi')."""
     sid = SERIES[kind]
@@ -36,12 +50,7 @@ def release_times(kind: str, first_year: int = 2017) -> pd.DatetimeIndex:
                       meta={"url": f"{ALFRED}?seid={sid}"})
     d = pd.to_datetime(df["date"])
     d = d[(d.dt.year >= first_year) & (d.dt.dayofweek < 5)]
-    if kind == "nfp":  # revisiones/benchmark: quedarse con una fecha por mes, preferir viernes
-        g = pd.DataFrame({"d": d.values}); g["m"] = g["d"].dt.to_period("M"); g["fri"] = g["d"].dt.dayofweek == 4
-        d = g.sort_values(["m", "fri", "d"], ascending=[True, False, True]).groupby("m").head(1)["d"].sort_values()
-        d = pd.Series(pd.to_datetime(d.values))
-    if kind == "cpi":  # CPI nunca sale los días 1-4 (ALFRED trae una vintage espuria 2026-09-01)
-        d = d[d.dt.day > 4]
+    d = dedupe_month(d, kind)
     t = (d + pd.Timedelta("8h30m")).dt.tz_localize(ET).dt.tz_convert("UTC").dt.as_unit("ns")
     return pd.DatetimeIndex(t)
 

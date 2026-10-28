@@ -15,7 +15,8 @@
   "sign_matches_mechanism": true,
   "oos_ok": true,
   "vol_ok": true,
-  "pnl_ok": true
+  "pnl_ok": true,
+  "phase_ok": true
  },
  "override_reason": null,
  "research_only": false,
@@ -29,11 +30,18 @@
   "p_perm": 0.241552,
   "n_nonoverlap": 471,
   "n_overlap": 471,
+  "n_effective": 471,
   "is_ic": 0.037075,
   "oos_ic": 0.0885796,
   "partial_ic_vol": 0.0584844,
   "partial_p_vol": 0.219156,
   "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.0563907,
+  "ic_phase_min": 0.0563907,
+  "ic_phase_max": 0.0563907,
+  "n_phases": 1,
+  "n_phases_total": 1,
   "pnl_total": 0.807308,
   "sharpe": 0.146762,
   "max_dd": -1.83789,
@@ -59,6 +67,8 @@
     "ic_overlap": 0.0334459,
     "hac_t_overlap": 0.721333,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": 0.0334459,
      "min": 0.0334459,
@@ -71,6 +81,16 @@
     "perm_block": 8,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.0917238,
+    "n_effective": 472,
+    "phase": {
+     "mean": 0.0334459,
+     "min": 0.0334459,
+     "max": 0.0334459,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": -0.0186039,
      "oos_ic": 0.149622,
@@ -120,6 +140,8 @@
     "ic_overlap": 0.0563907,
     "hac_t_overlap": 1.25883,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": 0.0563907,
      "min": 0.0563907,
@@ -132,6 +154,16 @@
     "perm_block": 8,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.0917038,
+    "n_effective": 471,
+    "phase": {
+     "mean": 0.0563907,
+     "min": 0.0563907,
+     "max": 0.0563907,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.037075,
      "oos_ic": 0.0885796,
@@ -181,6 +213,8 @@
     "ic_overlap": 0.0444195,
     "hac_t_overlap": 1.00424,
     "overlap_bars_per_horizon": 2,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
      "mean": 0.0202395,
      "min": 0.0112619,
@@ -193,6 +227,16 @@
     "perm_block": 6,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.125382,
+    "n_effective": 237,
+    "phase": {
+     "mean": 0.0202395,
+     "min": 0.0112619,
+     "max": 0.0292171,
+     "n": 2,
+     "n_total": 2
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.00477587,
      "oos_ic": 0.0646137,
@@ -288,12 +332,18 @@
      "win_rate": 0.547368
     }
    },
-   "hold": "7D"
+   "hold": "7D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
   }
  },
  "n": {
   "observations_overlap": 471,
   "observations_nonoverlap": 471,
+  "observations_effective": 471,
+  "sparse_decisions": true,
   "trades": 209
  },
  "variants_tested": [
@@ -310,11 +360,18 @@
     "p_perm": 0.241552,
     "n_nonoverlap": 471,
     "n_overlap": 471,
+    "n_effective": 471,
     "is_ic": 0.037075,
     "oos_ic": 0.0885796,
     "partial_ic_vol": 0.0584844,
     "partial_p_vol": 0.219156,
     "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0563907,
+    "ic_phase_min": 0.0563907,
+    "ic_phase_max": 0.0563907,
+    "n_phases": 1,
+    "n_phases_total": 1,
     "pnl_total": 0.807308,
     "sharpe": 0.146762,
     "max_dd": -1.83789,
@@ -337,11 +394,18 @@
     "p_perm": 0.054789,
     "n_nonoverlap": 471,
     "n_overlap": 471,
+    "n_effective": 471,
     "is_ic": 0.100596,
     "oos_ic": 0.0702625,
     "partial_ic_vol": 0.0919928,
     "partial_p_vol": 0.0585883,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0932094,
+    "ic_phase_min": 0.0932094,
+    "ic_phase_max": 0.0932094,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   },
   {
@@ -357,11 +421,18 @@
     "p_perm": 0.0535893,
     "n_nonoverlap": 471,
     "n_overlap": 471,
+    "n_effective": 471,
     "is_ic": 0.0960801,
     "oos_ic": 0.089895,
     "partial_ic_vol": 0.0996556,
     "partial_p_vol": 0.0407918,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.10114,
+    "ic_phase_min": 0.10114,
+    "ic_phase_max": 0.10114,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   }
  ],
@@ -411,6 +482,6 @@
  "script": "research/round3/tests/K3-15.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "3fe518e-dirty",
- "generated_at": "2026-10-28T15:00:38+00:00"
+ "git_commit": "57c515e-dirty",
+ "generated_at": "2026-10-28T15:19:27+00:00"
 }

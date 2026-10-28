@@ -95,6 +95,6 @@
  "notes": "Sin fechas de anuncio/ejecución de rebalanceos de índices cripto en fuentes gratuitas o de trial. Vendor candidato: CoinDesk Indices / CF Benchmarks (licencia). Alternativa: forward-collect diario de holdings de BITW/ETF.",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "890b864",
- "generated_at": "2026-10-28T15:11:44+00:00"
+ "git_commit": "57c515e-dirty",
+ "generated_at": "2026-10-28T15:19:47+00:00"
 }

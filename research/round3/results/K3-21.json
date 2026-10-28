@@ -38,7 +38,10 @@
   "lookahead_suspicious": false,
   "phase_ok": true,
   "ic_phase_mean": 0.0595557,
+  "ic_phase_min": 0.046106,
+  "ic_phase_max": 0.0806984,
   "n_phases": 5,
+  "n_phases_total": 5,
   "pnl_total": -1.12521,
   "sharpe": -0.371576,
   "max_dd": -1.63413,
@@ -79,6 +82,13 @@
     "n_perm": 5000,
     "null_abs_ic_p95": 0.0762044,
     "n_effective": 669,
+    "phase": {
+     "mean": 0.0358623,
+     "min": 0.0270927,
+     "max": 0.043169,
+     "n": 3,
+     "n_total": 3
+    },
     "phase_ok": true,
     "phase_same_sign_share": 1.0,
     "oos": {
@@ -145,6 +155,13 @@
     "n_perm": 5000,
     "null_abs_ic_p95": 0.0999676,
     "n_effective": 401,
+    "phase": {
+     "mean": 0.0595557,
+     "min": 0.046106,
+     "max": 0.0806984,
+     "n": 5,
+     "n_total": 5
+    },
     "phase_ok": true,
     "phase_same_sign_share": 1.0,
     "oos": {
@@ -211,6 +228,13 @@
     "n_perm": 5000,
     "null_abs_ic_p95": 0.145356,
     "n_effective": 200,
+    "phase": {
+     "mean": 0.0852037,
+     "min": 0.0655966,
+     "max": 0.101755,
+     "n": 10,
+     "n_total": 10
+    },
     "phase_ok": true,
     "phase_same_sign_share": 1.0,
     "oos": {
@@ -344,7 +368,10 @@
     "lookahead_suspicious": false,
     "phase_ok": true,
     "ic_phase_mean": 0.0595557,
+    "ic_phase_min": 0.046106,
+    "ic_phase_max": 0.0806984,
     "n_phases": 5,
+    "n_phases_total": 5,
     "pnl_total": -1.12521,
     "sharpe": -0.371576,
     "max_dd": -1.63413,
@@ -375,7 +402,10 @@
     "lookahead_suspicious": false,
     "phase_ok": false,
     "ic_phase_mean": 0.0175947,
-    "n_phases": 5
+    "ic_phase_min": -0.00598832,
+    "ic_phase_max": 0.0690117,
+    "n_phases": 5,
+    "n_phases_total": 5
    }
   },
   {
@@ -399,7 +429,10 @@
     "lookahead_suspicious": false,
     "phase_ok": true,
     "ic_phase_mean": 0.0527772,
-    "n_phases": 5
+    "ic_phase_min": 0.0381905,
+    "ic_phase_max": 0.0655707,
+    "n_phases": 5,
+    "n_phases_total": 5
    }
   }
  ],
@@ -444,6 +477,6 @@
  "script": "research/round3/tests/K3-21.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "985e77b-dirty",
- "generated_at": "2026-10-28T15:16:12+00:00"
+ "git_commit": "57c515e-dirty",
+ "generated_at": "2026-10-28T15:19:40+00:00"
 }

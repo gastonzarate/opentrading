@@ -94,16 +94,20 @@ cmp = {"con_dato": {"ic": ic_a, "n_total": len(sa), "n_activos": int((sa != 0).s
 variants[0]["result"]["control_days_comparison"] = cmp
 auto, _, _ = t.verdict.auto_verdict(variants[0]["result"], len(variants))
 override = reason = None
-if auto == t.verdict.EDGE and p_one >= 0.05:
-    override, reason = t.verdict.WEAK, (f"la diferencia de IC entre días con dato y sin dato no es significativa (p unilateral={p_one:.3f}, "
-                                         f"bilateral={p_diff:.3f}): reversión intradía genérica; DÉBIL-REAL como máximo (regla del TL)")
+if auto == t.verdict.EDGE:
+    override, reason = t.verdict.WEAK, (
+        "DÉBIL-REAL por decisión del TL tras la re-corrida independiente de R (review/K3-13_rerun.py, commit 7b8995f): "
+        "(1) la especificidad al dato depende de la métrica: mi IC con ceros p=0.039 (unilateral 0.020), R con IC solo de spikes p=0.07 "
+        "y con trade medio p=0.35 (release +0.46 %/trade vs genérico +0.16 %); un EDGE debe pasar las tres; "
+        "(2) OOS solo: p=0.11 (IC −0.186, n≈86); "
+        "(3) el efecto lo carga NFP (IC −0.264, p=0.009; CPI −0.145, p=0.12) y quedarse con NFP sería una elección a posteriori.")
 doc = t.verdict.write_result(ID, TITLE, variants=variants, tester=t.TESTER, override=override, override_reason=reason,
     data_sources=[{"name": "ALFRED vintage dates NFP/CPI (fechas de publicación BLS)", "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=PAYEMS", "range": "2017..2026"},
                   t.src({"name": "Binance spot BTCUSDT 15m", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/15m/"}, c15), t.src(t.SRC_FUND, fr)],
     notes=(f"{len(allr)} releases; velas 15m; entrada release+45m. Con dato: IC={ic_a:.3f} (n_act={cmp['con_dato']['n_activos']}, Sharpe={cmp['con_dato']['sharpe_neto']}); "
            f"sin dato 08:30 ET: IC={ic_b:.3f} (n={len(sb)}, n_act={cmp['sin_dato_08:30ET']['n_activos']}, Sharpe={cmp['sin_dato_08:30ET']['sharpe_neto']}); "
            f"diff IC={obs:.3f}, p perm etiquetas bilateral={p_diff:.3f} / unilateral={p_one:.3f}. OOS p (60/40)={oos_p.get('oos_p_perm')}. "
-           "Fechas ALFRED verificadas (pico de |ret| a las 08:30 ET en ambos DST)."))
+           "Fechas ALFRED verificadas (pico de |ret| a las 08:30 ET en ambos DST). Veredicto 🟡 con override: ver override_reason; contraste independiente de R en review/K3-13_rerun.py (7b8995f): releases +0.46 %/trade t=2.25 vs días genéricos 08:30 ET +0.16 %, dif p=0.35."))
 print(ID, doc["verdict"], doc["verdict_reasons"])
 print(cmp)
 for v in variants:

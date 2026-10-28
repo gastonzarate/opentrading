@@ -3,7 +3,7 @@
  "id": "K3-13",
  "block": "K3",
  "title": "CPI/NFP Vol-Crush Reversal",
- "verdict": "EDGE",
+ "verdict": "DÉBIL-REAL",
  "verdict_auto": "EDGE",
  "verdict_reasons": [
   "p=0.0039992 (adj 0.02), signo ok, OOS ok, vol ok, P&L neto>0"
@@ -18,7 +18,7 @@
   "pnl_ok": true,
   "phase_ok": true
  },
- "override_reason": null,
+ "override_reason": "DÉBIL-REAL por decisión del TL tras la re-corrida independiente de R (review/K3-13_rerun.py, commit 7b8995f): (1) la especificidad al dato depende de la métrica: mi IC con ceros p=0.039 (unilateral 0.020), R con IC solo de spikes p=0.07 y con trade medio p=0.35 (release +0.46 %/trade vs genérico +0.16 %); un EDGE debe pasar las tres; (2) OOS solo: p=0.11 (IC −0.186, n≈86); (3) el efecto lo carga NFP (IC −0.264, p=0.009; CPI −0.145, p=0.12) y quedarse con NFP sería una elección a posteriori.",
  "research_only": false,
  "primary": {
   "variant": "fade_entry45m",
@@ -38,7 +38,10 @@
   "lookahead_suspicious": false,
   "phase_ok": true,
   "ic_phase_mean": -0.194153,
+  "ic_phase_min": -0.194153,
+  "ic_phase_max": -0.194153,
   "n_phases": 1,
+  "n_phases_total": 1,
   "pnl_total": 0.382527,
   "sharpe": 0.731572,
   "max_dd": -0.0875706,
@@ -79,6 +82,13 @@
     "n_perm": 5000,
     "null_abs_ic_p95": 0.134052,
     "n_effective": 216,
+    "phase": {
+     "mean": -0.118837,
+     "min": -0.118837,
+     "max": -0.118837,
+     "n": 1,
+     "n_total": 1
+    },
     "phase_ok": true,
     "phase_same_sign_share": 1.0,
     "oos": {
@@ -136,6 +146,13 @@
     "n_perm": 5000,
     "null_abs_ic_p95": 0.136066,
     "n_effective": 216,
+    "phase": {
+     "mean": -0.194153,
+     "min": -0.194153,
+     "max": -0.194153,
+     "n": 1,
+     "n_total": 1
+    },
     "phase_ok": true,
     "phase_same_sign_share": 1.0,
     "oos": {
@@ -193,6 +210,13 @@
     "n_perm": 5000,
     "null_abs_ic_p95": 0.129318,
     "n_effective": 216,
+    "phase": {
+     "mean": -0.116397,
+     "min": -0.116397,
+     "max": -0.116397,
+     "n": 1,
+     "n_total": 1
+    },
     "phase_ok": true,
     "phase_same_sign_share": 1.0,
     "oos": {
@@ -342,7 +366,10 @@
     "lookahead_suspicious": false,
     "phase_ok": true,
     "ic_phase_mean": -0.194153,
+    "ic_phase_min": -0.194153,
+    "ic_phase_max": -0.194153,
     "n_phases": 1,
+    "n_phases_total": 1,
     "pnl_total": 0.382527,
     "sharpe": 0.731572,
     "max_dd": -0.0875706,
@@ -373,7 +400,10 @@
     "lookahead_suspicious": false,
     "phase_ok": true,
     "ic_phase_mean": -0.192584,
+    "ic_phase_min": -0.192584,
+    "ic_phase_max": -0.192584,
     "n_phases": 1,
+    "n_phases_total": 1,
     "pnl_total": 0.394859,
     "sharpe": 0.749081,
     "max_dd": -0.0810377,
@@ -404,7 +434,10 @@
     "lookahead_suspicious": false,
     "phase_ok": true,
     "ic_phase_mean": -0.166214,
-    "n_phases": 1
+    "ic_phase_min": -0.166214,
+    "ic_phase_max": -0.166214,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   },
   {
@@ -428,7 +461,10 @@
     "lookahead_suspicious": false,
     "phase_ok": true,
     "ic_phase_mean": -0.263517,
-    "n_phases": 1
+    "ic_phase_min": -0.263517,
+    "ic_phase_max": -0.263517,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   },
   {
@@ -452,7 +488,10 @@
     "lookahead_suspicious": false,
     "phase_ok": true,
     "ic_phase_mean": -0.144909,
-    "n_phases": 1
+    "ic_phase_min": -0.144909,
+    "ic_phase_max": -0.144909,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   }
  ],
@@ -483,10 +522,10 @@
   "start": "2017-10-06 13:15:00+00:00",
   "end": "2026-10-14 13:15:00+00:00"
  },
- "notes": "216 releases; velas 15m; entrada release+45m. Con dato: IC=-0.194 (n_act=79, Sharpe=0.7315723740010012); sin dato 08:30 ET: IC=-0.033 (n=2138, n_act=256, Sharpe=0.23721939769158443); diff IC=-0.161, p perm etiquetas bilateral=0.039 / unilateral=0.020. OOS p (60/40)=0.11197760447910418. Fechas ALFRED verificadas (pico de |ret| a las 08:30 ET en ambos DST).",
+ "notes": "216 releases; velas 15m; entrada release+45m. Con dato: IC=-0.194 (n_act=79, Sharpe=0.7315723740010012); sin dato 08:30 ET: IC=-0.033 (n=2138, n_act=256, Sharpe=0.23721939769158443); diff IC=-0.161, p perm etiquetas bilateral=0.039 / unilateral=0.020. OOS p (60/40)=0.11197760447910418. Fechas ALFRED verificadas (pico de |ret| a las 08:30 ET en ambos DST). Veredicto 🟡 con override: ver override_reason; contraste independiente de R en review/K3-13_rerun.py (7b8995f): releases +0.46 %/trade t=2.25 vs días genéricos 08:30 ET +0.16 %, dif p=0.35.",
  "script": "research/round3/tests/K3-13.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "4bed55e-dirty",
- "generated_at": "2026-10-28T15:14:48+00:00"
+ "git_commit": "57c515e-dirty",
+ "generated_at": "2026-10-28T15:19:22+00:00"
 }
