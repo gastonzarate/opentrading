@@ -268,3 +268,40 @@ def git_tag_dates(repo: str) -> pd.DataFrame:
         return df.dropna(subset=["available_at"]).set_index("available_at").sort_index()[["tag"]]
 
     return cached_frame("git_tags", repo.replace("/", "__"), fetch, ttl=7 * 24 * 3600, meta={"url": f"https://github.com/{repo}"})
+
+
+NPM_PACKAGES = {  # token -> paquetes oficiales (SDK / librería cliente) del protocolo
+    "SOL": ["@solana/web3.js", "@solana/spl-token"], "NEAR": ["near-api-js"], "LINK": ["@chainlink/contracts"],
+    "UNI": ["@uniswap/sdk-core", "@uniswap/v3-sdk", "@uniswap/universal-router-sdk"], "AAVE": ["@aave/contract-helpers", "@aave/core-v3"],
+    "DOT": ["@polkadot/api"], "AVAX": ["@avalabs/avalanchejs"], "XRP": ["xrpl"], "XLM": ["@stellar/stellar-sdk"],
+    "ALGO": ["algosdk"], "ENS": ["@ensdomains/ensjs"], "ARB": ["@arbitrum/sdk"], "OP": ["@eth-optimism/sdk"],
+    "MATIC": ["@maticnetwork/maticjs"], "INJ": ["@injectivelabs/sdk-ts"], "SUI": ["@mysten/sui"], "TON": ["@ton/ton"],
+    "TRX": ["tronweb"], "APT": ["@aptos-labs/ts-sdk"], "ATOM": ["@cosmjs/stargate"], "COMP": ["@compound-finance/compound-js"],
+    "SNX": ["@synthetixio/contracts"], "CRV": ["@curvefi/api"], "LDO": ["@lidofinance/lido-ethereum-sdk"], "GRT": ["@graphprotocol/graph-ts"],
+    "ETH": ["ethers", "viem", "web3"], "FIL": ["@filecoin-shipyard/lotus-client-rpc"], "SEI": ["@sei-js/cosmjs"],
+}
+
+
+def npm_major_releases() -> pd.DataFrame:
+    """Releases mayores estables (X.0.0, X>=1) de paquetes npm oficiales. t = time[version] del registro
+    (instante de publicación en npm, público e inmutable)."""
+    import re
+    import urllib.parse
+
+    def fetch():
+        rows = []
+        for tok, pkgs in NPM_PACKAGES.items():
+            for pkg in pkgs:
+                try:
+                    j = get_json("https://registry.npmjs.org/" + urllib.parse.quote(pkg, safe="@"))
+                except Exception:
+                    continue
+                for ver, ts in j.get("time", {}).items():
+                    m = re.fullmatch(r"(\d+)\.0\.0", ver)
+                    if m and int(m.group(1)) >= 1:
+                        rows.append({"token": tok, "package": pkg, "version": ver, "t": pd.Timestamp(ts)})
+        df = pd.DataFrame(rows)
+        df["t"] = pd.to_datetime(df["t"], utc=True)
+        return df.sort_values("t").reset_index(drop=True)
+
+    return cached_frame("npm", "major_releases_v1", fetch, ttl=24 * 3600, meta={"url": "https://registry.npmjs.org/"})
