@@ -279,6 +279,6 @@
  "script": "research/round3/tests/K2-17.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "fb7efc1",
- "generated_at": "2026-10-28T16:51:18+00:00"
+ "git_commit": "a16a835",
+ "generated_at": "2026-10-28T20:41:39+00:00"
 }
