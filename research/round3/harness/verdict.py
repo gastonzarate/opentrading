@@ -233,10 +233,17 @@ def write_result(
     if res.get("kind") == "event":
         n = {"events": res.get("n_events"), "events_raw": res.get("n_raw"), "events_unique": res.get("n_unique"),
              "placebo_candidates": res.get("n_candidates"), "trades": pnl.get("n_trades")}
+        n["events_dup_instant"] = res.get("n_dup_instant")
+        n["events_dup_bar"] = res.get("n_dup_bar")
         if (res.get("n_raw") or 0) > (res.get("n_unique") or 0):
+            parts = []
+            if res.get("n_dup_instant"):
+                parts.append(f"{res['n_dup_instant']} por mismo instante")
+            if res.get("n_dup_bar"):
+                parts.append(f"{res['n_dup_bar']} por misma vela")
             notes = (notes + " " if notes else "") + (
-                f"[harness] {res['n_raw'] - res['n_unique']} anclas duplicadas (mismo instante) descartadas: "
-                f"n_raw={res['n_raw']}, n_unique={res['n_unique']}.")
+                f"[harness] anclas duplicadas descartadas: {' y '.join(parts)} "
+                f"(n_raw={res['n_raw']}, n_unique={res['n_unique']}).")
         rng = res.get("range")
     else:
         h = res["horizons"][res["primary"]]
