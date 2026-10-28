@@ -360,11 +360,11 @@
   "start": "2021-06-30 00:00:00+00:00",
   "end": "2026-08-03 00:00:00+00:00"
  },
- "data_end": null,
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Misma base de eventos que K3-19 (35/37 usables; sin par/historia: ['AERO']). Enunciado de la ficha no operable (anuncio posterior a la ejecución). Eventos no independientes de K3-19. CoinDesk 20 / Hashdex NCI / CMC / CF: sin histórico de anuncios con fecha (forward-collect); licencia CoinDesk Indices/CF Benchmarks sin precio público.",
  "script": "research/round3/tests/K2-12.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "a12df95",
- "generated_at": "2026-10-28T22:41:21+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:13:57+00:00"
 }

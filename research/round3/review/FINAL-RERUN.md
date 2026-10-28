@@ -45,3 +45,13 @@ Sin marca: NO-EVALUABLE sin override 0 (K4-04 y K4-14 llevan override), `n_event
 - **Conteos del CMS de Binance** (TL 8af6c22e). Artículos en caché = total del catálogo hoy: cat. 48 2290/2290, 49 4471/4471, 93 3211/3211 y 161 446/446. Antes del corte quedan 2288, 4467, 3209 y 446. Los n de las hipótesis basadas en el CMS no cambian: K2-01 120, K2-03 33 y K2-08 61. K2-11 (150) se revisa con la entrega de T5, que tiene que corregir el descarte silencioso de `binance_perp_debuts.first()`.
 - **K1-15/K1-25 (hl_wallets):** pasan por `battery.continuous`, así que el corte se aplica. **Pero no son reproducibles entre días:** `leaderboard()` cachea con clave = fecha UTC actual, y las fills nuevas se piden "150 días hacia atrás desde ahora". Una corrida después de las 00:00 UTC arma otro panel de wallets. En esta pasada corrieron primero (22:32Z, mismo día que las originales) y dan idéntico. **Propuesta:** fijar la fecha del snapshot del leaderboard (constante 2026-10-28 o variable de entorno). Si no, queda como limitación declarada.
 - **K2-09 (panel propio de T2):** usa `battery.continuous`, así que el corte se aplica. La SQL depende de la lista de dawsbot bajada en vivo: si el repo cambia, la clave de caché cambia y el wrapper frena por cupo (QuotaError). No factura. Limitación declarada.
+
+## Re-corrida complementaria (H 33358eb: data_end en verdict + snapshot_date en hl_wallets)
+
+- **Base:** 33358eb, encima de da060a6 (que contiene 69ff2e3). Suite 65/65. `OT_DATA_END=2026-10-28T00:00Z`, sin BigQuery. JSON con git_commit=e395500 (merge en la rama de R).
+- **Re-corridas (19), con 0 fallas:** las 13 sin data_end con datos (K1-21, K2-01, K2-05, K2-07, K2-08, K2-12, K2-13, K2-17, K2-20, K2-23, K3-19, K4-24, K4-25), las 3 ⛔ (K2-14, K2-15, K4-11), K1-15, K1-25 y K2-02.
+- **Comparación profunda contra la pasada 569c61d,** ignorando generated_at, git_commit, data_end y harness_version:
+  - Las 13 con datos y las 3 ⛔ dan **0 diferencias**. Las 13 registran ahora `data_end=2026-10-28`. Las ⛔ siguen con `data_end=None`: no tienen datos y no pasan por write_result con resultado; no afecta nada.
+  - **K1-15 y K1-25:** p 0.755122 y 0.161919, idénticas. Solo cambia `data_sources[0]`: snapshot_date 2026-10-28, fetched_at 2026-10-28T16:34:33Z y la nota "snapshot único del leaderboard: sesgo de supervivencia". El snapshot se bajó 16.5 h después del corte de datos: limitación para SUMMARY.
+  - **K2-02 (T3, primera vez con 69ff2e3 y corte):** p 0.681432, idéntica a la entrega de T3, con 0 diferencias. ❌.
+- **Ningún veredicto cambia.** Re-corrida final cerrada para las 98 oficiales presentes. Fuera quedan K2-11 (T5) y K3-01/K1-08 (Tardis).

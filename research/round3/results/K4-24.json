@@ -436,11 +436,11 @@
   "start": "2023-08-09 14:59:11+00:00",
   "end": "2026-04-19 02:15:47+00:00"
  },
- "data_end": null,
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Evento = ejecucion on-chain (timestamp del bloque), no el anuncio ni el voto. n eventos primarios=16 (sub-powered: tipicamente <30). Solo colaterales con perp en Binance. AR = retorno del perp menos BTC (BTC menos ETH); costo 0.16% RT por 2 patas. Los eventos de la configuracion inicial (primeros 1000 bloques) se excluyen. No se reconstruyo la cola del timelock: la variante pre-ejecucion presupone conocer la fecha (publica). Primaria declarada: [0,+48h], short. 5 variantes.",
  "script": "research/round3/tests/K4-24.py",
  "tester": "T1 (apoyo a T4)",
  "harness_version": "r3-h-1.0",
- "git_commit": "a12df95",
- "generated_at": "2026-10-28T22:51:14+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:14:09+00:00"
 }

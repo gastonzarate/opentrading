@@ -325,11 +325,11 @@
   "start": "2020-09-01 00:00:00+00:00",
   "end": "2024-03-24 00:00:00+00:00"
  },
- "data_end": null,
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "PROXY curado a mano (n=8). Operables (A<S): ninguno: los 8 anuncios son posteriores al snapshot. La fecha de A de Optimism queda verificada con Decrypt (2022-04-26) y una captura de Wayback de optimism.mirror.xyz del 2022-04-26 17:16 UTC. Las ventanas se miden sobre TVL (mecanismo), no sobre un activo transable; sin token previo al anuncio salvo UNI. Sesgo de selección: airdrops famosos. Potencia muy baja; se baja el mínimo de eventos a 5 (declarado). Eventos usables: 6 de 8; JUP y ZRO se pierden por falta de historia de TVL previa (jupiter-perpetual-exchange desde 2024-01, stargate desde 2025-08 en DefiLlama). Hallazgo descriptivo: el TVL exceso SUBE tras el snapshot (+10 % a 14d, signo opuesto al desarme) y la acumulación previa [S−14d,S] es +19 % (p=0.02, ex post, no operable).",
  "script": "research/round3/tests/K2-17.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "a12df95",
- "generated_at": "2026-10-28T22:41:27+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:13:59+00:00"
 }

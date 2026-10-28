@@ -482,9 +482,12 @@
  },
  "data_sources": [
   {
-   "name": "Hyperliquid leaderboard (stats-data)",
+   "name": "Hyperliquid leaderboard (stats-data), snapshot único",
    "url": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
-   "range": "snapshot actual"
+   "range": "snapshot 2026-10-28 (descargado 2026-10-28T16:34:33.841169+00:00)",
+   "snapshot_date": "2026-10-28",
+   "fetched_at": "2026-10-28T16:34:33.841169+00:00",
+   "notes": "snapshot único del leaderboard: sesgo de supervivencia (universo elegido por estado actual)"
   },
   {
    "name": "Hyperliquid info API userFillsByTime",
@@ -506,6 +509,6 @@
  "script": "research/round3/tests/K1-15.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "a12df95",
- "generated_at": "2026-10-28T22:32:43+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:14:16+00:00"
 }

@@ -665,11 +665,11 @@
   "start": "2024-06-20 10:00:00+00:00",
   "end": "2026-03-11 15:00:00+00:00"
  },
- "data_end": null,
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "n TGE=61 (HODLer Airdrops desde 2024-07 y Megadrop desde 2024-04), n Will List=188; simbolos sin par USDT o sin klines se omiten. CoinMarketCal exige API key (gated-free); el pre-market de Hyperliquid/Whales Market no tiene historia publica, asi que no se testea la senal condicional pre-TGE de la ficha, solo el drift incondicional del debut. Sesgo de supervivencia: solo tokens que Binance listo. Costo del P&L 0.16% RT (2 patas vs BTC). Primaria declarada: [1h,73h], short. 5 variantes. La variante PERP usa solo los tokens con perp operando a t+1h; sin funding en el P&L (los perps de tokens nuevos pagan funding alto y negativo para shorts a veces). Errores de datos: 11. LECTURA: AR medio -22% vs BTC en [1h,73h] (hit rate 80%, IS -21% / OOS -24%, placebo del mismo token -1.6%), y -19% en perps ejecutables (n=53, Sharpe ~4 con 0.16% RT). El control CAR/vol NO es calculable para debuts (no hay volatilidad previa): `vol_normalized.mean` queda vacio y el auto-veredicto lo cuenta como fallo; por eso queda DEBIL-REAL pese a p=0.0003. El Will List ordinario tambien cae -12% (el efecto es en parte el descenso generico de listings nuevos; TGE es el doble). Advertencias de ejecutabilidad: slippage/spread de perps recien listados >> 0.16%, funding no incluido, y el short debe abrirse tras la primera hora. Candidata a re-corrida independiente por R con un control de vol alternativo (p. ej. vol de BTC o rango de la primera hora).",
  "script": "research/round3/tests/K2-08.py",
  "tester": "T1 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "a12df95",
- "generated_at": "2026-10-28T22:41:26+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:13:54+00:00"
 }

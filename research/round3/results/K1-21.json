@@ -313,11 +313,11 @@
   "start": "2020-04-09 16:00:00+00:00",
   "end": "2026-10-27 00:00:00+00:00"
  },
- "data_end": null,
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Universo: ETH, SOL, BNB, XRP, DOGE, ADA, LINK, AVAX (8 alts; el ficha pedia 15-20, limitado por tiempo/historia). Bateria cross-seccional propia (t1lib.panel_continuous): IC de Spearman por fecha entre alts, no solapado cada 3 settlements, p oficial por bootstrap por bloques de fechas sobre la serie de IC por fecha (p de permutacion dentro de fecha guardado como p_within_date_perm), OOS 60/40, parcial por rango de vol realizada, P&L L/S por rank con funding (3 liquidaciones diarias por activo). Primaria declarada: resid-z30-1d. 4 variantes. Solo 8 activos por fecha: potencia limitada. Costo L/S = 0.16% RT por rebalanceo (2 patas, regla del TL). Sesgo de supervivencia: el universo (ETH, SOL, BNB, XRP, DOGE, ADA, LINK, AVAX) se eligio con informacion de hoy (activos liquidos hoy); no se armo universo point-in-time; los activos listados despues entran cuando tienen historia. Lectura: IC -0.016 (p=0.042 sin ajustar, 0.17 con Bonferroni), costos lo anulan; el residual NO agrega sobre el nivel de funding (nivel IC -0.024 p=0.008; resid-menos-nivel IC +0.008 p=0.31), asi que es #6-v5 con otro nombre.",
  "script": "research/round3/tests/K1-21.py",
  "tester": "T1",
  "harness_version": "r3-h-1.0",
- "git_commit": "a12df95",
- "generated_at": "2026-10-28T22:41:14+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:11:03+00:00"
 }

@@ -59,6 +59,6 @@
  "notes": "Desbloqueo: la persona crea la cuenta gratuita y entrega la key por variable de entorno COINMARKETCAL_API_KEY; el histórico además debe traer la fecha de ALTA del evento (si no, hay look-ahead).",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "a12df95",
- "generated_at": "2026-10-28T22:41:23+00:00"
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:14:12+00:00"
 }
