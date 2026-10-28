@@ -1,0 +1,158 @@
+{
+ "schema_version": 1,
+ "id": "K4-14",
+ "block": "K4",
+ "title": "Bridge-Halt / Pause Risk-Off",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "NO-EVALUABLE: sin métrica primaria calculable (muestra insuficiente)"
+ ],
+ "checks": {
+  "kind": "event",
+  "window": null,
+  "n_events": 4,
+  "n_raw": 4,
+  "n_unique": 4,
+  "mean_car": null,
+  "n_without_placebo": null,
+  "placebo_mean": null,
+  "p_placebo": null,
+  "hit_rate": null,
+  "is_mean": null,
+  "oos_mean": null,
+  "oos_p": null,
+  "volnorm_mean": null,
+  "volnorm_p": null
+ },
+ "override_reason": "❌ REFUTADA por falta de potencia (n=4 pausas distintas de OP Stack: SuperchainConfig/OptimismPortal OP y Base, eth_getLogs Paused/Unpaused 2023-2026; n<5 impide la métrica primaria). No es evidencia contra el mecanismo.",
+ "research_only": false,
+ "primary": {
+  "variant": "pause_72h",
+  "kind": "event",
+  "window": null,
+  "n_events": 4,
+  "n_raw": 4,
+  "n_unique": 4,
+  "mean_car": null,
+  "n_without_placebo": null,
+  "placebo_mean": null,
+  "p_placebo": null,
+  "hit_rate": null,
+  "is_mean": null,
+  "oos_mean": null,
+  "oos_p": null,
+  "volnorm_mean": null,
+  "volnorm_p": null
+ },
+ "metrics": {
+  "error": "eventos insuficientes (n=4)",
+  "n_events": 4,
+  "n_raw": 4,
+  "n_unique": 4,
+  "n_dup_instant": 0,
+  "n_dup_bar": 0,
+  "kind": "event",
+  "data_end": null
+ },
+ "n": {
+  "events": 4,
+  "events_raw": 4,
+  "events_unique": 4,
+  "placebo_candidates": null,
+  "trades": null,
+  "events_without_placebo": null,
+  "events_dup_instant": 0,
+  "events_dup_bar": 0
+ },
+ "variants_tested": [
+  {
+   "name": "pause_72h",
+   "description": "event-study pausas (n=4) [0,72h], expected -1",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": null,
+    "n_events": 4,
+    "n_raw": 4,
+    "n_unique": 4,
+    "mean_car": null,
+    "n_without_placebo": null,
+    "placebo_mean": null,
+    "p_placebo": null,
+    "hit_rate": null,
+    "is_mean": null,
+    "oos_mean": null,
+    "oos_p": null,
+    "volnorm_mean": null,
+    "volnorm_p": null
+   }
+  },
+  {
+   "name": "unpause_72h",
+   "description": "event-study despausas (n=5) [0,72h], expected +1",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "72h"
+    ],
+    "n_events": 5,
+    "n_raw": 5,
+    "n_unique": 5,
+    "mean_car": -0.0490618,
+    "n_without_placebo": 0,
+    "placebo_mean": -0.00308768,
+    "p_placebo": 0.27091,
+    "hit_rate": 0.4,
+    "is_mean": -0.0329499,
+    "oos_mean": -0.0732298,
+    "oos_p": 0.387537,
+    "volnorm_mean": -0.522497,
+    "volnorm_p": 0.31123,
+    "pnl_total": -0.246268,
+    "sharpe": -0.98378,
+    "max_dd": -0.285558,
+    "ann_return": -0.126526,
+    "n_trades": 5,
+    "pnl_coverage": 0.441415,
+    "pnl_window": [
+     "2023-06-06 19:00:00+00:00",
+     "2025-05-17 16:00:00+00:00"
+    ],
+    "sharpe_bull": -0.817481,
+    "sharpe_bear": -1.0523
+   }
+  }
+ ],
+ "n_variants": 2,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": null,
+  "p_adj": null
+ },
+ "data_sources": [
+  {
+   "name": "OP Stack SuperchainConfig/OptimismPortal (OP, Base) Paused/Unpaused (eth_getLogs RPC público)",
+   "url": "https://docs.optimism.io/op-stack/fault-proofs/fp-security",
+   "range": "2023-05..2026-10 (9 eventos brutos)"
+  },
+  {
+   "name": "Binance spot OPUSDT 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/OPUSDT/1h/",
+   "range": "2022-06-01..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": null,
+  "end": null
+ },
+ "data_end": null,
+ "notes": "REFUTADA por falta de potencia (n=4 pausas; n<5 impide la métrica primaria). No es evidencia contra el mecanismo. SUB-POWERED: 4 pausas y 5 despausas distintas. Las pausas OP Stack observadas son sobre todo mantenimiento/upgrade coordinado, no incidentes.",
+ "script": "research/round3/tests/K4-14.py",
+ "tester": "T4",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "0e997f0",
+ "generated_at": "2026-10-28T22:27:52+00:00"
+}

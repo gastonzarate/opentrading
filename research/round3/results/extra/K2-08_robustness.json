@@ -1,0 +1,96 @@
+{
+ "n_tge": 61,
+ "n_willlist_2024+": 46,
+ "mean_ar_tge": -0.22324745595742224,
+ "mean_ar_willlist": -0.061964199704541124,
+ "perm_month_matched": {
+  "months": 12,
+  "n": 71,
+  "diff_obs": -0.12902614597104622,
+  "p_two_sided": 0.09479052094790522,
+  "p_one_sided_tge_lower": 0.08849115088491151
+ },
+ "regression": {
+  "n": 107,
+  "const": {
+   "coef": -0.05937430265002463,
+   "t": -0.6168211666334326,
+   "p": 0.5373526890467726
+  },
+  "tge": {
+   "coef": -0.16387745549288235,
+   "t": -2.526837635352836,
+   "p": 0.011509469851730314
+  },
+  "range_h1": {
+   "coef": 0.0011972268359542542,
+   "t": 0.24911389969502573,
+   "p": 0.8032726779229282
+  },
+  "btc_vol24": {
+   "coef": -1.7047645601466455,
+   "t": -0.1022442515225874,
+   "p": 0.9185628041399458
+  },
+  "r2": 0.06853921566158927
+ },
+ "pnl_perp": {
+  "n": 53,
+  "mean_gross": 0.13446588421510958,
+  "mean_funding": -0.038196917547169806,
+  "median_gross": 0.17443765754428797,
+  "scenarios": [
+   {
+    "slippage_bp_per_side_token": 0,
+    "cost_rt_total": 0.0026,
+    "mean_net": 0.0936689666679398,
+    "median_net": 0.13968313248299447,
+    "win_rate": 0.7358490566037735,
+    "sharpe": 2.0889442171594785
+   },
+   {
+    "slippage_bp_per_side_token": 25,
+    "cost_rt_total": 0.0076,
+    "mean_net": 0.08866896666793976,
+    "median_net": 0.13468313248299446,
+    "win_rate": 0.7169811320754716,
+    "sharpe": 1.977437477442531
+   },
+   {
+    "slippage_bp_per_side_token": 50,
+    "cost_rt_total": 0.0126,
+    "mean_net": 0.08366896666793978,
+    "median_net": 0.12968313248299446,
+    "win_rate": 0.6981132075471698,
+    "sharpe": 1.865930737725584
+   },
+   {
+    "slippage_bp_per_side_token": 100,
+    "cost_rt_total": 0.022600000000000002,
+    "mean_net": 0.07366896666793976,
+    "median_net": 0.11968313248299445,
+    "win_rate": 0.6792452830188679,
+    "sharpe": 1.6429172582916884
+   },
+   {
+    "slippage_bp_per_side_token": 200,
+    "cost_rt_total": 0.0426,
+    "mean_net": 0.05366896666793976,
+    "median_net": 0.09968313248299446,
+    "win_rate": 0.6792452830188679,
+    "sharpe": 1.1968902994238981
+   }
+  ]
+ },
+ "overlap_k2_11": {
+  "k2_11_events": 151,
+  "tge_events": 61,
+  "same_token": [
+   "BANANA"
+  ],
+  "n_same_token": 1,
+  "k2_11_debut_inside_tge_window": 0,
+  "note": "K2-11 exige spot >=14 dias antes del perp; los TGE de HODLer/Megadrop debutan en spot casi a la par del perp, por eso casi no hay solapamiento por construccion"
+ },
+ "perp_listed_before_spot": 27
+}

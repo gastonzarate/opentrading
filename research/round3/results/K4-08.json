@@ -1,0 +1,504 @@
+{
+ "schema_version": 1,
+ "id": "K4-08",
+ "block": "K4",
+ "title": "LST Redemption-Queue Overhang (Lido)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.746085 (efecto 0.0163539)"
+ ],
+ "checks": {
+  "p": 0.746085,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 4,
+  "sign_matches_mechanism": false,
+  "oos_ok": false,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "queue_z90",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": -0.00523649,
+  "hac_t_overlap": -0.130894,
+  "ic_nonoverlap": 0.0163539,
+  "p_perm": 0.746085,
+  "n_nonoverlap": 405,
+  "n_overlap": 1214,
+  "n_effective": 405,
+  "is_ic": 0.0583631,
+  "oos_ic": -0.0377681,
+  "partial_ic_vol": 0.0185396,
+  "partial_p_vol": 0.710097,
+  "lookahead_suspicious": false,
+  "phase_ok": false,
+  "ic_phase_mean": -0.00490611,
+  "ic_phase_min": -0.0177502,
+  "ic_phase_max": 0.0163539,
+  "n_phases": 3,
+  "n_phases_total": 3,
+  "pnl_total": -0.0844204,
+  "sharpe": -0.0479511,
+  "max_dd": -0.325642,
+  "ann_return": -0.00917968,
+  "n_trades": 46,
+  "sharpe_bull": 0.298919,
+  "sharpe_bear": -0.404936
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "3D",
+  "decision": "each_bar",
+  "vol_window_bars": 30,
+  "range": [
+   "2023-06-30 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 1216,
+    "ic_overlap": 0.00108755,
+    "hac_t_overlap": 0.0374013,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.00108755,
+     "min": 0.00108755,
+     "max": 0.00108755,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.00108755,
+    "p_perm": 0.963346,
+    "n_nonoverlap": 1216,
+    "perm_block": 11,
+    "n_perm": 3000,
+    "null_abs_ic_p95": 0.0568425,
+    "n_effective": 1216,
+    "phase": {
+     "mean": 0.00108755,
+     "min": 0.00108755,
+     "max": 0.00108755,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.00855698,
+     "oos_ic": -0.00948274,
+     "is_n": 729,
+     "oos_n": 487,
+     "oos_p_perm": 0.830723,
+     "split_at": "2025-06-28 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0372287,
+      -0.00379101,
+      -0.0177809,
+      -0.013611,
+      -0.0251229
+     ],
+     "same_sign_share": 0.2
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.00226988,
+     "p_perm": 0.937021,
+     "n": 1216
+    },
+    "fwd_mean_by_quintile": [
+     -0.000241257,
+     0.00100833,
+     -0.000124213,
+     0.000953809,
+     -0.000614991
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "eth_funding_7d"
+     ],
+     "ic": 0.00220021,
+     "p_perm": 0.938354,
+     "n": 1216
+    }
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 1214,
+    "ic_overlap": -0.00523649,
+    "hac_t_overlap": -0.130894,
+    "overlap_bars_per_horizon": 3,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.00490611,
+     "min": -0.0177502,
+     "max": 0.0163539,
+     "k": 3
+    },
+    "ic_nonoverlap": 0.0163539,
+    "p_perm": 0.746085,
+    "n_nonoverlap": 405,
+    "perm_block": 7,
+    "n_perm": 3000,
+    "null_abs_ic_p95": 0.098118,
+    "n_effective": 405,
+    "phase": {
+     "mean": -0.00490611,
+     "min": -0.0177502,
+     "max": 0.0163539,
+     "n": 3,
+     "n_total": 3
+    },
+    "phase_ok": false,
+    "phase_same_sign_share": 0.333333,
+    "oos": {
+     "is_ic": 0.0583631,
+     "oos_ic": -0.0377681,
+     "is_n": 243,
+     "oos_n": 162,
+     "oos_p_perm": 0.646451,
+     "split_at": "2025-06-28 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.021093,
+      0.101152,
+      0.070551,
+      0.0309621,
+      -0.140018
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0185396,
+     "p_perm": 0.710097,
+     "n": 405
+    },
+    "fwd_mean_by_quintile": [
+     -0.00438804,
+     0.00542937,
+     0.00182748,
+     0.000917795,
+     -0.000980865
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "eth_funding_7d"
+     ],
+     "ic": 0.0183881,
+     "p_perm": 0.712096,
+     "n": 405
+    }
+   },
+   "5D": {
+    "horizon": "5D",
+    "n_overlap": 1212,
+    "ic_overlap": -0.020962,
+    "hac_t_overlap": -0.439719,
+    "overlap_bars_per_horizon": 5,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0171744,
+     "min": -0.030528,
+     "max": 0.00811036,
+     "k": 5
+    },
+    "ic_nonoverlap": -0.0298497,
+    "p_perm": 0.649117,
+    "n_nonoverlap": 243,
+    "perm_block": 6,
+    "n_perm": 3000,
+    "null_abs_ic_p95": 0.127865,
+    "n_effective": 243,
+    "phase": {
+     "mean": -0.0171744,
+     "min": -0.030528,
+     "max": 0.00811036,
+     "n": 5,
+     "n_total": 5
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 0.8,
+    "oos": {
+     "is_ic": -0.0678948,
+     "oos_ic": 0.0318459,
+     "is_n": 145,
+     "oos_n": 98,
+     "oos_p_perm": 0.77874,
+     "split_at": "2025-06-24 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.11398,
+      -0.192041,
+      0.032551,
+      0.0594876,
+      0.0184542
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0275781,
+     "p_perm": 0.668111,
+     "n": 243
+    },
+    "fwd_mean_by_quintile": [
+     -0.0123002,
+     0.0223773,
+     -0.00131795,
+     -0.00190867,
+     -0.0017946
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "eth_funding_7d"
+     ],
+     "ic": -0.0275673,
+     "p_perm": 0.670443,
+     "n": 243
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.00523649,
+   "ic_lag1": -0.0289378,
+   "signal_autocorr": 0.8601,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-11-27 08:00:00+00:00",
+    "to": "2026-10-28 16:00:00+00:00",
+    "events": 7581
+   },
+   "bars": 3359,
+   "periods_per_year": 365.25,
+   "exposure": 0.0672819,
+   "n_trades": 46,
+   "win_rate": 0.391304,
+   "avg_trade": -0.00183523,
+   "gross_total": -0.097931,
+   "cost_total": 0.0368,
+   "funding_total": 0.0503106,
+   "total": -0.0844204,
+   "ann_return": -0.00917968,
+   "ann_vol": 0.191439,
+   "sharpe": -0.0479511,
+   "max_dd": -0.325642,
+   "by_regime": {
+    "BULL": {
+     "total": 0.25778,
+     "ann_return": 0.0582278,
+     "ann_vol": 0.194795,
+     "sharpe": 0.298919,
+     "max_dd": -0.186834,
+     "bars": 1617,
+     "n_trades": 20,
+     "win_rate": 0.35
+    },
+    "BEAR": {
+     "total": -0.342201,
+     "ann_return": -0.0810038,
+     "ann_vol": 0.200041,
+     "sharpe": -0.404936,
+     "max_dd": -0.404008,
+     "bars": 1543,
+     "n_trades": 26,
+     "win_rate": 0.423077
+    }
+   },
+   "hold": "3D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 1214,
+  "observations_nonoverlap": 405,
+  "observations_effective": 405,
+  "sparse_decisions": false,
+  "trades": 46
+ },
+ "variants_tested": [
+  {
+   "name": "queue_z90",
+   "description": "z90d(2160h) cola pendiente; z>1 short ETH hold 3D",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.00523649,
+    "hac_t_overlap": -0.130894,
+    "ic_nonoverlap": 0.0163539,
+    "p_perm": 0.746085,
+    "n_nonoverlap": 405,
+    "n_overlap": 1214,
+    "n_effective": 405,
+    "is_ic": 0.0583631,
+    "oos_ic": -0.0377681,
+    "partial_ic_vol": 0.0185396,
+    "partial_p_vol": 0.710097,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": -0.00490611,
+    "ic_phase_min": -0.0177502,
+    "ic_phase_max": 0.0163539,
+    "n_phases": 3,
+    "n_phases_total": 3,
+    "pnl_total": -0.0844204,
+    "sharpe": -0.0479511,
+    "max_dd": -0.325642,
+    "ann_return": -0.00917968,
+    "n_trades": 46,
+    "sharpe_bull": 0.298919,
+    "sharpe_bear": -0.404936
+   }
+  },
+  {
+   "name": "flow24_z30",
+   "description": "z30d ETH solicitado en 24h",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0458087,
+    "hac_t_overlap": 1.38692,
+    "ic_nonoverlap": 0.062313,
+    "p_perm": 0.191603,
+    "n_nonoverlap": 415,
+    "n_overlap": 1243,
+    "n_effective": 415,
+    "is_ic": -0.000206763,
+    "oos_ic": 0.15834,
+    "partial_ic_vol": 0.0617121,
+    "partial_p_vol": 0.1986,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0452055,
+    "ic_phase_min": 0.0190504,
+    "ic_phase_max": 0.062313,
+    "n_phases": 3,
+    "n_phases_total": 3
+   }
+  },
+  {
+   "name": "dqueue_3d",
+   "description": "cambio 3d de cola (z90 del diff)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.014669,
+    "hac_t_overlap": 0.417515,
+    "ic_nonoverlap": 0.05199,
+    "p_perm": 0.322226,
+    "n_nonoverlap": 404,
+    "n_overlap": 1211,
+    "n_effective": 404,
+    "is_ic": 0.117501,
+    "oos_ic": -0.0486239,
+    "partial_ic_vol": 0.0510757,
+    "partial_p_vol": 0.349217,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": 0.0136482,
+    "ic_phase_min": -0.0199743,
+    "ic_phase_max": 0.05199,
+    "n_phases": 3,
+    "n_phases_total": 3
+   }
+  },
+  {
+   "name": "queue_z90_vs_steth_eth",
+   "description": "z90 cola vs ratio stETH/ETH (Chainlink 4h) como objetivo",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0538485,
+    "hac_t_overlap": 1.64623,
+    "ic_nonoverlap": 0.0149732,
+    "p_perm": 0.681106,
+    "n_nonoverlap": 405,
+    "n_overlap": 7284,
+    "n_effective": 405,
+    "is_ic": -0.00756196,
+    "oos_ic": 0.0408052,
+    "partial_ic_vol": 0.00927379,
+    "partial_p_vol": 0.802066,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0546767,
+    "ic_phase_min": 0.0118405,
+    "ic_phase_max": 0.12731,
+    "n_phases": 18,
+    "n_phases_total": 18
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.746085,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Lido WithdrawalQueueERC721 WithdrawalRequested/WithdrawalsFinalized (eth_getLogs RPC público)",
+   "url": "https://etherscan.io/address/0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1#events",
+   "range": "2023-05-15..2026-10-28 (139940 pedidos, 1262 finalizaciones)"
+  },
+  {
+   "name": "Chainlink stETH/ETH proxy (eth_call histórico)",
+   "url": "https://data.chain.link/feeds/ethereum/mainnet/steth-eth",
+   "range": "2021-08-27..2026-10-28"
+  },
+  {
+   "name": "Binance spot ETHUSDT 1d",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/1d/",
+   "range": "2017-08-18..2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M fundingRate ETHUSDT",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/ETHUSDT/",
+   "range": "2019-11.."
+  }
+ ],
+ "date_range": {
+  "start": "2023-06-30 00:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "notes": "No usa la cola de salida de validadores de la beacon chain (requiere beaconcha.in key); es la cola interna de Lido, el mecanismo directo de redención stETH->ETH. stETH pedido ~ ETH (rebase 1:1).",
+ "script": "research/round3/tests/K4-08.py",
+ "tester": "T4",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a54a18a",
+ "generated_at": "2026-10-28T20:15:50+00:00"
+}

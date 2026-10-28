@@ -1,0 +1,951 @@
+{
+ "schema_version": 1,
+ "id": "K2-01",
+ "block": "K2",
+ "title": "Delisting Forced-Exit Drift (Binance spot)",
+ "verdict": "DÉBIL-REAL",
+ "verdict_auto": "DÉBIL-REAL",
+ "verdict_reasons": [
+  "p=0.00019996 con signo del mecanismo, pero: no sobrevive control por vol (CAR/vol p=0.0877824)"
+ ],
+ "checks": {
+  "p": 0.00019996,
+  "p_adj_bonferroni": 0.00119976,
+  "n_variants": 6,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "short_1h_144h",
+  "kind": "event",
+  "window": [
+   "1h",
+   "144h"
+  ],
+  "n_events": 120,
+  "mean_car": -0.288834,
+  "placebo_mean": -0.0156581,
+  "p_placebo": 0.00019996,
+  "hit_rate": 0.775,
+  "is_mean": -0.299733,
+  "oos_mean": -0.268458,
+  "oos_p": 0.00019996,
+  "volnorm_mean": -1.37524,
+  "volnorm_p": 0.0877824,
+  "pnl_total": 32.9002,
+  "sharpe": 3.40695,
+  "max_dd": -2.16869,
+  "ann_return": 7.26969,
+  "n_trades": 120,
+  "sharpe_bull": 3.43999,
+  "sharpe_bear": 3.42827
+ },
+ "metrics": {
+  "kind": "event",
+  "window": [
+   "1h",
+   "144h"
+  ],
+  "n_events": 120,
+  "expected_sign": -1,
+  "n_tokens": 120,
+  "n_candidates": 4087290,
+  "match": [
+   "token",
+   "regime",
+   "hour"
+  ],
+  "mean": -0.288834,
+  "placebo_mean": -0.0156581,
+  "placebo_sd": 0.016082,
+  "p_placebo": 0.00019996,
+  "p_one_sided": 0.00019996,
+  "n": 120,
+  "n_clusters": 34,
+  "median": -0.258297,
+  "hit_rate": 0.775,
+  "sign_test_p": 1.11305e-09,
+  "t_clustered_day": 5.47735,
+  "n_event_days": 34,
+  "vol_normalized": {
+   "mean": -1.37524,
+   "placebo_mean": -0.169885,
+   "placebo_sd": 0.710643,
+   "p_placebo": 0.0877824,
+   "p_one_sided": 0.0495901,
+   "n": 120,
+   "n_clusters": 34
+  },
+  "oos": {
+   "is": {
+    "mean": -0.299733,
+    "placebo_mean": -0.0165435,
+    "placebo_sd": 0.0207635,
+    "p_placebo": 0.00019996,
+    "p_one_sided": 0.00019996,
+    "n": 72,
+    "n_clusters": 23,
+    "from": "2022-04-04 09:58:00.853000+00:00"
+   },
+   "oos": {
+    "mean": -0.268458,
+    "placebo_mean": -0.0161673,
+    "placebo_sd": 0.0208796,
+    "p_placebo": 0.00019996,
+    "p_one_sided": 0.00019996,
+    "n": 48,
+    "n_clusters": 12,
+    "from": "2025-12-03 06:29:56.380000+00:00"
+   }
+  },
+  "by_year": {
+   "2022": -0.214269,
+   "2023": -0.297676,
+   "2024": -0.262946,
+   "2025": -0.335213,
+   "2026": -0.253465
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "n_trades": 120,
+   "total": 32.9002,
+   "avg_trade": 0.274168,
+   "win_rate": 0.775,
+   "sharpe": 3.40695,
+   "ann_return": 7.26969,
+   "max_dd": -2.16869,
+   "by_regime": {
+    "BULL": {
+     "n_trades": 54,
+     "mean_net": 0.314441,
+     "sharpe": 3.43999
+    },
+    "BEAR": {
+     "n_trades": 66,
+     "mean_net": 0.241218,
+     "sharpe": 3.42827
+    }
+   },
+   "note": "P&L por evento, 1 unidad de notional por trade, trades solapados no se netean"
+  },
+  "range": [
+   "2022-04-04 09:58:00.853000+00:00",
+   "2026-10-14 06:00:08.049000+00:00"
+  ],
+  "events": [
+   {
+    "token": "SUSD",
+    "anchor": "2022-04-04 09:58:00.853000+00:00",
+    "ret": 0.072719
+   },
+   {
+    "token": "BTG",
+    "anchor": "2022-10-13 04:00:28.184000+00:00",
+    "ret": -0.10913
+   },
+   {
+    "token": "NBS",
+    "anchor": "2022-10-13 04:00:28.184000+00:00",
+    "ret": -0.407719
+   },
+   {
+    "token": "DNT",
+    "anchor": "2022-10-13 04:00:28.184000+00:00",
+    "ret": -0.101464
+   },
+   {
+    "token": "TCT",
+    "anchor": "2022-10-13 04:00:28.184000+00:00",
+    "ret": -0.225688
+   },
+   {
+    "token": "REP",
+    "anchor": "2022-12-15 04:00:04.887000+00:00",
+    "ret": -0.0768164
+   },
+   {
+    "token": "MITH",
+    "anchor": "2022-12-15 04:00:04.887000+00:00",
+    "ret": -0.651783
+   },
+   {
+    "token": "BEAM",
+    "anchor": "2023-01-19 04:00:06.617000+00:00",
+    "ret": -0.220415
+   },
+   {
+    "token": "AION",
+    "anchor": "2023-02-20 04:03:05.355000+00:00",
+    "ret": -0.847513
+   },
+   {
+    "token": "NEBL",
+    "anchor": "2023-04-11 07:00:22.114000+00:00",
+    "ret": -0.48833
+   },
+   {
+    "token": "AUTO",
+    "anchor": "2023-04-11 07:00:22.114000+00:00",
+    "ret": -0.459673
+   },
+   {
+    "token": "YFII",
+    "anchor": "2023-08-15 07:01:08.922000+00:00",
+    "ret": -0.137611
+   },
+   {
+    "token": "WTC",
+    "anchor": "2023-11-27 06:00:26.207000+00:00",
+    "ret": -0.416068
+   },
+   {
+    "token": "PERL",
+    "anchor": "2023-11-27 06:00:26.207000+00:00",
+    "ret": 0.170428
+   },
+   {
+    "token": "BTS",
+    "anchor": "2023-11-27 06:00:26.207000+00:00",
+    "ret": 0.0177751
+   },
+   {
+    "token": "MULTI",
+    "anchor": "2024-02-06 07:00:12.575000+00:00",
+    "ret": -0.426194
+   },
+   {
+    "token": "ANT",
+    "anchor": "2024-02-06 07:00:12.575000+00:00",
+    "ret": -0.0434963
+   },
+   {
+    "token": "XMR",
+    "anchor": "2024-02-06 07:00:12.575000+00:00",
+    "ret": -0.307367
+   },
+   {
+    "token": "PNT",
+    "anchor": "2024-03-20 06:00:07.471000+00:00",
+    "ret": -0.405291
+   },
+   {
+    "token": "DREP",
+    "anchor": "2024-03-20 06:00:07.471000+00:00",
+    "ret": -0.539301
+   },
+   {
+    "token": "MOB",
+    "anchor": "2024-03-20 06:00:07.471000+00:00",
+    "ret": -0.646617
+   },
+   {
+    "token": "WNXM",
+    "anchor": "2024-06-03 03:00:20.294000+00:00",
+    "ret": -0.0444351
+   },
+   {
+    "token": "XEM",
+    "anchor": "2024-06-03 03:00:20.294000+00:00",
+    "ret": -0.357686
+   },
+   {
+    "token": "WAVES",
+    "anchor": "2024-06-03 03:00:20.294000+00:00",
+    "ret": -0.373965
+   },
+   {
+    "token": "OMG",
+    "anchor": "2024-06-03 03:00:20.294000+00:00",
+    "ret": -0.269974
+   },
+   {
+    "token": "POLS",
+    "anchor": "2024-07-08 07:01:09.631000+00:00",
+    "ret": 0.182466
+   },
+   {
+    "token": "MDX",
+    "anchor": "2024-07-08 07:01:09.631000+00:00",
+    "ret": 0.869359
+   },
+   {
+    "token": "DOCK",
+    "anchor": "2024-07-08 07:01:09.631000+00:00",
+    "ret": 0.294533
+   },
+   {
+    "token": "BOND",
+    "anchor": "2024-07-08 07:01:09.631000+00:00",
+    "ret": 0.0922298
+   },
+   {
+    "token": "LOOM",
+    "anchor": "2024-08-12 07:00:11.329000+00:00",
+    "ret": -0.0407437
+   },
+   {
+    "token": "EPX",
+    "anchor": "2024-08-12 07:00:11.329000+00:00",
+    "ret": -0.145028
+   },
+   {
+    "token": "FOR",
+    "anchor": "2024-08-12 07:00:11.329000+00:00",
+    "ret": -0.386247
+   },
+   {
+    "token": "REEF",
+    "anchor": "2024-08-12 07:00:11.329000+00:00",
+    "ret": -0.0810842
+   },
+   {
+    "token": "VGX",
+    "anchor": "2024-08-12 07:00:11.329000+00:00",
+    "ret": -0.522967
+   },
+   {
+    "token": "CVP",
+    "anchor": "2024-08-12 07:00:11.329000+00:00",
+    "ret": -0.683982
+   },
+   {
+    "token": "KP3R",
+    "anchor": "2024-10-23 07:00:37.062000+00:00",
+    "ret": -0.498386
+   },
+   {
+    "token": "UNFI",
+    "anchor": "2024-10-23 07:00:37.062000+00:00",
+    "ret": -0.140297
+   },
+   {
+    "token": "OOKI",
+    "anchor": "2024-10-23 07:00:37.062000+00:00",
+    "ret": -0.528099
+   },
+   {
+    "token": "KEY",
+    "anchor": "2024-11-26 08:30:14.278000+00:00",
+    "ret": -0.180664
+   },
+   {
+    "token": "OAX",
+    "anchor": "2024-11-26 08:30:14.278000+00:00",
+    "ret": -0.178065
+   },
+   {
+    "token": "GFT",
+    "anchor": "2024-11-26 08:30:14.278000+00:00",
+    "ret": -0.806445
+   },
+   {
+    "token": "REN",
+    "anchor": "2024-11-26 08:30:14.278000+00:00",
+    "ret": 0.251357
+   },
+   {
+    "token": "IRIS",
+    "anchor": "2024-11-26 08:30:14.278000+00:00",
+    "ret": 0.0627036
+   },
+   {
+    "token": "BLZ",
+    "anchor": "2024-12-18 08:01:12.939000+00:00",
+    "ret": -0.529357
+   },
+   {
+    "token": "AKRO",
+    "anchor": "2024-12-18 08:01:12.939000+00:00",
+    "ret": -0.631197
+   },
+   {
+    "token": "WRX",
+    "anchor": "2024-12-18 08:01:12.939000+00:00",
+    "ret": -1.13709
+   },
+   {
+    "token": "STMX",
+    "anchor": "2025-02-17 07:00:24.287000+00:00",
+    "ret": 0.345182
+   },
+   {
+    "token": "AMB",
+    "anchor": "2025-02-17 07:00:24.287000+00:00",
+    "ret": -1.5104
+   },
+   {
+    "token": "VITE",
+    "anchor": "2025-02-17 07:00:24.287000+00:00",
+    "ret": -0.993556
+   },
+   {
+    "token": "CLV",
+    "anchor": "2025-02-17 07:00:24.287000+00:00",
+    "ret": -0.239402
+   },
+   {
+    "token": "LINA",
+    "anchor": "2025-03-21 05:50:20.352000+00:00",
+    "ret": -0.708338
+   },
+   {
+    "token": "COMBO",
+    "anchor": "2025-03-21 05:50:20.352000+00:00",
+    "ret": -0.850971
+   },
+   {
+    "token": "AERGO",
+    "anchor": "2025-03-21 05:50:20.352000+00:00",
+    "ret": -0.0711054
+   },
+   {
+    "token": "BURGER",
+    "anchor": "2025-03-21 05:50:20.352000+00:00",
+    "ret": -1.05235
+   },
+   {
+    "token": "AST",
+    "anchor": "2025-03-21 05:50:20.352000+00:00",
+    "ret": -0.332007
+   },
+   {
+    "token": "PDA",
+    "anchor": "2025-04-24 04:00:05.257000+00:00",
+    "ret": 0.0934322
+   },
+   {
+    "token": "WING",
+    "anchor": "2025-04-24 04:00:05.257000+00:00",
+    "ret": 0.115411
+   },
+   {
+    "token": "ALPACA",
+    "anchor": "2025-04-24 04:00:05.257000+00:00",
+    "ret": 1.912
+   },
+   {
+    "token": "VIB",
+    "anchor": "2025-04-24 04:00:05.257000+00:00",
+    "ret": 0.044642
+   },
+   {
+    "token": "KMD",
+    "anchor": "2025-06-26 07:00:09.887000+00:00",
+    "ret": -0.424338
+   },
+   {
+    "token": "LEVER",
+    "anchor": "2025-06-26 07:00:09.887000+00:00",
+    "ret": -0.235902
+   },
+   {
+    "token": "BSW",
+    "anchor": "2025-06-26 07:00:09.887000+00:00",
+    "ret": -0.338123
+   },
+   {
+    "token": "LTO",
+    "anchor": "2025-06-26 07:00:09.887000+00:00",
+    "ret": -0.634884
+   },
+   {
+    "token": "ALPHA",
+    "anchor": "2025-06-26 07:00:09.887000+00:00",
+    "ret": -0.364119
+   },
+   {
+    "token": "HIFI",
+    "anchor": "2025-09-03 02:59:54.550000+00:00",
+    "ret": -0.615071
+   },
+   {
+    "token": "SLF",
+    "anchor": "2025-09-03 02:59:54.550000+00:00",
+    "ret": -0.833197
+   },
+   {
+    "token": "BAKE",
+    "anchor": "2025-09-03 02:59:54.550000+00:00",
+    "ret": -0.853047
+   },
+   {
+    "token": "FLM",
+    "anchor": "2025-10-29 03:00:04.123000+00:00",
+    "ret": -0.0964386
+   },
+   {
+    "token": "KDA",
+    "anchor": "2025-10-29 03:00:04.123000+00:00",
+    "ret": -0.450834
+   },
+   {
+    "token": "PERP",
+    "anchor": "2025-10-29 03:00:04.123000+00:00",
+    "ret": -0.131711
+   },
+   {
+    "token": "FIS",
+    "anchor": "2025-12-03 06:29:56.380000+00:00",
+    "ret": -0.376205
+   },
+   {
+    "token": "VOXEL",
+    "anchor": "2025-12-03 06:29:56.380000+00:00",
+    "ret": -0.134635
+   },
+   {
+    "token": "REI",
+    "anchor": "2025-12-03 06:29:56.380000+00:00",
+    "ret": -0.314778
+   },
+   {
+    "token": "DATA",
+    "anchor": "2026-02-02 08:59:52.762000+00:00",
+    "ret": -0.609669
+   },
+   {
+    "token": "GHST",
+    "anchor": "2026-02-02 08:59:52.762000+00:00",
+    "ret": -0.517277
+   },
+   {
+    "token": "NKN",
+    "anchor": "2026-02-02 08:59:52.762000+00:00",
+    "ret": -0.556018
+   },
+   {
+    "token": "DF",
+    "anchor": "2026-02-02 08:59:52.762000+00:00",
+    "ret": -1.00281
+   },
+   {
+    "token": "CHESS",
+    "anchor": "2026-02-02 08:59:52.762000+00:00",
+    "ret": -0.949148
+   },
+   {
+    "token": "ACA",
+    "anchor": "2026-02-02 08:59:52.762000+00:00",
+    "ret": -0.224865
+   },
+   {
+    "token": "RDNT",
+    "anchor": "2026-03-18 09:00:08.667000+00:00",
+    "ret": 0.313726
+   },
+   {
+    "token": "HOOK",
+    "anchor": "2026-03-18 09:00:08.667000+00:00",
+    "ret": -0.224372
+   },
+   {
+    "token": "SXP",
+    "anchor": "2026-03-18 09:00:08.667000+00:00",
+    "ret": -0.126814
+   },
+   {
+    "token": "A2Z",
+    "anchor": "2026-03-18 09:00:08.667000+00:00",
+    "ret": 0.39523
+   },
+   {
+    "token": "IDEX",
+    "anchor": "2026-03-18 09:00:08.667000+00:00",
+    "ret": -0.115333
+   },
+   {
+    "token": "NTRN",
+    "anchor": "2026-03-18 09:00:08.667000+00:00",
+    "ret": -0.128509
+   },
+   {
+    "token": "FORTH",
+    "anchor": "2026-03-18 09:00:08.667000+00:00",
+    "ret": -0.603532
+   },
+   {
+    "token": "LRC",
+    "anchor": "2026-03-18 09:00:08.667000+00:00",
+    "ret": -0.0856466
+   },
+   {
+    "token": "BIFI",
+    "anchor": "2026-04-09 06:00:05.744000+00:00",
+    "ret": -0.344705
+   },
+   {
+    "token": "MDT",
+    "anchor": "2026-04-09 06:00:05.744000+00:00",
+    "ret": 0.0970843
+   },
+   {
+    "token": "OXT",
+    "anchor": "2026-04-09 06:00:05.744000+00:00",
+    "ret": -0.236972
+   },
+   {
+    "token": "WAN",
+    "anchor": "2026-04-09 06:00:05.744000+00:00",
+    "ret": -0.203379
+   },
+   {
+    "token": "FUN",
+    "anchor": "2026-04-09 06:00:05.744000+00:00",
+    "ret": -0.599109
+   },
+   {
+    "token": "FIO",
+    "anchor": "2026-04-09 06:00:05.744000+00:00",
+    "ret": -0.563031
+   },
+   {
+    "token": "DEGO",
+    "anchor": "2026-04-17 09:00:06.263000+00:00",
+    "ret": -0.692697
+   },
+   {
+    "token": "DENT",
+    "anchor": "2026-04-17 09:00:06.263000+00:00",
+    "ret": -0.512565
+   },
+   {
+    "token": "TRU",
+    "anchor": "2026-04-17 09:00:06.263000+00:00",
+    "ret": -0.314739
+   },
+   {
+    "token": "PHB",
+    "anchor": "2026-05-13 08:00:04.681000+00:00",
+    "ret": -0.419966
+   },
+   {
+    "token": "SYS",
+    "anchor": "2026-05-13 08:00:04.681000+00:00",
+    "ret": -0.494264
+   },
+   {
+    "token": "MLN",
+    "anchor": "2026-05-13 08:00:04.681000+00:00",
+    "ret": 0.0588869
+   },
+   {
+    "token": "ATA",
+    "anchor": "2026-05-13 08:00:04.681000+00:00",
+    "ret": -0.465127
+   },
+   {
+    "token": "FARM",
+    "anchor": "2026-05-13 08:00:04.681000+00:00",
+    "ret": -0.24662
+   },
+   {
+    "token": "HIGH",
+    "anchor": "2026-06-05 07:00:07.472000+00:00",
+    "ret": -0.443084
+   },
+   {
+    "token": "COS",
+    "anchor": "2026-06-05 07:00:07.472000+00:00",
+    "ret": -0.559801
+   },
+   {
+    "token": "MBOX",
+    "anchor": "2026-06-05 07:00:07.472000+00:00",
+    "ret": -0.551346
+   },
+   {
+    "token": "ALCX",
+    "anchor": "2026-06-26 09:00:15.053000+00:00",
+    "ret": 0.00551022
+   },
+   {
+    "token": "NFP",
+    "anchor": "2026-06-26 09:00:15.053000+00:00",
+    "ret": 0.379555
+   },
+   {
+    "token": "POND",
+    "anchor": "2026-06-26 09:00:15.053000+00:00",
+    "ret": 0.1449
+   },
+   {
+    "token": "ARDR",
+    "anchor": "2026-06-26 09:00:15.053000+00:00",
+    "ret": 0.0274472
+   },
+   {
+    "token": "ACX",
+    "anchor": "2026-08-03 03:30:10.683000+00:00",
+    "ret": 0.0356471
+   },
+   {
+    "token": "HFT",
+    "anchor": "2026-08-03 03:30:10.683000+00:00",
+    "ret": 0.334087
+   },
+   {
+    "token": "PIVX",
+    "anchor": "2026-08-03 03:30:10.683000+00:00",
+    "ret": -0.0488866
+   },
+   {
+    "token": "VANRY",
+    "anchor": "2026-08-03 03:30:10.683000+00:00",
+    "ret": -0.205965
+   },
+   {
+    "token": "PYR",
+    "anchor": "2026-08-03 03:30:10.683000+00:00",
+    "ret": 0.00121124
+   },
+   {
+    "token": "VIC",
+    "anchor": "2026-08-03 03:30:10.683000+00:00",
+    "ret": 0.0415349
+   },
+   {
+    "token": "STORJ",
+    "anchor": "2026-08-20 06:00:06.608000+00:00",
+    "ret": -0.143862
+   },
+   {
+    "token": "SCRT",
+    "anchor": "2026-08-20 06:00:06.608000+00:00",
+    "ret": -0.513399
+   },
+   {
+    "token": "ICX",
+    "anchor": "2026-08-20 06:00:06.608000+00:00",
+    "ret": -0.101357
+   },
+   {
+    "token": "USDP",
+    "anchor": "2026-09-10 06:00:12.727000+00:00",
+    "ret": 0.0272833
+   },
+   {
+    "token": "EPIC",
+    "anchor": "2026-10-14 06:00:08.049000+00:00",
+    "ret": -0.671663
+   },
+   {
+    "token": "QUICK",
+    "anchor": "2026-10-14 06:00:08.049000+00:00",
+    "ret": -0.298411
+   }
+  ]
+ },
+ "n": {
+  "events": 120,
+  "placebo_candidates": 4087290,
+  "trades": 120
+ },
+ "variants_tested": [
+  {
+   "name": "short_1h_144h",
+   "description": "short desde el 1er cierre 1h posterior al anuncio hasta +144h",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "1h",
+     "144h"
+    ],
+    "n_events": 120,
+    "mean_car": -0.288834,
+    "placebo_mean": -0.0156581,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.775,
+    "is_mean": -0.299733,
+    "oos_mean": -0.268458,
+    "oos_p": 0.00019996,
+    "volnorm_mean": -1.37524,
+    "volnorm_p": 0.0877824,
+    "pnl_total": 32.9002,
+    "sharpe": 3.40695,
+    "max_dd": -2.16869,
+    "ann_return": 7.26969,
+    "n_trades": 120,
+    "sharpe_bull": 3.43999,
+    "sharpe_bear": 3.42827
+   }
+  },
+  {
+   "name": "short_1h_72h",
+   "description": "[1h,72h]",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "1h",
+     "72h"
+    ],
+    "n_events": 120,
+    "mean_car": -0.183393,
+    "placebo_mean": -0.00861363,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.758333,
+    "is_mean": -0.205045,
+    "oos_mean": -0.137689,
+    "oos_p": 0.00019996,
+    "volnorm_mean": -1.22828,
+    "volnorm_p": 0.10058,
+    "pnl_total": 19.0967,
+    "sharpe": 2.87742,
+    "max_dd": -2.20314,
+    "ann_return": 4.21965,
+    "n_trades": 120,
+    "sharpe_bull": 3.01936,
+    "sharpe_bear": 2.77821
+   }
+  },
+  {
+   "name": "short_6h_144h",
+   "description": "[6h,144h] (entrada con 6 h de latencia)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "6h",
+     "144h"
+    ],
+    "n_events": 120,
+    "mean_car": -0.203355,
+    "placebo_mean": -0.0157394,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.758333,
+    "is_mean": -0.212797,
+    "oos_mean": -0.190523,
+    "oos_p": 0.00019996,
+    "volnorm_mean": -0.876233,
+    "volnorm_p": 0.241952,
+    "pnl_total": 22.534,
+    "sharpe": 2.454,
+    "max_dd": -2.98347,
+    "ann_return": 4.97916,
+    "n_trades": 120,
+    "sharpe_bull": 2.43547,
+    "sharpe_bear": 2.59594
+   }
+  },
+  {
+   "name": "short_24h_144h",
+   "description": "[24h,144h] (entrada al día siguiente)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "24h",
+     "144h"
+    ],
+    "n_events": 120,
+    "mean_car": -0.190135,
+    "placebo_mean": -0.012897,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.825,
+    "is_mean": -0.188812,
+    "oos_mean": -0.200717,
+    "oos_p": 0.00019996,
+    "volnorm_mean": -0.793194,
+    "volnorm_p": 0.272346,
+    "pnl_total": 21.9272,
+    "sharpe": 2.68565,
+    "max_dd": -2.2044,
+    "ann_return": 4.84507,
+    "n_trades": 120,
+    "sharpe_bull": 2.33501,
+    "sharpe_bear": 3.10184
+   }
+  },
+  {
+   "name": "ref_0_144h_NO_EJECUTABLE",
+   "description": "[0h,144h] con precio de entrada previo al anuncio (referencia)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "144h"
+    ],
+    "n_events": 120,
+    "mean_car": -0.475742,
+    "placebo_mean": -0.0155921,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.916667,
+    "is_mean": -0.506613,
+    "oos_mean": -0.400413,
+    "oos_p": 0.00019996,
+    "volnorm_mean": -3.13884,
+    "volnorm_p": 0.00359928,
+    "pnl_total": 55.9209,
+    "sharpe": 4.96952,
+    "max_dd": -2.52558,
+    "ann_return": 12.3564,
+    "n_trades": 120,
+    "sharpe_bull": 4.52796,
+    "sharpe_bear": 6.01345
+   }
+  },
+  {
+   "name": "post_144_312h",
+   "description": "[144h,312h] tras la baja",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "144h",
+     "312h"
+    ],
+    "n_events": 74,
+    "mean_car": -0.282894,
+    "placebo_mean": -0.0173052,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.918919,
+    "is_mean": -0.20248,
+    "oos_mean": -0.393464,
+    "oos_p": 0.00019996,
+    "volnorm_mean": -1.51635,
+    "volnorm_p": 0.216157,
+    "pnl_total": 23.2818,
+    "sharpe": 4.67338,
+    "max_dd": -1.96731,
+    "ann_return": 8.67721,
+    "n_trades": 74,
+    "sharpe_bull": 2.52825,
+    "sharpe_bear": 6.9351
+   }
+  }
+ ],
+ "n_variants": 6,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.00019996,
+  "p_adj": 0.00119976
+ },
+ "data_sources": [
+  {
+   "name": "Binance CMS anuncios de delisting (catálogo 161)",
+   "url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=161",
+   "range": "2022-04-04..2026-10-14 (35 anuncios, 127 token-eventos)"
+  },
+  {
+   "name": "Binance spot 1h {TOKEN}USDT + BTCUSDT",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
+   "range": "2022-02..hoy"
+  }
+ ],
+ "date_range": {
+  "start": "2022-04-04 09:58:00.853000+00:00",
+  "end": "2026-10-14 06:00:08.049000+00:00"
+ },
+ "notes": "Cobertura limitada a 2022-02+ (el CMS no expone delistings previos); tokens sin par USDT/dump: [('BCD', 'HttpError'), ('BRD', 'HttpError'), ('CND', 'HttpError'), ('EZ', 'HttpError'), ('GO', 'HttpError'), ('GRS', 'HttpError'), ('HEGIC', 'HttpError'), ('IDRT', 'HttpError'), ('MDA', 'HttpError'), ('MTH', 'HttpError'), ('NAS', 'HttpError'), ('NAV', 'HttpError'), ('NCASH', 'HttpError'), ('NXS', 'HttpError'), ('QLC', 'HttpError'), ('QSP', 'HttpError'), ('RENBTC', 'HttpError'), ('SNM', 'HttpError'), ('SPARTA', 'HttpError'), ('VAI', 'HttpError'), ('WABI', 'HttpError'), ('YOYO', 'HttpError')]. Eventos agrupados por anuncio (cluster) con placebo de fecha común. Retorno anormal vs BTC. Pendiente a futuro: 2019-2021 vía Wayback de /support/announcement. HALLAZGO: ~60 % del CAR de la referencia [0h,144h] (-47 %) ocurre en la 1ª hora tras el anuncio (-19 % medio, no operable); desde +1h el drift sigue (-29 % en 5 días, hit 78 %) pero NO sobrevive la normalización por vol (p=0.088). Operabilidad: son microcaps ilíquidas, el short spot requiere margen/perp (solo algunos tienen perp) y el costo real supera el 0.08 % RT asumido; el Sharpe 3.4 es de eventos con n=120 en 38 anuncios (cluster).",
+ "script": "research/round3/tests/K2-01.py",
+ "tester": "T5",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "dfcd39f",
+ "generated_at": "2026-10-28T17:09:52+00:00"
+}

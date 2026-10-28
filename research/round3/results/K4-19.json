@@ -1,0 +1,471 @@
+{
+ "schema_version": 1,
+ "id": "K4-19",
+ "block": "K4",
+ "title": "DEX-Pool Reserve-Imbalance Pre-Move",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "solo aparece en ventanas solapadas (HAC t=-3.18246); no solapado p=0.42919"
+ ],
+ "checks": {
+  "p": 0.42919,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": false,
+  "oos_ok": false,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "d4h_z7d",
+  "kind": "continuous",
+  "horizon": "4H",
+  "ic_overlap": -0.0213216,
+  "hac_t_overlap": -3.18246,
+  "ic_nonoverlap": -0.00752117,
+  "p_perm": 0.42919,
+  "n_nonoverlap": 11375,
+  "n_overlap": 45496,
+  "n_effective": 11375,
+  "is_ic": -0.011711,
+  "oos_ic": -0.000639941,
+  "partial_ic_vol": -0.00758899,
+  "partial_p_vol": 0.405198,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": -0.00698236,
+  "ic_phase_min": -0.0117424,
+  "ic_phase_max": 0.000667921,
+  "n_phases": 4,
+  "n_phases_total": 4,
+  "pnl_total": -1.91211,
+  "sharpe": -0.746464,
+  "max_dd": -2.55065,
+  "ann_return": -0.208206,
+  "n_trades": 4480,
+  "sharpe_bull": -0.94769,
+  "sharpe_bear": -0.63411
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": 1,
+  "primary": "4H",
+  "decision": "each_bar",
+  "vol_window_bars": 168,
+  "range": [
+   "2021-08-19 22:00:00+00:00",
+   "2026-10-28 20:00:00+00:00"
+  ],
+  "horizons": {
+   "1H": {
+    "horizon": "1H",
+    "n_overlap": 45499,
+    "ic_overlap": -0.0407224,
+    "hac_t_overlap": -8.53208,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0407224,
+     "min": -0.0407224,
+     "max": -0.0407224,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0407224,
+    "p_perm": 0.000333222,
+    "n_nonoverlap": 45497,
+    "perm_block": 36,
+    "n_perm": 3000,
+    "null_abs_ic_p95": 0.00850662,
+    "n_effective": 45499,
+    "phase": {
+     "mean": -0.0407224,
+     "min": -0.0407224,
+     "max": -0.0407224,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0463867,
+     "oos_ic": -0.0320963,
+     "is_n": 27298,
+     "oos_n": 18199,
+     "oos_p_perm": 0.000333222,
+     "split_at": "2024-09-30 13:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0267652,
+      -0.0632735,
+      -0.0520165,
+      -0.0299952,
+      -0.033025
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.040807,
+     "p_perm": 0.000333222,
+     "n": 45497
+    },
+    "fwd_mean_by_quintile": [
+     -5.48491e-05,
+     7.7173e-05,
+     -5.74807e-05,
+     -4.26814e-05,
+     4.83849e-05
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "ret_prev_4h",
+      "cex_vol_z"
+     ],
+     "ic": -0.00232225,
+     "p_perm": 0.612129,
+     "n": 45497
+    }
+   },
+   "4H": {
+    "horizon": "4H",
+    "n_overlap": 45496,
+    "ic_overlap": -0.0213216,
+    "hac_t_overlap": -3.18246,
+    "overlap_bars_per_horizon": 4,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.00698236,
+     "min": -0.0117424,
+     "max": 0.000667921,
+     "k": 4
+    },
+    "ic_nonoverlap": -0.00752117,
+    "p_perm": 0.42919,
+    "n_nonoverlap": 11375,
+    "perm_block": 22,
+    "n_perm": 3000,
+    "null_abs_ic_p95": 0.018675,
+    "n_effective": 11375,
+    "phase": {
+     "mean": -0.00698236,
+     "min": -0.0117424,
+     "max": 0.000667921,
+     "n": 4,
+     "n_total": 4
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 0.75,
+    "oos": {
+     "is_ic": -0.011711,
+     "oos_ic": -0.000639941,
+     "is_n": 6825,
+     "oos_n": 4550,
+     "oos_p_perm": 0.961013,
+     "split_at": "2024-09-30 11:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0129121,
+      -0.0629311,
+      0.00387742,
+      0.0161793,
+      -0.0213772
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.00758899,
+     "p_perm": 0.405198,
+     "n": 11375
+    },
+    "fwd_mean_by_quintile": [
+     -0.000327081,
+     -0.000147022,
+     -0.000252056,
+     -7.39328e-05,
+     0.00067691
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "ret_prev_4h",
+      "cex_vol_z"
+     ],
+     "ic": 0.0152657,
+     "p_perm": 0.102299,
+     "n": 11375
+    }
+   },
+   "6H": {
+    "horizon": "6H",
+    "n_overlap": 45494,
+    "ic_overlap": -0.0149377,
+    "hac_t_overlap": -2.07606,
+    "overlap_bars_per_horizon": 6,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.00962936,
+     "min": -0.0168051,
+     "max": -0.00442909,
+     "k": 6
+    },
+    "ic_nonoverlap": -0.00442909,
+    "p_perm": 0.695768,
+    "n_nonoverlap": 7583,
+    "perm_block": 20,
+    "n_perm": 3000,
+    "null_abs_ic_p95": 0.0223048,
+    "n_effective": 7583,
+    "phase": {
+     "mean": -0.00962936,
+     "min": -0.0168051,
+     "max": -0.00442909,
+     "n": 6,
+     "n_total": 6
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0103793,
+     "oos_ic": -0.0266641,
+     "is_n": 4549,
+     "oos_n": 3034,
+     "oos_p_perm": 0.147284,
+     "split_at": "2024-09-30 04:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0293837,
+      -0.00504995,
+      0.00271302,
+      -0.00885544,
+      -0.0498974
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.00453641,
+     "p_perm": 0.691103,
+     "n": 7583
+    },
+    "fwd_mean_by_quintile": [
+     -0.000506636,
+     0.000129176,
+     -0.000303466,
+     -0.000442591,
+     0.000923107
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "ret_prev_4h",
+      "cex_vol_z"
+     ],
+     "ic": 0.020784,
+     "p_perm": 0.068977,
+     "n": 7583
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.0213216,
+   "ic_lag1": -0.0172931,
+   "signal_autocorr": 0.665345,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": null,
+   "bars": 80505,
+   "periods_per_year": 8766.0,
+   "exposure": 0.129048,
+   "n_trades": 4480,
+   "win_rate": 0.362277,
+   "avg_trade": -0.000426811,
+   "gross_total": 1.67189,
+   "cost_total": 3.584,
+   "funding_total": 0.0,
+   "total": -1.91211,
+   "ann_return": -0.208206,
+   "ann_vol": 0.278922,
+   "sharpe": -0.746464,
+   "max_dd": -2.55065,
+   "by_regime": {
+    "BULL": {
+     "total": -1.05249,
+     "ann_return": -0.238007,
+     "ann_vol": 0.251144,
+     "sharpe": -0.94769,
+     "max_dd": -1.23883,
+     "bars": 38764,
+     "n_trades": 2207,
+     "win_rate": 0.361577
+    },
+    "BEAR": {
+     "total": -0.859629,
+     "ann_return": -0.203739,
+     "ann_vol": 0.3213,
+     "sharpe": -0.63411,
+     "max_dd": -1.46484,
+     "bars": 36986,
+     "n_trades": 2273,
+     "win_rate": 0.362956
+    }
+   },
+   "hold": "4H",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 45496,
+  "observations_nonoverlap": 11375,
+  "observations_effective": 11375,
+  "sparse_decisions": false,
+  "trades": 4480
+ },
+ "variants_tested": [
+  {
+   "name": "d4h_z7d",
+   "description": "Δ saldo USDC 4h/saldo medio 7d, z7d; |z|>1 dirección, hold 4H",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "4H",
+    "ic_overlap": -0.0213216,
+    "hac_t_overlap": -3.18246,
+    "ic_nonoverlap": -0.00752117,
+    "p_perm": 0.42919,
+    "n_nonoverlap": 11375,
+    "n_overlap": 45496,
+    "n_effective": 11375,
+    "is_ic": -0.011711,
+    "oos_ic": -0.000639941,
+    "partial_ic_vol": -0.00758899,
+    "partial_p_vol": 0.405198,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.00698236,
+    "ic_phase_min": -0.0117424,
+    "ic_phase_max": 0.000667921,
+    "n_phases": 4,
+    "n_phases_total": 4,
+    "pnl_total": -1.91211,
+    "sharpe": -0.746464,
+    "max_dd": -2.55065,
+    "ann_return": -0.208206,
+    "n_trades": 4480,
+    "sharpe_bull": -0.94769,
+    "sharpe_bear": -0.63411
+   }
+  },
+  {
+   "name": "d1h_z7d",
+   "description": "Δ1h",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "4H",
+    "ic_overlap": -0.0196363,
+    "hac_t_overlap": -4.32076,
+    "ic_nonoverlap": -0.024188,
+    "p_perm": 0.0106631,
+    "n_nonoverlap": 11375,
+    "n_overlap": 45496,
+    "n_effective": 11375,
+    "is_ic": -0.0261613,
+    "oos_ic": -0.0211469,
+    "partial_ic_vol": -0.0242225,
+    "partial_p_vol": 0.00866378,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.022964,
+    "ic_phase_min": -0.0288413,
+    "ic_phase_max": -0.0111062,
+    "n_phases": 4,
+    "n_phases_total": 4
+   }
+  },
+  {
+   "name": "d24h_z7d",
+   "description": "Δ24h",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "4H",
+    "ic_overlap": -0.0232928,
+    "hac_t_overlap": -3.05333,
+    "ic_nonoverlap": -0.0201104,
+    "p_perm": 0.026991,
+    "n_nonoverlap": 11375,
+    "n_overlap": 45496,
+    "n_effective": 11375,
+    "is_ic": -0.0143031,
+    "oos_ic": -0.0294696,
+    "partial_ic_vol": -0.0203422,
+    "partial_p_vol": 0.0253249,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0219405,
+    "ic_phase_min": -0.0240247,
+    "ic_phase_max": -0.0201104,
+    "n_phases": 4,
+    "n_phases_total": 4
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.42919,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "USDC.balanceOf(Uniswap v3 ETH/USDC 0.05%) (eth_call histórico, RPC público mevblocker)",
+   "url": "https://etherscan.io/address/0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+   "range": "2021-08-06..2026-10-28 (cada 1h)"
+  },
+  {
+   "name": "Binance spot ETHUSDT 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/1h/",
+   "range": "2017-08-17..2026-10-28"
+  },
+  {
+   "name": "The Graph Uniswap v3 subgraph",
+   "url": "https://docs.uniswap.org/api/subgraph/overview",
+   "range": "no usado: requiere GRAPH_API_KEY (no disponible)"
+  }
+ ],
+ "date_range": {
+  "start": "2021-08-19 22:00:00+00:00",
+  "end": "2026-10-28 20:00:00+00:00"
+ },
+ "notes": "Solo un pool (0.05 %). El saldo de un AMM de liquidez concentrada cambia mecánicamente con el precio: coincidente por construcción; el control por retorno previo lo parcializa.",
+ "script": "research/round3/tests/K4-19.py",
+ "tester": "T4",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a54a18a",
+ "generated_at": "2026-10-28T20:22:09+00:00"
+}

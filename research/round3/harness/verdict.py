@@ -77,7 +77,8 @@ def summarize(res: dict) -> dict:
     if res.get("kind") == "event":
         oos = res.get("oos", {})
         s = {"kind": "event", "window": res.get("window"), "n_events": res.get("n_events"),
-             "n_raw": res.get("n_raw"), "n_unique": res.get("n_unique"), "mean_car": res.get("mean"), "placebo_mean": res.get("placebo_mean"), "p_placebo": res.get("p_placebo"),
+             "n_raw": res.get("n_raw"), "n_unique": res.get("n_unique"), "mean_car": res.get("mean"),
+             "n_without_placebo": res.get("n_without_placebo"), "placebo_mean": res.get("placebo_mean"), "p_placebo": res.get("p_placebo"),
              "hit_rate": res.get("hit_rate"),
              "is_mean": oos.get("is", {}).get("mean"), "oos_mean": oos.get("oos", {}).get("mean"),
              "oos_p": oos.get("oos", {}).get("p_placebo"),
@@ -100,6 +101,7 @@ def summarize(res: dict) -> dict:
     if p:
         s.update({"pnl_total": p.get("total"), "sharpe": p.get("sharpe"), "max_dd": p.get("max_dd"),
                   "ann_return": p.get("ann_return"), "n_trades": p.get("n_trades"),
+                  "pnl_coverage": p.get("coverage"), "pnl_window": [p.get("window_start"), p.get("window_end")],
                   "sharpe_bull": p.get("by_regime", {}).get("BULL", {}).get("sharpe"),
                   "sharpe_bear": p.get("by_regime", {}).get("BEAR", {}).get("sharpe")})
     return clean(s)
@@ -124,7 +126,10 @@ def auto_verdict(res: dict, n_variants: int = 1, expected_sign: int | None = Non
         vol_txt = f"IC parcial|vol={part}"
         overlap_sig = s["hac_t_overlap"] is not None and abs(s["hac_t_overlap"]) >= 2
     if eff is None or p is None:
-        return REFUTED, ["sin métrica primaria calculable (muestra insuficiente)"], s
+        # "No evaluable" no es una refutación: el prefijo NO-EVALUABLE obliga a revisión individual.
+        if s["kind"] == "event" and res.get("note"):
+            return REFUTED, [f"NO-EVALUABLE: {res['note']}"], s
+        return REFUTED, ["NO-EVALUABLE: sin métrica primaria calculable (muestra insuficiente)"], s
     p_adj = min(1.0, p * max(1, n_variants))
     sign_ok = np.sign(eff) == sign
     oos_ok = (is_v is not None and oos_v is not None and np.sign(oos_v) == np.sign(eff)
@@ -233,6 +238,9 @@ def write_result(
     if res.get("kind") == "event":
         n = {"events": res.get("n_events"), "events_raw": res.get("n_raw"), "events_unique": res.get("n_unique"),
              "placebo_candidates": res.get("n_candidates"), "trades": pnl.get("n_trades")}
+        n["events_without_placebo"] = res.get("n_without_placebo")
+        if res.get("note"):
+            notes = (notes + " " if notes else "") + res["note"] + "."
         n["events_dup_instant"] = res.get("n_dup_instant")
         n["events_dup_bar"] = res.get("n_dup_bar")
         if (res.get("n_raw") or 0) > (res.get("n_unique") or 0):
@@ -276,6 +284,7 @@ def write_result(
         "multiple_comparisons": {"method": "bonferroni", "p_raw": checks.get("p"), "p_adj": checks.get("p_adj_bonferroni")},
         "data_sources": data_sources,
         "date_range": {"start": rng[0] if rng else None, "end": rng[1] if rng else None},
+        "data_end": res.get("data_end"),
         "notes": notes,
         "script": script or _script_path(),
         "tester": tester,
@@ -331,6 +340,8 @@ def md_line(doc: dict) -> str:
     if p.get("sharpe") is not None:
         key += f" · Sharpe {_fmt(p.get('sharpe'), 2)} (BULL {_fmt(p.get('sharpe_bull'), 2)} / BEAR {_fmt(p.get('sharpe_bear'), 2)})"
     v = doc["verdict"]
+    if any(str(r).startswith("NO-EVALUABLE") for r in doc.get("verdict_reasons") or []) and not doc.get("override_reason"):
+        key = "⚠ NO-EVALUABLE (revisión individual) · " + key
     return (f"| [{doc['id']}]({doc['id']}.json) | {doc['title']} | {EMOJI[v]} {v} | {key} | "
             f"{doc.get('n_variants', 0)} | {str(doc.get('generated_at', ''))[:10]} |")
 

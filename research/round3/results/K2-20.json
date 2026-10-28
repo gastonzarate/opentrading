@@ -1,0 +1,313 @@
+{
+ "schema_version": 1,
+ "id": "K2-20",
+ "block": "K2",
+ "title": "NPM/PyPI Dependency-Release Pre-Catalyst (major bumps de SDK)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.287742 (efecto 0.00929022)"
+ ],
+ "checks": {
+  "p": 0.287742,
+  "p_adj_bonferroni": 0.863226,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "major_14d",
+  "kind": "event",
+  "window": [
+   "0D",
+   "14D"
+  ],
+  "n_events": 74,
+  "mean_car": 0.00929022,
+  "placebo_mean": -0.010321,
+  "p_placebo": 0.287742,
+  "hit_rate": 0.378378,
+  "is_mean": 0.00194079,
+  "oos_mean": 0.0200694,
+  "oos_p": 0.264147,
+  "volnorm_mean": 0.0444465,
+  "volnorm_p": 0.321536,
+  "pnl_total": 0.569077,
+  "sharpe": 0.107002,
+  "max_dd": -1.27156,
+  "ann_return": 0.066365,
+  "n_trades": 74,
+  "sharpe_bull": null,
+  "sharpe_bear": null
+ },
+ "metrics": {
+  "mean": 0.00929022,
+  "placebo_mean": -0.010321,
+  "placebo_sd": 0.0189232,
+  "p_placebo": 0.287742,
+  "p_one_sided": 0.145971,
+  "n": 74,
+  "kind": "event",
+  "window": [
+   "0D",
+   "14D"
+  ],
+  "n_events": 74,
+  "n_candidates": 36859,
+  "expected_sign": 1,
+  "n_assets": 18,
+  "hit_rate": 0.378378,
+  "median": -0.0215015,
+  "by_asset": {
+   "ALGO": [
+    0.00043903,
+    3
+   ],
+   "APT": [
+    -0.0451686,
+    7
+   ],
+   "ARB": [
+    -0.136145,
+    1
+   ],
+   "EGLD": [
+    -0.0613871,
+    4
+   ],
+   "ETH": [
+    -0.0324765,
+    9
+   ],
+   "FLOW": [
+    -0.137261,
+    1
+   ],
+   "HBAR": [
+    -0.033838,
+    2
+   ],
+   "ICP": [
+    -0.100462,
+    3
+   ],
+   "LINK": [
+    -0.0926111,
+    1
+   ],
+   "NEAR": [
+    0.076874,
+    9
+   ],
+   "OP": [
+    -0.137241,
+    2
+   ],
+   "SOL": [
+    0.0842272,
+    7
+   ],
+   "SUI": [
+    -0.114333,
+    1
+   ],
+   "TON": [
+    -0.0118042,
+    1
+   ],
+   "TRX": [
+    0.0829055,
+    5
+   ],
+   "UNI": [
+    -0.0679964,
+    6
+   ],
+   "XLM": [
+    0.115203,
+    6
+   ],
+   "XRP": [
+    0.116108,
+    6
+   ]
+  },
+  "vol_normalized": {
+   "mean": 0.0444465,
+   "placebo_mean": -0.10619,
+   "placebo_sd": 0.149707,
+   "p_placebo": 0.321536,
+   "p_one_sided": 0.161568,
+   "n": 74
+  },
+  "oos": {
+   "is": {
+    "mean": 0.00194079,
+    "placebo_mean": -0.00904297,
+    "placebo_sd": 0.0245761,
+    "p_placebo": 0.656869,
+    "p_one_sided": 0.320736,
+    "n": 44
+   },
+   "oos": {
+    "mean": 0.0200694,
+    "placebo_mean": -0.012467,
+    "placebo_sd": 0.0298624,
+    "p_placebo": 0.264147,
+    "p_one_sided": 0.133573,
+    "n": 30,
+    "from": "2024-09-21 00:00:00+00:00"
+   }
+  },
+  "pnl": {
+   "total": 0.569077,
+   "sharpe": 0.107002,
+   "n_trades": 74,
+   "max_dd": -1.27156,
+   "ann_return": 0.066365,
+   "by_regime": {},
+   "note": "P&L par token/benchmark, 2 patas x 0.08 % RT, tamaño fijo, por evento (aprox.)"
+  },
+  "range": [
+   "2018-03-06 00:00:00+00:00",
+   "2026-10-02 00:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 74,
+  "placebo_candidates": 36859,
+  "trades": 74
+ },
+ "variants_tested": [
+  {
+   "name": "major_14d",
+   "description": "token/BTC [0,+14d] tras major bump del SDK",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "14D"
+    ],
+    "n_events": 74,
+    "mean_car": 0.00929022,
+    "placebo_mean": -0.010321,
+    "p_placebo": 0.287742,
+    "hit_rate": 0.378378,
+    "is_mean": 0.00194079,
+    "oos_mean": 0.0200694,
+    "oos_p": 0.264147,
+    "volnorm_mean": 0.0444465,
+    "volnorm_p": 0.321536,
+    "pnl_total": 0.569077,
+    "sharpe": 0.107002,
+    "max_dd": -1.27156,
+    "ann_return": 0.066365,
+    "n_trades": 74,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "major_30d",
+   "description": "idem 30d",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "30D"
+    ],
+    "n_events": 73,
+    "mean_car": 0.00708166,
+    "placebo_mean": -0.0206081,
+    "p_placebo": 0.337732,
+    "hit_rate": 0.39726,
+    "is_mean": 0.0307236,
+    "oos_mean": -0.0268052,
+    "oos_p": 0.982404,
+    "volnorm_mean": -0.0470718,
+    "volnorm_p": 0.691462,
+    "pnl_total": 0.400161,
+    "sharpe": 0.0642854,
+    "max_dd": -2.12527,
+    "ann_return": 0.0469662,
+    "n_trades": 73,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "minor_14d",
+   "description": "control: bumps menores x.y.0 14d",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "14D"
+    ],
+    "n_events": 733,
+    "mean_car": -0.0158014,
+    "placebo_mean": -0.011449,
+    "p_placebo": 0.45111,
+    "hit_rate": 0.366985,
+    "is_mean": -0.0151047,
+    "oos_mean": -0.0168418,
+    "oos_p": 0.602679,
+    "volnorm_mean": -0.15959,
+    "volnorm_p": 0.55169,
+    "pnl_total": -12.7552,
+    "sharpe": -0.99319,
+    "max_dd": -13.2748,
+    "ann_return": -1.4856,
+    "n_trades": 733,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.287742,
+  "p_adj": 0.863226
+ },
+ "data_sources": [
+  {
+   "name": "npm registry (campo time)",
+   "url": "https://registry.npmjs.org/",
+   "range": "2016..2026"
+  },
+  {
+   "name": "PyPI JSON API",
+   "url": "https://pypi.org/pypi/web3/json",
+   "range": "2016..2026"
+  },
+  {
+   "name": "crates.io API",
+   "url": "https://crates.io/api/v1/crates/solana-sdk",
+   "range": "2016..2026"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-18..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2018-03-06 00:00:00+00:00",
+  "end": "2026-10-02 00:00:00+00:00"
+ },
+ "notes": "Sesgo de supervivencia: tokens elegidos con información de hoy (existen y cotizan en Binance); universo point-in-time no armado (barato solo con listados históricos de Binance). Costo: 2 patas (0.16 % RT). 85 major bumps en 18 tokens (30 paquetes con datos); 861 minor bumps como control. Fallos de descarga: []. P&L aproximado par token/BTC. Mapa paquete↔token manual (sesgo de selección posible: se eligieron SDKs primarios sin mirar retornos).",
+ "script": "research/round3/tests/K2-20.py",
+ "tester": "T3 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "9094bf7",
+ "generated_at": "2026-10-28T16:42:14+00:00"
+}
