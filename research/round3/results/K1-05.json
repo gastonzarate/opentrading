@@ -11,21 +11,21 @@
  "checks": {
   "p": 0.477761,
   "p_adj_bonferroni": 1.0,
-  "n_variants": 3,
+  "n_variants": 4,
   "sign_matches_mechanism": true,
   "oos_ok": false,
   "vol_ok": true,
   "pnl_ok": false,
   "phase_ok": true
  },
- "override_reason": null,
+ "override_reason": "REFUTADA por falta de potencia: ventanas con |z|>1.5 y liquidaciones>mediana BTC n=404, ETH n=251 en 472 dias COIN-M; no es un null limpio. Tardis dia-1 bloqueado por cuota (HTTP 429 code 277).",
  "research_only": false,
  "primary": {
   "variant": "R8h-z30",
   "kind": "continuous",
   "horizon": "12h",
-  "ic_overlap": 0.0125573,
-  "hac_t_overlap": 0.815492,
+  "ic_overlap": 0.0125602,
+  "hac_t_overlap": 0.81568,
   "ic_nonoverlap": 0.0144788,
   "p_perm": 0.477761,
   "n_nonoverlap": 2404,
@@ -64,8 +64,8 @@
    "4h": {
     "horizon": "4h",
     "n_overlap": 28839,
-    "ic_overlap": 0.0175192,
-    "hac_t_overlap": 1.85721,
+    "ic_overlap": 0.0175213,
+    "hac_t_overlap": 1.85744,
     "overlap_bars_per_horizon": 4,
     "decision_spacing": "0 days 01:00:00",
     "sparse_decisions": false,
@@ -137,8 +137,8 @@
    "12h": {
     "horizon": "12h",
     "n_overlap": 28831,
-    "ic_overlap": 0.0125573,
-    "hac_t_overlap": 0.815492,
+    "ic_overlap": 0.0125602,
+    "hac_t_overlap": 0.81568,
     "overlap_bars_per_horizon": 12,
     "decision_spacing": "0 days 01:00:00",
     "sparse_decisions": false,
@@ -210,8 +210,8 @@
    "24h": {
     "horizon": "24h",
     "n_overlap": 28819,
-    "ic_overlap": 0.00345755,
-    "hac_t_overlap": 0.165135,
+    "ic_overlap": 0.00346194,
+    "hac_t_overlap": 0.165344,
     "overlap_bars_per_horizon": 24,
     "decision_spacing": "0 days 01:00:00",
     "sparse_decisions": false,
@@ -282,8 +282,8 @@
    }
   },
   "lookahead_probe": {
-   "ic_lag0": 0.0125573,
-   "ic_lag1": 0.0105383,
+   "ic_lag0": 0.0125602,
+   "ic_lag1": 0.0105413,
    "signal_autocorr": 0.95535,
    "decay": false,
    "implausible": false,
@@ -350,8 +350,8 @@
    "summary": {
     "kind": "continuous",
     "horizon": "12h",
-    "ic_overlap": 0.0125573,
-    "hac_t_overlap": 0.815492,
+    "ic_overlap": 0.0125602,
+    "hac_t_overlap": 0.81568,
     "ic_nonoverlap": 0.0144788,
     "p_perm": 0.477761,
     "n_nonoverlap": 2404,
@@ -384,8 +384,8 @@
    "summary": {
     "kind": "continuous",
     "horizon": "12h",
-    "ic_overlap": 0.0104062,
-    "hac_t_overlap": 0.656063,
+    "ic_overlap": 0.0104094,
+    "hac_t_overlap": 0.656267,
     "ic_nonoverlap": 0.0106579,
     "p_perm": 0.589705,
     "n_nonoverlap": 2404,
@@ -418,8 +418,8 @@
    "summary": {
     "kind": "continuous",
     "horizon": "12h",
-    "ic_overlap": -0.0102475,
-    "hac_t_overlap": -0.685022,
+    "ic_overlap": -0.0102509,
+    "hac_t_overlap": -0.685253,
     "ic_nonoverlap": -0.000553587,
     "p_perm": 0.977511,
     "n_nonoverlap": 2404,
@@ -444,9 +444,43 @@
     "sharpe_bull": -0.552511,
     "sharpe_bear": -1.23832
    }
+  },
+  {
+   "name": "ETHUSD_PERP-R8h-z30",
+   "description": "idem primaria en ETH COIN-M",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "12h",
+    "ic_overlap": 0.0141007,
+    "hac_t_overlap": 0.937766,
+    "ic_nonoverlap": 0.00123746,
+    "p_perm": 0.950525,
+    "n_nonoverlap": 2402,
+    "n_overlap": 28813,
+    "n_effective": 2402,
+    "is_ic": 0.00573842,
+    "oos_ic": null,
+    "partial_ic_vol": 0.0059714,
+    "partial_p_vol": 0.758621,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.00167319,
+    "ic_phase_min": -0.000549687,
+    "ic_phase_max": 0.00403769,
+    "n_phases": 12,
+    "n_phases_total": 12,
+    "pnl_total": 0.00287764,
+    "sharpe": 0.0125929,
+    "max_dd": -0.101255,
+    "ann_return": 0.000846489,
+    "n_trades": 57,
+    "sharpe_bull": 1.19548,
+    "sharpe_bear": -0.777637
+   }
   }
  ],
- "n_variants": 3,
+ "n_variants": 4,
  "multiple_comparisons": {
   "method": "bonferroni",
   "p_raw": 0.477761,
@@ -464,10 +498,10 @@
   "start": "2023-07-10 22:00:00+00:00",
   "end": "2026-10-28 16:00:00+00:00"
  },
- "notes": "MUESTRA PARCIAL (COIN-M BTC, 472 dias): potencia limitada, un null es 'underpowered' (criterio del TL). Interpretacion declarada: ratio +1 = longs liquidados => rebote (expected_sign +1); la ficha tiene el signo ambiguo. Primaria: R 8h z30d, 12h. 3 variantes (la 3a es placebo con signo permutado).",
+ "notes": "MUESTRA PARCIAL (COIN-M BTC, 472 dias): potencia limitada, un null es 'underpowered' (criterio del TL). Interpretacion declarada: ratio +1 = longs liquidados => rebote (expected_sign +1); la ficha tiene el signo ambiguo. Primaria: R 8h z30d, 12h. 4 variantes (ETH COIN-M; la 3a es placebo con signo permutado).",
  "script": "research/round3/tests/K1-05.py",
  "tester": "T1",
  "harness_version": "r3-h-1.0",
- "git_commit": "fe997bc",
- "generated_at": "2026-10-28T16:10:09+00:00"
+ "git_commit": "d7361b7",
+ "generated_at": "2026-10-28T16:28:08+00:00"
 }

@@ -11,21 +11,21 @@
  "checks": {
   "p": 0.906547,
   "p_adj_bonferroni": 1.0,
-  "n_variants": 3,
+  "n_variants": 4,
   "sign_matches_mechanism": true,
   "oos_ok": false,
   "vol_ok": true,
   "pnl_ok": false,
   "phase_ok": true
  },
- "override_reason": null,
+ "override_reason": "REFUTADA por falta de potencia: horas con z>2 BTC n=7, ETH n=4 en 472 dias COIN-M; no es un null limpio. Muestras gratis de Tardis (dia 1 de cada mes) bloqueadas por cuota (HTTP 429 code 277) al intentarlas.",
  "research_only": false,
  "primary": {
   "variant": "liq-z30-4h-signado",
   "kind": "continuous",
   "horizon": "6h",
-  "ic_overlap": 0.0120022,
-  "hac_t_overlap": 1.29149,
+  "ic_overlap": 0.0120023,
+  "hac_t_overlap": 1.2915,
   "ic_nonoverlap": 0.00200629,
   "p_perm": 0.906547,
   "n_nonoverlap": 4810,
@@ -64,28 +64,28 @@
    "1h": {
     "horizon": "1h",
     "n_overlap": 28860,
-    "ic_overlap": 0.0108654,
-    "hac_t_overlap": 1.81861,
+    "ic_overlap": 0.0108689,
+    "hac_t_overlap": 1.81919,
     "overlap_bars_per_horizon": 1,
     "decision_spacing": "0 days 01:00:00",
     "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
-     "mean": 0.0108654,
-     "min": 0.0108654,
-     "max": 0.0108654,
+     "mean": 0.0108689,
+     "min": 0.0108689,
+     "max": 0.0108689,
      "k": 1
     },
-    "ic_nonoverlap": 0.0108654,
+    "ic_nonoverlap": 0.0108689,
     "p_perm": 0.0449775,
     "n_nonoverlap": 28860,
     "perm_block": 31,
     "n_perm": 2000,
-    "null_abs_ic_p95": 0.0105974,
+    "null_abs_ic_p95": 0.0105936,
     "n_effective": 28860,
     "phase": {
-     "mean": 0.0108654,
-     "min": 0.0108654,
-     "max": 0.0108654,
+     "mean": 0.0108689,
+     "min": 0.0108689,
+     "max": 0.0108689,
      "n": 1,
      "n_total": 1
     },
@@ -113,7 +113,7 @@
      "controls": [
       "rv"
      ],
-     "ic": 0.0106856,
+     "ic": 0.0106885,
      "p_perm": 0.0564718,
      "n": 28860
     },
@@ -122,7 +122,7 @@
      8.22403e-05,
      -8.90831e-05,
      3.49568e-05,
-     5.82337e-05
+     5.78907e-05
     ],
     "partial_all_controls": {
      "controls": [
@@ -130,16 +130,16 @@
       "vol",
       "ret4"
      ],
-     "ic": -0.000266127,
-     "p_perm": 0.963018,
+     "ic": -0.000251002,
+     "p_perm": 0.966017,
      "n": 28857
     }
    },
    "6h": {
     "horizon": "6h",
     "n_overlap": 28855,
-    "ic_overlap": 0.0120022,
-    "hac_t_overlap": 1.29149,
+    "ic_overlap": 0.0120023,
+    "hac_t_overlap": 1.2915,
     "overlap_bars_per_horizon": 6,
     "decision_spacing": "0 days 01:00:00",
     "sparse_decisions": false,
@@ -212,8 +212,8 @@
    "24h": {
     "horizon": "24h",
     "n_overlap": 28837,
-    "ic_overlap": 0.0181014,
-    "hac_t_overlap": 1.52341,
+    "ic_overlap": 0.018102,
+    "hac_t_overlap": 1.52346,
     "overlap_bars_per_horizon": 24,
     "decision_spacing": "0 days 01:00:00",
     "sparse_decisions": false,
@@ -285,8 +285,8 @@
    }
   },
   "lookahead_probe": {
-   "ic_lag0": 0.0120022,
-   "ic_lag1": 0.0154809,
+   "ic_lag0": 0.0120023,
+   "ic_lag1": 0.015481,
    "signal_autocorr": 0.633287,
    "decay": false,
    "implausible": false,
@@ -353,8 +353,8 @@
    "summary": {
     "kind": "continuous",
     "horizon": "6h",
-    "ic_overlap": 0.0120022,
-    "hac_t_overlap": 1.29149,
+    "ic_overlap": 0.0120023,
+    "hac_t_overlap": 1.2915,
     "ic_nonoverlap": 0.00200629,
     "p_perm": 0.906547,
     "n_nonoverlap": 4810,
@@ -387,8 +387,8 @@
    "summary": {
     "kind": "continuous",
     "horizon": "6h",
-    "ic_overlap": 0.0123835,
-    "hac_t_overlap": 1.53838,
+    "ic_overlap": 0.0123844,
+    "hac_t_overlap": 1.53849,
     "ic_nonoverlap": 0.0353601,
     "p_perm": 0.013993,
     "n_nonoverlap": 4906,
@@ -422,7 +422,7 @@
     "kind": "continuous",
     "horizon": "6h",
     "ic_overlap": 0.0157584,
-    "hac_t_overlap": 1.96316,
+    "hac_t_overlap": 1.96317,
     "ic_nonoverlap": 0.000924212,
     "p_perm": 0.951524,
     "n_nonoverlap": 4810,
@@ -440,9 +440,43 @@
     "n_phases": 6,
     "n_phases_total": 6
    }
+  },
+  {
+   "name": "ETHUSD_PERP-liq-z30",
+   "description": "idem primaria en ETH COIN-M (otra serie de liquidaciones en la misma ventana)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "6h",
+    "ic_overlap": 0.0199945,
+    "hac_t_overlap": 2.26324,
+    "ic_nonoverlap": 0.00341766,
+    "p_perm": 0.804098,
+    "n_nonoverlap": 4810,
+    "n_overlap": 28855,
+    "n_effective": 4810,
+    "is_ic": 0.00574335,
+    "oos_ic": null,
+    "partial_ic_vol": 0.00358101,
+    "partial_p_vol": 0.806597,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.00671697,
+    "ic_phase_min": 0.00341766,
+    "ic_phase_max": 0.0104414,
+    "n_phases": 6,
+    "n_phases_total": 6,
+    "pnl_total": 0.0167303,
+    "sharpe": 0.165896,
+    "max_dd": -0.0449877,
+    "ann_return": 0.0049214,
+    "n_trades": 15,
+    "sharpe_bull": -1.30313,
+    "sharpe_bear": 0.102291
+   }
   }
  ],
- "n_variants": 3,
+ "n_variants": 4,
  "multiple_comparisons": {
   "method": "bonferroni",
   "p_raw": 0.906547,
@@ -460,10 +494,10 @@
   "start": "2023-07-10 04:00:00+00:00",
   "end": "2026-10-28 16:00:00+00:00"
  },
- "notes": "MUESTRA PARCIAL: solo COIN-M BTC, 472 dias, horas con z>2: 7. Potencia limitada; un null aqui es 'underpowered', no refutacion definitiva (decision del TL). Primaria declarada: z30d de liquidaciones 4h x lado dominante, 6h, contrarian |z|>2. 3 variantes (placebo = pico de volumen sin liquidaciones). Vendors para chequeo cruzado (no comprados): Coinglass liquidation history, Tardis liquidations (muestras dia 1 de cada mes).",
+ "notes": "MUESTRA PARCIAL: solo COIN-M BTC, 472 dias, horas con z>2: 7. Potencia limitada; un null aqui es 'underpowered', no refutacion definitiva (decision del TL). Primaria declarada: z30d de liquidaciones 4h x lado dominante, 6h, contrarian |z|>2. 4 variantes (ETH COIN-M, placebo = pico de volumen sin liquidaciones). Vendors para chequeo cruzado (no comprados): Coinglass liquidation history, Tardis liquidations (muestras dia 1 de cada mes).",
  "script": "research/round3/tests/K1-04.py",
  "tester": "T1",
  "harness_version": "r3-h-1.0",
- "git_commit": "fe997bc",
- "generated_at": "2026-10-28T16:10:01+00:00"
+ "git_commit": "d7361b7",
+ "generated_at": "2026-10-28T16:27:56+00:00"
 }
