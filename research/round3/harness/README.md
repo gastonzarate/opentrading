@@ -112,7 +112,10 @@ de la señal (días hábiles → 3.3D, COT → 11D, mensual → 46.5D, funding 8
 Así se cortan los huecos anómalos (cierres de gobierno) y no los regulares (fines de semana). El valor
 queda en `pnl.stale_guard.max_age` (también `pnl.max_age_default`) y en `notes`. Con `hold` o `max_age` explícitos no se aplica.
 
-`battery.event(close, events, start_off, end_off, expected_sign=±1, match=("regime","hour"))`:
+`battery.event(close, events, start_off, end_off, expected_sign=±1, match=("regime","hour"))`
+(las anclas repetidas se cuentan una vez: mismo instante, o misma vela de inicio y fin de ventana en la
+grilla de precios, conservando la más temprana; `n_raw`, `n_dup_instant`, `n_dup_bar`, `n_unique` y nota
+en el veredicto):
 CAR por evento, placebo de fechas aleatorias (mismo n, mismo régimen y hora; ventanas que no
 tocan eventos), p bilateral, test de signo, CAR normalizada por vol, OOS 60/40 con placebo del
 mismo sub-período, media por año y P&L de la regla "posición durante la ventana".
