@@ -482,3 +482,24 @@ def test_event_pnl_period_is_event_span():
     assert r["pnl"]["period"][0] == str(ev[0] - pd.Timedelta("24h"))
     assert pd.Timestamp(r["pnl"]["period"][1]) == ev[-1] + pd.Timedelta("1h")
     assert r["pnl"]["n_trades"] == 30
+
+
+def test_pnl_window_low_exposure_full_coverage_unchanged():
+    """(b) Señal que existe en toda la serie pero opera poco: la ventana es toda la serie, los días flat
+    siguen contando como P&L 0 y el Sharpe es idéntico al de la versión sin recorte."""
+    close, z, _ = _market(n=1500, seed=33)
+    rule = lambda s: np.where(s > 2.0, 1.0, 0.0)  # noqa: E731  exposición baja
+    r = battery.continuous(z, close, ["1D"], expected_sign=1, n_perm=100, rule=rule)
+    p = r["pnl"]
+    assert p["exposure"] < 0.1 and p["coverage"] == pytest.approx(1.0)
+    assert p["window_start"] == str(close.index[0]) and p["window_end"] == str(close.index[-1])
+    full_pos = pnl.hold_positions(pd.Series(rule(z), index=z.index, dtype=float), close.index, None)
+    old = pnl.backtest(close, full_pos)
+    assert p["sharpe"] == pytest.approx(old["sharpe"]) and p["ann_return"] == pytest.approx(old["ann_return"])
+    assert p["bars"] == old["bars"]
+
+
+def test_pnl_window_coverage_half():
+    close, z, _ = _market(n=2000, seed=31)
+    p = battery.continuous(z.iloc[1000:], close, ["1D"], expected_sign=1, n_perm=50, rule=np.sign)["pnl"]
+    assert p["coverage"] == pytest.approx(0.5) and p["window_start"] == str(close.index[1000])

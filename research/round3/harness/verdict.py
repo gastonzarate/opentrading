@@ -100,6 +100,7 @@ def summarize(res: dict) -> dict:
     if p:
         s.update({"pnl_total": p.get("total"), "sharpe": p.get("sharpe"), "max_dd": p.get("max_dd"),
                   "ann_return": p.get("ann_return"), "n_trades": p.get("n_trades"),
+                  "pnl_coverage": p.get("coverage"), "pnl_window": [p.get("window_start"), p.get("window_end")],
                   "sharpe_bull": p.get("by_regime", {}).get("BULL", {}).get("sharpe"),
                   "sharpe_bear": p.get("by_regime", {}).get("BEAR", {}).get("sharpe")})
     return clean(s)

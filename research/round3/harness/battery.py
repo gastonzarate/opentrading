@@ -36,6 +36,14 @@ def _signal_period(c: pd.Series, pos: pd.Series, start, end) -> tuple[pd.Series,
     return c.iloc[i0:i1 + 1], pos.iloc[i0:i1 + 1]
 
 
+def _window_fields(bt: dict, cs: pd.Series, c: pd.Series) -> None:
+    """Ventana del P&L (período en que la señal existe; adentro, los días flat cuentan como 0) y
+    cobertura = fracción de la historia de precios que cae en esa ventana."""
+    bt["window_start"] = str(cs.index[0]) if len(cs) else None
+    bt["window_end"] = str(cs.index[-1]) if len(cs) else None
+    bt["coverage"] = float(len(cs) / len(c)) if len(c) else None
+
+
 def continuous(
     signal: pd.Series,
     close: pd.Series,
@@ -137,6 +145,7 @@ def continuous(
         else:
             cs, ps = c, pos
         bt = _pnl.backtest(cs, ps, cost_rt=cost_rt, funding=funding, regime=reg)
+        _window_fields(bt, cs, c)
         out["_equity"] = bt.pop("equity")
         bt["hold"] = str(eff_hold) if eff_hold is not None else None
         bt["stale_guard"] = guard
@@ -183,6 +192,7 @@ def event(
         pos = _pnl.positions_from_windows(c.index, [(t + s, t + e, expected_sign) for t in ev])
         cs, ps = _signal_period(c, pos, ev[0] + s, ev[-1] + e)
         bt = _pnl.backtest(cs, ps, cost_rt=cost_rt, funding=funding, regime=reg)
+        _window_fields(bt, cs, c)
         res["_equity"] = bt.pop("equity")
         res["pnl"] = bt
     res["range"] = [str(ev[0]), str(ev[-1])]
