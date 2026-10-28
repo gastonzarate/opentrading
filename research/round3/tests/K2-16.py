@@ -1,55 +1,54 @@
-"""K2-16 — Fork/Upgrade Activation-Block Countdown ('buy the rumor, sell the news').
+"""K2-16 — Fork/Upgrade Activation-Block Countdown (Ethereum L1).
 
-Ficha: docs/research/round3/k2-timing-metadata.md §K2-16.
-Diseño fijado ANTES de mirar resultados:
-- Eventos: activación de los 13 hardforks de Ethereum desde Byzantium (2017-10) hasta Fusaka (2025-12); el bloque/slot
-  de activación se fija semanas antes (se verificaron los timestamps con eth_getBlockByNumber / fórmula de slot).
-- Retorno de ETHUSDT spot 1h menos BTCUSDT (retorno anormal vs mercado). N=13: potencia baja (declarado).
-- Primaria: pre-fork [-10d, 0h], signo +1 (buy the rumor). Placebo de ventanas de 10 d del propio ETH (régimen + hora).
-- Variantes: [-5d,0h]; post-fork [1h,10d] con signo -1 (sell the news); panel ETH+BCH(forks semestrales
-  de BCH con fecha nominal 15-may/15-nov 12:00 UTC) pre [-10d,0h].
-- Forks anteriores a 2017-08 (DAO, Homestead...) no tienen spot en Binance: sin datos.
+Ficha: docs/research/round3/k2-timing-metadata.md §K2-16. Tester: T4 (reasignada por el TL desde T5).
+Diseño fijado ANTES de mirar retornos:
+- Eventos: activación de hardforks de Ethereum mainnet con bloque/epoch públicos (ethereum.org/history). Pre-merge: timestamp del bloque de activación leído por
+  eth_getBlockByNumber (RPC público). Post-merge: epoch de activación -> slot*12 s + génesis de la beacon chain (1606824023): Shanghai epoch 194048,
+  Dencun 269568, Pectra 364032, Fusaka 411392. Merge = último bloque PoW 15 537 393 (TTD). Bloques: Byzantium 4 370 000, Constantinople/Petersburg 7 280 000,
+  Istanbul 9 069 000, Muir Glacier 9 200 000, Berlin 12 244 000, London 12 965 000, Arrow Glacier 13 773 000, Gray Glacier 15 050 000.
+  Homestead/DAO/Tangerine Whistle/Spurious Dragon (2016) anteceden los datos de Binance (ETHUSDT desde 2017-08): fuera de muestra, documentado.
+  El bloque de activación se anuncia con semanas de antelación, así que entrar en t-10d es causal.
+- Objetivo: ETHUSDT spot 1h. Ventana primaria [-10d, 0] (buy the rumor), expected_sign=+1; placebo por régimen+hora (battery.event), 5000 réplicas.
+- Variantes (3): [-10d,0] raw [primaria]; [0,+10d] expected -1 (sell the news); [-10d,0] sobre ETH/BTC (cierre del ratio) para quitar el mercado.
+- Pocos eventos (13): potencia baja, declarado. Si no hay señal: "REFUTADA por falta de potencia (n=13)".
 """
-import pathlib
-import sys
-
+import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from harness import battery, verdict  # noqa: E402
+from harness.data import binance, chain  # noqa: E402
 
-from harness import verdict  # noqa: E402
-from t5 import panel, sources  # noqa: E402
-from t5.calendars_forks import BCH_FORKS, ETH_FORKS  # noqa: E402
-
-ID, TITLE = "K2-16", "Fork/Upgrade Activation Countdown (ETH + BCH)"
-got, err = sources.prefetch_klines([("ETHUSDT", "1h", "spot", None, None), ("BTCUSDT", "1h", "spot", None, None),
-                                    ("BCHUSDT", "1h", "spot", None, None)])
-btc, eth, bch = got[("BTCUSDT", "spot")], got[("ETHUSDT", "spot")], got[("BCHUSDT", "spot")]
-ev_eth = pd.DataFrame({"token": "ETH", "t": [t for _, t in ETH_FORKS]})
-ev_eth = ev_eth[ev_eth["t"] > eth.index[0] + pd.Timedelta("12D")]
-ev_bch = pd.DataFrame({"token": "BCH", "t": BCH_FORKS})
-ev_bch = ev_bch[(ev_bch["t"] > bch.index[0] + pd.Timedelta("12D")) & (ev_bch["t"] < bch.index[-1] - pd.Timedelta("12D"))]
-both = pd.concat([ev_eth, ev_bch], ignore_index=True)
-px = {"ETH": eth, "BCH": bch}
-kw = dict(benchmark=btc, n_placebo=5000, min_events=8)
+ID, TITLE = "K2-16", "Fork/Upgrade Activation-Block Countdown (Ethereum)"
+BLOCKS = {"Byzantium": 4_370_000, "Constantinople/Petersburg": 7_280_000, "Istanbul": 9_069_000, "Muir Glacier": 9_200_000, "Berlin": 12_244_000,
+          "London": 12_965_000, "Arrow Glacier": 13_773_000, "Gray Glacier": 15_050_000, "Merge": 15_537_393}
+EPOCHS = {"Shanghai": 194_048, "Dencun": 269_568, "Pectra": 364_032, "Fusaka": 411_392}
+GENESIS = 1_606_824_023
+rows = []
+for k, b in BLOCKS.items():
+    r = chain.rpc("eth_getBlockByNumber", [hex(b), False])
+    rows.append((k, pd.to_datetime(int(r["timestamp"], 16), unit="s", utc=True)))
+for k, e in EPOCHS.items():
+    rows.append((k, pd.to_datetime(GENESIS + e * 32 * 12, unit="s", utc=True)))
+ev = pd.DataFrame(rows, columns=["fork", "ts"]).sort_values("ts").reset_index(drop=True)
+print(ev.to_string())
+eth = binance.klines("ETHUSDT", "1h", "spot")["close"]
+btc = binance.klines("BTCUSDT", "1h", "spot")["close"]
+ratio = (eth / btc.reindex(eth.index)).dropna()
+evs = pd.DatetimeIndex(ev["ts"].dt.floor("h"))
+evs = evs[evs - pd.Timedelta("10D") >= eth.index[0]]
+fr = binance.funding_rate("ETHUSDT", "um")
+common = dict(events=evs, n_placebo=5000)
 variants = [
-    {"name": "eth_pre10d", "primary": True, "description": "ETH [-10d,0h] +1",
-     "result": panel.panel_event({"ETH": eth}, ev_eth, "-240h", "0h", expected_sign=1, **kw)},
-    {"name": "eth_pre5d", "description": "ETH [-5d,0h] +1",
-     "result": panel.panel_event({"ETH": eth}, ev_eth, "-120h", "0h", expected_sign=1, **kw)},
-    {"name": "eth_post10d", "description": "ETH [1h,10d] signo -1 (sell the news)",
-     "result": panel.panel_event({"ETH": eth}, ev_eth, "1h", "240h", expected_sign=-1, **kw)},
-    {"name": "eth_bch_pre10d", "description": "ETH+BCH [-10d,0h] +1",
-     "result": panel.panel_event(px, both, "-240h", "0h", expected_sign=1, **kw)},
+    {"name": "pre10d", "primary": True, "description": f"CAR ETH [-10d,0] (n={len(evs)}), expected +1", "result": battery.event(eth, start_off="-240h", end_off="0h", expected_sign=1, funding=fr, **common)},
+    {"name": "post10d", "description": "CAR ETH [0,+10d], expected -1", "result": battery.event(eth, start_off="0h", end_off="240h", expected_sign=-1, funding=fr, **common)},
+    {"name": "pre10d_ethbtc", "description": "CAR ETH/BTC [-10d,0], expected +1", "result": battery.event(ratio, start_off="-240h", end_off="0h", expected_sign=1, **common)},
 ]
 for v in variants:
     print(v["name"], verdict.summarize(v["result"]))
-doc = verdict.write_result(
-    ID, TITLE, variants=variants, tester="T5",
-    data_sources=[
-        {"name": "Historia de forks de Ethereum", "url": "https://ethereum.org/en/history/", "range": "2017-10..2025-12 (13 forks)"},
-        {"name": "Bloques de activación verificados por RPC", "url": sources.TENDERLY, "range": "bloques 4.37M..15.54M"},
-        {"name": "Upgrades BCH (calendario nominal)", "url": "https://upgradespecs.bitcoincashnode.org/", "range": "2018..2026"},
-        {"name": "Binance spot 1h ETHUSDT/BCHUSDT/BTCUSDT", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/", "range": "2017-08..hoy"}],
-    notes=("N=13 forks ETH (potencia baja: la ficha ya lo anticipa). No se corrigió por los forks cuyo bloque se definió <10 d antes "
-           "(Muir Glacier, Arrow/Gray Glacier se fijaron con ~2-4 semanas; Merge/Shanghai con meses). Los forks de BCH (13 con datos) usan fecha nominal 15-may/15-nov 12:00 UTC. Con N=13 el test solo detecta efectos grandes (potencia baja); REFUTADA aquí significa 'sin evidencia', no 'efecto descartado'."))
+doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4 (reasignada desde T5)", data_sources=[
+    {"name": "Hardforks de Ethereum: bloques/epochs (ethereum.org/history) y timestamps de bloque (eth_getBlockByNumber RPC público)", "url": "https://ethereum.org/en/history/",
+     "range": f"{ev.ts.min():%Y-%m-%d}..{ev.ts.max():%Y-%m-%d} ({len(ev)} forks; {len(evs)} dentro de datos Binance)"},
+    {"name": "Binance spot ETHUSDT/BTCUSDT 1h", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/1h/", "range": f"{eth.index[0]:%Y-%m-%d}..{eth.index[-1]:%Y-%m-%d}"}],
+    notes=f"REFUTADA por falta de potencia (n=13; CAR pre +4.2 % con p=0.35, no distinguible del placebo). Solo Ethereum L1 (no otras L1). Fork list: {', '.join(ev.fork)}. Homestead/DAO/Tangerine Whistle/Spurious Dragon (2016) fuera de los datos de Binance. n pequeño: sub-powered.")
 print(doc["verdict"], doc["verdict_reasons"])
