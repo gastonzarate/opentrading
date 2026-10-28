@@ -546,3 +546,24 @@ def test_data_end_cut_continuous_and_event(tmp_path, monkeypatch):
     doc = verdict.write_result("K1-93", "cut", variants=[{"name": "a", "result": cut, "primary": True}],
                                data_sources=[{"name": "s", "url": "file://x", "range": ""}])
     assert doc["data_end"] == str(end)
+
+
+def test_data_end_two_runs_bit_identical(monkeypatch):
+    """Punto 4 de R: dos corridas con el mismo OT_DATA_END dan resultados idénticos bit a bit,
+    aunque la serie de entrada siga creciendo después del corte."""
+    close, z, _ = _market(n=1200, seed=42)
+    fund = pd.Series(0.0001, index=pd.date_range(close.index[0], close.index[-1], freq="8h"))
+    monkeypatch.setenv("OT_DATA_END", close.index[900].isoformat())
+    kw = dict(expected_sign=1, n_perm=300, rule=np.sign, funding=fund)
+    a = verdict.clean(battery.continuous(z.iloc[:1000], close.iloc[:1000], ["1D", "3D"], **kw), ndigits=17)
+    b = verdict.clean(battery.continuous(z, close, ["1D", "3D"], **kw), ndigits=17)  # más datos después del corte
+    assert a == b
+    rng = np.random.default_rng(18)
+    idx = pd.date_range("2020-01-01", periods=24 * 500, freq="1h", tz="UTC")
+    px = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(len(idx)))), index=idx)
+    ev = pd.date_range("2020-02-03 14:00", periods=30, freq="15D", tz="UTC")
+    monkeypatch.setenv("OT_DATA_END", ev[20].isoformat())
+    e1 = verdict.clean(battery.event(px.iloc[: 24 * 400], ev[:25], "-24h", "0h", expected_sign=1, n_placebo=300),
+                       ndigits=17)
+    e2 = verdict.clean(battery.event(px, ev, "-24h", "0h", expected_sign=1, n_placebo=300), ndigits=17)
+    assert e1 == e2
