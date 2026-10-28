@@ -126,3 +126,10 @@ if __name__ == "__main__":
     fit2 = sm.OLS(big["car"], sm.add_constant(big[["pre48", "debut"]])).fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(big["token"])[0]})
     print("  regresión solo pre48 >= 10 %:", {k: (round(fit2.params[k], 4), round(fit2.tvalues[k], 2)) for k in fit2.params.index}, "n=", len(big))
     print("  placebo por tramos finos de pre48 (>=10 %):", matched_bins(E, P))
+    Eo = E.sort_values("t").reset_index(drop=True)
+    cut = Eo["t"].iloc[int(len(Eo) * 0.6)]
+    for lab, part in (("IS", Eo[Eo["t"] < cut]), ("OOS", Eo[Eo["t"] >= cut])):
+        cm = part.groupby("t")["car_1_121"].mean()
+        print(f"  {lab} desde {str(part['t'].iloc[0])[:10]}: CAR crudo {cm.mean()*100:+.2f} % (n={len(part)});",
+              "exceso vs emparejado:", matched_bins(part, P, n_rep=5000))
+
