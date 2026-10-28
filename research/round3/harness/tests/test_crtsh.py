@@ -12,5 +12,5 @@ def test_public_at_is_max_of_not_before_and_entry_timestamp():
     df = public_rows(j, "1inch.io").set_index("name")["ts"]
     assert df["app.1inch.io"] == pd.Timestamp("2020-04-30 13:45:10.123", tz="UTC")
     assert df["beta.1inch.io"] == pd.Timestamp("2021-01-01 10:00:00", tz="UTC")
-    assert df["v2.1inch.io"] == pd.Timestamp("2022-05-06", tz="UTC")  # sin entry_timestamp: not_before + 1 día (cota conservadora)
+    assert df["v2.1inch.io"] == pd.Timestamp("2022-05-07", tz="UTC")  # sin entry_timestamp: not_before + 2 días (cota segura CA/B Forum)
     assert "*.1inch.io" not in df.index

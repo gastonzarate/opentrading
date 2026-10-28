@@ -13,13 +13,13 @@ from ..cache import cached_frame
 from ..http import get_json
 
 
-ANTEDATE_LAG = pd.Timedelta("1D")  # cota de antedatado de not_before cuando crt.sh no trae entry_timestamp
+ANTEDATE_LAG = pd.Timedelta("2D")  # cota de antedatado de not_before (CA/B Forum Baseline Requirements permiten hasta 48 h) cuando crt.sh no trae entry_timestamp
 
 
 def public_rows(j: list, domain: str) -> pd.DataFrame:
     """Filas (name, public_at). public_at = max(not_before, entry_timestamp) si el JSON trae entry_timestamp; si no
-    (crt.sh actual no lo devuelve en la consulta masiva), not_before + 1 día: las CA antedatan not_before a lo sumo a la
-    medianoche del día (Let's Encrypt 1 h), así que +1 día es una cota conservadora del primer instante público."""
+    (crt.sh actual no lo devuelve en la consulta masiva), not_before + 2 días: los Baseline Requirements del CA/B Forum
+    permiten antedatar notBefore hasta 48 h (Let's Encrypt 1 h), así que +2 días es una cota segura del primer instante público."""
     rows = []
     for c in j:
         nb = pd.Timestamp(c["not_before"]).tz_localize("UTC")

@@ -17,6 +17,8 @@ Diseño fijado ANTES de mirar resultados:
 - Sesgo de supervivencia: tokens deslistados de Binance sin klines accesibles quedan fuera; costo 2 patas.
 - Sin señal pre-TGE: el enunciado 'condicionado a señales pre-TGE' NO se testea.
 """
+# RÉPLICA no oficial (T3 / apoyo a T5): el veredicto oficial de esta hipótesis es de otro tester (ver results/extra/*_T3-replica.json).
+# Re-correr este script escribiría results/<ID>.json (oficial); no hacerlo sin cambiar el destino.
 import re
 
 import _t3 as t

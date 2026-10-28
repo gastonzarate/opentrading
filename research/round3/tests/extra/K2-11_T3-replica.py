@@ -14,6 +14,8 @@ Diseño fijado ANTES de mirar resultados:
 - Sesgo de supervivencia: solo perps con klines accesibles; los anuncios incluyen perps hoy deslistados (se usan si hay datos).
   Tokens elegidos por anuncios históricos, no por liquidez actual (point-in-time por construcción).
 """
+# RÉPLICA no oficial (T3 / apoyo a T5): el veredicto oficial de esta hipótesis es de otro tester (ver results/extra/*_T3-replica.json).
+# Re-correr este script escribiría results/<ID>.json (oficial); no hacerlo sin cambiar el destino.
 import re
 
 import _t3 as t

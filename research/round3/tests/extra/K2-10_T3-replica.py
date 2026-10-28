@@ -13,6 +13,8 @@ Diseño fijado ANTES de mirar resultados:
   realizada; el 'partial' del veredicto controla ambos (partial_all_controls).
 - Variantes: (1) z monto 7d [primaria], (2) z número de mints 7d, (3) z del supply neto 7d (el nivel ya refutado/débil en §4d).
 """
+# RÉPLICA no oficial (T3 / apoyo a T5): el veredicto oficial de esta hipótesis es de otro tester (ver results/extra/*_T3-replica.json).
+# Re-correr este script escribiría results/<ID>.json (oficial); no hacerlo sin cambiar el destino.
 import sys
 
 import _t3 as t

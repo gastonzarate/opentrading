@@ -8,7 +8,7 @@ o ya tomados), así que lo único operable es entrar desde A.
 
 Eventos (S, A, TVL, fuente):
  Uniswap  S 2020-09-01 A 2020-09-16  protocol uniswap-v2           gov.uniswap.org / Decrypt
- Optimism S 2022-03-25 A 2022-04-26  chain Optimism                coinmooner (S); A: anuncio oficial OP (de memoria, sin URL verificada en esta corrida)
+ Optimism S 2022-03-25 A 2022-04-26  chain Optimism                coinmooner (S); A: anuncio 'Introducing the Optimism Collective' 2022-04-26 (https://optimism.io/blog/introducing-the-optimism-collective; Decrypt 2022-04-26 19:18 UTC; captura de Wayback de optimism.mirror.xyz 2022-04-26 17:16 UTC)
  Arbitrum S 2023-02-06 A 2023-03-16  chain Arbitrum                 docs.arbitrum.foundation / Arbitrum Foundation
  Starknet S 2023-11-15 A 2023-12-01  chain Starknet                 The Block (2023-12-01, confirmación de la Fundación)
  Jupiter  S 2023-11-02 A 2023-11-16  protocol jupiter-perpetual-exchange  Jupiter 'Grow the Pie' #1 (2023-11-16); decrypt.co
@@ -56,7 +56,8 @@ variants = [
 oper = [k for k, s, a, _ in EV if a < s]
 t.finalize(ID, TITLE, variants, [
     {"name": "DefiLlama TVL API (protocolos/cadenas y total)", "url": "https://api.llama.fi/v2/historicalChainTvl", "range": "2020..2026"},
+    {"name": "Optimism Collective: anuncio original del airdrop (blog y captura de Wayback)", "url": "https://optimism.io/blog/introducing-the-optimism-collective", "range": "2022-04-26"},
     {"name": "Fechas de snapshot y anuncio curadas a mano (ver docstring: gov.uniswap.org, docs.arbitrum.foundation, The Block, Eigen Foundation, Coinspeaker, cryptobriefing, Decrypt)", "url": "https://docs.arbitrum.foundation/airdrop-eligibility-distribution", "range": "8 eventos 2020-2024"}],
-    notes=(f"PROXY curado a mano (n=8). Operables (A<S): {oper or 'ninguno'}: los 8 anuncios son posteriores al snapshot. La fecha de A de Optimism es de memoria (sin URL verificada). "
+    notes=(f"PROXY curado a mano (n=8). Operables (A<S): {oper or 'ninguno'}: los 8 anuncios son posteriores al snapshot. La fecha de A de Optimism queda verificada con Decrypt (2022-04-26) y una captura de Wayback de optimism.mirror.xyz del 2022-04-26 17:16 UTC. "
            "Las ventanas se miden sobre TVL (mecanismo), no sobre un activo transable; sin token previo al anuncio salvo UNI. Sesgo de selección: airdrops famosos. Potencia muy baja; se baja el mínimo de eventos a 5 (declarado). Eventos usables: 6 de 8; JUP y ZRO se pierden por falta de historia de TVL previa (jupiter-perpetual-exchange desde 2024-01, stargate desde 2025-08 en DefiLlama). Hallazgo descriptivo: el TVL exceso SUBE tras el snapshot (+10 % a 14d, signo opuesto al desarme) y la acumulación previa [S−14d,S] es +19 % (p=0.02, ex post, no operable)."),
     tester=SUPPORT)

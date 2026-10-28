@@ -1,4 +1,6 @@
 """K2-09 — Reaprovisionamiento cold→hot de wallets de exchanges. DATA-GATED (apoyo a T5): ver attempts."""
+# RÉPLICA no oficial (T3 / apoyo a T5): el veredicto oficial de esta hipótesis es de otro tester (ver results/extra/*_T3-replica.json).
+# Re-correr este script escribiría results/<ID>.json (oficial); no hacerlo sin cambiar el destino.
 import _t3 as t
 
 t.verdict.write_data_gated("K2-09", "Exchange Wallet-Label Cold-to-Hot Reshuffle Timing", attempts=[
