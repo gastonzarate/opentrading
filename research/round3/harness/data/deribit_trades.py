@@ -47,14 +47,15 @@ def _fetch_day(currency: str, day: pd.Timestamp) -> pd.DataFrame:
 
 
 def day(currency: str, d) -> pd.DataFrame:
-    d = pd.Timestamp(d, tz="UTC").normalize()
+    d = pd.Timestamp(d)
+    d = (d.tz_localize("UTC") if d.tzinfo is None else d.tz_convert("UTC")).normalize()
     closed = d < pd.Timestamp.now(tz="UTC").normalize()
     return cached_frame("deribit_trades", f"{currency}/{d:%Y-%m-%d}", lambda: _fetch_day(currency, d),
                         ttl=None if closed else 1800.0, meta={"url": URL})
 
 
 def range_(currency: str, start, end) -> pd.DataFrame:
-    parts = [day(currency, d) for d in pd.date_range(start, end, freq="D", tz="UTC")]
+    parts = [day(currency, d) for d in pd.date_range(start, end, freq="D")]
     parts = [p for p in parts if len(p)]
     return pd.concat(parts) if parts else pd.DataFrame()
 
@@ -62,7 +63,7 @@ def range_(currency: str, start, end) -> pd.DataFrame:
 if __name__ == "__main__":
     cur, start = sys.argv[1], sys.argv[2]
     end = sys.argv[3] if len(sys.argv) > 3 else (pd.Timestamp.now(tz="UTC").normalize() - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
-    for d in pd.date_range(start, end, freq="D", tz="UTC"):
+    for d in pd.date_range(start, end, freq="D"):
         n = len(day(cur, d))
         if d.day == 1:
             print(cur, d.date(), n, flush=True)

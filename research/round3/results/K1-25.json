@@ -1,0 +1,124 @@
+{
+ "schema_version": 1,
+ "id": "K1-25",
+ "block": "K1",
+ "title": "Convexidad de liquidación: leverage efectivo agregado en Hyperliquid",
+ "verdict": "DATA-GATED",
+ "verdict_auto": "DATA-GATED",
+ "verdict_reasons": [
+  "sin datos tras agotar fuentes"
+ ],
+ "metrics": {},
+ "n": {},
+ "variants_tested": [],
+ "n_variants": 0,
+ "data_sources": [
+  {
+   "name": "Hyperliquid info API metaAndAssetCtxs (gratis)",
+   "url": "https://api.hyperliquid.xyz/info",
+   "range": null,
+   "notes": "HTTP 200: SOLO snapshot actual (campos ['dayBaseVlm', 'dayNtlVlm', 'funding', 'impactPxs', 'markPx', 'midPx', 'openInterest', 'oraclePx', 'premium', 'prevDayPx']); sin parámetro de tiempo => sin historial de OI/leverage"
+  },
+  {
+   "name": "Hyperliquid info API clearinghouseState por wallet (gratis)",
+   "url": "https://api.hyperliquid.xyz/info",
+   "range": null,
+   "notes": "HTTP 200: snapshot por wallet, sin lista de wallets ni histórico; agregar todo el universo y repetirlo en el tiempo = forward-collect (no backtest)"
+  },
+  {
+   "name": "Hyperliquid S3 archive asset_ctxs (OI diario por activo)",
+   "url": "https://hyperliquid-archive.s3.amazonaws.com/asset_ctxs/20240101.csv.lz4",
+   "range": null,
+   "notes": "HTTP 403 anónimo: bucket requester-pays, exige credenciales AWS propias (las del equipo no son válidas: InvalidClientTokenId); además no contiene posiciones por wallet"
+  },
+  {
+   "name": "stats-data.hyperliquid.xyz leaderboard (gratis)",
+   "url": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
+   "range": null,
+   "notes": "HTTP 200: PnL/volumen acumulado por wallet en snapshot actual; sin posiciones, OI ni margen"
+  },
+  {
+   "name": "0xArchive (OI, posiciones públicas, liquidaciones)",
+   "url": "https://0xarchive.io/",
+   "range": null,
+   "notes": "plan Free = últimos 30 días rodantes; archivo completo desde plan Build"
+  },
+  {
+   "name": "Dwellir Hyperliquid historical (S3 node data, Index API)",
+   "url": "https://www.dwellir.com/docs/hyperliquid/historical-data",
+   "range": null,
+   "notes": "fills/blocks/ABCI state por cotización; Index API desde plan Developer"
+  },
+  {
+   "name": "hyperextend.xyz (OI 1 min, pay-per-request x402)",
+   "url": "https://hyperextend.xyz/",
+   "range": null,
+   "notes": "pago por request en USDC; cobertura histórica no verificada"
+  },
+  {
+   "name": "HyperReplay / bond-labs-dev/hyperliquid-data / c-i/hyperliquid-historical (repos GitHub)",
+   "url": "https://github.com/ConejoCapital/HyperReplay",
+   "range": null,
+   "notes": "herramientas que leen el mismo S3 requester-pays; no incluyen datos"
+  }
+ ],
+ "attempts": [
+  {
+   "source": "Hyperliquid info API metaAndAssetCtxs (gratis)",
+   "url": "https://api.hyperliquid.xyz/info",
+   "result": "HTTP 200: SOLO snapshot actual (campos ['dayBaseVlm', 'dayNtlVlm', 'funding', 'impactPxs', 'markPx', 'midPx', 'openInterest', 'oraclePx', 'premium', 'prevDayPx']); sin parámetro de tiempo => sin historial de OI/leverage",
+   "price": "gratis"
+  },
+  {
+   "source": "Hyperliquid info API clearinghouseState por wallet (gratis)",
+   "url": "https://api.hyperliquid.xyz/info",
+   "result": "HTTP 200: snapshot por wallet, sin lista de wallets ni histórico; agregar todo el universo y repetirlo en el tiempo = forward-collect (no backtest)",
+   "price": "gratis"
+  },
+  {
+   "source": "Hyperliquid S3 archive asset_ctxs (OI diario por activo)",
+   "url": "https://hyperliquid-archive.s3.amazonaws.com/asset_ctxs/20240101.csv.lz4",
+   "result": "HTTP 403 anónimo: bucket requester-pays, exige credenciales AWS propias (las del equipo no son válidas: InvalidClientTokenId); además no contiene posiciones por wallet",
+   "price": "requester-pays (egreso AWS, centavos por archivo de asset_ctxs; fills ~1 GiB/día)"
+  },
+  {
+   "source": "stats-data.hyperliquid.xyz leaderboard (gratis)",
+   "url": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
+   "result": "HTTP 200: PnL/volumen acumulado por wallet en snapshot actual; sin posiciones, OI ni margen",
+   "price": "gratis"
+  },
+  {
+   "source": "0xArchive (OI, posiciones públicas, liquidaciones)",
+   "url": "https://0xarchive.io/",
+   "result": "plan Free = últimos 30 días rodantes; archivo completo desde plan Build",
+   "price": "Build USD 49/mes (Free USD 0, solo 30 días)"
+  },
+  {
+   "source": "Dwellir Hyperliquid historical (S3 node data, Index API)",
+   "url": "https://www.dwellir.com/docs/hyperliquid/historical-data",
+   "result": "fills/blocks/ABCI state por cotización; Index API desde plan Developer",
+   "price": "desde USD 49/mes; S3 archive por cotización"
+  },
+  {
+   "source": "hyperextend.xyz (OI 1 min, pay-per-request x402)",
+   "url": "https://hyperextend.xyz/",
+   "result": "pago por request en USDC; cobertura histórica no verificada",
+   "price": "pay-per-request USDC"
+  },
+  {
+   "source": "HyperReplay / bond-labs-dev/hyperliquid-data / c-i/hyperliquid-historical (repos GitHub)",
+   "url": "https://github.com/ConejoCapital/HyperReplay",
+   "result": "herramientas que leen el mismo S3 requester-pays; no incluyen datos",
+   "price": "egreso AWS"
+  }
+ ],
+ "date_range": {
+  "start": null,
+  "end": null
+ },
+ "notes": "Requiere notional y margen agregados por activo en el tiempo (clearinghouseState de todas las wallets). Ninguna fuente gratuita publica ese histórico. Alternativa viable con aprobación: 0xArchive plan Build (USD 49/mes) o export Parquet por cotización; o forward-collect propio de clearinghouseState (sin backtest hasta acumular meses).",
+ "tester": "T2",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "edb7fb7-dirty",
+ "generated_at": "2026-10-28T15:12:25+00:00"
+}
