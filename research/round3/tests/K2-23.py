@@ -71,6 +71,7 @@ if _auto in (t.verdict.EDGE, t.verdict.WEAK) and _p["median"] <= _p["placebo_mea
 t.finalize(ID, TITLE, variants, [
     {"name": "crt.sh Certificate Transparency (JSON)", "url": "https://crt.sh/?q=%25.uniswap.org&output=json", "range": "2018-06..2026-10"},
     t.src(t.SRC_BINANCE, bench)],
-    notes=(f"{len(prod)} eventos de producto y {len(anyn)} de control en {prod['key'].nunique()} tokens. Fallos: {failed}. Job postings: sin histórico público (no testeado). "
+    notes=("Sesgo de supervivencia: proyectos elegidos con información de hoy (tokens líquidos hoy); universo point-in-time no armado. Costo: 2 patas (0.16 % RT). "
+           f"{len(prod)} eventos de producto y {len(anyn)} de control en {prod['key'].nunique()} tokens. Fallos: {failed}. Job postings: sin histórico público (no testeado). "
            "Regla mecánica sin curación manual; first_seen de nombres anteriores a 2018-06 excluido."),
     tester=SUPPORT, **({"override": _ov, "override_reason": _rs} if _ov else {}))

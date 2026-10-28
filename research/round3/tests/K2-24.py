@@ -44,7 +44,7 @@ nominal = pd.DatetimeIndex([pd.Timestamp(b.year, b.month, 17, tz="UTC") for b in
 ev_nom = nominal[(nominal - pd.Timedelta("6D") > ratio.index[0] + pd.Timedelta("201D")) & (nominal + pd.Timedelta("6D") < ratio.index[-1])]
 ev_act = pd.DatetimeIndex(burns["burn"])
 ev_act = ev_act[(ev_act - pd.Timedelta("6D") > ratio.index[0] + pd.Timedelta("201D")) & (ev_act + pd.Timedelta("6D") < ratio.index[-1])]
-kw = dict(close=ratio, expected_sign=1, n_placebo=5000, regime_close=btc, match=("regime",), trade=True)
+kw = dict(close=ratio, expected_sign=1, n_placebo=5000, regime_close=btc, match=("regime",), trade=True, cost_rt=0.0016)  # par BNB/BTC: 2 patas x 0.08 %
 variants = [
     {"name": "pre5d_nominal17", "primary": True, "description": "[−5d,0] vs día nominal 17 (causal), BNB/BTC",
      "result": t.battery.event(start_off="-5D", end_off="0D", events=ev_nom, **kw)},
@@ -55,4 +55,4 @@ t.finalize(ID, TITLE, variants, [
     {"name": "bnbburn.info /api/getQuarterBurns (NodeReal)", "url": URL, "range": f"{burns['burn'].iloc[0]:%Y-%m-%d}..{burns['burn'].iloc[-1]:%Y-%m-%d} ({len(burns)} burns)"},
     t.src({"name": "Binance spot BNBUSDT 1d", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BNBUSDT/1d/"}, bnb), t.src(t.SRC_BINANCE, btc)],
     notes=(f"{len(ev_nom)} burns usables (nominal) de {len(burns)} publicados. Fechas reales entre el 15 y 24 del mes: la ventana pre se ancla al día 17 nominal. "
-           "Solo BNB (único burn trimestral con fórmula y calendario públicos). tester=T3 (apoyo a T5)."), vol_type=False, tester=SUPPORT)
+           "Costo por 2 patas (0.16 % RT, par BNB/BTC). Sesgo de supervivencia: BNB existe y es líquido hoy. Solo BNB (único burn trimestral con fórmula y calendario públicos). tester=T3 (apoyo a T5)."), vol_type=False, tester=SUPPORT)

@@ -37,13 +37,13 @@
   "oos_p": 0.417117,
   "volnorm_mean": 0.304421,
   "volnorm_p": 0.220156,
-  "pnl_total": 0.615074,
-  "sharpe": 0.518759,
-  "max_dd": -0.234781,
-  "ann_return": 0.0685344,
+  "pnl_total": 0.587874,
+  "sharpe": 0.496582,
+  "max_dd": -0.238781,
+  "ann_return": 0.0655037,
   "n_trades": 34,
-  "sharpe_bull": 0.392981,
-  "sharpe_bear": 0.794963
+  "sharpe_bull": 0.374282,
+  "sharpe_bear": 0.763776
  },
  "metrics": {
   "window": [
@@ -282,39 +282,39 @@
   ],
   "kind": "event",
   "pnl": {
-   "cost_rt": 0.0008,
+   "cost_rt": 0.0016,
    "funding": null,
    "bars": 3278,
    "periods_per_year": 365.25,
    "exposure": 0.0518609,
    "n_trades": 34,
    "win_rate": 0.558824,
-   "avg_trade": 0.0180904,
+   "avg_trade": 0.0172904,
    "gross_total": 0.642274,
-   "cost_total": 0.0272,
+   "cost_total": 0.0544,
    "funding_total": 0.0,
-   "total": 0.615074,
-   "ann_return": 0.0685344,
-   "ann_vol": 0.132112,
-   "sharpe": 0.518759,
-   "max_dd": -0.234781,
+   "total": 0.587874,
+   "ann_return": 0.0655037,
+   "ann_vol": 0.131909,
+   "sharpe": 0.496582,
+   "max_dd": -0.238781,
    "by_regime": {
     "BULL": {
-     "total": 0.283527,
-     "ann_return": 0.062197,
-     "ann_vol": 0.15827,
-     "sharpe": 0.392981,
-     "max_dd": -0.203766,
+     "total": 0.269527,
+     "ann_return": 0.0591259,
+     "ann_vol": 0.157971,
+     "sharpe": 0.374282,
+     "max_dd": -0.206566,
      "bars": 1665,
      "n_trades": 16,
      "win_rate": 0.5625
     },
     "BEAR": {
-     "total": 0.331548,
-     "ann_return": 0.0810018,
-     "ann_vol": 0.101894,
-     "sharpe": 0.794963,
-     "max_dd": -0.152995,
+     "total": 0.318348,
+     "ann_return": 0.0777769,
+     "ann_vol": 0.101832,
+     "sharpe": 0.763776,
+     "max_dd": -0.156595,
      "bars": 1495,
      "n_trades": 18,
      "win_rate": 0.555556
@@ -352,13 +352,13 @@
     "oos_p": 0.417117,
     "volnorm_mean": 0.304421,
     "volnorm_p": 0.220156,
-    "pnl_total": 0.615074,
-    "sharpe": 0.518759,
-    "max_dd": -0.234781,
-    "ann_return": 0.0685344,
+    "pnl_total": 0.587874,
+    "sharpe": 0.496582,
+    "max_dd": -0.238781,
+    "ann_return": 0.0655037,
     "n_trades": 34,
-    "sharpe_bull": 0.392981,
-    "sharpe_bear": 0.794963
+    "sharpe_bull": 0.374282,
+    "sharpe_bear": 0.763776
    }
   },
   {
@@ -381,13 +381,13 @@
     "oos_p": 0.631274,
     "volnorm_mean": -0.0906343,
     "volnorm_p": 0.65247,
-    "pnl_total": 0.291539,
-    "sharpe": 0.262809,
-    "max_dd": -0.361152,
-    "ann_return": 0.0324846,
+    "pnl_total": 0.264339,
+    "sharpe": 0.238499,
+    "max_dd": -0.379152,
+    "ann_return": 0.0294539,
     "n_trades": 34,
-    "sharpe_bull": 0.231626,
-    "sharpe_bear": 0.333477
+    "sharpe_bull": 0.210494,
+    "sharpe_bear": 0.30211
    }
   },
   {
@@ -410,13 +410,13 @@
     "oos_p": 0.579084,
     "volnorm_mean": -0.0550922,
     "volnorm_p": 0.721656,
-    "pnl_total": -0.246765,
-    "sharpe": -0.240099,
-    "max_dd": -0.496201,
-    "ann_return": -0.0274957,
+    "pnl_total": -0.273965,
+    "sharpe": -0.266559,
+    "max_dd": -0.504601,
+    "ann_return": -0.0305265,
     "n_trades": 34,
-    "sharpe_bull": -0.603026,
-    "sharpe_bear": 0.430171
+    "sharpe_bull": -0.62593,
+    "sharpe_bear": 0.392659
    }
   }
  ],
@@ -447,10 +447,10 @@
   "start": "2018-07-17 00:00:00+00:00",
   "end": "2026-10-17 00:00:00+00:00"
  },
- "notes": "34 burns usables (nominal) de 37 publicados. Fechas reales entre el 15 y 24 del mes: la ventana pre se ancla al día 17 nominal. Solo BNB (único burn trimestral con fórmula y calendario públicos). tester=T3 (apoyo a T5).",
+ "notes": "34 burns usables (nominal) de 37 publicados. Fechas reales entre el 15 y 24 del mes: la ventana pre se ancla al día 17 nominal. Costo por 2 patas (0.16 % RT, par BNB/BTC). Sesgo de supervivencia: BNB existe y es líquido hoy. Solo BNB (único burn trimestral con fórmula y calendario públicos). tester=T3 (apoyo a T5).",
  "script": "research/round3/tests/K2-24.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "ffd5da1",
- "generated_at": "2026-10-28T15:24:51+00:00"
+ "git_commit": "b0240bf",
+ "generated_at": "2026-10-28T16:30:11+00:00"
 }

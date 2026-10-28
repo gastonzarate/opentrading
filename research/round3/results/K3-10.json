@@ -43,11 +43,11 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": -0.220519,
-  "sharpe": -0.657705,
+  "sharpe": -0.657701,
   "max_dd": -0.26069,
-  "ann_return": -0.0240133,
+  "ann_return": -0.024013,
   "n_trades": 49,
-  "sharpe_bull": -0.961494,
+  "sharpe_bull": -0.961482,
   "sharpe_bear": -0.180779
  },
  "metrics": {
@@ -269,9 +269,9 @@
     "to": "2026-10-28 08:00:00+00:00",
     "events": 7816
    },
-   "bars": 80500,
+   "bars": 80501,
    "periods_per_year": 8766.0,
-   "exposure": 0.00121739,
+   "exposure": 0.00121738,
    "n_trades": 49,
    "win_rate": 0.428571,
    "avg_trade": -0.00450039,
@@ -279,18 +279,18 @@
    "cost_total": 0.0392,
    "funding_total": 0.00199573,
    "total": -0.220519,
-   "ann_return": -0.0240133,
-   "ann_vol": 0.0365108,
-   "sharpe": -0.657705,
+   "ann_return": -0.024013,
+   "ann_vol": 0.0365105,
+   "sharpe": -0.657701,
    "max_dd": -0.26069,
    "by_regime": {
     "BULL": {
      "total": -0.159618,
-     "ann_return": -0.0350583,
-     "ann_vol": 0.0364624,
-     "sharpe": -0.961494,
+     "ann_return": -0.0350575,
+     "ann_vol": 0.0364619,
+     "sharpe": -0.961482,
      "max_dd": -0.165238,
-     "bars": 39911,
+     "bars": 39912,
      "n_trades": 23,
      "win_rate": 0.347826
     },
@@ -352,11 +352,11 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -0.220519,
-    "sharpe": -0.657705,
+    "sharpe": -0.657701,
     "max_dd": -0.26069,
-    "ann_return": -0.0240133,
+    "ann_return": -0.024013,
     "n_trades": 49,
-    "sharpe_bull": -0.961494,
+    "sharpe_bull": -0.961482,
     "sharpe_bear": -0.180779
    }
   },
@@ -447,10 +447,10 @@
   "start": "2017-12-25 23:00:00+00:00",
   "end": "2026-01-01 23:00:00+00:00"
  },
- "notes": "49 huecos de feriado (21 cierres completos; Good Friday cerrado, Columbus/Veterans abiertos). Placebo fines de semana normales (n=449): IC feriado=0.139, null=0.138±0.145, p=0.994. Power limitado. v1 usaba feriados federales US (reemplazado).",
+ "notes": "49 huecos de feriado (21 cierres completos; Good Friday cerrado solo en 2018-20 y 2022 (cierre temprano 10:15 CT en 2021 y 2023-26; esos 5 huecos viernes->domingo caen en el filtro de fin de semana y quedan fuera); Columbus/Veterans abiertos; CME cripto 24/7 desde 2026-05-29). Placebo fines de semana normales (n=449): IC feriado=0.139, null=0.138±0.145, p=0.994. Power limitado. v1 usaba feriados federales US (reemplazado).",
  "script": "research/round3/tests/K3-10.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "57c515e-dirty",
- "generated_at": "2026-10-28T15:19:14+00:00"
+ "git_commit": "b0240bf",
+ "generated_at": "2026-10-28T16:29:26+00:00"
 }

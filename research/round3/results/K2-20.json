@@ -304,10 +304,10 @@
   "start": "2018-03-06 00:00:00+00:00",
   "end": "2026-10-02 00:00:00+00:00"
  },
- "notes": "85 major bumps en 18 tokens (30 paquetes con datos); 861 minor bumps como control. Fallos de descarga: []. P&L aproximado par token/BTC. Mapa paquete↔token manual (sesgo de selección posible: se eligieron SDKs primarios sin mirar retornos).",
+ "notes": "Sesgo de supervivencia: tokens elegidos con información de hoy (existen y cotizan en Binance); universo point-in-time no armado (barato solo con listados históricos de Binance). Costo: 2 patas (0.16 % RT). 85 major bumps en 18 tokens (30 paquetes con datos); 861 minor bumps como control. Fallos de descarga: []. P&L aproximado par token/BTC. Mapa paquete↔token manual (sesgo de selección posible: se eligieron SDKs primarios sin mirar retornos).",
  "script": "research/round3/tests/K2-20.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "90ca9fa-dirty",
- "generated_at": "2026-10-28T15:40:49+00:00"
+ "git_commit": "b0240bf",
+ "generated_at": "2026-10-28T16:30:07+00:00"
 }

@@ -472,6 +472,6 @@
  "script": "research/round3/tests/K3-08.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "57c515e-dirty",
- "generated_at": "2026-10-28T15:19:10+00:00"
+ "git_commit": "b0240bf",
+ "generated_at": "2026-10-28T16:29:20+00:00"
 }
