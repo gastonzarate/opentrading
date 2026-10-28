@@ -43,4 +43,4 @@ variants = [
 ]
 t.finalize(ID, TITLE, variants, [t.src(t.SRC_YAHOO("BTC=F"), b), t.src(t.SRC_BINANCE, px), t.src(t.SRC_FUND, fr),
            {"name": "CME settlements — intentado", "url": "https://www.cmegroup.com/markets/cryptocurrencies/bitcoin/bitcoin.settlements.html", "range": "403 IP bloqueada"}],
-           notes=f"{len(sig)} vencimientos mensuales; proxy de basis front (sin curva por contrato). 1 obs/mes -> power limitado.")
+           notes=f"Riesgo de roll: BTC=F continuo, contrato asumido rotado en el último viernes (basis medio monótono con DTE). {len(sig)} vencimientos mensuales; proxy de basis front (sin curva por contrato). 1 obs/mes -> power limitado.")

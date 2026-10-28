@@ -15,7 +15,8 @@
   "sign_matches_mechanism": true,
   "oos_ok": false,
   "vol_ok": true,
-  "pnl_ok": true
+  "pnl_ok": true,
+  "phase_ok": true
  },
  "override_reason": null,
  "research_only": false,
@@ -29,11 +30,15 @@
   "p_perm": 0.30194,
   "n_nonoverlap": 105,
   "n_overlap": 105,
+  "n_effective": 105,
   "is_ic": 0.209773,
   "oos_ic": -0.200065,
   "partial_ic_vol": 0.107234,
   "partial_p_vol": 0.314137,
   "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.110543,
+  "n_phases": 1,
   "pnl_total": 0.76621,
   "sharpe": 0.522717,
   "max_dd": -0.272433,
@@ -59,6 +64,8 @@
     "ic_overlap": 0.0259278,
     "hac_t_overlap": 0.268824,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "28 days 00:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": 0.0259278,
      "min": 0.0259278,
@@ -71,6 +78,9 @@
     "perm_block": 5,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.190115,
+    "n_effective": 105,
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": -0.0205453,
      "oos_ic": 0.108014,
@@ -111,6 +121,8 @@
     "ic_overlap": 0.110543,
     "hac_t_overlap": 1.04667,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "28 days 00:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": 0.110543,
      "min": 0.110543,
@@ -123,6 +135,9 @@
     "perm_block": 5,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.210742,
+    "n_effective": 105,
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.209773,
      "oos_ic": -0.200065,
@@ -163,6 +178,8 @@
     "ic_overlap": 0.140618,
     "hac_t_overlap": 1.38907,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "28 days 00:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": 0.140618,
      "min": 0.140618,
@@ -175,6 +192,9 @@
     "perm_block": 5,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.202768,
+    "n_effective": 105,
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.233391,
      "oos_ic": -0.181104,
@@ -261,12 +281,18 @@
      "win_rate": 0.5625
     }
    },
-   "hold": "2D"
+   "hold": "2D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
   }
  },
  "n": {
   "observations_overlap": 105,
   "observations_nonoverlap": 105,
+  "observations_effective": 105,
+  "sparse_decisions": true,
   "trades": 105
  },
  "variants_tested": [
@@ -283,11 +309,15 @@
     "p_perm": 0.30194,
     "n_nonoverlap": 105,
     "n_overlap": 105,
+    "n_effective": 105,
     "is_ic": 0.209773,
     "oos_ic": -0.200065,
     "partial_ic_vol": 0.107234,
     "partial_p_vol": 0.314137,
     "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.110543,
+    "n_phases": 1,
     "pnl_total": 0.76621,
     "sharpe": 0.522717,
     "max_dd": -0.272433,
@@ -310,11 +340,15 @@
     "p_perm": 0.365927,
     "n_nonoverlap": 105,
     "n_overlap": 105,
+    "n_effective": 105,
     "is_ic": 0.227967,
     "oos_ic": -0.236042,
     "partial_ic_vol": 0.083526,
     "partial_p_vol": 0.391522,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0880676,
+    "n_phases": 1
    }
   },
   {
@@ -379,10 +413,10 @@
   "start": "2018-01-25 00:00:00+00:00",
   "end": "2026-09-24 00:00:00+00:00"
  },
- "notes": "105 vencimientos mensuales; proxy de basis front (sin curva por contrato). 1 obs/mes -> power limitado.",
+ "notes": "Riesgo de roll: BTC=F continuo, contrato asumido rotado en el último viernes (basis medio monótono con DTE). 105 vencimientos mensuales; proxy de basis front (sin curva por contrato). 1 obs/mes -> power limitado.",
  "script": "research/round3/tests/K3-04.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "4390750",
- "generated_at": "2026-10-28T15:08:17+00:00"
+ "git_commit": "9c76633",
+ "generated_at": "2026-10-28T15:16:59+00:00"
 }

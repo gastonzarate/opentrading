@@ -29,11 +29,15 @@
   "p_perm": 0.0353929,
   "n_nonoverlap": 306,
   "n_overlap": 3056,
+  "n_effective": 306,
   "is_ic": 0.150666,
   "oos_ic": 0.0604211,
   "partial_ic_vol": 0.125613,
   "partial_p_vol": 0.0317936,
   "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.0789267,
+  "n_phases": 10,
   "pnl_total": -2.05322,
   "sharpe": -0.689883,
   "max_dd": -2.14117,
@@ -59,6 +63,8 @@
     "ic_overlap": 0.0857517,
     "hac_t_overlap": 3.15156,
     "overlap_bars_per_horizon": 5,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
      "mean": 0.0865441,
      "min": 0.0453985,
@@ -71,6 +77,9 @@
     "perm_block": 8,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.0805013,
+    "n_effective": 613,
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.0513065,
      "oos_ic": 0.0412214,
@@ -121,6 +130,8 @@
     "ic_overlap": 0.0784044,
     "hac_t_overlap": 2.27183,
     "overlap_bars_per_horizon": 10,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
      "mean": 0.0789267,
      "min": 0.00520063,
@@ -133,6 +144,9 @@
     "perm_block": 7,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.116908,
+    "n_effective": 306,
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.150666,
      "oos_ic": 0.0604211,
@@ -183,6 +197,8 @@
     "ic_overlap": 0.0733569,
     "hac_t_overlap": 1.8279,
     "overlap_bars_per_horizon": 15,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
      "mean": 0.0754682,
      "min": 0.00403418,
@@ -195,6 +211,9 @@
     "perm_block": 6,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.1427,
+    "n_effective": 204,
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.13396,
      "oos_ic": -0.0585213,
@@ -291,12 +310,18 @@
      "win_rate": 0.545455
     }
    },
-   "hold": "10D"
+   "hold": "10D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
   }
  },
  "n": {
   "observations_overlap": 3056,
   "observations_nonoverlap": 306,
+  "observations_effective": 306,
+  "sparse_decisions": false,
   "trades": 223
  },
  "variants_tested": [
@@ -313,11 +338,15 @@
     "p_perm": 0.0353929,
     "n_nonoverlap": 306,
     "n_overlap": 3056,
+    "n_effective": 306,
     "is_ic": 0.150666,
     "oos_ic": 0.0604211,
     "partial_ic_vol": 0.125613,
     "partial_p_vol": 0.0317936,
     "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0789267,
+    "n_phases": 10,
     "pnl_total": -2.05322,
     "sharpe": -0.689883,
     "max_dd": -2.14117,
@@ -340,11 +369,15 @@
     "p_perm": 0.0995801,
     "n_nonoverlap": 323,
     "n_overlap": 3226,
+    "n_effective": 323,
     "is_ic": 0.0826437,
     "oos_ic": 0.0868045,
     "partial_ic_vol": 0.09424,
     "partial_p_vol": 0.0877824,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0715388,
+    "n_phases": 10
    }
   },
   {
@@ -360,11 +393,15 @@
     "p_perm": 0.0681864,
     "n_nonoverlap": 306,
     "n_overlap": 3056,
+    "n_effective": 306,
     "is_ic": 0.120554,
     "oos_ic": 0.0818319,
     "partial_ic_vol": 0.107744,
     "partial_p_vol": 0.0633873,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0790206,
+    "n_phases": 10
    }
   }
  ],
@@ -400,10 +437,10 @@
   "start": "2018-06-07 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
- "notes": "PROXY: front/spot anualizado, no next−front. Controles funding_7d y F3 (spot-perp Binance) en partial_all_controls. Lectura: el IC es POSITIVO (contango alto precede retornos mayores, tendencia/régimen), contrario al fade del mecanismo; p=0.035 bruto, p_adj Bonferroni(3)=0.106 y el fade pierde dinero (Sharpe<0). Refutada como señal contrarian.",
+ "notes": "Riesgo de roll: BTC=F es continuo front-month; el contrato se asume rotado en el último viernes del mes (validado: basis medio ≈0 con DTE≤5 y +0.31 % con DTE 20-31). PROXY: front/spot anualizado, no next−front. Controles funding_7d y F3 (spot-perp Binance) en partial_all_controls. Lectura: el IC es POSITIVO (contango alto precede retornos mayores, tendencia/régimen), contrario al fade del mecanismo; p=0.035 bruto, p_adj Bonferroni(3)=0.106 y el fade pierde dinero (Sharpe<0). Refutada como señal contrarian.",
  "script": "research/round3/tests/K3-11.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "4390750",
- "generated_at": "2026-10-28T15:08:26+00:00"
+ "git_commit": "9c76633",
+ "generated_at": "2026-10-28T15:17:02+00:00"
 }
