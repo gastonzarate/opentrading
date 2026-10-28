@@ -1,0 +1,277 @@
+{
+ "schema_version": 1,
+ "id": "K2-08",
+ "block": "K2",
+ "title": "Token-Generation-Event Countdown Compression (PROXY: debut en Binance spot)",
+ "verdict": "EDGE",
+ "verdict_auto": "EDGE",
+ "verdict_reasons": [
+  "p=0.00019996 (adj 0.001), signo ok, OOS ok, vol ok, P&L neto>0"
+ ],
+ "checks": {
+  "p": 0.00019996,
+  "p_adj_bonferroni": 0.0009998,
+  "n_variants": 5,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "d0_to_d3",
+  "kind": "event",
+  "window": [
+   "0D",
+   "3D"
+  ],
+  "n_events": 188,
+  "mean_car": -0.08077,
+  "placebo_mean": -0.010242,
+  "p_placebo": 0.00019996,
+  "hit_rate": 0.760638,
+  "is_mean": -0.101802,
+  "oos_mean": -0.0497753,
+  "oos_p": 0.000333222,
+  "volnorm_mean": -0.308801,
+  "volnorm_p": 0.00019996,
+  "pnl_total": 14.884,
+  "sharpe": 2.06957,
+  "max_dd": -2.47031,
+  "ann_return": 3.72099,
+  "n_trades": 188,
+  "sharpe_bull": null,
+  "sharpe_bear": null
+ },
+ "metrics": {
+  "kind": "event",
+  "window": [
+   "0D",
+   "3D"
+  ],
+  "n_events": 188,
+  "n_candidates": 20831,
+  "expected_sign": -1,
+  "mean": -0.08077,
+  "placebo_mean": -0.010242,
+  "placebo_sd": 0.00757951,
+  "p_placebo": 0.00019996,
+  "p_one_sided": 0.00019996,
+  "hit_rate": 0.760638,
+  "median": -0.109464,
+  "vol_normalized": {
+   "mean": -0.308801,
+   "placebo_mean": 0.0,
+   "p_placebo": 0.00019996
+  },
+  "oos": {
+   "is": {
+    "mean": -0.101802,
+    "placebo_mean": -0.0101497,
+    "p_placebo": 0.000333222,
+    "n": 112
+   },
+   "oos": {
+    "mean": -0.0497753,
+    "placebo_mean": -0.0105484,
+    "p_placebo": 0.000333222,
+    "n": 76,
+    "from": "2022-03-18 00:00:00+00:00"
+   }
+  },
+  "pnl": {
+   "total": 14.884,
+   "sharpe": 2.06957,
+   "n_trades": 188,
+   "max_dd": -2.47031,
+   "ann_return": 3.72099,
+   "by_regime": {}
+  },
+  "range": [
+   "2018-06-01 00:00:00+00:00",
+   "2026-02-13 00:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 188,
+  "placebo_candidates": 20831,
+  "trades": 188
+ },
+ "variants_tested": [
+  {
+   "name": "d0_to_d3",
+   "description": "token/BTC [día0,+3d] (−1)",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "3D"
+    ],
+    "n_events": 188,
+    "mean_car": -0.08077,
+    "placebo_mean": -0.010242,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.760638,
+    "is_mean": -0.101802,
+    "oos_mean": -0.0497753,
+    "oos_p": 0.000333222,
+    "volnorm_mean": -0.308801,
+    "volnorm_p": 0.00019996,
+    "pnl_total": 14.884,
+    "sharpe": 2.06957,
+    "max_dd": -2.47031,
+    "ann_return": 3.72099,
+    "n_trades": 188,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "d0_to_d7",
+   "description": "[día0,+7d] (−1)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "7D"
+    ],
+    "n_events": 188,
+    "mean_car": -0.100282,
+    "placebo_mean": -0.0216156,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.691489,
+    "is_mean": -0.118851,
+    "oos_mean": -0.0729174,
+    "oos_p": 0.000666445,
+    "volnorm_mean": -0.322637,
+    "volnorm_p": 0.00019996,
+    "pnl_total": 18.5523,
+    "sharpe": 2.1708,
+    "max_dd": -1.76938,
+    "ann_return": 4.63807,
+    "n_trades": 188,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "d1_to_d4",
+   "description": "[día1,+4d] (−1), omite el día de debut",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "1D",
+     "4D"
+    ],
+    "n_events": 188,
+    "mean_car": -0.042208,
+    "placebo_mean": -0.00919931,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.675532,
+    "is_mean": -0.0396393,
+    "oos_mean": -0.0459936,
+    "oos_p": 0.000666445,
+    "volnorm_mean": -0.203865,
+    "volnorm_p": 0.00019996,
+    "pnl_total": 7.63431,
+    "sharpe": 1.34107,
+    "max_dd": -1.42259,
+    "ann_return": 1.90858,
+    "n_trades": 188,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "d0_to_d3_perp_at_day0",
+   "description": "[día0,+3d] solo tokens con perp USDT-M ya listado el día 0 (EJECUTABLE: se puede shortear)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "3D"
+    ],
+    "n_events": 43,
+    "mean_car": -0.0527736,
+    "placebo_mean": -0.012747,
+    "p_placebo": 0.00579884,
+    "hit_rate": 0.627907,
+    "is_mean": 0.0156122,
+    "oos_mean": -0.147754,
+    "oos_p": 0.000333222,
+    "volnorm_mean": -0.182005,
+    "volnorm_p": 0.00579884,
+    "pnl_total": 2.20046,
+    "sharpe": 0.571884,
+    "max_dd": -1.24312,
+    "ann_return": 0.550116,
+    "n_trades": 43,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "d0_to_d3_up_day0",
+   "description": "[día0,+3d] solo si el día 0 cerró sobre su apertura",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "3D"
+    ],
+    "n_events": 147,
+    "mean_car": -0.0791593,
+    "placebo_mean": -0.0109686,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.768707,
+    "is_mean": -0.0932622,
+    "oos_mean": -0.0581245,
+    "oos_p": 0.000666445,
+    "volnorm_mean": -0.281236,
+    "volnorm_p": 0.00019996,
+    "pnl_total": 11.4012,
+    "sharpe": 1.66475,
+    "max_dd": -2.47031,
+    "ann_return": 2.8503,
+    "n_trades": 147,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  }
+ ],
+ "n_variants": 5,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.00019996,
+  "p_adj": 0.0009998
+ },
+ "data_sources": [
+  {
+   "name": "Binance CMS: anuncios 'Binance Will List'",
+   "url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=48",
+   "range": "2017-09-09..2026-10-13 (251 anuncios)"
+  },
+  {
+   "name": "Binance spot USDT klines (primer día)",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
+   "range": "2017-08-18..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2018-06-01 00:00:00+00:00",
+  "end": "2026-02-13 00:00:00+00:00"
+ },
+ "notes": "EJECUTABILIDAD: perp USDT-M disponible el día 0 solo en 23% de los listados (a 3d 28%; sin perp 25%); shortear spot no es posible. Subconjunto con perp el día 0 (n=43): CAR -0.053 vs placebo -0.013 (p=0.0058), IS 0.016 y OOS -0.148 (inestable). El costo 0.16% RT no incluye funding ni deslizamiento de tokens recién listados. Disponibilidad de perp respecto del listado spot: {'perp<=dia0': 0.22872340425531915, 'perp<=dia1': 0.2765957446808511, 'perp<=dia3': 0.28191489361702127, 'perp<=dia7': 0.30851063829787234, 'perp<=dia30': 0.32978723404255317, 'sin_perp': 0.25}. 188 tokens usables (63 descartados: {'sin símbolo': 37, 'corto': 15, 'sin klines': 11}). PROXY: debut en Binance spot, sin calendario TGE ni pre-market; el enunciado 'condicionado a señales pre-TGE' no es testeable. Placebo de edad (días 30-200 del mismo token), no TGEs aleatorios de otros tokens. Supervivencia: solo tokens con klines accesibles. Costo 2 patas.",
+ "script": "research/round3/tests/K2-08.py",
+ "tester": "T3 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "796c717",
+ "generated_at": "2026-10-28T20:38:33+00:00"
+}
