@@ -102,7 +102,7 @@ def hac_t(x, y, lags: int) -> float:
     """t de Newey-West de la pendiente rank(y)~rank(x) (para el IC solapado)."""
     x, y = np.asarray(x, float), np.asarray(y, float)
     ok = np.isfinite(x) & np.isfinite(y)
-    if ok.sum() < 10:
+    if ok.sum() < 10 or np.ptp(x[ok]) == 0 or np.ptp(y[ok]) == 0:
         return np.nan
     X = sm.add_constant(_rank(x[ok]))
     res = sm.OLS(_rank(y[ok]), X).fit(cov_type="HAC", cov_kwds={"maxlags": max(1, int(lags))})
@@ -138,6 +138,11 @@ def ic_suite(frame: pd.DataFrame, horizon, *, controls: list[str] = (), n_perm: 
     out["ic_overlap"] = spearman(df["signal"], df["fwd"])
     out["hac_t_overlap"] = hac_t(df["signal"], df["fwd"], lags)
     out["overlap_bars_per_horizon"] = lags
+    # Decisiones tan espaciadas como el horizonte (semanal/mensual): la muestra solapada ya no
+    # solapa casi nada y es la muestra efectiva. Solo informativo: la p sigue siendo la no solapada.
+    sparse = bool(spacing >= pd.Timedelta(horizon).value)
+    out["decision_spacing"] = str(pd.Timedelta(int(spacing)))
+    out["sparse_decisions"] = sparse
 
     offs = nonoverlap_offsets(df.index, horizon)
     off_ics = [spearman(df["signal"][m], df["fwd"][m]) for m in offs]
@@ -148,6 +153,7 @@ def ic_suite(frame: pd.DataFrame, horizon, *, controls: list[str] = (), n_perm: 
     pp = perm_pvalue(no["signal"], no["fwd"], n_perm=n_perm, block=block, seed=seed)
     out.update({"ic_nonoverlap": pp["ic"], "p_perm": pp["p"], "n_nonoverlap": pp["n"], "perm_block": pp["block"],
                 "n_perm": pp["n_perm"], "null_abs_ic_p95": pp.get("null_p95")})
+    out["n_effective"] = n if sparse else pp["n"]
     s = split_ic(no["signal"], no["fwd"], oos_frac)
     k = s["is_n"]
     s["oos_p_perm"] = perm_pvalue(no["signal"][k:], no["fwd"][k:], n_perm=n_perm, seed=seed + 1)["p"]

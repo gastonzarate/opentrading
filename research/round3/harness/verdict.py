@@ -86,6 +86,7 @@ def summarize(res: dict) -> dict:
         s = {"kind": "continuous", "horizon": res["primary"], "ic_overlap": h.get("ic_overlap"),
              "hac_t_overlap": h.get("hac_t_overlap"), "ic_nonoverlap": h.get("ic_nonoverlap"),
              "p_perm": h.get("p_perm"), "n_nonoverlap": h.get("n_nonoverlap"), "n_overlap": h.get("n_overlap"),
+             "n_effective": h.get("n_effective"),
              "is_ic": h.get("oos", {}).get("is_ic"), "oos_ic": h.get("oos", {}).get("oos_ic"),
              "partial_ic_vol": (h.get("partial") or {}).get("ic"),
              "partial_p_vol": (h.get("partial") or {}).get("p_perm"),
@@ -225,8 +226,14 @@ def write_result(
     else:
         h = res["horizons"][res["primary"]]
         n = {"observations_overlap": h.get("n_overlap"), "observations_nonoverlap": h.get("n_nonoverlap"),
+             "observations_effective": h.get("n_effective"), "sparse_decisions": h.get("sparse_decisions"),
              "trades": pnl.get("n_trades")}
         rng = res.get("range")
+    g = pnl.get("stale_guard") or {}
+    if g.get("applied"):
+        notes = (notes + " " if notes else "") + (
+            f"[harness] P&L sin hold/max_age explícitos: posiciones cerradas tras {g['max_age']} "
+            f"(1.5 × periodicidad de la señal {g['periodicity']}).")
     doc = {
         "schema_version": SCHEMA_VERSION,
         "id": hid,
@@ -293,7 +300,7 @@ def md_line(doc: dict) -> str:
                f"n={p.get('n_events')}) · OOS {_fmt(p.get('oos_mean'))} · CAR/vol p={_fmt(p.get('volnorm_p'))}")
     else:
         key = (f"{p.get('horizon')}: IC no-solap {_fmt(p.get('ic_nonoverlap'))} (p={_fmt(p.get('p_perm'))}, "
-               f"n={p.get('n_nonoverlap')}) · solap {_fmt(p.get('ic_overlap'))} · OOS {_fmt(p.get('oos_ic'))} · "
+               f"n={p.get('n_nonoverlap')}{', n_ef=' + str(p.get('n_effective')) if p.get('n_effective') not in (None, p.get('n_nonoverlap')) else ''}) · solap {_fmt(p.get('ic_overlap'))} · OOS {_fmt(p.get('oos_ic'))} · "
                f"parcial(vol) {_fmt(p.get('partial_ic_vol'))}")
     if p.get("sharpe") is not None:
         key += f" · Sharpe {_fmt(p.get('sharpe'), 2)} (BULL {_fmt(p.get('sharpe_bull'), 2)} / BEAR {_fmt(p.get('sharpe_bear'), 2)})"

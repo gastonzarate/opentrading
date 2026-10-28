@@ -95,10 +95,29 @@ def continuous(
     reg = _regime(regime_close if regime_close is not None else _daily(c), regime_ma)
     if rule is not None:
         decided = pd.Series(np.asarray(rule(frame["signal"]), dtype=float), index=dts)
-        pos = _pnl.hold_positions(decided, bars, hold)
+        guard = {"applied": False}
+        eff_hold = hold
+        if hold is None and max_age is None:
+            # Sin hold ni max_age explícitos: no arrastrar posiciones con un dato viejo (huecos de
+            # publicación). Tope = 1.5 × periodicidad nativa de la SEÑAL (mediana de diffs de su
+            # available_at), nunca de la grilla de barras.
+            pub = utc_index(signal.dropna().index).unique().sort_values()
+            if len(pub) > 2:
+                period = pd.Timedelta(int(np.median(np.diff(pub.asi8))))
+                limit = 1.5 * period
+                guard = {"applied": True, "periodicity": str(period), "max_age": str(limit)}
+                if decision == "on_update":
+                    eff_hold = limit
+                else:
+                    age = dts - pub[np.clip(pub.searchsorted(dts, side="right") - 1, 0, None)]
+                    stale = np.asarray(age > limit)
+                    guard["stale_decisions"] = int(stale.sum())
+                    decided[stale] = 0.0
+        pos = _pnl.hold_positions(decided, bars, eff_hold)
         bt = _pnl.backtest(c, pos, cost_rt=cost_rt, funding=funding, regime=reg)
         out["_equity"] = bt.pop("equity")
-        bt["hold"] = hold
+        bt["hold"] = str(eff_hold) if eff_hold is not None else None
+        bt["stale_guard"] = guard
         out["pnl"] = bt
     return out
 
