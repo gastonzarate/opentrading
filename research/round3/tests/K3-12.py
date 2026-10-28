@@ -28,7 +28,10 @@ fr = binance.funding_rate("BTCUSDT", "um")
 fomc = calendars.fomc_meetings(2017)
 sched = fomc[(fomc["kind"] == "scheduled") & fomc["announce_at"].notna()]
 events = pd.DatetimeIndex(sched["announce_at"])
-events = events[(events - pd.Timedelta("48h") >= px.index[0]) & (events <= px.index[-1])]
+# Muestra fija (auditada): reuniones hasta EVENTS_END. La FOMC del 2026-10-28 queda fuera por decisión
+# del TL, para que la muestra no cambie al re-correr.
+EVENTS_END = pd.Timestamp("2026-10-27", tz="UTC")
+events = events[(events - pd.Timedelta("48h") >= px.index[0]) & (events <= px.index[-1]) & (events <= EVENTS_END)]
 
 common = dict(close=px, events=events, expected_sign=1, n_placebo=5000, funding=fr)
 variants = [
