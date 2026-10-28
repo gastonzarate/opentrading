@@ -100,7 +100,7 @@ doc = verdict.write_result(
     override=verdict.REFUTED,
     override_reason=("El diseño fijado exigía que el IC sobreviva al control por vol realizada Y por movimiento absoluto pasado de 7d. "
                      "partial_all_controls: IC 0.031 (p=0.72) vs IC bruto 0.26: la señal es clustering de vol (actividad de exchanges ~ régimen de vol), no información adicional. "
-                     "El auto-veredicto solo miró el control por rv (0.156, p=0.04)."),
+                     "El auto-veredicto solo miró el control por rv (0.156, p=0.04). Auditoría de R (review/K2-09_check.py, df26f9f): con control HAR (|r| pasado 1D/7D/30D) sobre el diario completo el parcial es 0.078 (p=0.055), con heterogeneidad entre fases (0.025/0.065/0.142); correlación de la señal con el |r| de 7d ≈ 0.4. Redundante con la persistencia de la vol, residuo chico no significativo (al borde: protocolo literal daría 🟡)."),
     data_sources=[
         {"name": "BigQuery crypto_ethereum.transactions (agregado por día/origen/destino)", "url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=crypto_ethereum",
          "range": f"{days[0]:%Y-%m-%d}..{days[-1]:%Y-%m-%d}, 237 GB, {len(df)} filas agregadas"},
