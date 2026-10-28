@@ -66,6 +66,11 @@ Estados: `aceptada` · `aceptada con notas` · `pendiente de corrección` · `re
 | K2-10 | T2 (apoyo a T5) | 7b23c2b → 37d2b83 | ❌ REFUTADA (p=0.70) | aceptada (corregido) | no | JSON con `git_commit 212f8dc-dirty`: re-generar limpio. Timestamps interpolados cada 100 bloques (~20 min): verificar que la interpolación no adelante el evento (usar el ancla posterior). |
 | K2-03 | T1 (apoyo a T5) | 4a677ac | ❌ REFUTADA por falta de potencia | aceptada con corrección | sí (muestra, `sample_K2-03_rerun.py`, placebo propio por hora:minuto UTC y régimen): n=32 únicos, vol Bybit [0,+2h] +17 % sobre el placebo, p=0.22 (T1: +19 %, p=0.14) | **38 eventos pero 33 instantes únicos**: varios anuncios del mismo mantenimiento cuentan dos o tres veces (pseudo-replicación). Deduplicar por inicio. `battery.event` no deduplica anclas: sugerencia para el harness. |
 | K2-04 | T1 (apoyo a T5) | 4a677ac | ❌ REFUTADA por falta de potencia (n=17) | aceptada | no | Status pages Atlassian retienen ~6 semanas: forward-collect a SUMMARY. |
+| K4-06 | T4 | 88a7f76 (pre-auditoría; falta re-corrida con 898fd4d) | 🔬 RESEARCH-ONLY (primaria ❌ p=0.72) | aceptada con nota | no | La "concentración" (71 % del USD liquidado en los 5 bloques siguientes a un update con salto >0.3 %, null circular 3.4 %, p=0.0005) es **mecánica**: en Aave las liquidaciones solo se habilitan cuando cambia el precio del oráculo, así que ocurren por construcción justo después de un update. No es información sobre el precio ni una señal: debe ir en SUMMARY como descripción del mecanismo, no como resultado. |
+| K4-11 | T4 | 88a7f76 | ⛔ DATA-GATED | aceptada | — | 8 intentos con resultado; 3 fechas verificadas (n<5). Destrabe = curar fechas de fin de season (forward/foros). |
+| K4-13 | T4 | 88a7f76 | ❌ REFUTADA | pendiente de re-corrida limpia | no | JSON `a9c12e4-dirty`. |
+| K4-16 | T4 | 88a7f76 | 🔬 RESEARCH-ONLY (❌, 10 episodios) | aceptada | no | Sub-powered; solo Arbitrum. |
+| K4-01/04/24/25 (T4) | T4 | 88a7f76 | réplicas de las de T1 | — | — | En el merge me quedé con las de T1 (oficiales por decisión del TL). |
 
 ## Auditorías del harness
 
