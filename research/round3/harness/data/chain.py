@@ -264,3 +264,95 @@ def usd_value(df: pd.DataFrame, col: str, token_col: str, prices: dict[str, pd.S
         p = prices[proxy].reindex(df.index[m], method="ffill")
         out[m] = amt.to_numpy() * p.to_numpy() * ratio
     return out
+
+
+# ------------------------------------------------------------------ eth_call histórico en lote
+BATCH_RPC = "https://rpc.mevblocker.io"
+
+
+def eth_call_batch(calls: list[tuple[str, str, int]], batch: int = 100, url: str = BATCH_RPC) -> list[str | None]:
+    """calls = [(to, data, block)] -> lista de resultados hex (None si revierte/ no existe aún)."""
+    out: list[str | None] = []
+    for i in range(0, len(calls), batch):
+        part = calls[i:i + batch]
+        payload = [{"jsonrpc": "2.0", "id": k, "method": "eth_call", "params": [{"to": t, "data": d}, hex(b)]}
+                   for k, (t, d, b) in enumerate(part)]
+        delay = 1.0
+        for a in range(8):
+            try:
+                r = _post(url, payload, timeout=120)
+                j = r.json()
+                if isinstance(j, dict) or r.status_code == 429:
+                    raise RpcError(str(j)[:100])
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(delay); delay = min(delay * 2, 30)
+        else:
+            raise RpcError("eth_call_batch agotó reintentos")
+        res = {x["id"]: x.get("result") for x in j}
+        out += [res.get(k) for k in range(len(part))]
+    return out
+
+
+def sample_blocks(freq: str = "4h", start: str = "2021-08-06", end: str | None = None) -> pd.DataFrame:
+    """Último bloque minado en o antes de cada marca de `freq`. Columnas: block, ts_block (available_at)."""
+    b = eth_blocks()
+    end_ts = pd.Timestamp(end, tz="UTC") if end else b["ts"].iloc[-1]
+    grid = pd.date_range(pd.Timestamp(start, tz="UTC"), end_ts, freq=freq)
+    ts = b["ts"]
+    pos = ts.searchsorted(grid, side="right") - 1
+    pos = pos[pos >= 0]
+    return pd.DataFrame({"block": b.index.to_numpy()[pos], "ts_block": ts.iloc[pos].array}, index=grid[-len(pos):])
+
+
+def call_series(key: str, to: str, data: str, freq: str = "4h", start: str = "2023-01-05", end: str | None = None) -> pd.DataFrame:
+    """Resultado crudo (hex) de eth_call(to, data) muestreado en la grilla `freq`. Index = grilla (instante en que se conoce)."""
+    def fetch():
+        sb = sample_blocks(freq, start, end)
+        res = eth_call_batch([(to, data, int(b)) for b in sb["block"]])
+        df = sb.copy(); df["raw"] = res
+        return df
+    return cached_frame("eth_call", f"{key}_{freq}_{start}", fetch, ttl=86400 * 3650,
+                        meta={"url": BATCH_RPC, "to": to, "data": data})
+
+
+def word(raw: str | None, i: int, signed_: bool = False) -> float:
+    if not isinstance(raw, str) or len(raw) < 2 + 64 * (i + 1):
+        return float("nan")
+    v = int(raw[2 + 64 * i: 2 + 64 * (i + 1)], 16)
+    return float(signed(v) if signed_ else v)
+
+
+AAVE_ADDR_PROVIDER = "0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e"
+AAVE_ASSETS = {"USDC": "a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", "USDT": "dac17f958d2ee523a2206206994597c13d831ec7",
+               "WETH": "c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2", "DAI": "6b175474e89094c44da98b954eedeac495271d0f",
+               "wstETH": "7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"}
+
+
+def aave_reserve_series(sym: str, freq: str = "4h", start: str = "2023-01-05") -> pd.DataFrame:
+    """Aave V3 mainnet, estado del reserve en la grilla: supply_rate, variable_borrow_rate (APR, ray/1e27),
+    utilization = totalVariableDebt/totalAToken, total_atoken (unidades del token). Index = grilla (conocido en el bloque)."""
+    asset = AAVE_ASSETS[sym]
+    data = "0x35ea6a75" + "0" * 24 + asset
+    dec = next(v[1] for k, v in TOKENS.items() if k.endswith(asset))
+
+    def fetch():
+        sb = sample_blocks(freq, start)
+        prov = eth_call_batch([(AAVE_ADDR_PROVIDER, topic("getPoolDataProvider()")[:10], int(b)) for b in sb["block"]])
+        calls, ok = [], []
+        for p, b in zip(prov, sb["block"]):
+            ok.append(bool(p))
+            calls.append(("0x" + p[-40:] if p else AAVE_ADDR_PROVIDER, data, int(b)))
+        res = eth_call_batch(calls)
+        df = sb.copy()
+        df["raw"] = [r if o else None for r, o in zip(res, ok)]
+        return df
+    df = cached_frame("eth_call", f"aave3_reserve_{sym}_{freq}_{start}", fetch, ttl=86400 * 3650,
+                      meta={"url": "Aave V3 PoolDataProvider.getReserveData via " + BATCH_RPC})
+    out = pd.DataFrame(index=df.index)
+    out["total_atoken"] = df["raw"].map(lambda r: word(r, 2)) / 10 ** dec
+    out["total_var_debt"] = df["raw"].map(lambda r: word(r, 4)) / 10 ** dec
+    out["supply_rate"] = df["raw"].map(lambda r: word(r, 5)) / 1e27
+    out["variable_borrow_rate"] = df["raw"].map(lambda r: word(r, 6)) / 1e27
+    out["utilization"] = out["total_var_debt"] / out["total_atoken"]
+    return out.dropna()
