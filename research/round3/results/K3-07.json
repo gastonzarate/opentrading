@@ -237,7 +237,8 @@
    "hold": "10D",
    "stale_guard": {
     "applied": false
-   }
+   },
+   "max_age_default": null
   }
  },
  "n": {
@@ -355,6 +356,6 @@
  "script": "research/round3/tests/K3-07.py",
  "tester": "H",
  "harness_version": "r3-h-1.0",
- "git_commit": "3e9b3a7",
- "generated_at": "2026-10-28T14:56:22+00:00"
+ "git_commit": "37870c1",
+ "generated_at": "2026-10-28T14:58:12+00:00"
 }
