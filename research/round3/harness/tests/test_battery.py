@@ -242,3 +242,41 @@ def test_stale_guard_note_in_verdict(tmp_path, monkeypatch):
     doc = verdict.write_result("K1-95", "guard", variants=[{"name": "a", "result": r, "primary": True}],
                                data_sources=[{"name": "s", "url": "file://x", "range": ""}], notes="base")
     assert "1.5 × periodicidad" in doc["notes"] and doc["n"]["observations_effective"] is not None
+
+
+@pytest.mark.parametrize("decision", ["on_update", "each_bar"])
+def test_stale_guard_floor_one_bar(decision):
+    """(d) Señal cada 8 h sobre velas 1d: 1.5 × 8 h = 12 h < 1 barra -> el tope sube a 1 barra y la
+    exposición queda igual que sin tope."""
+    rng = np.random.default_rng(8)
+    idx = pd.date_range("2021-01-01", periods=600, freq="1D", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(600))), index=idx)
+    t8 = pd.date_range(pd.Timestamp("2020-12-31 16:00", tz="UTC"), idx[-1], freq="8h")
+    sig = pd.Series(rng.standard_normal(len(t8)), index=t8)
+    rule = lambda s: np.where(s > 0, 1.0, -1.0)  # noqa: E731
+    r = battery.continuous(sig, close, ["1D"], expected_sign=1, decision=decision, n_perm=50, rule=rule)
+    ref = battery.continuous(sig, close, ["1D"], expected_sign=1, decision=decision, n_perm=50, rule=rule,
+                             hold="3650D")
+    assert r["pnl"]["max_age_default"] == str(pd.Timedelta("1D"))
+    assert r["pnl"]["stale_guard"]["periodicity"] == str(pd.Timedelta("8h"))
+    assert r["pnl"]["exposure"] == pytest.approx(ref["pnl"]["exposure"])
+    assert r["pnl"]["total"] == pytest.approx(ref["pnl"]["total"])
+    assert ref["pnl"]["max_age_default"] is None
+
+
+def test_stale_guard_floor_is_discriminating():
+    """Publicaciones a las 01, 05 y 09 UTC (mediana 4 h -> 1.5× = 6 h). En la vela de 00:00 el dato
+    tiene 15 h: sin piso quedaría todo en 0; con piso de 1 barra la exposición no cambia."""
+    rng = np.random.default_rng(9)
+    idx = pd.date_range("2021-01-01", periods=400, freq="1D", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(400))), index=idx)
+    days = pd.date_range(pd.Timestamp("2020-12-31", tz="UTC"), idx[-1], freq="1D")
+    pub = pd.DatetimeIndex(sorted(d + pd.Timedelta(hours=h) for d in days for h in (1, 5, 9)))
+    sig = pd.Series(rng.standard_normal(len(pub)), index=pub)
+    rule = lambda s: np.where(s > 0, 1.0, -1.0)  # noqa: E731
+    r = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=rule)
+    g = r["pnl"]["stale_guard"]
+    assert pd.Timedelta(g["periodicity"]) == pd.Timedelta("4h") and g["stale_decisions"] == 0
+    assert r["pnl"]["max_age_default"] == str(pd.Timedelta("1D")) and r["pnl"]["exposure"] > 0.99
+    no_floor = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=rule, max_age="6h")
+    assert "pnl" not in no_floor or no_floor["pnl"]["exposure"] == 0  # un tope de 6 h vaciaría todo
