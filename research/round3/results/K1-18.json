@@ -6,7 +6,7 @@
  "verdict": "REFUTADA",
  "verdict_auto": "DÉBIL-REAL",
  "verdict_reasons": [
-  "p=0.00349825 con signo del mecanismo, pero: OOS no sostiene (IS=0.0459447, OOS=0.0137175); P&L neto no positivo (total=-2.56085, Sharpe=-1.30438)"
+  "p=0.00349825 con signo del mecanismo, pero: OOS no sostiene (IS=0.0459447, OOS=0.0137175); P&L neto no positivo (total=-2.56165, Sharpe=-1.30478)"
  ],
  "checks": {
   "p": 0.00349825,
@@ -15,7 +15,8 @@
   "sign_matches_mechanism": true,
   "oos_ok": false,
   "vol_ok": true,
-  "pnl_ok": false
+  "pnl_ok": false,
+  "phase_ok": true
  },
  "override_reason": "Placebo en 04/12/20 UTC (sin marca de funding) igual o mas fuerte (BTC IC 0.038 vs 0.035; ETH 0.043 vs 0.025): el efecto es reversion horaria generica, no mecanismo de settlement; P&L neto negativo; OOS se debilita.",
  "research_only": false,
@@ -29,17 +30,24 @@
   "p_perm": 0.00349825,
   "n_nonoverlap": 7816,
   "n_overlap": 7816,
+  "n_effective": 7816,
   "is_ic": 0.0459447,
   "oos_ic": 0.0137175,
   "partial_ic_vol": 0.0345301,
   "partial_p_vol": 0.00149925,
   "lookahead_suspicious": false,
-  "pnl_total": -2.56085,
-  "sharpe": -1.30438,
+  "phase_ok": true,
+  "ic_phase_mean": 0.0347153,
+  "ic_phase_min": 0.0347153,
+  "ic_phase_max": 0.0347153,
+  "n_phases": 1,
+  "n_phases_total": 1,
+  "pnl_total": -2.56165,
+  "sharpe": -1.30478,
   "max_dd": -2.72307,
-  "ann_return": -0.358796,
-  "n_trades": 3346,
-  "sharpe_bull": -0.256034,
+  "ann_return": -0.358902,
+  "n_trades": 3347,
+  "sharpe_bull": -0.256762,
   "sharpe_bear": -2.83848
  },
  "metrics": {
@@ -50,7 +58,7 @@
   "vol_window_bars": 720,
   "range": [
    "2019-09-10 08:00:00+00:00",
-   "2026-10-28 08:00:00+00:00"
+   "2026-10-28 16:00:00+00:00"
   ],
   "horizons": {
    "1h": {
@@ -59,6 +67,8 @@
     "ic_overlap": 0.0686278,
     "hac_t_overlap": 5.73602,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "0 days 08:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": 0.0686278,
      "min": 0.0686278,
@@ -71,6 +81,16 @@
     "perm_block": 20,
     "n_perm": 2000,
     "null_abs_ic_p95": 0.0219707,
+    "n_effective": 7816,
+    "phase": {
+     "mean": 0.0686278,
+     "min": 0.0686278,
+     "max": 0.0686278,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.0794153,
      "oos_ic": 0.0463688,
@@ -111,6 +131,8 @@
     "ic_overlap": 0.0595334,
     "hac_t_overlap": 4.96089,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "0 days 08:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": 0.0595334,
      "min": 0.0595334,
@@ -123,6 +145,16 @@
     "perm_block": 20,
     "n_perm": 2000,
     "null_abs_ic_p95": 0.0220529,
+    "n_effective": 7816,
+    "phase": {
+     "mean": 0.0595334,
+     "min": 0.0595334,
+     "max": 0.0595334,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.0679058,
      "oos_ic": 0.0436432,
@@ -163,6 +195,8 @@
     "ic_overlap": 0.0347153,
     "hac_t_overlap": 2.86989,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "0 days 08:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": 0.0347153,
      "min": 0.0347153,
@@ -175,6 +209,16 @@
     "perm_block": 20,
     "n_perm": 2000,
     "null_abs_ic_p95": 0.0219024,
+    "n_effective": 7816,
+    "phase": {
+     "mean": 0.0347153,
+     "min": 0.0347153,
+     "max": 0.0347153,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.0459447,
      "oos_ic": 0.0137175,
@@ -225,30 +269,30 @@
     "to": "2026-10-28 08:00:00+00:00",
     "events": 7816
    },
-   "bars": 62566,
+   "bars": 62567,
    "periods_per_year": 8766.0,
-   "exposure": 0.213918,
-   "n_trades": 3346,
-   "win_rate": 0.484459,
-   "avg_trade": -0.000765347,
+   "exposure": 0.213931,
+   "n_trades": 3347,
+   "win_rate": 0.484314,
+   "avg_trade": -0.000765358,
    "gross_total": 0.115948,
-   "cost_total": 2.6768,
+   "cost_total": 2.6776,
    "funding_total": 0.0,
-   "total": -2.56085,
-   "ann_return": -0.358796,
-   "ann_vol": 0.27507,
-   "sharpe": -1.30438,
+   "total": -2.56165,
+   "ann_return": -0.358902,
+   "ann_vol": 0.275068,
+   "sharpe": -1.30478,
    "max_dd": -2.72307,
    "by_regime": {
     "BULL": {
-     "total": -0.279673,
-     "ann_return": -0.0715006,
-     "ann_vol": 0.279262,
-     "sharpe": -0.256034,
+     "total": -0.280473,
+     "ann_return": -0.071703,
+     "ann_vol": 0.279258,
+     "sharpe": -0.256762,
      "max_dd": -0.8566,
-     "bars": 34288,
-     "n_trades": 2025,
-     "win_rate": 0.498272
+     "bars": 34289,
+     "n_trades": 2026,
+     "win_rate": 0.498026
     },
     "BEAR": {
      "total": -1.91037,
@@ -261,13 +305,19 @@
      "win_rate": 0.458137
     }
    },
-   "hold": "4h"
+   "hold": "4h",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
   }
  },
  "n": {
   "observations_overlap": 7816,
   "observations_nonoverlap": 7816,
-  "trades": 3346
+  "observations_effective": 7816,
+  "sparse_decisions": true,
+  "trades": 3347
  },
  "variants_tested": [
   {
@@ -283,17 +333,24 @@
     "p_perm": 0.00349825,
     "n_nonoverlap": 7816,
     "n_overlap": 7816,
+    "n_effective": 7816,
     "is_ic": 0.0459447,
     "oos_ic": 0.0137175,
     "partial_ic_vol": 0.0345301,
     "partial_p_vol": 0.00149925,
     "lookahead_suspicious": false,
-    "pnl_total": -2.56085,
-    "sharpe": -1.30438,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0347153,
+    "ic_phase_min": 0.0347153,
+    "ic_phase_max": 0.0347153,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": -2.56165,
+    "sharpe": -1.30478,
     "max_dd": -2.72307,
-    "ann_return": -0.358796,
-    "n_trades": 3346,
-    "sharpe_bull": -0.256034,
+    "ann_return": -0.358902,
+    "n_trades": 3347,
+    "sharpe_bull": -0.256762,
     "sharpe_bear": -2.83848
    }
   },
@@ -304,23 +361,30 @@
    "summary": {
     "kind": "continuous",
     "horizon": "4h",
-    "ic_overlap": 0.0382237,
-    "hac_t_overlap": 3.26741,
-    "ic_nonoverlap": 0.0382237,
-    "p_perm": 0.00149925,
-    "n_nonoverlap": 7815,
-    "n_overlap": 7815,
+    "ic_overlap": 0.038043,
+    "hac_t_overlap": 3.25215,
+    "ic_nonoverlap": 0.038043,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 7816,
+    "n_overlap": 7816,
+    "n_effective": 7816,
     "is_ic": 0.0424637,
-    "oos_ic": 0.0292497,
-    "partial_ic_vol": 0.0371965,
-    "partial_p_vol": 0.00149925,
+    "oos_ic": 0.0287453,
+    "partial_ic_vol": 0.0370148,
+    "partial_p_vol": 0.0009995,
     "lookahead_suspicious": false,
-    "pnl_total": -1.18042,
-    "sharpe": -0.600361,
+    "phase_ok": true,
+    "ic_phase_mean": 0.038043,
+    "ic_phase_min": 0.038043,
+    "ic_phase_max": 0.038043,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": -1.18016,
+    "sharpe": -0.600223,
     "max_dd": -1.34579,
-    "ann_return": -0.165387,
+    "ann_return": -0.165347,
     "n_trades": 3296,
-    "sharpe_bull": -0.0940694,
+    "sharpe_bull": -0.0938304,
     "sharpe_bear": -0.745016
    }
   },
@@ -337,17 +401,24 @@
     "p_perm": 0.0224888,
     "n_nonoverlap": 7581,
     "n_overlap": 7581,
+    "n_effective": 7581,
     "is_ic": 0.0408988,
     "oos_ic": -0.000585259,
     "partial_ic_vol": 0.0253804,
     "partial_p_vol": 0.0289855,
     "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0254879,
+    "ic_phase_min": 0.0254879,
+    "ic_phase_max": 0.0254879,
+    "n_phases": 1,
+    "n_phases_total": 1,
     "pnl_total": -2.11021,
-    "sharpe": -0.822046,
+    "sharpe": -0.82204,
     "max_dd": -3.02839,
-    "ann_return": -0.304968,
+    "ann_return": -0.304963,
     "n_trades": 3235,
-    "sharpe_bull": -0.395415,
+    "sharpe_bull": -0.395409,
     "sharpe_bear": -2.17668
    }
   },
@@ -358,23 +429,30 @@
    "summary": {
     "kind": "continuous",
     "horizon": "4h",
-    "ic_overlap": 0.0428413,
-    "hac_t_overlap": 3.59189,
-    "ic_nonoverlap": 0.0428413,
-    "p_perm": 0.00049975,
-    "n_nonoverlap": 7581,
-    "n_overlap": 7581,
-    "is_ic": 0.0569285,
-    "oos_ic": 0.0151735,
-    "partial_ic_vol": 0.0415912,
-    "partial_p_vol": 0.0009995,
+    "ic_overlap": 0.0426523,
+    "hac_t_overlap": 3.57616,
+    "ic_nonoverlap": 0.0426523,
+    "p_perm": 0.0009995,
+    "n_nonoverlap": 7582,
+    "n_overlap": 7582,
+    "n_effective": 7582,
+    "is_ic": 0.0568287,
+    "oos_ic": 0.0148201,
+    "partial_ic_vol": 0.0414043,
+    "partial_p_vol": 0.00049975,
     "lookahead_suspicious": false,
-    "pnl_total": -0.895872,
-    "sharpe": -0.359542,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0426523,
+    "ic_phase_min": 0.0426523,
+    "ic_phase_max": 0.0426523,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": -0.894433,
+    "sharpe": -0.358962,
     "max_dd": -2.0617,
-    "ann_return": -0.129471,
+    "ann_return": -0.129261,
     "n_trades": 3193,
-    "sharpe_bull": 0.438422,
+    "sharpe_bull": 0.439441,
     "sharpe_bear": -1.23905
    }
   }
@@ -394,12 +472,12 @@
  ],
  "date_range": {
   "start": "2019-09-10 08:00:00+00:00",
-  "end": "2026-10-28 08:00:00+00:00"
+  "end": "2026-10-28 16:00:00+00:00"
  },
  "notes": "Primaria declarada: BTCUSDT, señal -ret[-1h,0] alineada con presion de pagadores del ultimo funding liquidado, horizonte 4h, 00/08/16 UTC. Placebo 04/12/20 UTC y ETH como variantes (4 en total; el placebo no es candidato a primaria). Funding usado = ultimo liquidado antes de t (causal).",
  "script": "research/round3/tests/K1-18.py",
  "tester": "T1",
  "harness_version": "r3-h-1.0",
- "git_commit": "df9dbc7",
- "generated_at": "2026-10-28T15:11:21+00:00"
+ "git_commit": "fe997bc",
+ "generated_at": "2026-10-28T16:04:54+00:00"
 }

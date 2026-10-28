@@ -108,7 +108,7 @@ def cm_quarterlies(base: str = "BTCUSD", first_exp: str = "2020-09-25") -> dict[
 
 # ----------------------------------------------------------------- bateria cross-seccional (panel de alts)
 def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps: int, step: str, *, expected_sign: int, rv: pd.DataFrame | None = None,
-                     regime_close: pd.Series | None = None, n_perm: int = 2000, seed: int = 0, cost_rt: float = 0.0008, name: str | None = None) -> dict:
+                     regime_close: pd.Series | None = None, n_perm: int = 2000, seed: int = 0, cost_rt: float = 0.0016, name: str | None = None, funding: pd.DataFrame | None = None) -> dict:
     """IC cross-seccional (Spearman por fecha entre activos), no solapado cada `horizon_steps` decisiones. Mismo formato que battery.continuous
     (clave `horizons`) para que verdict.write_result lo acepte. signals: indice=ts de decision (available_at), columnas=activos.
     closes: cierres horarios por activo. horizon = horizon_steps * step."""
@@ -139,6 +139,16 @@ def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps:
     def mean_ic(Sx, Fx):
         return float(np.nanmean(ic_rows(Sx, Fx).to_numpy()))
 
+    def block_boot_p(ics, block=None, n_boot=None):
+        x = np.asarray(ics.dropna(), dtype=float)
+        if len(x) < 20: return None
+        b = block or max(1, int(round(len(x) ** (1 / 3)))); rng = np.random.default_rng(seed); n = len(x); obs = x.mean(); xc = x - obs
+        nb = int(np.ceil(n / b)); means = np.empty(n_boot or max(n_perm, 1000))
+        for r in range(len(means)):
+            st = rng.integers(0, n, nb); idx = (st[:, None] + np.arange(b)[None, :]) % n
+            means[r] = xc[idx.ravel()[:n]].mean()
+        return float((np.sum(np.abs(means) >= abs(obs)) + 1) / (len(means) + 1))
+
     def perm_p(Sx, Fx, obs):
         rng = np.random.default_rng(seed); A, B = Sx.to_numpy(), Fx.to_numpy()
         ra = np.array([sps.rankdata(np.where(np.isnan(r), np.nanmean(r), r)) for r in A]); null = []
@@ -160,9 +170,12 @@ def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps:
     import statsmodels.api as sm
     y = ics_all.dropna()
     hac = float(sm.OLS(y.values, np.ones(len(y))).fit(cov_type="HAC", cov_kwds={"maxlags": max(1, k)}).tvalues[0]) if len(y) > 10 else None
-    p = perm_p(*non, ic_non)
+    p_within = perm_p(*non, ic_non)
+    p = block_boot_p(ics_non) if block_boot_p(ics_non) is not None else p_within   # p oficial: bootstrap por bloques de fechas (la permutacion dentro de fecha es anticonservadora)
     cut = int(len(ics_non) * 0.6)
-    res_h = {"ic_overlap": float(np.nanmean(ics_all)), "hac_t_overlap": hac, "ic_nonoverlap": ic_non, "ic_nonoverlap_offsets": offsets, "p_perm": p,
+    res_h = {"ic_overlap": float(np.nanmean(ics_all)), "hac_t_overlap": hac, "ic_nonoverlap": ic_non, "ic_nonoverlap_offsets": {"min": min(offsets), "max": max(offsets), "mean": float(np.mean(offsets)), "values": offsets},
+             "phase": {"mean": float(np.mean(offsets)), "min": min(offsets), "max": max(offsets), "n": k, "n_total": k},
+             "phase_ok": __import__("harness.stats", fromlist=["x"]).phase_consistent(ic_non, float(np.mean(offsets)), k), "p_perm": p, "p_within_date_perm": p_within, "p_method": "block bootstrap de fechas (IC por fecha, bloque n^(1/3), centrado)",
              "n_nonoverlap": int(len(ics_non)), "n_overlap": int(len(ics_all)), "n_assets": int(S.shape[1]),
              "oos": {"is_ic": float(np.nanmean(ics_non.iloc[:cut])), "oos_ic": float(np.nanmean(ics_non.iloc[cut:]))}}
     if RV is not None:  # parcial: quitar la parte explicada por el rank de vol realizada, por fecha
@@ -176,7 +189,7 @@ def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps:
             return out
         Sr, Fr = resid(S.iloc[::k], RV.iloc[::k]), resid(fwd.iloc[::k], RV.iloc[::k])
         pic = mean_ic(Sr, Fr)
-        res_h["partial"] = {"ic": pic, "p_perm": perm_p(Sr, Fr, pic) if n_perm else None, "controls": ["rv"]}
+        pr = ic_rows(Sr, Fr); res_h["partial"] = {"ic": pic, "p_perm": block_boot_p(pr), "controls": ["rv"]}
     # P&L: long/short por rank (con signo esperado), rebalanceo cada k decisiones, costo cost_rt por unidad bruta, funding NO incluido
     rets, dts = [], []
     for i in range(0, len(S), k):
@@ -184,7 +197,11 @@ def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps:
         if m.sum() < 5: continue
         r = sps.rankdata(a[m]) - (m.sum() + 1) / 2
         w = expected_sign * r / np.abs(r).sum()
-        rets.append(float((w * (np.exp(f[m]) - 1)).sum()) - cost_rt); dts.append(S.index[i])
+        fnd = 0.0
+        if funding is not None:   # long paga funding>0: suma de pagos liquidados en (t, t+h]
+            seg = funding.loc[(funding.index > S.index[i]) & (funding.index <= S.index[i] + h)].sum(min_count=1)
+            fv = seg.reindex(S.columns).to_numpy()[m]; fnd = float(-(w * np.nan_to_num(fv)).sum())
+        rets.append(float((w * (np.exp(f[m]) - 1)).sum()) + fnd - cost_rt); dts.append(S.index[i])
     r = pd.Series(rets, index=dts)
     per_year = 365 * 24 / (h / pd.Timedelta("1h"))
     def stats_of(x):
@@ -193,7 +210,7 @@ def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps:
     eq = (1 + r).cumprod()
     pnl = {"total": float(eq.iloc[-1] - 1), "sharpe": stats_of(r)["sharpe"], "max_dd": float((eq / eq.cummax() - 1).min()),
            "ann_return": float(r.mean() * per_year), "n_trades": int(len(r)), "win_rate": float((r > 0).mean()),
-           "note": "L/S rank-weighted, bruto 1, costo 0.08% por rebalanceo, sin funding"}
+           "note": f"L/S rank-weighted, bruto 1, costo {cost_rt:.2%} RT por rebalanceo, funding {'incluido' if funding is not None else 'NO incluido'}"}
     if regime_close is not None:
         d = regime_close.resample("1D").last().dropna(); bull = (d > d.rolling(200).mean()).shift(1).reindex(r.index, method="ffill")
         pnl["by_regime"] = {"BULL": stats_of(r[bull == True]), "BEAR": stats_of(r[bull == False])}
@@ -269,3 +286,52 @@ def cm_liq_hourly(sym: str = "BTCUSD_PERP") -> pd.DataFrame:
                       "liq_short": df.loc[df["side"] == "BUY", "usd"].resample("1h", label="right", closed="right").sum(),
                       "n": df["usd"].resample("1h", label="right", closed="right").count()})
     return h.fillna(0.0)
+
+
+# ----------------------------------------------------------------- OKX funding historico (market-data-history module=3, desde 2022-03)
+def okx_funding(coin: str, start: str = "2022-03-01") -> pd.Series:
+    """Funding de OKX (swap USDT) desde los archivos mensuales de https://www.okx.com/historical-data. ts = funding_time (UTC)."""
+    import io, zipfile
+    from harness.http import get
+    inst = f"{coin}-USDT-SWAP"
+    months = pd.period_range(pd.Timestamp(start).to_period("M"), pd.Timestamp.now(tz="UTC").tz_convert(None).to_period("M"), freq="M")
+    cur = months[-1]
+    parts = []
+    for m in months:
+        url = f"https://static.okx.com/cdn/okex/traderecords/swaprates/monthly/{m:%Y%m}/{inst}-fundingrates-{m:%Y-%m}.zip"
+
+        def fetch(url=url):
+            with zipfile.ZipFile(io.BytesIO(get(url).content)) as z:
+                df = pd.read_csv(z.open(z.namelist()[0]))
+            idx = pd.DatetimeIndex(pd.to_datetime(df["funding_time"], unit="ms", utc=True)).as_unit("ns").rename("ts")
+            return pd.DataFrame({"funding_rate": df["funding_rate"].astype(float).values}, index=idx).sort_index()
+        try:
+            parts.append(cached_frame("t1", f"okx_funding/{inst}/{m}", fetch, ttl=(3600 if m >= cur else None), meta={"url": url}))
+        except NotFound:
+            continue
+    s = pd.concat(parts)["funding_rate"].sort_index()
+    return s[~s.index.duplicated(keep="last")]
+
+
+# ----------------------------------------------------------------- Tardis: muestras gratis del dia 1 de cada mes (sin API key)
+def tardis_day1_liquidations(exchange: str = "binance-futures", symbol: str = "BTCUSDT", first: str = "2020-03-01") -> dict:
+    """Baja (si la cuota publica de Tardis lo permite) liquidations del dia 1 de cada mes. Guarda cada archivo en la cache compartida
+    (~/.cache/opentrading-research/data/tardis_liq/...). Devuelve {'ok': n, 'quota': n, 'missing': n}. Idempotente; se detiene al primer 429."""
+    import requests
+    from harness.paths import data_dir
+    out = {"ok": 0, "quota": 0, "missing": 0}
+    d = data_dir() / "tardis_liq" / exchange / symbol
+    d.mkdir(parents=True, exist_ok=True)
+    for m in pd.period_range(first, pd.Timestamp.now(tz="UTC").tz_convert(None).to_period("M"), freq="M"):
+        f = d / f"{m:%Y-%m}-01.csv.gz"
+        if f.exists():
+            out["ok"] += 1; continue
+        url = f"https://datasets.tardis.dev/v1/{exchange}/liquidations/{m:%Y/%m}/01/{symbol}.csv.gz"
+        r = requests.get(url, timeout=120)
+        if r.status_code == 200:
+            f.write_bytes(r.content); out["ok"] += 1
+        elif r.status_code == 429:
+            out["quota"] += 1; break
+        else:
+            out["missing"] += 1
+    return out
