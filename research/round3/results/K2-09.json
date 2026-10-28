@@ -71,6 +71,6 @@
  "notes": "Sin etiquetas cold/hot de los exchanges grandes y con n<40 transferencias nativas, no hay serie para correlacionar con volatilidad. Desbloqueo: lista curada de wallets frías de Binance/OKX/Bybit (licencia de etiquetas) y ampliar el cupo de BigQuery o usar un indexador de transfers por dirección.",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "9f9c288-dirty",
- "generated_at": "2026-10-28T22:11:58+00:00"
+ "git_commit": "7d3c972",
+ "generated_at": "2026-10-28T22:12:55+00:00"
 }
