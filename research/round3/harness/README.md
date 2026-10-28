@@ -132,6 +132,21 @@ mismo sub-período, media por año y P&L de la regla "posición durante la venta
 | `fred` | `series(id)`, `available_at(idx, lag, hora_ET)`, `first_release(id)` (ALFRED, requiere `FRED_API_KEY`) |
 | `cftc` | `tff(code, combined=False)`, `cot(code, dataset)`, `release_time(report_date)`; códigos 133741 BTC CME, 133742 Micro BTC, 146021 ETH CME |
 | `calendars` | `fomc_meetings(first_year)` (scheduled / unscheduled / notation_vote / cancelled, `announce_at` UTC) |
+| `bigquery` | `query(sql, tester=, hid=, max_gb=)`, `dry_run_gb(sql)`, `ledger()`, `used_gb(tester)` |
+
+### BigQuery
+
+```bash
+export GOOGLE_APPLICATION_CREDENTIALS=/Users/gaston/Documents/Code/opentrading/sleekreply-433021-014477b97f6d.json  # solo la RUTA
+```
+
+`bigquery.query(sql, tester="T4", hid="K4-03", max_gb=20)` hace el dry-run, rechaza
+(`QuotaError`) si la estimación supera `max_gb`, el cupo restante del tester (T4/T5 400 GB,
+el resto 50 GB) o el total de 1 TB, ejecuta con `maximum_bytes_billed`, anota la fila en
+`~/.cache/opentrading-research/bq-ledger.csv` (`date,tester,id,gb,dry_run_gb,cache_hit,job_id,note`)
+y cachea el resultado en parquet por hash del SQL. No abras, leas ni copies el archivo de
+credenciales; el módulo tampoco lo hace. Filtrar siempre por la columna de partición
+(`block_timestamp`, `timestamp`) para que el dry-run dé poco.
 
 Fuente nueva: escribir una función `fetch()` que devuelva un DataFrame indexado por
 `available_at` y envolverla en `cache.cached_frame("<fuente>", "<clave>", fetch, ttl=..., meta={"url": ...})`.
