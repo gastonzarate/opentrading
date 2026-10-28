@@ -462,6 +462,6 @@ def arb_withdrawals() -> pd.DataFrame:
     lg = get_logs(ARBSYS, T, ARB_NITRO_BLOCK, None, "arb_l2tol1tx", rpcs=ARB_RPC, sub_chunk=100_000)
     w = lg["data"].map(hex_words)
     lg["ts"] = pd.to_datetime(w.map(lambda x: x[3]), unit="s", utc=True)
-    lg["callvalue_eth"] = w.map(lambda x: x[4]) / 1e18
+    lg["callvalue_eth"] = (w.map(lambda x: x[4]) / 1e18).astype("float64")
     lg["dest"] = lg["t1"].map(topic_addr)
     return lg.set_index("ts").sort_index()
