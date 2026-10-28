@@ -98,3 +98,31 @@ def calendars_all():
     exp, isq = last_fridays()
     return {"fomc": fomc, "cpi": macro_cal.release_times("cpi"), "nfp": macro_cal.release_times("nfp"),
             "witch": macro_cal.triple_witching(), "expiry_m": exp, "expiry_q": exp[isq]}
+
+
+def cme_front_basis():
+    """Basis del futuro CME BTC front (Yahoo BTC=F, continuo) contra spot Binance, y días a vencimiento.
+
+    Causalidad: la sesión Globex cierra a las 17:00 ET (16:00 CT); el precio de Yahoo del día se conoce desde ahí
+    (+5 min de margen). Spot = cierre de la vela 1h de Binance a las 17:00 ET. Vencimiento = último viernes del mes
+    (CME BTC mensual). DTE desde la fecha de la sesión. Sin los precios de cada contrato por separado, el contrato front
+    se asume el del próximo último viernes >= sesión (Yahoo rota en el vencimiento).
+    Devuelve DataFrame indexado por available_at con columnas fut, spot, basis=ln(F/S), dte, ann=basis*365/dte.
+    """
+    from harness.data import tradfi
+    d = tradfi.daily("BTC=F")
+    sess = d.index.tz_convert("America/New_York").normalize().tz_localize(None)  # fecha de sesión
+    av = (sess + pd.Timedelta("17h05m")).tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
+    out = pd.DataFrame({"fut": d["close"].to_numpy(), "sess": sess}, index=av).dropna()
+    out = out[~out.index.isna()]
+    out.index = out.index.as_unit("ns")
+    spot = asof(btc("1h"), out.index - pd.Timedelta("5min"))
+    out["spot"] = spot.to_numpy()
+    ex = pd.DatetimeIndex([x.tz_localize(None).normalize() for x in last_fridays(2017, 2027)[0]])
+    pos = ex.searchsorted(out["sess"].to_numpy(), side="left")
+    nxt = ex[np.clip(pos, 0, len(ex) - 1)]
+    out["dte"] = (nxt - pd.DatetimeIndex(out["sess"])).days
+    out["basis"] = np.log(out["fut"] / out["spot"])
+    out["ann"] = out["basis"] * 365.0 / out["dte"].where(out["dte"] > 0)
+    out["expiry"] = nxt
+    return out.dropna(subset=["spot"])
