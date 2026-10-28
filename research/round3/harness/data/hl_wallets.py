@@ -38,8 +38,10 @@ def leaderboard() -> pd.DataFrame:
                         meta={"url": LEADERBOARD})
 
 
-def fills(address: str, start_ms: int = 1_683_000_000_000) -> pd.DataFrame:
-    """Todas las fills accesibles (≤ ~10k más recientes) de una wallet, cacheadas."""
+def fills(address: str, start_ms: int | None = None) -> pd.DataFrame:
+    """Fills de una wallet desde start_ms (por defecto los últimos 150 días, para acotar el peso de la API), cacheadas."""
+    if start_ms is None:
+        start_ms = int((pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=150)).timestamp() * 1000)
     def fetch():
         rows, st = [], start_ms
         while True:

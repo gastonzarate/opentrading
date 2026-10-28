@@ -2,123 +2,388 @@
  "schema_version": 1,
  "id": "K1-25",
  "block": "K1",
- "title": "Convexidad de liquidación: leverage efectivo agregado en Hyperliquid",
- "verdict": "DATA-GATED",
- "verdict_auto": "DATA-GATED",
+ "title": "Convexidad de liquidación: leverage agregado en Hyperliquid [PROXY top-N, sin universo completo de wallets]",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "sin datos tras agotar fuentes"
+  "null: p=0.352824 (efecto -0.100385)"
  ],
- "metrics": {},
- "n": {},
- "variants_tested": [],
- "n_variants": 0,
- "data_sources": [
+ "checks": {
+  "p": 0.352824,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": false,
+  "oos_ok": false,
+  "vol_ok": false,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "BTC_lev_abs",
+  "kind": "continuous",
+  "horizon": "1D",
+  "ic_overlap": -0.104181,
+  "hac_t_overlap": -1.33949,
+  "ic_nonoverlap": -0.100385,
+  "p_perm": 0.352824,
+  "n_nonoverlap": 135,
+  "n_overlap": 3237,
+  "n_effective": 135,
+  "is_ic": -0.194851,
+  "oos_ic": -0.0434153,
+  "partial_ic_vol": -0.0129301,
+  "partial_p_vol": 0.876062,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": -0.107544,
+  "ic_phase_min": -0.133221,
+  "ic_phase_max": -0.0818896,
+  "n_phases": 24,
+  "n_phases_total": 24
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": 1,
+  "primary": "1D",
+  "decision": "each_bar",
+  "vol_window_bars": 168,
+  "range": [
+   "2026-06-14 22:00:00+00:00",
+   "2026-10-28 18:00:00+00:00"
+  ],
+  "horizons": {
+   "4h": {
+    "horizon": "4h",
+    "n_overlap": 3257,
+    "ic_overlap": -0.0466715,
+    "hac_t_overlap": -1.3849,
+    "overlap_bars_per_horizon": 4,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0468802,
+     "min": -0.0530922,
+     "max": -0.0390945,
+     "k": 4
+    },
+    "ic_nonoverlap": -0.0491839,
+    "p_perm": 0.448776,
+    "n_nonoverlap": 815,
+    "perm_block": 9,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.12618,
+    "n_effective": 815,
+    "phase": {
+     "mean": -0.0468802,
+     "min": -0.0530922,
+     "max": -0.0390945,
+     "n": 4,
+     "n_total": 4
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.101972,
+     "oos_ic": -0.0314448,
+     "is_n": 489,
+     "oos_n": 326,
+     "oos_p_perm": 0.661669,
+     "split_at": "2026-09-04 10:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.00507091,
+      -0.0206134,
+      -0.39583,
+      0.124434,
+      -0.116897
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0197431,
+     "p_perm": 0.731134,
+     "n": 815
+    },
+    "fwd_mean_by_quintile": [
+     0.0105716,
+     0.0104321,
+     0.00906305,
+     0.00908284,
+     0.0100423
+    ]
+   },
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 3237,
+    "ic_overlap": -0.104181,
+    "hac_t_overlap": -1.33949,
+    "overlap_bars_per_horizon": 24,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.107544,
+     "min": -0.133221,
+     "max": -0.0818896,
+     "k": 24
+    },
+    "ic_nonoverlap": -0.100385,
+    "p_perm": 0.352824,
+    "n_nonoverlap": 135,
+    "perm_block": 5,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.205896,
+    "n_effective": 135,
+    "phase": {
+     "mean": -0.107544,
+     "min": -0.133221,
+     "max": -0.0818896,
+     "n": 24,
+     "n_total": 24
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.194851,
+     "oos_ic": -0.0434153,
+     "is_n": 81,
+     "oos_n": 54,
+     "oos_p_perm": 0.725137,
+     "split_at": "2026-09-03 22:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.116606,
+      0.0891331,
+      -0.504884,
+      0.020757,
+      0.032967
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0129301,
+     "p_perm": 0.876062,
+     "n": 135
+    },
+    "fwd_mean_by_quintile": [
+     0.0658256,
+     0.0549778,
+     0.0649128,
+     0.052831,
+     0.0571496
+    ]
+   },
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 3213,
+    "ic_overlap": -0.0898071,
+    "hac_t_overlap": -0.849408,
+    "overlap_bars_per_horizon": 48,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0874743,
+     "min": -0.177628,
+     "max": 0.00666454,
+     "k": 48
+    },
+    "ic_nonoverlap": -0.0672041,
+    "p_perm": 0.63968,
+    "n_nonoverlap": 67,
+    "perm_block": 4,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.281198,
+    "n_effective": 67,
+    "phase": {
+     "mean": -0.0874743,
+     "min": -0.177628,
+     "max": 0.00666454,
+     "n": 48,
+     "n_total": 48
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 0.958333,
+    "oos": {
+     "is_ic": -0.133396,
+     "oos_ic": -0.128816,
+     "is_n": 40,
+     "oos_n": 27,
+     "oos_p_perm": 0.393303,
+     "split_at": "2026-09-02 22:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0021978,
+      -0.243956,
+      -0.39011,
+      0.274725,
+      -0.17033
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0165274,
+     "p_perm": 0.882559,
+     "n": 67
+    },
+    "fwd_mean_by_quintile": [
+     0.124518,
+     0.123155,
+     0.123673,
+     0.101259,
+     0.119104
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.104181,
+   "ic_lag1": -0.105335,
+   "signal_autocorr": 0.992951,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  }
+ },
+ "n": {
+  "observations_overlap": 3237,
+  "observations_nonoverlap": 135,
+  "observations_effective": 135,
+  "sparse_decisions": false,
+  "trades": null
+ },
+ "variants_tested": [
   {
-   "name": "Hyperliquid info API metaAndAssetCtxs (gratis)",
-   "url": "https://api.hyperliquid.xyz/info",
-   "range": null,
-   "notes": "HTTP 200: SOLO snapshot actual (campos ['dayBaseVlm', 'dayNtlVlm', 'funding', 'impactPxs', 'markPx', 'midPx', 'openInterest', 'oraclePx', 'premium', 'prevDayPx']); sin parámetro de tiempo => sin historial de OI/leverage"
+   "name": "BTC_lev_abs",
+   "description": "leverage proxy (BTC+ETH gross/equity) percentil vs |ret| BTC fwd 1D (+1)",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.104181,
+    "hac_t_overlap": -1.33949,
+    "ic_nonoverlap": -0.100385,
+    "p_perm": 0.352824,
+    "n_nonoverlap": 135,
+    "n_overlap": 3237,
+    "n_effective": 135,
+    "is_ic": -0.194851,
+    "oos_ic": -0.0434153,
+    "partial_ic_vol": -0.0129301,
+    "partial_p_vol": 0.876062,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.107544,
+    "ic_phase_min": -0.133221,
+    "ic_phase_max": -0.0818896,
+    "n_phases": 24,
+    "n_phases_total": 24
+   }
   },
   {
-   "name": "Hyperliquid info API clearinghouseState por wallet (gratis)",
-   "url": "https://api.hyperliquid.xyz/info",
-   "range": null,
-   "notes": "HTTP 200: snapshot por wallet, sin lista de wallets ni histórico; agregar todo el universo y repetirlo en el tiempo = forward-collect (no backtest)"
+   "name": "BTC_skew_ret",
+   "description": "net/gross BTC vs retorno BTC (-1), short si >0.5",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.0612247,
+    "hac_t_overlap": -0.907073,
+    "ic_nonoverlap": -0.130445,
+    "p_perm": 0.164418,
+    "n_nonoverlap": 149,
+    "n_overlap": 3572,
+    "n_effective": 149,
+    "is_ic": -0.212184,
+    "oos_ic": 0.147774,
+    "partial_ic_vol": -0.140535,
+    "partial_p_vol": 0.135432,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": -0.0614721,
+    "ic_phase_min": -0.130445,
+    "ic_phase_max": 0.0117215,
+    "n_phases": 24,
+    "n_phases_total": 24,
+    "pnl_total": 0.141182,
+    "sharpe": 2.03222,
+    "max_dd": -0.0109158,
+    "ann_return": 0.100178,
+    "n_trades": 2,
+    "sharpe_bull": 5.52125,
+    "sharpe_bear": 0.429662
+   }
   },
   {
-   "name": "Hyperliquid S3 archive asset_ctxs (OI diario por activo)",
-   "url": "https://hyperliquid-archive.s3.amazonaws.com/asset_ctxs/20240101.csv.lz4",
-   "range": null,
-   "notes": "HTTP 403 anónimo: bucket requester-pays, exige credenciales AWS propias (las del equipo no son válidas: InvalidClientTokenId); además no contiene posiciones por wallet"
-  },
-  {
-   "name": "stats-data.hyperliquid.xyz leaderboard (gratis)",
-   "url": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
-   "range": null,
-   "notes": "HTTP 200: PnL/volumen acumulado por wallet en snapshot actual; sin posiciones, OI ni margen"
-  },
-  {
-   "name": "0xArchive (OI, posiciones públicas, liquidaciones)",
-   "url": "https://0xarchive.io/",
-   "range": null,
-   "notes": "plan Free = últimos 30 días rodantes; archivo completo desde plan Build"
-  },
-  {
-   "name": "Dwellir Hyperliquid historical (S3 node data, Index API)",
-   "url": "https://www.dwellir.com/docs/hyperliquid/historical-data",
-   "range": null,
-   "notes": "fills/blocks/ABCI state por cotización; Index API desde plan Developer"
-  },
-  {
-   "name": "hyperextend.xyz (OI 1 min, pay-per-request x402)",
-   "url": "https://hyperextend.xyz/",
-   "range": null,
-   "notes": "pago por request en USDC; cobertura histórica no verificada"
-  },
-  {
-   "name": "HyperReplay / bond-labs-dev/hyperliquid-data / c-i/hyperliquid-historical (repos GitHub)",
-   "url": "https://github.com/ConejoCapital/HyperReplay",
-   "range": null,
-   "notes": "herramientas que leen el mismo S3 requester-pays; no incluyen datos"
+   "name": "ETH_lev_abs",
+   "description": "leverage proxy vs |ret| ETH fwd 1D (+1)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.0897072,
+    "hac_t_overlap": -1.16779,
+    "ic_nonoverlap": -0.0894644,
+    "p_perm": 0.429785,
+    "n_nonoverlap": 135,
+    "n_overlap": 3237,
+    "n_effective": 135,
+    "is_ic": -0.145212,
+    "oos_ic": -0.0667429,
+    "partial_ic_vol": -0.0194857,
+    "partial_p_vol": 0.850575,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0905832,
+    "ic_phase_min": -0.11374,
+    "ic_phase_max": -0.0656716,
+    "n_phases": 24,
+    "n_phases_total": 24
+   }
   }
  ],
- "attempts": [
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.352824,
+  "p_adj": 1.0
+ },
+ "data_sources": [
   {
-   "source": "Hyperliquid info API metaAndAssetCtxs (gratis)",
-   "url": "https://api.hyperliquid.xyz/info",
-   "result": "HTTP 200: SOLO snapshot actual (campos ['dayBaseVlm', 'dayNtlVlm', 'funding', 'impactPxs', 'markPx', 'midPx', 'openInterest', 'oraclePx', 'premium', 'prevDayPx']); sin parámetro de tiempo => sin historial de OI/leverage",
-   "price": "gratis"
-  },
-  {
-   "source": "Hyperliquid info API clearinghouseState por wallet (gratis)",
-   "url": "https://api.hyperliquid.xyz/info",
-   "result": "HTTP 200: snapshot por wallet, sin lista de wallets ni histórico; agregar todo el universo y repetirlo en el tiempo = forward-collect (no backtest)",
-   "price": "gratis"
-  },
-  {
-   "source": "Hyperliquid S3 archive asset_ctxs (OI diario por activo)",
-   "url": "https://hyperliquid-archive.s3.amazonaws.com/asset_ctxs/20240101.csv.lz4",
-   "result": "HTTP 403 anónimo: bucket requester-pays, exige credenciales AWS propias (las del equipo no son válidas: InvalidClientTokenId); además no contiene posiciones por wallet",
-   "price": "requester-pays (egreso AWS, centavos por archivo de asset_ctxs; fills ~1 GiB/día)"
-  },
-  {
-   "source": "stats-data.hyperliquid.xyz leaderboard (gratis)",
+   "name": "Hyperliquid leaderboard (stats-data): accountValue",
    "url": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
-   "result": "HTTP 200: PnL/volumen acumulado por wallet en snapshot actual; sin posiciones, OI ni margen",
-   "price": "gratis"
+   "range": "snapshot actual"
   },
   {
-   "source": "0xArchive (OI, posiciones públicas, liquidaciones)",
-   "url": "https://0xarchive.io/",
-   "result": "plan Free = últimos 30 días rodantes; archivo completo desde plan Build",
-   "price": "Build USD 49/mes (Free USD 0, solo 30 días)"
+   "name": "Hyperliquid info API userFillsByTime",
+   "url": "https://api.hyperliquid.xyz/info",
+   "range": "40 wallets, panel desde 2026-05-31 23:00 hasta 2026-10-28"
   },
   {
-   "source": "Dwellir Hyperliquid historical (S3 node data, Index API)",
-   "url": "https://www.dwellir.com/docs/hyperliquid/historical-data",
-   "result": "fills/blocks/ABCI state por cotización; Index API desde plan Developer",
-   "price": "desde USD 49/mes; S3 archive por cotización"
-  },
-  {
-   "source": "hyperextend.xyz (OI 1 min, pay-per-request x402)",
-   "url": "https://hyperextend.xyz/",
-   "result": "pago por request en USDC; cobertura histórica no verificada",
-   "price": "pay-per-request USDC"
-  },
-  {
-   "source": "HyperReplay / bond-labs-dev/hyperliquid-data / c-i/hyperliquid-historical (repos GitHub)",
-   "url": "https://github.com/ConejoCapital/HyperReplay",
-   "result": "herramientas que leen el mismo S3 requester-pays; no incluyen datos",
-   "price": "egreso AWS"
+   "name": "Binance USDT-M klines 1h",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/klines/",
+   "range": "2025-06.."
   }
  ],
  "date_range": {
-  "start": null,
-  "end": null
+  "start": "2026-06-14 22:00:00+00:00",
+  "end": "2026-10-28 18:00:00+00:00"
  },
- "notes": "Requiere notional y margen agregados por activo en el tiempo (clearinghouseState de todas las wallets). Ninguna fuente gratuita publica ese histórico. Alternativa viable con aprobación: 0xArchive plan Build (USD 49/mes) o export Parquet por cotización; o forward-collect propio de clearinghouseState (sin backtest hasta acumular meses).",
+ "notes": "PROXY top-N (sin universo completo de wallets): 40 wallets por estado actual, ventana ~149 días. El margen histórico no es observable: leverage = nocional bruto/equity actual (denominador constante). Sólo BTC y ETH. Un null no refuta la hipótesis con margen real.",
+ "script": "research/round3/tests/K1-25.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "edb7fb7-dirty",
- "generated_at": "2026-10-28T15:12:25+00:00"
+ "git_commit": "0306232-dirty",
+ "generated_at": "2026-10-28T18:22:58+00:00"
 }
