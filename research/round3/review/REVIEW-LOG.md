@@ -45,6 +45,12 @@ Estados: `aceptada` · `aceptada con notas` · `pendiente de corrección` · `re
 | K1-03 | T1 | 68a557b | ❌ REFUTADA | aceptada | sí (muestra): n=1791, IC −0.0044 p=0.84, IS −0.035 / OOS +0.038 = T1 exacto | — |
 | K1-04, K1-05 | T1 | 68a557b | ❌ REFUTADA por falta de potencia (7 h con z>2) | abiertas por Tardis (decisión TL) | no | Rehacer con las muestras del día 1 de cada mes cuando se reponga la cuota. |
 | K1-02, K1-06, K1-11, K1-12, K1-13, K1-14, K1-18, K1-19, K1-20, K1-22, K1-24, K3-03, K4-20 | T1 | 68a557b | ❌ REFUTADA | aceptadas | no | Harness 40107ac en todas (fe997bc/d7361b7 lo contienen; diff de harness vacío). K1-06 y K1-18: significativas con signo invertido o placebo igual (override documentado). K1-02 con OKX histórico desde 2022-03 como variante. `panel_continuous` corregido: `phase`, p por bootstrap de bloques de fechas, funding en P&L, costo 0.16 % por defecto. |
+| K4-02 | T4 | 60ed6d6 | ❌ REFUTADA (IC dependiente de fase) | aceptada | sí (muestra, `sample_T4_rerun.py`): 8 fases en [0.00, 0.035], media +0.017 (T4: fase 0 +0.036 p=0.012, media 8 fases +0.016) | La fase 0 de T4 es la máxima de las 8: el check phase_ok actuó bien. |
+| K4-03 | T4 | 60ed6d6 | ❌ REFUTADA | aceptada | sí (muestra): n=669, IC −0.003 p=0.95 = T4 | — |
+| K4-14 | T4 | 60ed6d6 | ❌ REFUTADA por falta de potencia (n=4) | aceptada con etiqueta (decisión TL) | no | "Inconcluso" no existe en el protocolo. |
+| K4-21, K4-22 | T4 | 60ed6d6 | ❌ REFUTADA por falta de potencia (n=28 / 32) | aceptadas con etiqueta | no | — |
+| K4-09 | T4 | 60ed6d6 | ❌ REFUTADA (signo invertido, 11 episodios) | aceptada | no | Reversión del depeg; advertencia de staleness del feed. |
+| K4-07, K4-08, K4-10, K4-12, K4-15, K4-18, K4-19 | T4 | 60ed6d6 | ❌ REFUTADA | aceptadas | no | K4-07 con PriceFeedUpdate on-chain de Pyth (Hermes/Benchmarks 401). |
 
 ## Auditorías del harness
 
@@ -62,3 +68,4 @@ Estados: `aceptada` · `aceptada con notas` · `pendiente de corrección` · `re
 | 8e706ff (T2) | gmx.py | **sigue sin el +1 h** del bucket (pedido en 3c68b892 y decidido por el TL en 980be234). K4-23 (mitad GMX) usa el loader con look-ahead de hasta 1 h. |
 | 2ed3cfe (T2) | gmx.py +1 h, test_gmx.py | OK. Suite 42/42 con todo mergeado. JSON de T2 con git_commit `27129a4-dirty`: re-correr desde árbol limpio. Nota de K1-07 sin el control HAR+DVOL pedido por el TL (eaf870bc). |
 | a0c3f1c (T3) | `_t3.finalize` sin vol→EDGE; tradfi.daily descarta la sesión en curso (+1 h de gracia en =F) | OK. git_commit limpio (b0240bf). |
+| 60ed6d6 (T4) | rama en f0837ac (no 40107ac; diff funcional nulo, solo formato .md) | JSON con `-dirty` en K4-02, 03, 05, 08, 12, 17, 18, 21, 22 (chain.py sin commitear al correr). Pendiente: merge de 40107ac y re-corrida limpia; K4-05 nota del TL; K4-17 cost_rt 0.0016 + sesgo de supervivencia (sigue en 0.0008). |
