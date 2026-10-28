@@ -15,7 +15,8 @@
   "sign_matches_mechanism": true,
   "oos_ok": false,
   "vol_ok": true,
-  "pnl_ok": true
+  "pnl_ok": true,
+  "phase_ok": true
  },
  "override_reason": null,
  "research_only": false,
@@ -29,17 +30,24 @@
   "p_perm": 0.196761,
   "n_nonoverlap": 380,
   "n_overlap": 420,
+  "n_effective": 420,
   "is_ic": -0.117643,
   "oos_ic": 0.00561103,
   "partial_ic_vol": -0.0696318,
   "partial_p_vol": 0.224955,
   "lookahead_suspicious": false,
-  "pnl_total": 0.757278,
-  "sharpe": 0.207193,
+  "phase_ok": true,
+  "ic_phase_mean": -0.0750294,
+  "ic_phase_min": -0.0750294,
+  "ic_phase_max": -0.0750294,
+  "n_phases": 1,
+  "n_phases_total": 1,
+  "pnl_total": 0.748046,
+  "sharpe": 0.20463,
   "max_dd": -0.772113,
-  "ann_return": 0.0823692,
+  "ann_return": 0.0813408,
   "n_trades": 43,
-  "sharpe_bull": 0.405033,
+  "sharpe_bull": 0.399335,
   "sharpe_bear": 0.0447637
  },
  "metrics": {
@@ -59,6 +67,8 @@
     "ic_overlap": -0.058875,
     "hac_t_overlap": -1.2119,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": -0.0750294,
      "min": -0.0750294,
@@ -71,6 +81,16 @@
     "perm_block": 7,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.11333,
+    "n_effective": 420,
+    "phase": {
+     "mean": -0.0750294,
+     "min": -0.0750294,
+     "max": -0.0750294,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": -0.117643,
      "oos_ic": 0.00561103,
@@ -120,6 +140,8 @@
     "ic_overlap": -0.0211331,
     "hac_t_overlap": -0.349789,
     "overlap_bars_per_horizon": 2,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
      "mean": -0.0509532,
      "min": -0.0572382,
@@ -132,6 +154,16 @@
     "perm_block": 6,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.155311,
+    "n_effective": 198,
+    "phase": {
+     "mean": -0.0509532,
+     "min": -0.0572382,
+     "max": -0.0446682,
+     "n": 2,
+     "n_total": 2
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": -0.0951541,
      "oos_ic": 0.0364744,
@@ -188,31 +220,31 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-27 16:00:00+00:00",
-    "events": 7812
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 7815
    },
-   "bars": 3358,
+   "bars": 3359,
    "periods_per_year": 365.25,
-   "exposure": 0.410066,
+   "exposure": 0.410241,
    "n_trades": 43,
    "win_rate": 0.534884,
-   "avg_trade": 0.0176111,
-   "gross_total": 1.05747,
+   "avg_trade": 0.0173964,
+   "gross_total": 1.048,
    "cost_total": 0.0344,
-   "funding_total": -0.265791,
-   "total": 0.757278,
-   "ann_return": 0.0823692,
-   "ann_vol": 0.397549,
-   "sharpe": 0.207193,
+   "funding_total": -0.26555,
+   "total": 0.748046,
+   "ann_return": 0.0813408,
+   "ann_vol": 0.397502,
+   "sharpe": 0.20463,
    "max_dd": -0.772113,
    "by_regime": {
     "BULL": {
-     "total": 0.673999,
-     "ann_return": 0.147944,
-     "ann_vol": 0.365263,
-     "sharpe": 0.405033,
+     "total": 0.664768,
+     "ann_return": 0.14583,
+     "ann_vol": 0.365181,
+     "sharpe": 0.399335,
      "max_dd": -0.682636,
-     "bars": 1664,
+     "bars": 1665,
      "n_trades": 20,
      "win_rate": 0.65
     },
@@ -227,12 +259,18 @@
      "win_rate": 0.434783
     }
    },
-   "hold": null
+   "hold": "10D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
   }
  },
  "n": {
   "observations_overlap": 420,
   "observations_nonoverlap": 380,
+  "observations_effective": 420,
+  "sparse_decisions": true,
   "trades": 43
  },
  "variants_tested": [
@@ -249,17 +287,24 @@
     "p_perm": 0.196761,
     "n_nonoverlap": 380,
     "n_overlap": 420,
+    "n_effective": 420,
     "is_ic": -0.117643,
     "oos_ic": 0.00561103,
     "partial_ic_vol": -0.0696318,
     "partial_p_vol": 0.224955,
     "lookahead_suspicious": false,
-    "pnl_total": 0.757278,
-    "sharpe": 0.207193,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0750294,
+    "ic_phase_min": -0.0750294,
+    "ic_phase_max": -0.0750294,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": 0.748046,
+    "sharpe": 0.20463,
     "max_dd": -0.772113,
-    "ann_return": 0.0823692,
+    "ann_return": 0.0813408,
     "n_trades": 43,
-    "sharpe_bull": 0.405033,
+    "sharpe_bull": 0.399335,
     "sharpe_bear": 0.0447637
    }
   },
@@ -276,11 +321,18 @@
     "p_perm": 0.493501,
     "n_nonoverlap": 404,
     "n_overlap": 445,
+    "n_effective": 445,
     "is_ic": 0.0154032,
     "oos_ic": 0.00458253,
     "partial_ic_vol": 0.0323314,
     "partial_p_vol": 0.567287,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0386749,
+    "ic_phase_min": 0.0386749,
+    "ic_phase_max": 0.0386749,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   },
   {
@@ -296,11 +348,18 @@
     "p_perm": 0.70026,
     "n_nonoverlap": 403,
     "n_overlap": 444,
+    "n_effective": 444,
     "is_ic": -0.0128665,
     "oos_ic": -0.034937,
     "partial_ic_vol": -0.0201435,
     "partial_p_vol": 0.687463,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0192895,
+    "ic_phase_min": -0.0192895,
+    "ic_phase_max": -0.0192895,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   }
  ],
@@ -324,12 +383,12 @@
   {
    "name": "Binance spot BTCUSDT 1d",
    "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1d/",
-   "range": "2017-08-18..2026-10-27"
+   "range": "2017-08-18..2026-10-28"
   },
   {
    "name": "Binance USDT-M fundingRate BTCUSDT",
    "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
-   "range": "2019-09-10..2026-10-27"
+   "range": "2019-09-10..2026-10-28"
   }
  ],
  "date_range": {
@@ -340,6 +399,6 @@
  "script": "research/round3/tests/K3-07.py",
  "tester": "H",
  "harness_version": "r3-h-1.0",
- "git_commit": "002d694",
- "generated_at": "2026-10-27T22:36:39+00:00"
+ "git_commit": "dff8062",
+ "generated_at": "2026-10-28T15:09:38+00:00"
 }

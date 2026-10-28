@@ -116,7 +116,15 @@ def nonoverlap_mask(times, horizon, start: int = 0) -> np.ndarray:
     return mask
 
 
-def nonoverlap_offsets(times, horizon, max_offsets: int = 20) -> list[np.ndarray]:
+def n_phases(times, horizon) -> int:
+    """Cantidad de fases de arranque posibles del no solapado (obs dentro del primer horizonte)."""
+    t = utc_index(times)
+    if len(t) == 0:
+        return 0
+    return max(1, int(np.searchsorted(t.asi8, t.asi8[0] + pd.Timedelta(horizon).value, side="left")))
+
+
+def nonoverlap_offsets(times, horizon, max_offsets: int = 200) -> list[np.ndarray]:
     """Máscaras no solapadas arrancando en cada una de las obs dentro del primer horizonte
     (para ver que el IC no depende de la fase elegida)."""
     t = utc_index(times)

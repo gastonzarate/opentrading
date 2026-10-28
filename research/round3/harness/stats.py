@@ -7,7 +7,7 @@ import pandas as pd
 from scipy import stats as sps
 import statsmodels.api as sm
 
-from .align import nonoverlap_mask, nonoverlap_offsets
+from .align import n_phases, nonoverlap_mask, nonoverlap_offsets
 
 
 def _rank(a: np.ndarray) -> np.ndarray:
@@ -102,7 +102,7 @@ def hac_t(x, y, lags: int) -> float:
     """t de Newey-West de la pendiente rank(y)~rank(x) (para el IC solapado)."""
     x, y = np.asarray(x, float), np.asarray(y, float)
     ok = np.isfinite(x) & np.isfinite(y)
-    if ok.sum() < 10:
+    if ok.sum() < 10 or np.ptp(x[ok]) == 0 or np.ptp(y[ok]) == 0:
         return np.nan
     X = sm.add_constant(_rank(x[ok]))
     res = sm.OLS(_rank(y[ok]), X).fit(cov_type="HAC", cov_kwds={"maxlags": max(1, int(lags))})
@@ -124,6 +124,16 @@ def walk_forward(x, y, n_folds: int = 5) -> dict:
     return {"fold_ic": ics, "same_sign_share": float(np.mean(same)) if same else np.nan}
 
 
+def phase_consistent(ic0: float, phase_mean: float, k: int) -> bool:
+    """phase_ok: con una sola fase, True. Si no, la media de fases debe tener el signo del IC de la
+    fase 0 y |media| >= 0.5·|IC|. Ceros o NaN con más de una fase -> False (sin empates por accidente)."""
+    if k <= 1:
+        return True
+    if not (np.isfinite(ic0) and np.isfinite(phase_mean)) or ic0 == 0 or phase_mean == 0:
+        return False
+    return bool(np.sign(phase_mean) == np.sign(ic0) and abs(phase_mean) >= 0.5 * abs(ic0))
+
+
 def ic_suite(frame: pd.DataFrame, horizon, *, controls: list[str] = (), n_perm: int = 2000, seed: int = 0,
              block: int | None = None, oos_frac: float = 0.6) -> dict:
     """frame: columnas 'signal', 'fwd' (+ controles), índice = instantes de decisión (ordenados)."""
@@ -138,16 +148,34 @@ def ic_suite(frame: pd.DataFrame, horizon, *, controls: list[str] = (), n_perm: 
     out["ic_overlap"] = spearman(df["signal"], df["fwd"])
     out["hac_t_overlap"] = hac_t(df["signal"], df["fwd"], lags)
     out["overlap_bars_per_horizon"] = lags
+    # Decisiones tan espaciadas como el horizonte (semanal/mensual): la muestra solapada ya no
+    # solapa casi nada y es la muestra efectiva. Solo informativo: la p sigue siendo la no solapada.
+    sparse = bool(spacing >= pd.Timedelta(horizon).value)
+    out["decision_spacing"] = str(pd.Timedelta(int(spacing)))
+    out["sparse_decisions"] = sparse
 
     offs = nonoverlap_offsets(df.index, horizon)
     off_ics = [spearman(df["signal"][m], df["fwd"][m]) for m in offs]
-    out["ic_nonoverlap_offsets"] = {"mean": float(np.nanmean(off_ics)), "min": float(np.nanmin(off_ics)),
-                                    "max": float(np.nanmax(off_ics)), "k": len(off_ics)}
+    oa = np.asarray(off_ics, float)
+    out["ic_nonoverlap_offsets"] = {"mean": float(np.nanmean(oa)) if np.isfinite(oa).any() else np.nan,
+                                    "min": float(np.nanmin(oa)) if np.isfinite(oa).any() else np.nan,
+                                    "max": float(np.nanmax(oa)) if np.isfinite(oa).any() else np.nan,
+                                    "k": len(off_ics)}
     nm = nonoverlap_mask(df.index, horizon)
     no = df[nm]
     pp = perm_pvalue(no["signal"], no["fwd"], n_perm=n_perm, block=block, seed=seed)
     out.update({"ic_nonoverlap": pp["ic"], "p_perm": pp["p"], "n_nonoverlap": pp["n"], "perm_block": pp["block"],
                 "n_perm": pp["n_perm"], "null_abs_ic_p95": pp.get("null_p95")})
+    out["n_effective"] = n if sparse else pp["n"]
+    # La p sale de la fase 0 del greedy. Con datos finos y horizontes largos la fase puede decidir el
+    # resultado: exigir que la media de todas las fases tenga el mismo signo y >= la mitad del IC.
+    om, ic0 = out["ic_nonoverlap_offsets"]["mean"], pp["ic"]
+    k = out["ic_nonoverlap_offsets"]["k"]
+    out["phase"] = {"mean": om, "min": out["ic_nonoverlap_offsets"]["min"], "max": out["ic_nonoverlap_offsets"]["max"],
+                    "n": k, "n_total": n_phases(df.index, horizon)}
+    out["phase_ok"] = phase_consistent(ic0, om, k)
+    out["phase_same_sign_share"] = float(np.mean(np.sign(oa[np.isfinite(oa)]) == np.sign(ic0))) \
+        if np.isfinite(oa).any() and np.isfinite(ic0) else np.nan
     s = split_ic(no["signal"], no["fwd"], oos_frac)
     k = s["is_n"]
     s["oos_p_perm"] = perm_pvalue(no["signal"][k:], no["fwd"][k:], n_perm=n_perm, seed=seed + 1)["p"]

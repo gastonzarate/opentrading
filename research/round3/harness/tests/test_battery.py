@@ -174,3 +174,211 @@ def test_regime_split_present():
     res = battery.continuous(z, close, ["1D"], expected_sign=1, n_perm=100, rule=np.sign)
     br = res["pnl"]["by_regime"]
     assert set(br) == {"BULL", "BEAR"} and br["BULL"]["bars"] + br["BEAR"]["bars"] == len(close) - 199
+
+
+def _weekly(gap=True, seed=4):
+    """Precio diario + señal semanal publicada los viernes 20:30 UTC, con un hueco de 6 semanas."""
+    rng = np.random.default_rng(seed)
+    idx = pd.date_range("2019-01-01", periods=900, freq="1D", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(900))), index=idx)
+    pub = pd.date_range("2019-01-04 20:30", "2021-06-01", freq="7D", tz="UTC")
+    if gap:
+        pub = pub[(pub < "2020-01-01") | (pub > "2020-02-15")]
+    return close, pd.Series(1 + 0.1 * rng.random(len(pub)), index=pub)  # señal siempre "larga"
+
+
+def test_n_effective_for_sparse_decisions():
+    close, sig = _weekly(gap=False)
+    sig = pd.Series(np.random.default_rng(1).standard_normal(len(sig)), index=sig.index)
+    r = battery.continuous(sig, close, ["7D", "14D"], expected_sign=1, decision="on_update", n_perm=200)
+    h7, h14 = r["horizons"]["7D"], r["horizons"]["14D"]
+    assert h7["sparse_decisions"] and h7["n_effective"] == h7["n_overlap"]
+    assert not h14["sparse_decisions"] and h14["n_effective"] == h14["n_nonoverlap"]
+    # la p del auto-veredicto sigue siendo la no solapada
+    assert verdict.auto_verdict(r)[2]["p"] == pytest.approx(h7["p_perm"])
+    daily = battery.continuous(sig, close, ["7D"], expected_sign=1, n_perm=100)["horizons"]["7D"]
+    assert not daily["sparse_decisions"] and daily["n_effective"] == daily["n_nonoverlap"]
+
+
+def test_stale_guard_default_on_update():
+    close, sig = _weekly()
+    r = battery.continuous(sig, close, ["7D"], expected_sign=1, decision="on_update", n_perm=50, rule=np.sign)
+    g = r["pnl"]["stale_guard"]
+    assert g["applied"] and pd.Timedelta(g["max_age"]) == pd.Timedelta("10.5D")
+    pos = r["_equity"].index  # grilla
+    held = pnl.hold_positions(pd.Series(1.0, index=sig.index), pos, "10.5D")
+    gap = held["2020-01-15":"2020-02-14"]
+    assert (gap == 0).all()  # no arrastra la posición durante el hueco
+    assert r["pnl"]["exposure"] < 0.97
+
+
+def test_stale_guard_not_applied_when_explicit():
+    close, sig = _weekly()
+    r1 = battery.continuous(sig, close, ["7D"], expected_sign=1, decision="on_update", n_perm=50, rule=np.sign,
+                            hold="30D")
+    r2 = battery.continuous(sig, close, ["7D"], expected_sign=1, decision="on_update", n_perm=50, rule=np.sign,
+                            max_age="60D")
+    assert not r1["pnl"]["stale_guard"]["applied"] and r1["pnl"]["hold"] == "30D"
+    assert not r2["pnl"]["stale_guard"]["applied"]
+    assert r2["pnl"]["exposure"] > r1["pnl"]["exposure"] - 1e-9  # sin tope arrastra el hueco
+
+
+def test_stale_guard_uses_signal_periodicity_not_bars():
+    # señal diaria evaluada en barras de 1 h: el tope debe ser 36 h (1.5 × 1D), no 1.5 h.
+    rng = np.random.default_rng(2)
+    idx = pd.date_range("2022-01-01", periods=24 * 200, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.004 * rng.standard_normal(len(idx)))), index=idx)
+    sig = pd.Series(rng.standard_normal(200), index=pd.date_range("2022-01-01", periods=200, freq="1D", tz="UTC"))
+    r = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=np.sign)
+    g = r["pnl"]["stale_guard"]
+    assert pd.Timedelta(g["max_age"]) == pd.Timedelta("36h") and g["stale_decisions"] == 0
+    assert r["pnl"]["exposure"] > 0.99
+
+
+def test_stale_guard_note_in_verdict(tmp_path, monkeypatch):
+    monkeypatch.setenv("OT_RESULTS_DIR", str(tmp_path))
+    close, sig = _weekly()
+    r = battery.continuous(sig, close, ["7D"], expected_sign=1, decision="on_update", n_perm=50, rule=np.sign)
+    doc = verdict.write_result("K1-95", "guard", variants=[{"name": "a", "result": r, "primary": True}],
+                               data_sources=[{"name": "s", "url": "file://x", "range": ""}], notes="base")
+    assert "1.5 × periodicidad" in doc["notes"] and doc["n"]["observations_effective"] is not None
+
+
+@pytest.mark.parametrize("decision", ["on_update", "each_bar"])
+def test_stale_guard_floor_one_bar(decision):
+    """(d) Señal cada 8 h sobre velas 1d: 1.5 × 8 h = 12 h < 1 barra -> el tope sube a 1 barra y la
+    exposición queda igual que sin tope."""
+    rng = np.random.default_rng(8)
+    idx = pd.date_range("2021-01-01", periods=600, freq="1D", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(600))), index=idx)
+    t8 = pd.date_range(pd.Timestamp("2020-12-31 16:00", tz="UTC"), idx[-1], freq="8h")
+    sig = pd.Series(rng.standard_normal(len(t8)), index=t8)
+    rule = lambda s: np.where(s > 0, 1.0, -1.0)  # noqa: E731
+    r = battery.continuous(sig, close, ["1D"], expected_sign=1, decision=decision, n_perm=50, rule=rule)
+    ref = battery.continuous(sig, close, ["1D"], expected_sign=1, decision=decision, n_perm=50, rule=rule,
+                             hold="3650D")
+    assert r["pnl"]["max_age_default"] == str(pd.Timedelta("1D"))
+    assert r["pnl"]["stale_guard"]["periodicity"] == str(pd.Timedelta("8h"))
+    assert r["pnl"]["exposure"] == pytest.approx(ref["pnl"]["exposure"])
+    assert r["pnl"]["total"] == pytest.approx(ref["pnl"]["total"])
+    assert ref["pnl"]["max_age_default"] is None
+
+
+def test_stale_guard_floor_is_discriminating():
+    """Publicaciones horarias de 01 a 22 UTC (mediana 1 h, p95 1 h -> sin piso el tope sería 1.5 h).
+    En la vela de 00:00 el dato tiene 2 h: sin piso quedaría todo en 0; con piso de 1 barra no cambia."""
+    rng = np.random.default_rng(9)
+    idx = pd.date_range("2021-01-01", periods=300, freq="1D", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(300))), index=idx)
+    days = pd.date_range(pd.Timestamp("2020-12-31", tz="UTC"), idx[-1], freq="1D")
+    pub = pd.DatetimeIndex(sorted(d + pd.Timedelta(hours=h) for d in days for h in range(1, 23)))
+    sig = pd.Series(rng.standard_normal(len(pub)), index=pub)
+    rule = lambda s: np.where(s > 0, 1.0, -1.0)  # noqa: E731
+    r = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=rule)
+    g = r["pnl"]["stale_guard"]
+    assert pd.Timedelta(g["periodicity"]) == pd.Timedelta("1h") and pd.Timedelta(g["p95_gap"]) == pd.Timedelta("1h")
+    assert g["stale_decisions"] == 0 and pd.Timedelta(g["max_age"]) == pd.Timedelta("1D")
+    assert r["pnl"]["max_age_default"] == str(pd.Timedelta("1D")) and r["pnl"]["exposure"] > 0.99
+    no_floor = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=rule, max_age="1.5h")
+    assert "pnl" not in no_floor or no_floor["pnl"]["exposure"] == 0  # un tope de 1.5 h vaciaría todo
+
+
+def test_stale_guard_business_days_keeps_mondays():
+    """Señal lun-vie a las 21:00 UTC sobre velas 1d (hallazgo de R): el fin de semana es parte de la
+    periodicidad normal y no debe vaciar la posición de los lunes."""
+    rng = np.random.default_rng(12)
+    idx = pd.date_range("2021-01-01", periods=730, freq="1D", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(730))), index=idx)
+    pub = pd.bdate_range("2020-12-28", "2022-12-30", tz="UTC") + pd.Timedelta("21h")
+    sig = pd.Series(1 + 0.1 * rng.random(len(pub)), index=pub)
+    r = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=np.sign)
+    g = r["pnl"]["stale_guard"]
+    assert pd.Timedelta(g["max_age"]) == pd.Timedelta("3.3D")
+    assert g["stale_decisions"] == 0 and r["pnl"]["exposure"] >= 0.99
+
+
+def _fake_continuous(ic0, p, phase_mean, k=72, sign=-1):
+    h = {"ic_overlap": ic0 / 2, "hac_t_overlap": 1.0, "ic_nonoverlap": ic0, "p_perm": p, "n_nonoverlap": 300,
+         "n_overlap": 20000, "oos": {"is_ic": ic0, "oos_ic": ic0}, "partial": {"ic": ic0, "p_perm": p},
+         "ic_nonoverlap_offsets": {"mean": phase_mean, "min": -0.12, "max": 0.11, "k": k},
+         "phase": {"mean": phase_mean, "min": -0.12, "max": 0.11, "n": k, "n_total": k}}
+    h["phase_ok"] = bool(k <= 1 or (np.sign(phase_mean) == np.sign(ic0) and abs(phase_mean) >= 0.5 * abs(ic0)))
+    return {"kind": "continuous", "primary": "3D", "expected_sign": sign, "horizons": {"3D": h},
+            "pnl": {"total": 0.5, "sharpe": 0.8}}
+
+
+def test_phase_lucky_ic_is_refuted():
+    """Caso K1-17 ETH (auditoría R): fase 0 = -0.119 (p=0.015) pero media de 72 fases +0.005."""
+    v, reasons, checks = verdict.auto_verdict(_fake_continuous(-0.119, 0.015, 0.005))
+    assert v == verdict.REFUTED and "IC dependiente de fase" in reasons[0] and checks["phase_ok"] is False
+    v2, _, c2 = verdict.auto_verdict(_fake_continuous(-0.119, 0.015, -0.09))
+    assert v2 == verdict.EDGE and c2["phase_ok"] is True
+
+
+def test_phase_ok_on_real_battery():
+    close, z, _ = _market(n=24 * 400, b=0.0015, freq="1h", seed=21)
+    res = battery.continuous(z, close, ["1D"], expected_sign=1, n_perm=300)
+    h = res["horizons"]["1D"]
+    assert h["ic_nonoverlap_offsets"]["k"] == 24 and h["phase_ok"] and h["phase_same_sign_share"] > 0.9
+    noise = pd.Series(_ar1(len(close), 0.999, np.random.default_rng(5)), index=close.index)
+    hn = battery.continuous(noise, close, ["1D"], expected_sign=1, n_perm=300)["horizons"]["1D"]
+    assert hn["ic_nonoverlap_offsets"]["k"] == 24 and "phase_ok" in hn
+
+
+def _hourly_null_panel(seed):
+    rng = np.random.default_rng(seed)
+    n = 24 * 600
+    idx = pd.date_range("2022-01-01", periods=n, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.004 * rng.standard_normal(n))), index=idx)
+    return close, pd.Series(rng.standard_normal(n), index=idx)  # IC verdadero = 0
+
+
+def test_phase_lucky_end_to_end_not_edge():
+    """Panel horario con IC verdadero 0 y horizonte 3D (72 fases). Semilla fija; dentro del test se
+    comprueba que la fase 0 sale significativa y la media de fases es ~0; recién ahí, el veredicto."""
+    close, sig = _hourly_null_panel(48)
+    h0 = battery.continuous(sig, close, ["3D"], expected_sign=1, n_perm=1000)["horizons"]["3D"]
+    sign = int(np.sign(h0["ic_nonoverlap"]))  # el "mecanismo" apunta al signo de la fase 0 (peor caso)
+    res = battery.continuous(sig, close, ["3D"], expected_sign=sign, n_perm=1000, rule=np.sign)
+    h = res["horizons"]["3D"]
+    assert h["p_perm"] < 0.05 and abs(h["ic_nonoverlap"]) > 0.1
+    assert h["phase"]["n"] == h["phase"]["n_total"] == 72
+    assert abs(h["phase"]["mean"]) < 0.25 * abs(h["ic_nonoverlap"]) and h["phase_ok"] is False
+    v, reasons, checks = verdict.auto_verdict(res)
+    assert v not in (verdict.EDGE, verdict.WEAK) and "IC dependiente de fase" in reasons[0]
+    line = verdict.md_line({"id": "K1-94", "title": "t", "verdict": v, "n_variants": 1,
+                            "primary": verdict.summarize(res)})
+    assert "fases μ=" in line and "k=72 ⚠" in line
+
+
+def test_phase_ok_true_with_real_signal_and_edge():
+    close, z, _ = _market(n=24 * 500, b=0.0015, freq="1h", seed=21)
+    res = battery.continuous(z, close, ["1D"], expected_sign=1, n_perm=500, rule=np.sign)
+    h = res["horizons"]["1D"]
+    assert h["phase_ok"] and h["phase"]["n"] == 24 and h["phase"]["mean"] > 0.5 * h["ic_nonoverlap"]
+    assert verdict.auto_verdict(res)[0] == verdict.EDGE
+
+
+def test_phase_zero_tie_is_not_ok():
+    rng = np.random.default_rng(3)
+    idx = pd.date_range("2022-01-01", periods=24 * 60, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.004 * rng.standard_normal(len(idx)))), index=idx)
+    const = pd.Series(1.0, index=idx)  # IC = NaN en todas las fases
+    h = battery.continuous(const, close, ["1D"], expected_sign=1, n_perm=50)["horizons"]["1D"]
+    assert h["phase"]["n"] > 1 and h["phase_ok"] is False
+    # empates exactos en la regla
+    from harness.stats import phase_consistent as pc
+    assert pc(0.0, 0.0, 72) is False and pc(0.1, 0.0, 72) is False and pc(0.0, 0.1, 72) is False
+    assert pc(np.nan, 0.1, 72) is False and pc(0.0, 0.0, 1) is True
+    assert pc(-0.12, -0.07, 72) is True and pc(-0.12, -0.05, 72) is False and pc(-0.12, 0.05, 72) is False
+
+
+def test_phase_check_only_for_continuous():
+    rng = np.random.default_rng(11)
+    n = 24 * 365 * 2
+    idx = pd.date_range("2019-01-01", periods=n, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(n))), index=idx)
+    ev = pd.date_range("2019-02-06 19:00", periods=40, freq="17D", tz="UTC")
+    r = battery.event(close, ev, "-24h", "0h", expected_sign=1, n_placebo=300)
+    s = verdict.summarize(r)
+    assert "phase_ok" not in s and verdict.auto_verdict(r)[2].get("phase_ok", True) is True
