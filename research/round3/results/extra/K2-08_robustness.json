@@ -92,5 +92,186 @@
   "k2_11_debut_inside_tge_window": 0,
   "note": "K2-11 exige spot >=14 dias antes del perp; los TGE de HODLer/Megadrop debutan en spot casi a la par del perp, por eso casi no hay solapamiento por construccion"
  },
- "perp_listed_before_spot": 27
+ "perp_listed_before_spot": 27,
+ "v2_simple_returns": {
+  "tge_all": {
+   "n": 61,
+   "mean_excess_simple": -0.15915844562615625,
+   "median": -0.1866089008450441,
+   "mean_token_simple": -0.15951764759691972,
+   "hit_rate_excess_neg": 0.8032786885245902
+  },
+  "wl_definition": "'Binance Will List' con t >= primer TGE (2024-06-20), excluyendo simbolos TGE; mismo filtro de klines spot USDT y anuncio previo a la apertura (y anuncio no posterior a la apertura)",
+  "perm_month_simple": {
+   "diff": -0.09562604985319652,
+   "p_two_sided": 0.17518248175182483,
+   "tge_mean": -0.17355868490125723,
+   "wl_mean": -0.07793263504806071,
+   "n_tge": 43,
+   "n_wl": 27,
+   "months": 12
+  },
+  "oos_excess": {
+   "split": "2025-09-08 13:00:00+00:00",
+   "is": {
+    "n_tge": 18,
+    "n_wl": 13,
+    "excess_pp": -0.1021044813952931
+   },
+   "oos": {
+    "n_tge": 25,
+    "n_wl": 14,
+    "excess_pp": -0.0933754855613687
+   }
+  }
+ },
+ "v2_pnl_perp_50bp": {
+  "n": 53,
+  "mean_net": 0.08366896666793978,
+  "median_net": 0.12968313248299446,
+  "worst_trade": -0.98664771232013,
+  "worst_token": "XPL",
+  "p5": -0.4735735980147265,
+  "max_dd_cumsum": -1.1435884717415026,
+  "sharpe_by_time_daily": 3.691396459022633,
+  "t_by_month": 1.4731937465485136,
+  "n_months": 13,
+  "funding_mean": -0.038196917547169806,
+  "funding_min": -0.23735541999999998
+ },
+ "v2_prior_perp": {
+  "n_prior_perp_ge7d": 18,
+  "tokens": [
+   {
+    "token": "1000CAT",
+    "t_spot": "2024-12-17 09:00:00+00:00",
+    "perp_first": "2024-10-21 12:00:00+00:00",
+    "lead_days": 56.875,
+    "excess_simple": -0.33265247553047117
+   },
+   {
+    "token": "SHELL",
+    "t_spot": "2025-02-27 13:00:00+00:00",
+    "perp_first": "2025-02-17 17:00:00+00:00",
+    "lead_days": 9.833333333333334,
+    "excess_simple": -0.1441583698035882
+   },
+   {
+    "token": "GPS",
+    "t_spot": "2025-03-04 13:00:00+00:00",
+    "perp_first": "2025-02-17 17:00:00+00:00",
+    "lead_days": 14.833333333333334,
+    "excess_simple": -0.48221662066411364
+   },
+   {
+    "token": "STO",
+    "t_spot": "2025-05-02 16:00:00+00:00",
+    "perp_first": "2025-04-12 14:00:00+00:00",
+    "lead_days": 20.083333333333332,
+    "excess_simple": -0.1547080717765904
+   },
+   {
+    "token": "HAEDAL",
+    "t_spot": "2025-05-21 15:00:00+00:00",
+    "perp_first": "2025-05-01 03:00:00+00:00",
+    "lead_days": 20.5,
+    "excess_simple": -0.15178480406630646
+   },
+   {
+    "token": "LA",
+    "t_spot": "2025-07-09 16:00:00+00:00",
+    "perp_first": "2025-06-05 09:00:00+00:00",
+    "lead_days": 34.291666666666664,
+    "excess_simple": -0.47191632757034596
+   },
+   {
+    "token": "PLUME",
+    "t_spot": "2025-08-18 15:00:00+00:00",
+    "perp_first": "2025-03-21 13:00:00+00:00",
+    "lead_days": 150.08333333333334,
+    "excess_simple": -0.06576700277370429
+   },
+   {
+    "token": "DOLO",
+    "t_spot": "2025-08-27 16:00:00+00:00",
+    "perp_first": "2025-05-01 03:00:00+00:00",
+    "lead_days": 118.54166666666667,
+    "excess_simple": 0.11438527660814701
+   },
+   {
+    "token": "SOMI",
+    "t_spot": "2025-09-02 14:00:00+00:00",
+    "perp_first": "2025-08-25 09:00:00+00:00",
+    "lead_days": 8.208333333333334,
+    "excess_simple": 0.20170766782589677
+   },
+   {
+    "token": "LINEA",
+    "t_spot": "2025-09-10 16:00:00+00:00",
+    "perp_first": "2025-09-01 08:00:00+00:00",
+    "lead_days": 9.333333333333334,
+    "excess_simple": -0.023127353282128005
+   },
+   {
+    "token": "HEMI",
+    "t_spot": "2025-09-23 12:00:00+00:00",
+    "perp_first": "2025-08-29 04:00:00+00:00",
+    "lead_days": 25.333333333333332,
+    "excess_simple": -0.2506931020230424
+   },
+   {
+    "token": "XPL",
+    "t_spot": "2025-09-25 13:00:00+00:00",
+    "perp_first": "2025-08-22 09:00:00+00:00",
+    "lead_days": 34.166666666666664,
+    "excess_simple": 0.9814795682681464
+   },
+   {
+    "token": "MORPHO",
+    "t_spot": "2025-10-03 15:00:00+00:00",
+    "perp_first": "2024-11-27 14:00:00+00:00",
+    "lead_days": 310.0416666666667,
+    "excess_simple": -5.5033413632665784e-05
+   },
+   {
+    "token": "WAL",
+    "t_spot": "2025-10-10 07:00:00+00:00",
+    "perp_first": "2025-03-27 15:00:00+00:00",
+    "lead_days": 196.66666666666666,
+    "excess_simple": -0.23455519091719346
+   },
+   {
+    "token": "SAPIEN",
+    "t_spot": "2025-11-06 10:00:00+00:00",
+    "perp_first": "2025-08-20 17:00:00+00:00",
+    "lead_days": 77.70833333333333,
+    "excess_simple": -0.14312356800014026
+   },
+   {
+    "token": "AT",
+    "t_spot": "2025-11-27 14:00:00+00:00",
+    "perp_first": "2025-10-29 11:00:00+00:00",
+    "lead_days": 29.125,
+    "excess_simple": -0.24467438895362348
+   },
+   {
+    "token": "BREV",
+    "t_spot": "2026-01-06 14:00:00+00:00",
+    "perp_first": "2025-12-30 10:00:00+00:00",
+    "lead_days": 7.166666666666667,
+    "excess_simple": 0.06931882421440927
+   },
+   {
+    "token": "NIGHT",
+    "t_spot": "2026-03-11 15:00:00+00:00",
+    "perp_first": "2025-12-10 11:00:00+00:00",
+    "lead_days": 91.16666666666667,
+    "excess_simple": 0.0335838840568361
+   }
+  ],
+  "mean_excess_simple_prior_perp": -0.07216428265563582,
+  "mean_excess_simple_no_prior": -0.19557460686962994,
+  "n_no_prior": 43,
+  "note": "Informativo, no cambia la primaria; el filtro 'sin historia previa' va como hipotesis nueva en la proxima ronda"
+ }
 }

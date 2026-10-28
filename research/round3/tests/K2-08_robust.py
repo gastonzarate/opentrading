@@ -101,5 +101,65 @@ except Exception as ex:
     out["overlap_k2_11"] = {"error": str(ex)[:200]}
 perp_before = int(sum((prices_p[r.token].index[0] - pd.Timedelta("1h")) < r.t - pd.Timedelta("1h") for r in E_p.itertuples()))
 out["perp_listed_before_spot"] = perp_before
+
+# ---------------------------------------------------------------- v2: retornos SIMPLES, definicion de WL de R, cola, Sharpe por tiempo, t por mes, OOS del exceso, perp previo
+def simple_excess(prices_, bench, ev):
+    rows = []
+    for _, r in ev.iterrows():
+        c = prices_.get(r["token"])
+        if c is None: continue
+        a = pd.DatetimeIndex([r["t"]])
+        xt = float(np.exp(window_returns(c, a, S, E).iloc[0]) - 1); xb = float(np.exp(window_returns(bench, a, S, E).iloc[0]) - 1)
+        rows.append({"token": r["token"], "t": r["t"], "tok_simple": xt, "btc_simple": xb, "excess_simple": xt - xb})
+    return pd.DataFrame(rows).dropna()
+T2 = simple_excess(prices, btc, E_tge); T2["tge"] = 1
+first_tge = T2["t"].min()
+# definicion de WL (conciliada con R): 'Binance Will List' desde el primer TGE, excluyendo simbolos que son TGE, solo meses con ambos grupos
+E_wl2 = E_wl[(E_wl["t"] >= first_tge) & ~E_wl["token"].isin(set(E_tge["token"]))]
+W2 = simple_excess(prices, btc, E_wl2); W2["tge"] = 0
+D2 = pd.concat([T2, W2], ignore_index=True); D2["month"] = D2["t"].dt.strftime("%Y-%m")
+m2 = [m for m, g in D2.groupby("month") if g.tge.nunique() == 2]; Dm2 = D2[D2.month.isin(m2)].reset_index(drop=True)
+def perm_month(df, col, n=10000, seed=0):
+    rg = np.random.default_rng(seed); lab = df.tge.to_numpy(); val = df[col].to_numpy()
+    grp = [np.where(df.month.to_numpy() == m)[0] for m in df.month.unique()]
+    obs = val[lab == 1].mean() - val[lab == 0].mean(); null = np.empty(n)
+    for i in range(n):
+        l2 = lab.copy()
+        for g in grp: l2[g] = rg.permutation(lab[g])
+        null[i] = val[l2 == 1].mean() - val[l2 == 0].mean()
+    return {"diff": float(obs), "p_two_sided": float((np.sum(np.abs(null) >= abs(obs)) + 1) / (n + 1)), "tge_mean": float(val[lab == 1].mean()), "wl_mean": float(val[lab == 0].mean()),
+            "n_tge": int((lab == 1).sum()), "n_wl": int((lab == 0).sum()), "months": len(grp)}
+out["v2_simple_returns"] = {"tge_all": {"n": len(T2), "mean_excess_simple": float(T2.excess_simple.mean()), "median": float(T2.excess_simple.median()), "mean_token_simple": float(T2.tok_simple.mean()),
+                                         "hit_rate_excess_neg": float((T2.excess_simple < 0).mean())},
+                            "wl_definition": f"'Binance Will List' con t >= primer TGE ({first_tge:%Y-%m-%d}), excluyendo simbolos TGE; mismo filtro de klines spot USDT y anuncio previo a la apertura (y anuncio no posterior a la apertura)",
+                            "perm_month_simple": perm_month(Dm2, "excess_simple")}
+Dm2s = Dm2.sort_values("t").reset_index(drop=True); cut = int(len(T2) * 0.6); split = T2.sort_values("t")["t"].iloc[cut]
+def exc(df):
+    a, b = df[df.tge == 1].excess_simple, df[df.tge == 0].excess_simple
+    return {"n_tge": int(len(a)), "n_wl": int(len(b)), "excess_pp": float(a.mean() - b.mean()) if len(a) and len(b) else None}
+out["v2_simple_returns"]["oos_excess"] = {"split": str(split), "is": exc(Dm2s[Dm2s.t < split]), "oos": exc(Dm2s[Dm2s.t >= split])}
+# P&L perp: cola, Sharpe por tiempo y t por mes
+P["net50"] = P["gross"] + P["funding"] - (0.0016 + 2 * 50 / 1e4 + 2 * 5 / 1e4)
+P = P.sort_values("t").reset_index(drop=True)
+eq = P["net50"].cumsum(); dd = float((eq - eq.cummax()).min())
+days = pd.date_range(P.t.min().floor("D"), (P.t.max() + E).ceil("D"), freq="D", tz="UTC"); daily = pd.Series(0.0, index=days)
+for _, r in P.iterrows():
+    a, b = (r["t"] + S).floor("D"), (r["t"] + E).floor("D"); rng_d = daily.loc[a:b].index; daily.loc[rng_d] += r["net50"] / max(len(rng_d), 1)
+sharpe_time = float(daily.mean() / daily.std() * np.sqrt(365)) if daily.std() > 0 else None
+mon = P.groupby(P.t.dt.strftime("%Y-%m"))["net50"].mean(); t_month = float(mon.mean() / (mon.std(ddof=1) / np.sqrt(len(mon)))) if len(mon) > 2 else None
+out["v2_pnl_perp_50bp"] = {"n": int(len(P)), "mean_net": float(P.net50.mean()), "median_net": float(P.net50.median()), "worst_trade": float(P.net50.min()), "worst_token": P.loc[P.net50.idxmin(), "token"],
+                           "p5": float(P.net50.quantile(0.05)), "max_dd_cumsum": dd, "sharpe_by_time_daily": sharpe_time, "t_by_month": t_month, "n_months": int(len(mon)),
+                           "funding_mean": float(P.funding.mean()), "funding_min": float(P.funding.min())}
+# lista de TGE con perp previo (>=7 dias antes del spot) y su AR
+pre = []
+for r in E_p.itertuples():
+    pf = prices_p[r.token].index[0] - pd.Timedelta("1h")
+    if pf < r.t - pd.Timedelta("7D"):
+        pre.append({"token": r.token, "t_spot": str(r.t), "perp_first": str(pf), "lead_days": float((r.t - pf) / pd.Timedelta("1D"))})
+pre = pd.DataFrame(pre).merge(T2[["token", "excess_simple"]], on="token", how="left")
+nopre = T2[~T2.token.isin(pre.token)]
+out["v2_prior_perp"] = {"n_prior_perp_ge7d": int(len(pre)), "tokens": pre.to_dict("records"), "mean_excess_simple_prior_perp": float(pre.excess_simple.mean()) if len(pre) else None,
+                        "mean_excess_simple_no_prior": float(nopre.excess_simple.mean()), "n_no_prior": int(len(nopre)),
+                        "note": "Informativo, no cambia la primaria; el filtro 'sin historia previa' va como hipotesis nueva en la proxima ronda"}
 json.dump(out, open(pathlib.Path(__file__).resolve().parents[1] / "results" / "extra" / "K2-08_robustness.json", "w"), indent=1, default=str)
 print(json.dumps(out, indent=1, default=str)[:4500])
