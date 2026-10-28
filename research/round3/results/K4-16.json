@@ -1,0 +1,298 @@
+{
+ "schema_version": 1,
+ "id": "K4-16",
+ "block": "K4",
+ "title": "Sequencer-Downtime Dislocation (Arbitrum)",
+ "verdict": "RESEARCH-ONLY",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.626458 (efecto -0.000672637)"
+ ],
+ "checks": {
+  "p": 0.626458,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 2,
+  "sign_matches_mechanism": false,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": true,
+ "primary": {
+  "variant": "dir_0_30m",
+  "kind": "event",
+  "window": [
+   "0min",
+   "30min"
+  ],
+  "n_events": 10,
+  "mean_car": -0.000672637,
+  "placebo_mean": 8.21713e-06,
+  "p_placebo": 0.626458,
+  "hit_rate": 0.4,
+  "is_mean": 0.000397629,
+  "oos_mean": -0.00227803,
+  "oos_p": 0.281573,
+  "volnorm_mean": -0.0897788,
+  "volnorm_p": 0.7001,
+  "pnl_total": -0.014415,
+  "sharpe": -0.624109,
+  "max_dd": -0.0233134,
+  "ann_return": -0.00346696,
+  "n_trades": 6,
+  "sharpe_bull": -0.885734,
+  "sharpe_bear": -0.225286
+ },
+ "metrics": {
+  "window": [
+   "0min",
+   "30min"
+  ],
+  "n_events": 10,
+  "n_candidates": 2186060,
+  "match": [
+   "regime",
+   "hour"
+  ],
+  "expected_sign": 1,
+  "mean": -0.000672637,
+  "placebo_mean": 8.21713e-06,
+  "placebo_sd": 0.0017388,
+  "p_placebo": 0.626458,
+  "p_one_sided": 0.695102,
+  "strata_without_candidates": [],
+  "median": -0.000308768,
+  "hit_rate": 0.4,
+  "t_vs_pool": -0.546083,
+  "sign_test_p": 0.753906,
+  "vol_normalized": {
+   "mean": -0.0897788,
+   "placebo_mean": 0.031647,
+   "placebo_sd": 0.38244,
+   "p_placebo": 0.7001,
+   "p_one_sided": 0.636455,
+   "strata_without_candidates": [],
+   "n": 10
+  },
+  "oos": {
+   "is": {
+    "n": 6,
+    "from": "2022-11-02 00:36:00+00:00",
+    "mean": 0.000397629,
+    "placebo_mean": -4.77221e-05,
+    "placebo_sd": 0.00243156,
+    "p_placebo": 0.795402,
+    "p_one_sided": 0.420193,
+    "strata_without_candidates": []
+   },
+   "oos": {
+    "n": 4,
+    "from": "2023-12-27 18:22:00+00:00",
+    "mean": -0.00227803,
+    "placebo_mean": 6.63971e-05,
+    "placebo_sd": 0.0025624,
+    "p_placebo": 0.281573,
+    "p_one_sided": 0.856048,
+    "strata_without_candidates": []
+   }
+  },
+  "by_year": {
+   "2022": 0.000397629,
+   "2023": 0.000588062,
+   "2024": -0.00894207,
+   "2026": -0.000379067
+  },
+  "events": [
+   {
+    "anchor": "2022-11-02 00:36:00+00:00",
+    "ret": 0.00398433,
+    "regime": null
+   },
+   {
+    "anchor": "2022-11-02 08:00:00+00:00",
+    "ret": -0.00199831,
+    "regime": null
+   },
+   {
+    "anchor": "2022-11-17 17:02:00+00:00",
+    "ret": 0.00118997,
+    "regime": null
+   },
+   {
+    "anchor": "2022-11-17 17:09:00+00:00",
+    "ret": 0.0043971,
+    "regime": null
+   },
+   {
+    "anchor": "2022-11-17 17:15:00+00:00",
+    "ret": -0.00051467,
+    "regime": null
+   },
+   {
+    "anchor": "2022-11-17 17:27:00+00:00",
+    "ret": -0.00467265,
+    "regime": null
+   },
+   {
+    "anchor": "2023-12-27 18:22:00+00:00",
+    "ret": 0.000588062,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-04-15 13:26:00+00:00",
+    "ret": -0.00894207,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2026-05-20 20:02:00+00:00",
+    "ret": -0.000655268,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-05-20 20:07:00+00:00",
+    "ret": -0.000102866,
+    "regime": -1.0
+   }
+  ],
+  "kind": "event",
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": null,
+   "bars": 2186846,
+   "periods_per_year": 525960.0,
+   "exposure": 9.60287e-05,
+   "n_trades": 6,
+   "win_rate": 0.166667,
+   "avg_trade": -0.0024025,
+   "gross_total": -0.00961499,
+   "cost_total": 0.0048,
+   "funding_total": 0.0,
+   "total": -0.014415,
+   "ann_return": -0.00346696,
+   "ann_vol": 0.00555505,
+   "sharpe": -0.624109,
+   "max_dd": -0.0233134,
+   "by_regime": {
+    "BULL": {
+     "total": -0.00992151,
+     "ann_return": -0.00511376,
+     "ann_vol": 0.00577347,
+     "sharpe": -0.885734,
+     "max_dd": -0.0112255,
+     "bars": 1020447,
+     "n_trades": 2,
+     "win_rate": 0.0
+    },
+    "BEAR": {
+     "total": -0.00114335,
+     "ann_return": -0.000684607,
+     "ann_vol": 0.00303883,
+     "sharpe": -0.225286,
+     "max_dd": -0.00512894,
+     "bars": 878400,
+     "n_trades": 1,
+     "win_rate": 0.0
+    }
+   }
+  },
+  "range": [
+   "2022-11-02 00:36:00+00:00",
+   "2026-05-20 20:07:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 10,
+  "placebo_candidates": 2186060,
+  "trades": 6
+ },
+ "variants_tested": [
+  {
+   "name": "dir_0_30m",
+   "description": "CAR direccional [0,30m] tras recuperación (n=10)",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0min",
+     "30min"
+    ],
+    "n_events": 10,
+    "mean_car": -0.000672637,
+    "placebo_mean": 8.21713e-06,
+    "p_placebo": 0.626458,
+    "hit_rate": 0.4,
+    "is_mean": 0.000397629,
+    "oos_mean": -0.00227803,
+    "oos_p": 0.281573,
+    "volnorm_mean": -0.0897788,
+    "volnorm_p": 0.7001,
+    "pnl_total": -0.014415,
+    "sharpe": -0.624109,
+    "max_dd": -0.0233134,
+    "ann_return": -0.00346696,
+    "n_trades": 6,
+    "sharpe_bull": -0.885734,
+    "sharpe_bear": -0.225286
+   }
+  },
+  {
+   "name": "dir_0_2h",
+   "description": "ventana [0,2h]",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0min",
+     "120min"
+    ],
+    "n_events": 10,
+    "mean_car": -0.00244724,
+    "placebo_mean": 0.000221332,
+    "p_placebo": 0.36088,
+    "hit_rate": 0.5,
+    "is_mean": 0.00138047,
+    "oos_mean": -0.00818881,
+    "oos_p": 0.124958,
+    "volnorm_mean": -0.228492,
+    "volnorm_p": 0.478174,
+    "pnl_total": -0.0238325,
+    "sharpe": -0.503929,
+    "max_dd": -0.0395299,
+    "ann_return": -0.00573198,
+    "n_trades": 6,
+    "sharpe_bull": -0.935085,
+    "sharpe_bear": -0.862038
+   }
+  }
+ ],
+ "n_variants": 2,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.626458,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Chainlink Arbitrum Sequencer Uptime Feed AnswerUpdated (eth_getLogs RPC público Arbitrum)",
+   "url": "https://docs.chain.link/data-feeds/l2-sequencer-feeds",
+   "range": "2022-11-02..2026-05-20 (10 episodios >=30 min)"
+  },
+  {
+   "name": "Binance spot ETHUSDT 1m",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/1m/",
+   "range": "2022-09-01..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2022-11-02 00:36:00+00:00",
+  "end": "2026-05-20 20:07:00+00:00"
+ },
+ "notes": "SUB-POWERED y RESEARCH-ONLY. Episodios: [('2022-11-02', '0 days 00:09:48'), ('2022-11-02', '0 days 00:01:36'), ('2022-11-17', '0 days 00:04:24'), ('2022-11-17', '0 days 00:04:36'), ('2022-11-17', '0 days 00:04:24'), ('2022-11-17', '0 days 00:09:48'), ('2023-12-27', '0 days 00:00:36'), ('2024-04-15', '0 days 00:00:24'), ('2026-05-20', '0 days 00:02:12'), ('2026-05-20', '0 days 00:02:00')]. Solo Arbitrum (OP y Base requieren RPC L2 con rangos de 10 k bloques).",
+ "script": "research/round3/tests/K4-16.py",
+ "tester": "T4",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "9455fd0",
+ "generated_at": "2026-10-28T16:48:39+00:00"
+}
