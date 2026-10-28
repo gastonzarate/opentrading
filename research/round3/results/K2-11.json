@@ -1,0 +1,932 @@
+{
+ "schema_version": 1,
+ "id": "K2-11",
+ "block": "K2",
+ "title": "Futures Contract Listing (Perp Debut) Momentum",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.0669866 (efecto -0.0265383)"
+ ],
+ "checks": {
+  "p": 0.0669866,
+  "p_adj_bonferroni": 0.267946,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "post_0_5d",
+  "kind": "event",
+  "window": [
+   "0D",
+   "5D"
+  ],
+  "n_events": 168,
+  "mean_car": -0.0265383,
+  "placebo_mean": -0.00881328,
+  "p_placebo": 0.0669866,
+  "hit_rate": 0.625,
+  "is_mean": -0.011255,
+  "oos_mean": -0.0490139,
+  "oos_p": 0.0179964,
+  "volnorm_mean": -0.0818624,
+  "volnorm_p": 0.803039,
+  "pnl_total": 4.18964,
+  "sharpe": 0.620067,
+  "max_dd": -1.5792,
+  "ann_return": 0.741049,
+  "n_trades": 168,
+  "sharpe_bull": null,
+  "sharpe_bear": null
+ },
+ "metrics": {
+  "mean": -0.0265383,
+  "placebo_mean": -0.00881328,
+  "placebo_sd": 0.0104141,
+  "p_placebo": 0.0669866,
+  "p_one_sided": 0.0309938,
+  "n": 168,
+  "kind": "event",
+  "window": [
+   "0D",
+   "5D"
+  ],
+  "n_events": 168,
+  "n_candidates": 335969,
+  "expected_sign": -1,
+  "n_assets": 168,
+  "hit_rate": 0.625,
+  "median": -0.048572,
+  "by_asset": {
+   "ACH": [
+    -0.119519,
+    1
+   ],
+   "ADA": [
+    0.0686535,
+    1
+   ],
+   "AGLD": [
+    -0.195674,
+    1
+   ],
+   "AKRO": [
+    0.00550889,
+    1
+   ],
+   "ALGO": [
+    0.0091471,
+    1
+   ],
+   "ALPACA": [
+    -0.087336,
+    1
+   ],
+   "ALPHA": [
+    0.192507,
+    1
+   ],
+   "ANC": [
+    -0.201354,
+    1
+   ],
+   "ANKR": [
+    0.073515,
+    1
+   ],
+   "ANT": [
+    0.39618,
+    1
+   ],
+   "API3": [
+    0.110214,
+    1
+   ],
+   "AR": [
+    0.242934,
+    1
+   ],
+   "ARPA": [
+    -0.150747,
+    1
+   ],
+   "ASTR": [
+    0.171871,
+    1
+   ],
+   "ATOM": [
+    0.00626585,
+    1
+   ],
+   "AUCTION": [
+    0.421681,
+    1
+   ],
+   "BADGER": [
+    -0.32282,
+    1
+   ],
+   "BAND": [
+    0.0687923,
+    1
+   ],
+   "BAT": [
+    -0.0353207,
+    1
+   ],
+   "BEL": [
+    -0.124078,
+    1
+   ],
+   "BICO": [
+    -0.0761354,
+    1
+   ],
+   "BLZ": [
+    -0.276724,
+    1
+   ],
+   "BNB": [
+    -0.0413429,
+    1
+   ],
+   "BNT": [
+    -0.34312,
+    1
+   ],
+   "BNX": [
+    -0.330881,
+    1
+   ],
+   "BOND": [
+    -0.168176,
+    1
+   ],
+   "BSW": [
+    -0.0806932,
+    1
+   ],
+   "BTT": [
+    -0.175654,
+    1
+   ],
+   "CAKE": [
+    0.325382,
+    1
+   ],
+   "CELO": [
+    -0.0974308,
+    1
+   ],
+   "CFX": [
+    -0.272631,
+    1
+   ],
+   "CHESS": [
+    -0.119252,
+    1
+   ],
+   "CHR": [
+    -0.352494,
+    1
+   ],
+   "CHZ": [
+    0.0399848,
+    1
+   ],
+   "CKB": [
+    -0.142864,
+    1
+   ],
+   "COCOS": [
+    -0.0481592,
+    1
+   ],
+   "COTI": [
+    -0.067475,
+    1
+   ],
+   "CTK": [
+    -0.175338,
+    1
+   ],
+   "CTSI": [
+    -0.0489848,
+    1
+   ],
+   "CVC": [
+    0.0778099,
+    1
+   ],
+   "CVX": [
+    0.115462,
+    1
+   ],
+   "DAR": [
+    0.00543149,
+    1
+   ],
+   "DASH": [
+    0.0488818,
+    1
+   ],
+   "DENT": [
+    0.125374,
+    1
+   ],
+   "DGB": [
+    -0.208413,
+    1
+   ],
+   "DOGE": [
+    -0.124714,
+    1
+   ],
+   "DUSK": [
+    0.0062891,
+    1
+   ],
+   "ENJ": [
+    -0.034492,
+    1
+   ],
+   "EOS": [
+    0.10557,
+    1
+   ],
+   "ETC": [
+    0.0591386,
+    1
+   ],
+   "ETH": [
+    0.00259127,
+    1
+   ],
+   "FET": [
+    -0.121709,
+    1
+   ],
+   "FLOW": [
+    -0.0913988,
+    1
+   ],
+   "FLUX": [
+    -0.00035287,
+    1
+   ],
+   "FRONT": [
+    -0.0286315,
+    1
+   ],
+   "FTM": [
+    -0.0248913,
+    1
+   ],
+   "FXS": [
+    -0.0647456,
+    1
+   ],
+   "GAS": [
+    0.56924,
+    1
+   ],
+   "GLM": [
+    -0.0508326,
+    1
+   ],
+   "GLMR": [
+    -0.0657736,
+    1
+   ],
+   "GMX": [
+    -0.0816808,
+    1
+   ],
+   "HFT": [
+    -0.140244,
+    1
+   ],
+   "HIFI": [
+    -1.14723,
+    1
+   ],
+   "HIGH": [
+    -0.281497,
+    1
+   ],
+   "HOOK": [
+    0.200072,
+    1
+   ],
+   "ICP": [
+    -0.0304719,
+    1
+   ],
+   "ICX": [
+    -0.118102,
+    1
+   ],
+   "IDEX": [
+    -0.278482,
+    1
+   ],
+   "ILV": [
+    -0.0373973,
+    1
+   ],
+   "IMX": [
+    0.00438734,
+    1
+   ],
+   "INJ": [
+    0.00859876,
+    1
+   ],
+   "IOST": [
+    -0.131911,
+    1
+   ],
+   "JOE": [
+    0.0406384,
+    1
+   ],
+   "KAVA": [
+    -0.116085,
+    1
+   ],
+   "KEY": [
+    -0.0110205,
+    1
+   ],
+   "KLAY": [
+    -0.0929716,
+    1
+   ],
+   "KSM": [
+    -0.0983125,
+    1
+   ],
+   "LDO": [
+    -0.0981715,
+    1
+   ],
+   "LEVER": [
+    0.00604438,
+    1
+   ],
+   "LINK": [
+    0.00453823,
+    1
+   ],
+   "LOOM": [
+    0.37742,
+    1
+   ],
+   "LPT": [
+    0.0386607,
+    1
+   ],
+   "LRC": [
+    -0.135574,
+    1
+   ],
+   "LSK": [
+    0.0147629,
+    1
+   ],
+   "LTC": [
+    0.146786,
+    1
+   ],
+   "LUNA": [
+    0.422776,
+    1
+   ],
+   "MAGIC": [
+    0.0672677,
+    1
+   ],
+   "MATIC": [
+    -0.142518,
+    1
+   ],
+   "MBL": [
+    -0.254057,
+    1
+   ],
+   "MBOX": [
+    -0.120138,
+    1
+   ],
+   "MINA": [
+    0.216236,
+    1
+   ],
+   "MOVR": [
+    -0.154159,
+    1
+   ],
+   "MTL": [
+    -0.0656837,
+    1
+   ],
+   "NEO": [
+    -0.0852967,
+    1
+   ],
+   "NKN": [
+    -0.575891,
+    1
+   ],
+   "NMR": [
+    -0.0288871,
+    1
+   ],
+   "NTRN": [
+    -0.212462,
+    1
+   ],
+   "NULS": [
+    -0.127861,
+    1
+   ],
+   "OCEAN": [
+    0.033312,
+    1
+   ],
+   "OGN": [
+    0.272362,
+    1
+   ],
+   "OM": [
+    -0.219955,
+    1
+   ],
+   "OMG": [
+    0.0563155,
+    1
+   ],
+   "ONE": [
+    0.564238,
+    1
+   ],
+   "ONG": [
+    -0.107716,
+    1
+   ],
+   "ONT": [
+    -0.0499711,
+    1
+   ],
+   "OXT": [
+    -0.302068,
+    1
+   ],
+   "PERP": [
+    -0.233113,
+    1
+   ],
+   "PHB": [
+    0.281909,
+    1
+   ],
+   "POLYX": [
+    0.644952,
+    1
+   ],
+   "POWR": [
+    -0.0642623,
+    1
+   ],
+   "QNT": [
+    -0.0251923,
+    1
+   ],
+   "QTUM": [
+    0.0275788,
+    1
+   ],
+   "QUICK": [
+    -0.0892836,
+    1
+   ],
+   "RAD": [
+    -0.0870453,
+    1
+   ],
+   "RARE": [
+    0.809432,
+    1
+   ],
+   "REEF": [
+    -0.0365473,
+    1
+   ],
+   "REN": [
+    0.00792514,
+    1
+   ],
+   "RIF": [
+    0.0342026,
+    1
+   ],
+   "RLC": [
+    -0.0438139,
+    1
+   ],
+   "RNDR": [
+    0.0567082,
+    1
+   ],
+   "ROSE": [
+    -0.0462199,
+    1
+   ],
+   "RPL": [
+    -0.175661,
+    1
+   ],
+   "RSR": [
+    0.181064,
+    1
+   ],
+   "RVN": [
+    -0.23566,
+    1
+   ],
+   "SAND": [
+    -0.1113,
+    1
+   ],
+   "SLP": [
+    -0.0964541,
+    1
+   ],
+   "SNT": [
+    -0.108301,
+    1
+   ],
+   "SNX": [
+    -0.00913375,
+    1
+   ],
+   "SOL": [
+    -0.11169,
+    1
+   ],
+   "SPELL": [
+    -0.0722392,
+    1
+   ],
+   "STEEM": [
+    -0.0457533,
+    1
+   ],
+   "STORJ": [
+    -0.199808,
+    1
+   ],
+   "STPT": [
+    -0.333854,
+    1
+   ],
+   "STRAX": [
+    0.333952,
+    1
+   ],
+   "STX": [
+    0.219094,
+    1
+   ],
+   "SUN": [
+    0.333517,
+    1
+   ],
+   "SUPER": [
+    -0.146217,
+    1
+   ],
+   "SYN": [
+    -0.104433,
+    1
+   ],
+   "SYS": [
+    -0.144666,
+    1
+   ],
+   "THETA": [
+    -0.281209,
+    1
+   ],
+   "TLM": [
+    0.0623047,
+    1
+   ],
+   "TOMO": [
+    -0.0533708,
+    1
+   ],
+   "TRU": [
+    -0.0991925,
+    1
+   ],
+   "TRX": [
+    -0.0196162,
+    1
+   ],
+   "TWT": [
+    0.166789,
+    1
+   ],
+   "UMA": [
+    -0.0828691,
+    1
+   ],
+   "UNFI": [
+    0.291426,
+    1
+   ],
+   "USDC": [
+    -0.20644,
+    1
+   ],
+   "USTC": [
+    0.117976,
+    1
+   ],
+   "VANRY": [
+    -0.112021,
+    1
+   ],
+   "VET": [
+    -0.171713,
+    1
+   ],
+   "VIDT": [
+    0.230054,
+    1
+   ],
+   "VOXEL": [
+    -0.135146,
+    1
+   ],
+   "WAVES": [
+    0.648619,
+    1
+   ],
+   "WAXP": [
+    -0.373921,
+    1
+   ],
+   "WOO": [
+    -0.0458341,
+    1
+   ],
+   "XEM": [
+    -0.131767,
+    1
+   ],
+   "XLM": [
+    -0.0773917,
+    1
+   ],
+   "XMR": [
+    -0.0132833,
+    1
+   ],
+   "XRP": [
+    -0.0879823,
+    1
+   ],
+   "XTZ": [
+    0.249195,
+    1
+   ],
+   "XVG": [
+    0.0248199,
+    1
+   ],
+   "XVS": [
+    0.0675491,
+    1
+   ],
+   "YGG": [
+    -0.350104,
+    1
+   ],
+   "ZEC": [
+    -0.044789,
+    1
+   ],
+   "ZEN": [
+    0.0308604,
+    1
+   ],
+   "ZIL": [
+    -0.0926521,
+    1
+   ],
+   "ZRX": [
+    0.0147177,
+    1
+   ]
+  },
+  "vol_normalized": {
+   "mean": -0.0818624,
+   "placebo_mean": -0.106803,
+   "placebo_sd": 0.100552,
+   "p_placebo": 0.803039,
+   "p_one_sided": 0.606279,
+   "n": 168
+  },
+  "oos": {
+   "is": {
+    "mean": -0.011255,
+    "placebo_mean": -0.00731836,
+    "placebo_sd": 0.0140795,
+    "p_placebo": 0.74805,
+    "p_one_sided": 0.388322,
+    "n": 100
+   },
+   "oos": {
+    "mean": -0.0490139,
+    "placebo_mean": -0.0111391,
+    "placebo_sd": 0.016434,
+    "p_placebo": 0.0179964,
+    "p_one_sided": 0.00839832,
+    "n": 68,
+    "from": "2023-02-23 00:00:00+00:00"
+   }
+  },
+  "pnl": {
+   "total": 4.18964,
+   "sharpe": 0.620067,
+   "n_trades": 168,
+   "max_dd": -1.5792,
+   "ann_return": 0.741049,
+   "by_regime": {},
+   "note": "P&L par token/benchmark, 2 patas x 0.08 % RT, tamaño fijo, por evento (aprox.)"
+  },
+  "range": [
+   "2019-11-28 00:00:00+00:00",
+   "2025-07-24 00:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 168,
+  "placebo_candidates": 335969,
+  "trades": 168
+ },
+ "variants_tested": [
+  {
+   "name": "post_0_5d",
+   "description": "token/BTC [debut,+5d] (−1)",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "5D"
+    ],
+    "n_events": 168,
+    "mean_car": -0.0265383,
+    "placebo_mean": -0.00881328,
+    "p_placebo": 0.0669866,
+    "hit_rate": 0.625,
+    "is_mean": -0.011255,
+    "oos_mean": -0.0490139,
+    "oos_p": 0.0179964,
+    "volnorm_mean": -0.0818624,
+    "volnorm_p": 0.803039,
+    "pnl_total": 4.18964,
+    "sharpe": 0.620067,
+    "max_dd": -1.5792,
+    "ann_return": 0.741049,
+    "n_trades": 168,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "post_0_10d",
+   "description": "[debut,+10d] (−1)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "10D"
+    ],
+    "n_events": 168,
+    "mean_car": -0.058329,
+    "placebo_mean": -0.0171074,
+    "p_placebo": 0.0177964,
+    "hit_rate": 0.684524,
+    "is_mean": -0.027465,
+    "oos_mean": -0.103717,
+    "oos_p": 0.0105979,
+    "volnorm_mean": -0.134771,
+    "volnorm_p": 0.917017,
+    "pnl_total": 9.53047,
+    "sharpe": 1.00765,
+    "max_dd": -2.03911,
+    "ann_return": 1.68572,
+    "n_trades": 168,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "announce_to_1d",
+   "description": "[anuncio,+1d] (+1)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "1D"
+    ],
+    "n_events": 165,
+    "mean_car": -0.0131875,
+    "placebo_mean": -0.00166294,
+    "p_placebo": 0.0143971,
+    "hit_rate": 0.387879,
+    "is_mean": -0.00545418,
+    "oos_mean": -0.0247876,
+    "oos_p": 0.00539892,
+    "volnorm_mean": -0.118052,
+    "volnorm_p": 0.45011,
+    "pnl_total": -2.43994,
+    "sharpe": -0.661842,
+    "max_dd": -2.98381,
+    "ann_return": -0.52208,
+    "n_trades": 165,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
+   "name": "vol_0_5d",
+   "description": "vol relativa [debut,+5d] (+1)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "5D"
+    ],
+    "n_events": 168,
+    "mean_car": 0.24975,
+    "placebo_mean": 0.103241,
+    "p_placebo": 0.0009998,
+    "hit_rate": 0.952381,
+    "is_mean": 0.22132,
+    "oos_mean": 0.291558,
+    "oos_p": 0.00019996,
+    "volnorm_mean": 1.75787,
+    "volnorm_p": 0.0215957,
+    "pnl_total": 41.6892,
+    "sharpe": 6.12714,
+    "max_dd": -0.239276,
+    "ann_return": 7.37383,
+    "n_trades": 168,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.0669866,
+  "p_adj": 0.267946
+ },
+ "data_sources": [
+  {
+   "name": "Binance CMS: anuncios 'Futures Will Launch'",
+   "url": "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&catalogId=48",
+   "range": "2020-01-07..2026-10-25 (487 anuncios)"
+  },
+  {
+   "name": "Binance USDT-M klines (debut del perp) y spot",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/klines/",
+   "range": "2017-08-18..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2019-11-28 00:00:00+00:00",
+  "end": "2025-07-24 00:00:00+00:00"
+ },
+ "notes": "171 tokens usables de 560 extraídos de los títulos (389 descartados: {'sin klines': 310, 'spot < 30d antes': 77, 'sin datos': 2}). Debut = primer cierre diario del perp (resolución diaria: el anuncio precede al debut por horas). Costo 2 patas (token/BTC). Perps TradFi/COIN-M excluidos.",
+ "script": "research/round3/tests/K2-11.py",
+ "tester": "T3 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a5ce94a",
+ "generated_at": "2026-10-28T19:32:59+00:00"
+}
