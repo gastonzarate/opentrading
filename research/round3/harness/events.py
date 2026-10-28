@@ -80,15 +80,30 @@ def event_study(
     rng = np.random.default_rng(seed)
     c = close.dropna().sort_index()
     c.index = utc_index(c.index)
-    ev = utc_index(events).sort_values()
+    ev_all = utc_index(pd.DatetimeIndex(events).dropna()).sort_values()
+    n_raw = len(ev_all)
     s, e = pd.Timedelta(start_off), pd.Timedelta(end_off)
+    # 1) Mismo instante anunciado en varias fuentes = UN evento (la serie de precios es de un activo).
+    ev = ev_all.unique()
+    n_unique_instant = len(ev)
+    # 2) Anclas que, alineadas a la grilla de precios, usan las mismas velas de inicio y fin de
+    #    ventana tienen retornos idénticos: se cuentan una vez (se conserva la más temprana).
+    p0 = c.index.searchsorted(ev + s, side="right") - 1
+    p1 = c.index.searchsorted(ev + e, side="right") - 1
+    inside = (p0 >= 0) & ((ev + e) <= c.index[-1])
+    key = pd.Series(list(zip(p0, p1)), index=range(len(ev)))
+    dup_bar = np.zeros(len(ev), dtype=bool)
+    dup_bar[inside] = key[inside].duplicated(keep="first").to_numpy()
+    ev = ev[~dup_bar]
+    n_unique = len(ev)
     win = e - s
     ev_ret = window_returns(c, ev, s, e)
     keep = ev_ret.notna().to_numpy()
     ev, ev_ret = ev[keep], ev_ret[keep]
     n = len(ev)
     if n < 5:
-        return {"error": f"eventos insuficientes (n={n})", "n_events": n}
+        return {"error": f"eventos insuficientes (n={n})", "n_events": n, "n_raw": n_raw, "n_unique": n_unique,
+                "n_dup_instant": n_raw - n_unique_instant, "n_dup_bar": n_unique_instant - n_unique}
 
     grid = c.index if candidate_step is None else pd.date_range(c.index[0], c.index[-1], freq=candidate_step)
     grid = grid[(grid + s >= c.index[0]) & (grid + e <= c.index[-1])]
@@ -119,7 +134,9 @@ def event_study(
                 "p_one_sided": float(p_one), "strata_without_candidates": [str(x) for x in missing]}
 
     evr = ev_ret.to_numpy()
-    out = {"window": [str(start_off), str(end_off)], "n_events": n, "n_candidates": int(len(cand)), "match": list(match),
+    out = {"window": [str(start_off), str(end_off)], "n_events": n, "n_raw": n_raw, "n_unique": n_unique,
+           "n_dup_instant": n_raw - n_unique_instant, "n_dup_bar": n_unique_instant - n_unique,
+           "n_duplicates_dropped": n_raw - n_unique, "n_candidates": int(len(cand)), "match": list(match),
            "expected_sign": expected_sign}
     out.update(_test(evr, cand_ret, ek, ck, rng))
     out["median"] = float(np.median(evr))

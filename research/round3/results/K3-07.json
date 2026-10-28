@@ -220,7 +220,7 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
+    "to": "2026-10-28 16:00:00+00:00",
     "events": 7815
    },
    "bars": 3359,
@@ -399,6 +399,6 @@
  "script": "research/round3/tests/K3-07.py",
  "tester": "H",
  "harness_version": "r3-h-1.0",
- "git_commit": "dff8062",
- "generated_at": "2026-10-28T15:09:38+00:00"
+ "git_commit": "382b11e",
+ "generated_at": "2026-10-28T19:43:43+00:00"
 }
