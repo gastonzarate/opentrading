@@ -107,7 +107,7 @@ doc = t.verdict.write_result(ID, TITLE, variants=variants, tester=t.TESTER, over
     notes=(f"{len(allr)} releases; velas 15m; entrada release+45m. Con dato: IC={ic_a:.3f} (n_act={cmp['con_dato']['n_activos']}, Sharpe={cmp['con_dato']['sharpe_neto']}); "
            f"sin dato 08:30 ET: IC={ic_b:.3f} (n={len(sb)}, n_act={cmp['sin_dato_08:30ET']['n_activos']}, Sharpe={cmp['sin_dato_08:30ET']['sharpe_neto']}); "
            f"diff IC={obs:.3f}, p perm etiquetas bilateral={p_diff:.3f} / unilateral={p_one:.3f}. OOS p (60/40)={oos_p.get('oos_p_perm')}. "
-           "Fechas ALFRED verificadas (pico de |ret| a las 08:30 ET en ambos DST). Veredicto 🟡 con override: ver override_reason; contraste independiente de R en review/K3-13_rerun.py (7b8995f): releases +0.46 %/trade t=2.25 vs días genéricos 08:30 ET +0.16 %, dif p=0.35."))
+           "Fechas ALFRED verificadas (pico de |ret| a las 08:30 ET en ambos DST). Veredicto 🟡 con override: ver override_reason; contraste independiente de R en review/K3-13_rerun.py (7b8995f): releases +0.46 %/trade t=2.25 vs días genéricos 08:30 ET +0.16 %, dif p=0.35. Tabla de conciliación de R (review/K3-13_reconcile.py, 29b5a51), con dato vs sin dato: IC con ceros −0.194/−0.183 vs −0.033/−0.036, p 0.039 (T3)/0.059 (R); IC con ceros con densidad de spikes emparejada −0.183 vs −0.060, p 0.045; IC solo spikes −0.314 vs −0.065, p 0.07; trade medio +0.46 % vs +0.16 %, p 0.35. Diferencia de p = métrica (los días con dato tienen 3x más spikes >1.5σ: 37 % vs 12 %), sin error en ningún lado."))
 print(ID, doc["verdict"], doc["verdict_reasons"])
 print(cmp)
 for v in variants:

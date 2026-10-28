@@ -69,7 +69,10 @@ def finalize(hid, title, variants, data_sources, notes, vol_type=False, **kw):
             and checks.get("oos_ok") and checks.get("vol_ok") and not checks.get("pnl_ok"):
         override, reason = verdict.EDGE, ("hipótesis de volatilidad/régimen: no hay regla direccional con P&L; el resto de "
                                           "criterios (Bonferroni, signo, OOS, control de vol previa) se cumple")
-    doc = verdict.write_result(hid, title, variants=variants, data_sources=data_sources, notes=notes, tester=TESTER,
+    tester = kw.pop("tester", TESTER)
+    if "override" in kw:
+        override, reason = kw.pop("override"), kw.pop("override_reason")
+    doc = verdict.write_result(hid, title, variants=variants, data_sources=data_sources, notes=notes, tester=tester,
                                override=override, override_reason=reason, **kw)
     print(hid, doc["verdict"], doc["verdict_reasons"])
     for v in variants:
@@ -142,3 +145,86 @@ INDEX_ATTEMPTS = [
     {"source": "Grayscale/Bitwise/otros fondos indexados — comunicados de rebalanceo", "url": "https://bitwiseinvestments.com/crypto-funds/bitw",
      "result": "la página muestra solo la cartera vigente (en snapshots recientes la tabla no se renderiza en Wayback); no hay feed de anuncios de rebalanceo", "price": "gratis"},
 ]
+
+
+def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placebo=5000, seed=0, cost_leg=0.0008, oos_frac=0.6, vol_win=30):
+    """Event-study agrupado sobre varios activos, retorno RELATIVO a un benchmark (p. ej. token/BTC).
+
+    events: DataFrame con columnas key, avail (UTC, instante en que el evento es público). series_by_key: {key: Serie de
+    cierre diario del activo (índice = fin de vela)}. bench: Serie de cierre diario del benchmark.
+    Entrada: primer fin de vela >= avail (nunca antes de que sea público). CAR = ln(rel[t+h]) − ln(rel[t]).
+    Placebo: por evento, una entrada aleatoria del MISMO activo con régimen de benchmark igual (bench > SMA200) cuya
+    ventana no toque ventanas de eventos de ese activo; media sobre eventos; n_placebo réplicas.
+    Devuelve un dict compatible con verdict (kind='event').
+    """
+    from harness.align import regime as _reg
+    rng = np.random.default_rng(seed)
+    reg = _reg(bench, 200)
+    H = pd.Timedelta(days=h_days)
+    rows, cand = [], {}
+    for k, s in series_by_key.items():
+        rel = np.log(s / bench.reindex(s.index)).dropna()
+        if len(rel) < 300:
+            continue
+        idx = rel.index
+        ev = events[events["key"] == k]
+        ents = []
+        for a in ev["avail"]:
+            pos = idx.searchsorted(a, side="left")
+            if pos + h_days >= len(idx) or pos < vol_win + 1 or (idx[pos] - a) > pd.Timedelta("2D"):
+                continue
+            ents.append(pos)
+        ents = sorted(set(ents))
+        if not ents:
+            continue
+        ep = np.array(ents)
+        rv = rel.diff().rolling(vol_win).std().to_numpy()
+        car_all = (rel.shift(-h_days) - rel).to_numpy()
+        regv = reg.reindex(idx, method="ffill").to_numpy()
+        ok = np.isfinite(car_all)
+        clash = np.zeros(len(idx), bool)
+        for p in ep:
+            clash[max(0, p - h_days):p + h_days + 1] = True
+        cmask = ok & ~clash & np.isfinite(regv) & np.isfinite(rv)
+        cand[k] = (np.where(cmask)[0], car_all, regv, rv)
+        for p in ep:
+            if ok[p] and np.isfinite(regv[p]) and np.isfinite(rv[p]) and rv[p] > 0:
+                rows.append({"key": k, "t": idx[p], "car": car_all[p], "reg": regv[p], "rv": rv[p]})
+    ev = pd.DataFrame(rows).sort_values("t").reset_index(drop=True)
+    n = len(ev)
+    if n < 8:
+        return {"kind": "event", "error": f"eventos insuficientes (n={n})", "n_events": n, "expected_sign": expected_sign}
+
+    def test(sub, norm=False):
+        sub = sub.reset_index(drop=True)
+        vals = (sub["car"] / (sub["rv"] * np.sqrt(h_days))).to_numpy() if norm else sub["car"].to_numpy()
+        pools = []
+        for _, r in sub.iterrows():
+            ix, car, regv, rv = cand[r["key"]]
+            m = ix[regv[ix] == r["reg"]]
+            if len(m) == 0:
+                m = ix
+            v = car[m] / (rv[m] * np.sqrt(h_days)) if norm else car[m]
+            pools.append(v[np.isfinite(v)])
+        null = np.mean([rng.choice(p, size=n_placebo) for p in pools], axis=0)
+        mval, c = float(np.mean(vals)), float(np.mean(null))
+        p_two = (1 + np.sum(np.abs(null - c) >= abs(mval - c) - 1e-15)) / (1 + n_placebo)
+        p_one = (1 + np.sum(expected_sign * null >= expected_sign * mval - 1e-15)) / (1 + n_placebo)
+        return {"mean": mval, "placebo_mean": c, "placebo_sd": float(np.std(null)), "p_placebo": float(p_two), "p_one_sided": float(p_one), "n": len(sub)}
+
+    out = test(ev)
+    out.update({"kind": "event", "window": [f"0D", f"{h_days}D"], "n_events": n, "n_candidates": int(sum(len(v[0]) for v in cand.values())),
+                "expected_sign": expected_sign, "n_assets": int(ev["key"].nunique()),
+                "hit_rate": float(np.mean(np.sign(ev["car"]) == expected_sign)), "median": float(ev["car"].median()),
+                "by_asset": {k: [float(g["car"].mean()), int(len(g))] for k, g in ev.groupby("key")}})
+    out["vol_normalized"] = test(ev, norm=True)
+    cut = int(n * oos_frac)
+    out["oos"] = {"is": test(ev.iloc[:cut]), "oos": {**test(ev.iloc[cut:]), "from": str(ev["t"].iloc[cut])}}
+    net = expected_sign * ev["car"].to_numpy() - 2 * cost_leg
+    span_y = max(1e-9, (ev["t"].iloc[-1] - ev["t"].iloc[0]).days / 365.25)
+    per_year = n / span_y
+    out["pnl"] = {"total": float(net.sum()), "sharpe": float(net.mean() / net.std(ddof=1) * np.sqrt(per_year)) if net.std() > 0 else 0.0,
+                  "n_trades": int(n), "max_dd": float(np.min(np.cumsum(net) - np.maximum.accumulate(np.cumsum(net)))),
+                  "ann_return": float(net.sum() / span_y), "by_regime": {}, "note": "P&L par token/benchmark, 2 patas x 0.08 % RT, tamaño fijo, por evento (aprox.)"}
+    out["range"] = [str(ev["t"].iloc[0]), str(ev["t"].iloc[-1])]
+    return out

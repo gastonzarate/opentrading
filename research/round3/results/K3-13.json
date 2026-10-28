@@ -522,10 +522,10 @@
   "start": "2017-10-06 13:15:00+00:00",
   "end": "2026-10-14 13:15:00+00:00"
  },
- "notes": "216 releases; velas 15m; entrada release+45m. Con dato: IC=-0.194 (n_act=79, Sharpe=0.7315723740010012); sin dato 08:30 ET: IC=-0.033 (n=2138, n_act=256, Sharpe=0.23721939769158443); diff IC=-0.161, p perm etiquetas bilateral=0.039 / unilateral=0.020. OOS p (60/40)=0.11197760447910418. Fechas ALFRED verificadas (pico de |ret| a las 08:30 ET en ambos DST). Veredicto 🟡 con override: ver override_reason; contraste independiente de R en review/K3-13_rerun.py (7b8995f): releases +0.46 %/trade t=2.25 vs días genéricos 08:30 ET +0.16 %, dif p=0.35.",
+ "notes": "216 releases; velas 15m; entrada release+45m. Con dato: IC=-0.194 (n_act=79, Sharpe=0.7315723740010012); sin dato 08:30 ET: IC=-0.033 (n=2138, n_act=256, Sharpe=0.23721939769158443); diff IC=-0.161, p perm etiquetas bilateral=0.039 / unilateral=0.020. OOS p (60/40)=0.11197760447910418. Fechas ALFRED verificadas (pico de |ret| a las 08:30 ET en ambos DST). Veredicto 🟡 con override: ver override_reason; contraste independiente de R en review/K3-13_rerun.py (7b8995f): releases +0.46 %/trade t=2.25 vs días genéricos 08:30 ET +0.16 %, dif p=0.35. Tabla de conciliación de R (review/K3-13_reconcile.py, 29b5a51), con dato vs sin dato: IC con ceros −0.194/−0.183 vs −0.033/−0.036, p 0.039 (T3)/0.059 (R); IC con ceros con densidad de spikes emparejada −0.183 vs −0.060, p 0.045; IC solo spikes −0.314 vs −0.065, p 0.07; trade medio +0.46 % vs +0.16 %, p 0.35. Diferencia de p = métrica (los días con dato tienen 3x más spikes >1.5σ: 37 % vs 12 %), sin error en ningún lado.",
  "script": "research/round3/tests/K3-13.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "57c515e-dirty",
- "generated_at": "2026-10-28T15:19:22+00:00"
+ "git_commit": "c02efdd",
+ "generated_at": "2026-10-28T15:21:08+00:00"
 }
