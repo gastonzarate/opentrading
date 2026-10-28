@@ -40,6 +40,8 @@ def release_times(kind: str, first_year: int = 2017) -> pd.DatetimeIndex:
         g = pd.DataFrame({"d": d.values}); g["m"] = g["d"].dt.to_period("M"); g["fri"] = g["d"].dt.dayofweek == 4
         d = g.sort_values(["m", "fri", "d"], ascending=[True, False, True]).groupby("m").head(1)["d"].sort_values()
         d = pd.Series(pd.to_datetime(d.values))
+    if kind == "cpi":  # CPI nunca sale los días 1-4 (ALFRED trae una vintage espuria 2026-09-01)
+        d = d[d.dt.day > 4]
     t = (d + pd.Timedelta("8h30m")).dt.tz_localize(ET).dt.tz_convert("UTC").dt.as_unit("ns")
     return pd.DatetimeIndex(t)
 
