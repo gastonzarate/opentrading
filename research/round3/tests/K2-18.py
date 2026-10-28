@@ -14,7 +14,7 @@ Diseño fijado ANTES de mirar resultados:
 - Variable: movimiento absoluto de BTC (suma de |r| de velas 15m; reloj sintético) en [t, t+60 min], expected_sign = +1 (la ficha
   no da dirección y la 'materialidad' no es clasificable de forma mecánica). Placebo: ventanas aleatorias de 60 min, mismo régimen
   (200dMA) y misma hora UTC, que no tocan eventos (5000 réplicas). Eventos duplicados en la misma vela: los deduplica el harness.
-- Variantes (8; las dos 'hours' piden descartar presentaciones fuera de 06:00-17:30 ET por pedido de la auditoría de R; las dos 'weekday' añadidas tras ver que el placebo sin día de la semana mezcla fines de semana, que EDGAR no tiene): [0,60m] todos [primaria]; [0,15m]; [0,4h]; solo ETF [0,60m].
+- Variantes (9; las dos 'hours' piden descartar presentaciones fuera de 06:00-17:30 ET por pedido de la auditoría de R; las dos 'weekday' añadidas tras ver que el placebo sin día de la semana mezcla fines de semana, que EDGAR no tiene): [0,60m] todos [primaria]; [0,15m]; [0,4h]; solo ETF [0,60m].
 - Sin P&L direccional: techo 🟡. N grande pero con filings rutinarios (poca materialidad).
 """
 import _t3 as t
@@ -52,6 +52,7 @@ variants = [
     {"name": "all_0_60m_weekday", "description": "[t,+60m], placebo además emparejado por día de la semana (EDGAR publica solo en días hábiles)", "result": t.battery.event(start_off="0min", end_off="60min", events=E_all, match=("regime", "hour", "weekday"), **kw)},
     {"name": "all_0_4h_weekday", "description": "[t,+4h] con placebo emparejado por día de la semana", "result": t.battery.event(start_off="0min", end_off="240min", events=E_all, match=("regime", "hour", "weekday"), **kw)},
     {"name": "hours_0_60m", "description": "solo aceptaciones 06:00-17:30 ET en días hábiles [t,+60m] (difusión contemporánea; pedido de R)", "result": t.battery.event(start_off="0min", end_off="60min", events=E_hours, **kw)},
+    {"name": "hours_0_60m_weekday", "description": "06:00-17:30 ET [t,+60m] con placebo emparejado por día de la semana (pedido del TL)", "result": t.battery.event(start_off="0min", end_off="60min", events=E_hours, match=("regime", "hour", "weekday"), **kw)},
     {"name": "hours_0_15m", "description": "idem [t,+15m]", "result": t.battery.event(start_off="0min", end_off="15min", events=E_hours, **kw)},
     {"name": "etf_0_60m", "description": "solo ETF/trusts [t,+60m]", "result": t.battery.event(start_off="0min", end_off="60min", events=E_etf, **kw)},
 ]
