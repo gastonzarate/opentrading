@@ -1,0 +1,349 @@
+{
+ "schema_version": 1,
+ "id": "K1-07",
+ "block": "K1",
+ "title": "Pendiente de la term-structure de IV (7d/30d)",
+ "verdict": "DÉBIL-REAL",
+ "verdict_auto": "DÉBIL-REAL",
+ "verdict_reasons": [
+  "p=0.00049975 con signo del mecanismo, pero: P&L neto no positivo (total=None, Sharpe=None)"
+ ],
+ "checks": {
+  "p": 0.00049975,
+  "p_adj_bonferroni": 0.00149925,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "BTC_abs",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": 0.275065,
+  "hac_t_overlap": 9.26705,
+  "ic_nonoverlap": 0.316479,
+  "p_perm": 0.00049975,
+  "n_nonoverlap": 709,
+  "n_overlap": 48926,
+  "is_ic": 0.29338,
+  "oos_ic": 0.408038,
+  "partial_ic_vol": 0.174316,
+  "partial_p_vol": 0.00049975,
+  "lookahead_suspicious": false
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": 1,
+  "primary": "3D",
+  "decision": "each_bar",
+  "vol_window_bars": 168,
+  "range": [
+   "2019-06-23 00:00:00+00:00",
+   "2026-10-28 15:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 48974,
+    "ic_overlap": 0.313527,
+    "hac_t_overlap": 16.5688,
+    "overlap_bars_per_horizon": 24,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.346181,
+     "min": 0.345905,
+     "max": 0.34658,
+     "k": 20
+    },
+    "ic_nonoverlap": 0.346126,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 2126,
+    "perm_block": 13,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.086497,
+    "oos": {
+     "is_ic": 0.331205,
+     "oos_ic": 0.401209,
+     "is_n": 1275,
+     "oos_n": 851,
+     "oos_p_perm": 0.00049975,
+     "split_at": "2023-11-29 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.449104,
+      0.303716,
+      0.362939,
+      0.406205,
+      0.435149
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.213276,
+     "p_perm": 0.00049975,
+     "n": 2126
+    },
+    "fwd_mean_by_quintile": [
+     0.0707585,
+     0.0817173,
+     0.0936834,
+     0.10435,
+     0.126651
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "dvol_level"
+     ],
+     "ic": 0.204203,
+     "p_perm": 0.00049975,
+     "n": 1555
+    }
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 48926,
+    "ic_overlap": 0.275065,
+    "hac_t_overlap": 9.26705,
+    "overlap_bars_per_horizon": 72,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.312324,
+     "min": 0.308024,
+     "max": 0.317337,
+     "k": 20
+    },
+    "ic_nonoverlap": 0.316479,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 709,
+    "perm_block": 9,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.100179,
+    "oos": {
+     "is_ic": 0.29338,
+     "oos_ic": 0.408038,
+     "is_n": 425,
+     "oos_n": 284,
+     "oos_p_perm": 0.00049975,
+     "split_at": "2023-11-27 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.410345,
+      0.294589,
+      0.336903,
+      0.42146,
+      0.461745
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.174316,
+     "p_perm": 0.00049975,
+     "n": 709
+    },
+    "fwd_mean_by_quintile": [
+     0.224768,
+     0.252393,
+     0.275854,
+     0.315517,
+     0.363549
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "dvol_level"
+     ],
+     "ic": 0.175753,
+     "p_perm": 0.001999,
+     "n": 518
+    }
+   },
+   "7D": {
+    "horizon": "7D",
+    "n_overlap": 48830,
+    "ic_overlap": 0.239473,
+    "hac_t_overlap": 5.93476,
+    "overlap_bars_per_horizon": 168,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.225398,
+     "min": 0.21501,
+     "max": 0.23065,
+     "k": 20
+    },
+    "ic_nonoverlap": 0.228839,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 353,
+    "perm_block": 7,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.121249,
+    "oos": {
+     "is_ic": 0.194264,
+     "oos_ic": 0.351878,
+     "is_n": 211,
+     "oos_n": 142,
+     "oos_p_perm": 0.001999,
+     "split_at": "2023-11-22 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.352985,
+      0.238062,
+      0.265661,
+      0.425107,
+      0.368979
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0810504,
+     "p_perm": 0.135432,
+     "n": 353
+    },
+    "fwd_mean_by_quintile": [
+     0.567997,
+     0.620825,
+     0.632749,
+     0.664354,
+     0.813705
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "dvol_level"
+     ],
+     "ic": 0.0857652,
+     "p_perm": 0.210895,
+     "n": 258
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.275065,
+   "ic_lag1": 0.272037,
+   "signal_autocorr": 0.989522,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  }
+ },
+ "n": {
+  "observations_overlap": 48926,
+  "observations_nonoverlap": 709,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "BTC_abs",
+   "description": "BTC slope z60 vs |ret| fwd 3D (+1), control nivel DVOL",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.275065,
+    "hac_t_overlap": 9.26705,
+    "ic_nonoverlap": 0.316479,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 709,
+    "n_overlap": 48926,
+    "is_ic": 0.29338,
+    "oos_ic": 0.408038,
+    "partial_ic_vol": 0.174316,
+    "partial_p_vol": 0.00049975,
+    "lookahead_suspicious": false
+   }
+  },
+  {
+   "name": "BTC_ret",
+   "description": "BTC slope z60 vs retorno firmado (-1), short si z>1 hold 3D",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0360662,
+    "hac_t_overlap": 1.30436,
+    "ic_nonoverlap": 0.0298868,
+    "p_perm": 0.397801,
+    "n_nonoverlap": 709,
+    "n_overlap": 48926,
+    "is_ic": 0.070688,
+    "oos_ic": -0.0475447,
+    "partial_ic_vol": 0.0142703,
+    "partial_p_vol": 0.717141,
+    "lookahead_suspicious": false,
+    "pnl_total": -1.34589,
+    "sharpe": -0.549378,
+    "max_dd": -2.20469,
+    "ann_return": -0.175807,
+    "n_trades": 147,
+    "sharpe_bull": -0.986761,
+    "sharpe_bear": -0.328265
+   }
+  },
+  {
+   "name": "ETH_abs",
+   "description": "ETH slope z60 vs |ret| ETH fwd 3D (+1)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.221178,
+    "hac_t_overlap": 6.5126,
+    "ic_nonoverlap": 0.250158,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 614,
+    "n_overlap": 42382,
+    "is_ic": 0.162228,
+    "oos_ic": 0.432679,
+    "partial_ic_vol": 0.0762519,
+    "partial_p_vol": 0.152924,
+    "lookahead_suspicious": false
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.00049975,
+  "p_adj": 0.00149925
+ },
+ "data_sources": [
+  {
+   "name": "Deribit history API trades de opciones (iv, index_price)",
+   "url": "https://history.deribit.com/api/v2/public/get_last_trades_by_currency_and_time",
+   "range": "2019-03-30..2026-10-27, 2012 días válidos BTC"
+  },
+  {
+   "name": "Deribit DVOL",
+   "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data",
+   "range": "2021-03.."
+  },
+  {
+   "name": "Binance spot klines 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
+   "range": "2019-03.."
+  }
+ ],
+ "date_range": {
+  "start": "2019-06-23 00:00:00+00:00",
+  "end": "2026-10-28 15:00:00+00:00"
+ },
+ "notes": "IV de trades como proxy de la superficie (sin snapshots diarios de mark IV). Sin P&L en la primaria (señal de régimen).",
+ "script": "research/round3/tests/K1-07.py",
+ "tester": "T2",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a642dbf",
+ "generated_at": "2026-10-28T15:46:50+00:00"
+}
