@@ -8,7 +8,7 @@ Diseño fijado ANTES de mirar resultados:
   subdominio cuyo nombre contiene un indicador de producto en preparación: beta, staging, testnet, mainnet, bridge, airdrop,
   claim, launch, v2…v5, app, swap, perp, stake, vault, earn. (Lista fijada antes de mirar retornos.) Se descartan
   wildcards y los nombres que ya existían antes de 2018. Un evento por token por ventana de 28 días (el primero).
-- available_at = max(not_before, entry_timestamp) del primer certificado; crt.sh no devuelve entry_timestamp en la consulta masiva, así que se usa not_before + 1 día
+- available_at = max(not_before, entry_timestamp) del primer certificado; crt.sh no devuelve entry_timestamp en la consulta masiva, así que se usa not_before + 2 días
   (cota conservadora: las CA antedatan not_before a lo sumo a la medianoche; v1 usaba not_before a secas, corregido tras la auditoría de R). Entrada: primer cierre diario
   >= ese instante. Retorno RELATIVO token/BTC; ventana [0,+28d] (semanas); expected_sign = +1. Placebo: entradas aleatorias del
   mismo token con el mismo régimen BTC y ventana sin eventos (5000 réplicas).

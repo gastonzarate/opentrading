@@ -1,60 +1,100 @@
-"""K2-10 — Cadencia de mints de USDC (Circle) como señal de entrada de capital.
+"""K2-10 — Stablecoin Mint/Redeem Authorization Timing (cadencia de mints de USDC/USDT en Ethereum).
 
-Datos: eventos `Mint` y `Burn` del contrato USDC (0xA0b8…eB48) vía RPC público de archivo (rpc.mevblocker.io, sin key;
-harness/data/evm_logs.py), bloque -> tiempo por interpolación (anclas cada 50 000 bloques; error < minutos). BigQuery no hacía falta.
-Alcance (declarado): SOLO USDC y hasta el bloque 23 000 000 (~2025-07). Los `Issue` de USDT (Tether) no devolvieron eventos en los rangos probados (el contrato emite
-otros eventos desde 2023) y no se pudo verificar su ABI; no se testea.
-
+Ficha: docs/research/round3/k2-timing-metadata.md §K2-10.
+Datos: eth_getLogs (RPC público, sin BigQuery; token_transfers costaría 473 GB): USDC Transfer desde la dirección cero (mints) y hacia ella (burns),
+USDT evento Issue (233 emisiones). Timestamp = ancla POSTERIOR más cercana (cada 100 bloques, ~20 min; BigQuery crypto_ethereum.blocks, 0.3 GB): nunca adelanta el evento respecto de su
+bloque real (available_at conservador, error de hasta ~20 min hacia adelante; la señal es diaria y se publica al cierre del día).
+Nota: los mints de USDC incluyen mints de CCTP (puentes entre cadenas), que no son capital nuevo: se prueba también el neto (mint - burn).
 Diseño fijado ANTES de mirar resultados:
-- Serie diaria UTC de monto minteado y número de mints; señal conocida al cierre del día (índice = 00:00 UTC siguiente).
-- Primaria: z del monto minteado a 7 días contra los 90 días previos (aceleración de la tasa de mints). expected_sign = +1
-  (capital entrando), horizontes 1D, 3D, 7D; primario 3D. Regla: long si z>1, si no flat, hold 3D.
-- Control de aporte marginal (exigido por la ficha): z del cambio NETO de supply a 7 días (mints − burns de USDC) y vol
-  realizada; el 'partial' del veredicto controla ambos (partial_all_controls).
-- Variantes: (1) z monto 7d [primaria], (2) z número de mints 7d, (3) z del supply neto 7d (el nivel ya refutado/débil en §4d).
+- Día UTC d, volumen mint USD M_d (USDC + USDT). Aceleración a_d = ln( suma_7d(M) / (suma_28d(M)/4) ); z causal 90 d; publicada al cierre del día (índice d+1d).
+- Hipótesis: mints acelerando => capital entrando => retorno fwd de BTC POSITIVO (expected_sign=+1). Primaria: horizontes 1D/3D/7D (primaria 3D),
+  IC parcial controlando rv y el cambio de supply neto 7d (mint-burn, el 'nivel' ya refutado). Regla: long si z>1, hold 3D.
+- Variantes: solo conteo de mints USDC; neto (mint-burn) 7d vs 28d.
 """
+<<<<<<<< HEAD:research/round3/tests/K2-10.py
+import pathlib
+========
+# RÉPLICA no oficial (T3 / apoyo a T5): el veredicto oficial de esta hipótesis es de otro tester (ver results/extra/*_T3-replica.json).
+# Re-correr este script escribiría results/<ID>.json (oficial); no hacerlo sin cambiar el destino.
+>>>>>>>> d23ec35:research/round3/tests/extra/K2-10_T3-replica.py
 import sys
 
-import _t3 as t
-import numpy as np
-import pandas as pd
-from harness.data import evm_logs as ev
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
-SUPPORT = "T3 (apoyo a T5)"
-ID, TITLE = "K2-10", "Stablecoin Mint/Redeem Authorization Timing (USDC)"
-USDC = "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
-MINT = "0xab8530f87dc9b59234c4623bf917212bb2536d647574c8e7e5da92c2ede0c9f8"
-BURN = "0xcc16f5dbb4873280815c1ee09dbd06736cffcc184412cf7a71a0fdb75d397ca5"
-LO = 6_082_000
-HI = 23_000_000  # bloque ~ 2025-07: tope de la descarga (el RPC público limita la velocidad)
-m, b = ev.get_logs(USDC, MINT, LO, HI), ev.get_logs(USDC, BURN, LO, HI)
-for d in (m, b):
-    d["ts"] = ev.block_times(d["block"], LO, HI)
-    d["amt"] = d["data"].map(lambda x: int(x[-64:], 16) / 1e6)  # el último word es el monto (6 decimales)
-daily = lambda d, col, how: d.set_index("ts")[col].resample("1D").agg(how).fillna(0.0)  # noqa: E731
-ma, mc, ba = daily(m, "amt", "sum"), daily(m, "amt", "count"), daily(b, "amt", "sum")
-idx = pd.date_range(ma.index[0], ma.index[-1], freq="1D")
-ma, mc, ba = ma.reindex(idx, fill_value=0.0), mc.reindex(idx, fill_value=0.0), ba.reindex(idx, fill_value=0.0)
-z = lambda s: (s - s.rolling(90).mean()) / s.rolling(90).std()  # noqa: E731
-z_amt, z_cnt = z(ma.rolling(7).sum()), z(mc.rolling(7).sum())
-z_net = z((ma - ba).rolling(7).sum())
-for s in (z_amt, z_cnt, z_net):
-    s.index = s.index + pd.Timedelta("1D")  # disponible al cierre del día
-px, fr = t.btc("1d"), t.funding()
-kw = dict(close=px, horizons=["1D", "3D", "7D"], primary="3D", expected_sign=1, n_perm=5000, funding=fr)
-rule = lambda s: np.where(s > 1, 1.0, 0.0)  # noqa: E731
-ctrl = {"net_supply_z": z_net}
+from harness import battery, verdict  # noqa: E402
+from harness.data import bigquery, binance, chain  # noqa: E402
+
+ID, TITLE = "K2-10", "Stablecoin Mint/Redeem Authorization Timing"
+T = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+Z = "0x" + "00" * 32
+USDC, USDT = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", "0xdac17f958d2ee523a2206206994597c13d831ec7"
+ISSUE = "0xcb8241adb0c3fdb35b70c24ce35c5eb0c17af7431c99f827d44a445ca624176a"
+
+anch = bigquery.query("SELECT number, timestamp AS ts FROM `bigquery-public-data.crypto_ethereum.blocks` WHERE MOD(number,100)=0 AND number>=6000000 ORDER BY number",
+                      tester="T2", hid="K2-10", max_gb=5, note="block anchors cada 100 bloques")
+bn = anch["number"].to_numpy(dtype="int64")
+bt = np.array([t.timestamp() for t in pd.to_datetime(anch["ts"], utc=True)])
+
+
+def to_day(df):
+    k = np.minimum(np.searchsorted(bn, df["block"].to_numpy(dtype="int64"), side="left"), len(bn) - 1)
+    ts = bt[k]  # ancla igual o posterior al bloque: no adelanta el evento
+    return pd.to_datetime(ts, unit="s", utc=True).floor("D").as_unit("ns")
+
+
+def daily(name, addr, t0, extra, start, usd=True):
+    df = chain.get_logs(addr, t0, start, None, key=name, topics_extra=extra)
+    df = df[df["block"] >= bn[0]].copy()
+    df["day"] = to_day(df)
+    df["amt"] = df["data"].map(lambda d: int(d[2:66], 16)) / 1e6
+    g = df.groupby("day")["amt"].agg(["sum", "count"])
+    return g
+
+
+um, ub, ui = (daily("usdc_mint", USDC, T, (Z,), 6_082_465), daily("usdc_burn", USDC, T, (None, Z), 6_082_465),
+              daily("usdt_issue", USDT, ISSUE, (), 4_634_748))
+idx = pd.date_range(pd.Timestamp("2018-09-01", tz="UTC"), pd.Timestamp.now(tz="UTC").floor("D") - pd.Timedelta("1D"), freq="D", tz="UTC").as_unit("ns")
+M = (um["sum"].reindex(idx, fill_value=0) + ui["sum"].reindex(idx, fill_value=0))
+Mc = um["count"].reindex(idx, fill_value=0).astype(float)
+B = ub["sum"].reindex(idx, fill_value=0)
+net = M - B
+
+
+def accel(x):
+    a = np.log((x.rolling(7).sum() + 1) / ((x.rolling(28).sum() + 4) / 4))
+    z = (a - a.rolling(90).mean()) / a.rolling(90).std()
+    z.index = z.index + pd.Timedelta("1D")  # publicada al cierre del día
+    return z.dropna()
+
+
+z_main, z_cnt = accel(M), accel(Mc)
+netchg = (net.rolling(7).sum() / 1e9)
+netchg.index = netchg.index + pd.Timedelta("1D")
+z_net = accel(net.clip(lower=0))
+px = binance.klines("BTCUSDT", "1h", "spot", start="2019-01-01")["close"]
+common = dict(horizons=["1D", "3D", "7D"], primary="3D", expected_sign=1, max_age="2D", n_perm=2000, vol_window=168)
+rule = lambda s: np.where(s > 1, 1, 0)  # noqa: E731
 variants = [
-    {"name": "z_mint_amount_7d", "primary": True, "description": "z monto minteado 7d; control: supply neto 7d", "result": t.battery.continuous(z_amt.dropna(), rule=rule, hold="3D", controls=ctrl, **kw)},
-    {"name": "z_mint_count_7d", "description": "z número de mints 7d", "result": t.battery.continuous(z_cnt.dropna(), controls=ctrl, **kw)},
-    {"name": "z_net_supply_7d", "description": "z supply neto (mint−burn) 7d", "result": t.battery.continuous(z_net.dropna(), **kw)},
+    {"name": "mint_usd_accel", "primary": True, "description": "aceleración 7d/28d del volumen mint (USDC+USDT), control supply neto 7d",
+     "result": battery.continuous(z_main, px, controls={"net_supply_7d": netchg.dropna()}, rule=rule, hold="3D", **common)},
+    {"name": "mint_count_accel", "description": "aceleración del conteo de mints USDC",
+     "result": battery.continuous(z_cnt, px, controls={"net_supply_7d": netchg.dropna()}, rule=rule, hold="3D", **common)},
+    {"name": "net_accel", "description": "aceleración de (mint-burn)+",
+     "result": battery.continuous(z_net, px, rule=rule, hold="3D", **common)},
 ]
-r = variants[0]["result"]["horizons"]["3D"]
-if r.get("partial_all_controls"):
-    r["partial"] = r["partial_all_controls"]  # aporte marginal sobre supply neto y vol
-t.finalize(ID, TITLE, variants, [
-    {"name": "RPC público de archivo (eth_getLogs) — USDC Mint/Burn", "url": "https://rpc.mevblocker.io", "range": f"{ma.index[0]:%Y-%m-%d}..{ma.index[-1]:%Y-%m-%d} ({len(m)} mints, {len(b)} burns)"},
-    t.src(t.SRC_BINANCE, px), t.src(t.SRC_FUND, fr)],
-    notes=(f"{len(m)} mints y {len(b)} burns de USDC. Solo USDC (USDT Issue no verificable). El veredicto usa el IC parcial controlando supply neto 7d y vol. "
-           "Tiempo de bloque interpolado (error de minutos), irrelevante para señal diaria. Mints de USDC ocurren también por mecánica de Circle (rebalanceos), no solo demanda."),
-    tester=SUPPORT)
+for v in variants:
+    print(v["name"], verdict.summarize(v["result"]))
+doc = verdict.write_result(
+    ID, TITLE, variants=variants, tester="T2 (apoyo a T5)",
+    data_sources=[
+        {"name": "Ethereum eth_getLogs USDC Transfer desde/hacia 0x0 (RPC público)", "url": "https://rpc.mevblocker.io",
+         "range": f"mints {len(um)} días, {int(um['count'].sum())} eventos; burns {int(ub['count'].sum())}"},
+        {"name": "USDT evento Issue(uint256)", "url": "https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7",
+         "range": f"{int(ui['count'].sum())} eventos"},
+        {"name": "BigQuery crypto_ethereum.blocks (anclas de tiempo)", "url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=crypto_ethereum", "range": "0.3 GB"},
+        {"name": "Binance spot BTCUSDT 1h", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1h/", "range": f"{px.index[0]:%Y-%m-%d}.."}],
+    notes=("Los mints de USDC incluyen CCTP (cross-chain): ruido sobre la señal de 'capital nuevo'. Timestamps = ancla posterior (cada 100 bloques, ~20 min), nunca anteriores al bloque real. "
+           "USDT: Issue(uint256) verificado por conteo (233 eventos) sin descifrar tesorería vs. emisión a mercado. Marginal sobre supply: ver IC parcial con control net_supply_7d."))
+print(doc["verdict"], doc["verdict_reasons"])
