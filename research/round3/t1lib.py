@@ -80,3 +80,26 @@ def hl_funding_8h(coin: str, start: str = "2023-05-01") -> pd.Series:
     s = hl_funding(coin, start)
     o = s.resample("8h", label="right", closed="right").sum(min_count=6)
     return o[o.index <= s.index[-1]]  # no emitir ventanas incompletas (look-ahead)
+
+
+# ----------------------------------------------------------------- COIN-M trimestrales vencidos (data.binance.vision)
+def cm_quarterlies(base: str = "BTCUSD", first_exp: str = "2020-09-25") -> dict[str, pd.Series]:
+    """{contrato: close 1h (ts=fin de vela)} para todos los trimestrales COIN-M (vencidos y vivos), via data.binance.vision."""
+    import requests, re
+    xml = requests.get("https://s3-ap-northeast-1.amazonaws.com/data.binance.vision",
+                       params={"prefix": f"data/futures/cm/monthly/klines/", "delimiter": "/", "max-keys": 1000}, timeout=30).text
+    out = {}
+    for sym in sorted(set(re.findall(rf"klines/({base}_\d{{6}})/", xml))):
+        exp = pd.Timestamp("20" + sym.split("_")[1], tz="UTC") + pd.Timedelta(hours=8)
+        months = pd.period_range((exp - pd.Timedelta(days=200)).tz_convert(None).to_period("M"), exp.tz_convert(None).to_period("M"), freq="M")
+        parts = []
+        for m in months:
+            try:
+                raw = binance.vision_monthly(f"futures/cm/monthly/klines/{sym}/1h/{sym}-1h-{m}.zip", names=binance.KLINE_COLS)
+            except NotFound:
+                continue
+            parts.append(binance._norm_klines(raw)["close"])
+        if parts:
+            s = pd.concat(parts).sort_index()
+            out[sym] = s[~s.index.duplicated(keep="last")]
+    return out
