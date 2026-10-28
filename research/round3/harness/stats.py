@@ -7,7 +7,7 @@ import pandas as pd
 from scipy import stats as sps
 import statsmodels.api as sm
 
-from .align import nonoverlap_mask, nonoverlap_offsets
+from .align import n_phases, nonoverlap_mask, nonoverlap_offsets
 
 
 def _rank(a: np.ndarray) -> np.ndarray:
@@ -124,6 +124,16 @@ def walk_forward(x, y, n_folds: int = 5) -> dict:
     return {"fold_ic": ics, "same_sign_share": float(np.mean(same)) if same else np.nan}
 
 
+def phase_consistent(ic0: float, phase_mean: float, k: int) -> bool:
+    """phase_ok: con una sola fase, True. Si no, la media de fases debe tener el signo del IC de la
+    fase 0 y |media| >= 0.5·|IC|. Ceros o NaN con más de una fase -> False (sin empates por accidente)."""
+    if k <= 1:
+        return True
+    if not (np.isfinite(ic0) and np.isfinite(phase_mean)) or ic0 == 0 or phase_mean == 0:
+        return False
+    return bool(np.sign(phase_mean) == np.sign(ic0) and abs(phase_mean) >= 0.5 * abs(ic0))
+
+
 def ic_suite(frame: pd.DataFrame, horizon, *, controls: list[str] = (), n_perm: int = 2000, seed: int = 0,
              block: int | None = None, oos_frac: float = 0.6) -> dict:
     """frame: columnas 'signal', 'fwd' (+ controles), índice = instantes de decisión (ordenados)."""
@@ -161,10 +171,9 @@ def ic_suite(frame: pd.DataFrame, horizon, *, controls: list[str] = (), n_perm: 
     # resultado: exigir que la media de todas las fases tenga el mismo signo y >= la mitad del IC.
     om, ic0 = out["ic_nonoverlap_offsets"]["mean"], pp["ic"]
     k = out["ic_nonoverlap_offsets"]["k"]
-    if k <= 1 or not np.isfinite(ic0):
-        out["phase_ok"] = True
-    else:
-        out["phase_ok"] = bool(np.isfinite(om) and np.sign(om) == np.sign(ic0) and abs(om) >= 0.5 * abs(ic0))
+    out["phase"] = {"mean": om, "min": out["ic_nonoverlap_offsets"]["min"], "max": out["ic_nonoverlap_offsets"]["max"],
+                    "n": k, "n_total": n_phases(df.index, horizon)}
+    out["phase_ok"] = phase_consistent(ic0, om, k)
     out["phase_same_sign_share"] = float(np.mean(np.sign(oa[np.isfinite(oa)]) == np.sign(ic0))) \
         if np.isfinite(oa).any() and np.isfinite(ic0) else np.nan
     s = split_ic(no["signal"], no["fwd"], oos_frac)

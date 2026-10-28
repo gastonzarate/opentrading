@@ -300,7 +300,8 @@ def test_stale_guard_business_days_keeps_mondays():
 def _fake_continuous(ic0, p, phase_mean, k=72, sign=-1):
     h = {"ic_overlap": ic0 / 2, "hac_t_overlap": 1.0, "ic_nonoverlap": ic0, "p_perm": p, "n_nonoverlap": 300,
          "n_overlap": 20000, "oos": {"is_ic": ic0, "oos_ic": ic0}, "partial": {"ic": ic0, "p_perm": p},
-         "ic_nonoverlap_offsets": {"mean": phase_mean, "min": -0.12, "max": 0.11, "k": k}}
+         "ic_nonoverlap_offsets": {"mean": phase_mean, "min": -0.12, "max": 0.11, "k": k},
+         "phase": {"mean": phase_mean, "min": -0.12, "max": 0.11, "n": k, "n_total": k}}
     h["phase_ok"] = bool(k <= 1 or (np.sign(phase_mean) == np.sign(ic0) and abs(phase_mean) >= 0.5 * abs(ic0)))
     return {"kind": "continuous", "primary": "3D", "expected_sign": sign, "horizons": {"3D": h},
             "pnl": {"total": 0.5, "sharpe": 0.8}}
@@ -309,7 +310,7 @@ def _fake_continuous(ic0, p, phase_mean, k=72, sign=-1):
 def test_phase_lucky_ic_is_refuted():
     """Caso K1-17 ETH (auditoría R): fase 0 = -0.119 (p=0.015) pero media de 72 fases +0.005."""
     v, reasons, checks = verdict.auto_verdict(_fake_continuous(-0.119, 0.015, 0.005))
-    assert v == verdict.REFUTED and "no representativo" in reasons[0] and checks["phase_ok"] is False
+    assert v == verdict.REFUTED and "IC dependiente de fase" in reasons[0] and checks["phase_ok"] is False
     v2, _, c2 = verdict.auto_verdict(_fake_continuous(-0.119, 0.015, -0.09))
     assert v2 == verdict.EDGE and c2["phase_ok"] is True
 
@@ -322,3 +323,61 @@ def test_phase_ok_on_real_battery():
     noise = pd.Series(_ar1(len(close), 0.999, np.random.default_rng(5)), index=close.index)
     hn = battery.continuous(noise, close, ["1D"], expected_sign=1, n_perm=300)["horizons"]["1D"]
     assert hn["ic_nonoverlap_offsets"]["k"] == 24 and "phase_ok" in hn
+
+
+def _hourly_null_panel(seed):
+    rng = np.random.default_rng(seed)
+    n = 24 * 600
+    idx = pd.date_range("2022-01-01", periods=n, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.004 * rng.standard_normal(n))), index=idx)
+    return close, pd.Series(rng.standard_normal(n), index=idx)  # IC verdadero = 0
+
+
+def test_phase_lucky_end_to_end_not_edge():
+    """Panel horario con IC verdadero 0 y horizonte 3D (72 fases). Semilla fija; dentro del test se
+    comprueba que la fase 0 sale significativa y la media de fases es ~0; recién ahí, el veredicto."""
+    close, sig = _hourly_null_panel(48)
+    h0 = battery.continuous(sig, close, ["3D"], expected_sign=1, n_perm=1000)["horizons"]["3D"]
+    sign = int(np.sign(h0["ic_nonoverlap"]))  # el "mecanismo" apunta al signo de la fase 0 (peor caso)
+    res = battery.continuous(sig, close, ["3D"], expected_sign=sign, n_perm=1000, rule=np.sign)
+    h = res["horizons"]["3D"]
+    assert h["p_perm"] < 0.05 and abs(h["ic_nonoverlap"]) > 0.1
+    assert h["phase"]["n"] == h["phase"]["n_total"] == 72
+    assert abs(h["phase"]["mean"]) < 0.25 * abs(h["ic_nonoverlap"]) and h["phase_ok"] is False
+    v, reasons, checks = verdict.auto_verdict(res)
+    assert v not in (verdict.EDGE, verdict.WEAK) and "IC dependiente de fase" in reasons[0]
+    assert "fases μ" in verdict.md_line({"id": "K1-94", "title": "t", "verdict": v, "n_variants": 1,
+                                         "primary": verdict.summarize(res)})
+
+
+def test_phase_ok_true_with_real_signal_and_edge():
+    close, z, _ = _market(n=24 * 500, b=0.0015, freq="1h", seed=21)
+    res = battery.continuous(z, close, ["1D"], expected_sign=1, n_perm=500, rule=np.sign)
+    h = res["horizons"]["1D"]
+    assert h["phase_ok"] and h["phase"]["n"] == 24 and h["phase"]["mean"] > 0.5 * h["ic_nonoverlap"]
+    assert verdict.auto_verdict(res)[0] == verdict.EDGE
+
+
+def test_phase_zero_tie_is_not_ok():
+    rng = np.random.default_rng(3)
+    idx = pd.date_range("2022-01-01", periods=24 * 60, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.004 * rng.standard_normal(len(idx)))), index=idx)
+    const = pd.Series(1.0, index=idx)  # IC = NaN en todas las fases
+    h = battery.continuous(const, close, ["1D"], expected_sign=1, n_perm=50)["horizons"]["1D"]
+    assert h["phase"]["n"] > 1 and h["phase_ok"] is False
+    # empates exactos en la regla
+    from harness.stats import phase_consistent as pc
+    assert pc(0.0, 0.0, 72) is False and pc(0.1, 0.0, 72) is False and pc(0.0, 0.1, 72) is False
+    assert pc(np.nan, 0.1, 72) is False and pc(0.0, 0.0, 1) is True
+    assert pc(-0.12, -0.07, 72) is True and pc(-0.12, -0.05, 72) is False and pc(-0.12, 0.05, 72) is False
+
+
+def test_phase_check_only_for_continuous():
+    rng = np.random.default_rng(11)
+    n = 24 * 365 * 2
+    idx = pd.date_range("2019-01-01", periods=n, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(n))), index=idx)
+    ev = pd.date_range("2019-02-06 19:00", periods=40, freq="17D", tz="UTC")
+    r = battery.event(close, ev, "-24h", "0h", expected_sign=1, n_placebo=300)
+    s = verdict.summarize(r)
+    assert "phase_ok" not in s and verdict.auto_verdict(r)[2].get("phase_ok", True) is True
