@@ -3,7 +3,7 @@
  "id": "K2-08",
  "block": "K2",
  "title": "Token-Generation-Event Countdown Compression (PROXY: debut en Binance spot)",
- "verdict": "EDGE",
+ "verdict": "DÉBIL-REAL",
  "verdict_auto": "EDGE",
  "verdict_reasons": [
   "p=0.00019996 (adj 0.001), signo ok, OOS ok, vol ok, P&L neto>0"
@@ -18,7 +18,7 @@
   "pnl_ok": true,
   "phase_ok": true
  },
- "override_reason": null,
+ "override_reason": "réplica; oficial T1 🟡. Sin ✅: el placebo compara contra el mismo token ya maduro (no controla el efecto 'listado nuevo'; contra listados nuevos del mismo mes la oficial de T1 da −9.4 pp, p=0.17), el 77 % no es ejecutable (sin perp el día 0), el subconjunto ejecutable es inestable (IS +1.6 % / OOS −14.8 %) y no incluye funding.",
  "research_only": false,
  "primary": {
   "variant": "d0_to_d3",
@@ -273,5 +273,6 @@
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
  "git_commit": "a16a835",
- "generated_at": "2026-10-28T20:39:07+00:00"
+ "generated_at": "2026-10-28T20:39:07+00:00",
+ "replica": true
 }
