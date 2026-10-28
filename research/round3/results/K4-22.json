@@ -1,0 +1,381 @@
+{
+ "schema_version": 1,
+ "id": "K4-22",
+ "block": "K4",
+ "title": "CDP Stability-Fee Shock -> Collateral Pressure",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.718056 (efecto 0.0670816)"
+ ],
+ "checks": {
+  "p": 0.718056,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": false,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "dfee_cont",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": 0.0670816,
+  "hac_t_overlap": 0.338012,
+  "ic_nonoverlap": 0.0670816,
+  "p_perm": 0.718056,
+  "n_nonoverlap": 32,
+  "n_overlap": 32,
+  "n_effective": 32,
+  "is_ic": -0.0614305,
+  "oos_ic": 0.209401,
+  "partial_ic_vol": 0.00249301,
+  "partial_p_vol": 0.993201,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.0670816,
+  "ic_phase_min": 0.0670816,
+  "ic_phase_max": 0.0670816,
+  "n_phases": 1,
+  "n_phases_total": 1
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "3D",
+  "decision": "on_update",
+  "vol_window_bars": 30,
+  "range": [
+   "2022-09-11 00:00:00+00:00",
+   "2026-10-08 00:00:00+00:00"
+  ],
+  "horizons": {
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 32,
+    "ic_overlap": -0.121782,
+    "hac_t_overlap": -0.631544,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "29 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.121782,
+     "min": -0.121782,
+     "max": -0.121782,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.121782,
+    "p_perm": 0.4977,
+    "n_nonoverlap": 32,
+    "perm_block": 3,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.351504,
+    "n_effective": 32,
+    "phase": {
+     "mean": -0.121782,
+     "min": -0.121782,
+     "max": -0.121782,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.290478,
+     "oos_ic": 0.0777774,
+     "is_n": 19,
+     "oos_n": 13,
+     "oos_p_perm": 0.854829,
+     "split_at": "2025-02-25 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.714286,
+      -0.270281,
+      -0.657143,
+      0.169031,
+      -0.277746
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.165931,
+     "p_perm": 0.359928,
+     "n": 32
+    },
+    "fwd_mean_by_quintile": [
+     0.0156179,
+     -0.00361815,
+     0.0296658,
+     -0.00720915,
+     -0.00612583
+    ]
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 32,
+    "ic_overlap": 0.0670816,
+    "hac_t_overlap": 0.338012,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "29 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0670816,
+     "min": 0.0670816,
+     "max": 0.0670816,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0670816,
+    "p_perm": 0.718056,
+    "n_nonoverlap": 32,
+    "perm_block": 3,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.362601,
+    "n_effective": 32,
+    "phase": {
+     "mean": 0.0670816,
+     "min": 0.0670816,
+     "max": 0.0670816,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0614305,
+     "oos_ic": 0.209401,
+     "is_n": 19,
+     "oos_n": 13,
+     "oos_p_perm": 0.591682,
+     "split_at": "2025-02-25 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.821429,
+      -0.414431,
+      0.0857143,
+      0.338062,
+      0.246885
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.00249301,
+     "p_perm": 0.993201,
+     "n": 32
+    },
+    "fwd_mean_by_quintile": [
+     0.0181266,
+     -0.0163728,
+     0.0349282,
+     -0.0110977,
+     0.0193894
+    ]
+   },
+   "5D": {
+    "horizon": "5D",
+    "n_overlap": 32,
+    "ic_overlap": 0.0881486,
+    "hac_t_overlap": 0.450461,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "29 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0881486,
+     "min": 0.0881486,
+     "max": 0.0881486,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0881486,
+    "p_perm": 0.642472,
+    "n_nonoverlap": 32,
+    "perm_block": 3,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.364274,
+    "n_effective": 32,
+    "phase": {
+     "mean": 0.0881486,
+     "min": 0.0881486,
+     "max": 0.0881486,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0903905,
+     "oos_ic": 0.272221,
+     "is_n": 19,
+     "oos_n": 13,
+     "oos_p_perm": 0.422715,
+     "split_at": "2025-02-25 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.821429,
+      -0.216225,
+      0.2,
+      0.507093,
+      0.154303
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0329527,
+     "p_perm": 0.865027,
+     "n": 32
+    },
+    "fwd_mean_by_quintile": [
+     -0.00848341,
+     -0.0261349,
+     0.0425427,
+     -0.00995221,
+     0.0204521
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.0670816,
+   "ic_lag1": -0.157826,
+   "signal_autocorr": 0.247819,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  }
+ },
+ "n": {
+  "observations_overlap": 32,
+  "observations_nonoverlap": 32,
+  "observations_effective": 32,
+  "sparse_decisions": true,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "dfee_cont",
+   "description": "ΔAPR stability fee ETH-A (on_update) vs ETH 2D/3D/5D, expected -1",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0670816,
+    "hac_t_overlap": 0.338012,
+    "ic_nonoverlap": 0.0670816,
+    "p_perm": 0.718056,
+    "n_nonoverlap": 32,
+    "n_overlap": 32,
+    "n_effective": 32,
+    "is_ic": -0.0614305,
+    "oos_ic": 0.209401,
+    "partial_ic_vol": 0.00249301,
+    "partial_p_vol": 0.993201,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0670816,
+    "ic_phase_min": 0.0670816,
+    "ic_phase_max": 0.0670816,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "ev_up",
+   "description": "event-study subidas de fee (n=21) [0,5d], expected -1",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "120h"
+    ],
+    "n_events": 21,
+    "mean_car": 0.0182612,
+    "placebo_mean": 0.00336893,
+    "p_placebo": 0.484505,
+    "hit_rate": 0.52381,
+    "is_mean": 0.0377577,
+    "oos_mean": -0.00773404,
+    "oos_p": 0.948684,
+    "volnorm_mean": 0.346863,
+    "volnorm_p": 0.272576,
+    "pnl_total": -0.448238,
+    "sharpe": -0.477729,
+    "max_dd": -0.66865,
+    "ann_return": -0.04881,
+    "n_trades": 21,
+    "sharpe_bull": -0.599714,
+    "sharpe_bear": -0.361721
+   }
+  },
+  {
+   "name": "ev_down",
+   "description": "event-study bajadas de fee (n=11) [0,5d], expected +1",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "120h"
+    ],
+    "n_events": 11,
+    "mean_car": -0.0174984,
+    "placebo_mean": 0.00184347,
+    "p_placebo": 0.4995,
+    "hit_rate": 0.454545,
+    "is_mean": 0.0237923,
+    "oos_mean": -0.0670473,
+    "oos_p": 0.0593136,
+    "volnorm_mean": -0.164213,
+    "volnorm_p": 0.587471,
+    "pnl_total": -0.165344,
+    "sharpe": -0.203341,
+    "max_dd": -0.358828,
+    "ann_return": -0.0180048,
+    "n_trades": 11,
+    "sharpe_bull": 0.616871,
+    "sharpe_bear": -0.99773
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.718056,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "MakerDAO/Sky Jug.ilks(ETH-A) (eth_call histórico, RPC público mevblocker)",
+   "url": "https://etherscan.io/address/0x19c0976f590D67707E62397C87829d896Dc0f1F1",
+   "range": "2022-09-10..2026-10-07 (32 cambios: 21 subidas, 11 bajadas)"
+  },
+  {
+   "name": "Binance spot ETHUSDT 1h / 1d",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/",
+   "range": "2017-08-17..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2022-09-11 00:00:00+00:00",
+  "end": "2026-10-08 00:00:00+00:00"
+ },
+ "notes": "SUB-POWERED. Las subidas de fee coinciden en fecha con cambios de DSR (mismos spells): confunde con K4-21.",
+ "script": "research/round3/tests/K4-22.py",
+ "tester": "T4",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "255e981-dirty",
+ "generated_at": "2026-10-28T16:03:53+00:00"
+}
