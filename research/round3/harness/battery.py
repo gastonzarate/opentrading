@@ -15,7 +15,8 @@ import numpy as np
 import pandas as pd
 
 from . import pnl as _pnl
-from .align import asof, decision_times, forward_return, realized_vol, regime as _regime, to_daily_close, utc_index
+from .align import (asof, cut_to_data_end, data_end, decision_times, forward_return, realized_vol,
+                    regime as _regime, to_daily_close, utc_index)
 from .events import event_study
 from .stats import ic_suite, lookahead_probe
 
@@ -24,6 +25,24 @@ def _daily(close: pd.Series) -> pd.Series:
     c = close.dropna().sort_index()
     step = pd.Timedelta(int(np.median(np.diff(utc_index(c.index).asi8))))
     return c if step >= pd.Timedelta("1D") else to_daily_close(c)
+
+
+def _signal_period(c: pd.Series, pos: pd.Series, start, end) -> tuple[pd.Series, pd.Series]:
+    """Recorta precio y posición a [start, end] + 1 barra (la barra siguiente cobra el último retorno).
+    Fuera de ese tramo no hay señal: incluirlo diluye Sharpe y retorno anual por sqrt/fracción."""
+    bars = c.index
+    i0 = int(bars.searchsorted(pd.Timestamp(start), side="left"))
+    i1 = int(min(len(bars) - 1, bars.searchsorted(pd.Timestamp(end), side="right")))
+    i0 = min(i0, i1)
+    return c.iloc[i0:i1 + 1], pos.iloc[i0:i1 + 1]
+
+
+def _window_fields(bt: dict, cs: pd.Series, c: pd.Series) -> None:
+    """Ventana del P&L (período en que la señal existe; adentro, los días flat cuentan como 0) y
+    cobertura = fracción de la historia de precios que cae en esa ventana."""
+    bt["window_start"] = str(cs.index[0]) if len(cs) else None
+    bt["window_end"] = str(cs.index[-1]) if len(cs) else None
+    bt["coverage"] = float(len(cs) / len(c)) if len(c) else None
 
 
 def continuous(
@@ -54,6 +73,9 @@ def continuous(
     """
     if expected_sign not in (1, -1):
         raise ValueError("expected_sign debe ser +1 o -1 (dirección que predice el mecanismo)")
+    dend = data_end()
+    close, signal, funding, regime_close = (cut_to_data_end(x, dend) for x in (close, signal, funding, regime_close))
+    controls = {k: cut_to_data_end(v, dend) for k, v in (controls or {}).items()}
     c = close.dropna().sort_index()
     c.index = utc_index(c.index)
     bars = c.index
@@ -77,7 +99,8 @@ def continuous(
     primary = primary or horizons[0]
     if primary not in horizons:
         raise ValueError("primary debe estar en horizons")
-    out: dict = {"kind": "continuous", "expected_sign": expected_sign, "primary": primary, "decision": decision,
+    out: dict = {"kind": "continuous", "data_end": str(dend) if dend is not None else None,
+                 "expected_sign": expected_sign, "primary": primary, "decision": decision,
                  "vol_window_bars": vol_window, "range": [str(dts[0]), str(dts[-1])] if len(dts) else None,
                  "horizons": {}}
     for h in horizons:
@@ -120,7 +143,14 @@ def continuous(
                     guard["stale_decisions"] = int(stale.sum())
                     decided[stale] = 0.0
         pos = _pnl.hold_positions(decided, bars, eff_hold)
-        bt = _pnl.backtest(c, pos, cost_rt=cost_rt, funding=funding, regime=reg)
+        # Sharpe/retorno anual sobre el período con señal, no sobre toda la historia de precios.
+        if len(dts):
+            end = dts[-1] + pd.Timedelta(eff_hold) if eff_hold is not None else bars[-1]
+            cs, ps = _signal_period(c, pos, dts[0], end)
+        else:
+            cs, ps = c, pos
+        bt = _pnl.backtest(cs, ps, cost_rt=cost_rt, funding=funding, regime=reg)
+        _window_fields(bt, cs, c)
         out["_equity"] = bt.pop("equity")
         bt["hold"] = str(eff_hold) if eff_hold is not None else None
         bt["stale_guard"] = guard
@@ -151,6 +181,9 @@ def event(
     Si start_off < 0 (entrar antes del evento) el evento debe ser conocido de antemano
     (calendario publicado). Para eventos no anticipables usar start_off >= 0.
     """
+    dend = data_end()
+    close, funding, regime_close = (cut_to_data_end(x, dend) for x in (close, funding, regime_close))
+    events = cut_to_data_end(pd.DatetimeIndex(events), dend)
     c = close.dropna().sort_index()
     c.index = utc_index(c.index)
     step = pd.Timedelta(int(np.median(np.diff(c.index.asi8))))
@@ -159,13 +192,16 @@ def event(
     res = event_study(c, events, start_off, end_off, expected_sign=expected_sign, regime=reg, match=match,
                       n_placebo=n_placebo, vol_window=vw, seed=seed)
     res["kind"] = "event"
+    res["data_end"] = str(dend) if dend is not None else None
     if "error" in res:
         return res
     ev = pd.DatetimeIndex([e["anchor"] for e in res["events"]])
     s, e = pd.Timedelta(start_off), pd.Timedelta(end_off)
     if trade:
         pos = _pnl.positions_from_windows(c.index, [(t + s, t + e, expected_sign) for t in ev])
-        bt = _pnl.backtest(c, pos, cost_rt=cost_rt, funding=funding, regime=reg)
+        cs, ps = _signal_period(c, pos, ev[0] + s, ev[-1] + e)
+        bt = _pnl.backtest(cs, ps, cost_rt=cost_rt, funding=funding, regime=reg)
+        _window_fields(bt, cs, c)
         res["_equity"] = bt.pop("equity")
         res["pnl"] = bt
     res["range"] = [str(ev[0]), str(ev[-1])]

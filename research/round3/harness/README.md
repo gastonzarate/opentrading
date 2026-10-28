@@ -98,6 +98,10 @@ Ver `tests/K3-07.py` (señal semanal publicada con retraso, `decision="on_update
 - `pnl` (si pasás `rule`): tamaño fijo, 0.08 % RT, funding si pasás `funding`, Sharpe, maxDD,
   retorno anual, n trades, win rate y `by_regime` BULL/BEAR (close diario vs SMA200).
   `hold="7D"` cierra cada posición a los 7 días; `None` la mantiene hasta la próxima decisión.
+  Las métricas se calculan solo sobre el tramo con señal (`pnl.period`: primera decisión → última
+  decisión + hold; en eventos, primera a última ventana), así una señal que arranca años después del
+  precio no diluye Sharpe ni retorno anual. Dentro de la ventana los días sin posición cuentan como 0
+  (no se recorta a la exposición). JSON: `pnl.window_start`, `pnl.window_end`, `pnl.coverage`.
 
 `decision="each_bar"` (default) para señales que se actualizan cada barra;
 `decision="on_update"` para datos esporádicos (semanales/mensuales): se evalúa en la primera
@@ -119,6 +123,16 @@ en el veredicto):
 CAR por evento, placebo de fechas aleatorias (mismo n, mismo régimen y hora; ventanas que no
 tocan eventos), p bilateral, test de signo, CAR normalizada por vol, OOS 60/40 con placebo del
 mismo sub-período, media por año y P&L de la regla "posición durante la ventana".
+
+## Corte de datos reproducible (`OT_DATA_END`)
+
+```bash
+OT_DATA_END=2026-10-28T00:00Z python research/round3/tests/K3-07.py
+```
+
+`battery.continuous` y `battery.event` recortan precio, señal, controles, funding y eventos a
+`ts <= OT_DATA_END` antes de calcular; el JSON registra `data_end`. Sin la variable no cambia nada.
+Paneles propios que no pasan por battery: `harness.cut_to_data_end(serie)` / `harness.data_end()`.
 
 ## Veredicto
 

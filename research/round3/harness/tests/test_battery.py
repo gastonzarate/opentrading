@@ -452,3 +452,118 @@ def test_event_anchors_close_but_different_bars_not_merged():
     ra = battery.event(close, a, "0h", "24h", expected_sign=1, n_placebo=200, seed=5)
     rb = battery.event(close, b, "0h", "24h", expected_sign=1, n_placebo=200, seed=5)
     assert ra["mean"] != pytest.approx(rb["mean"])  # ventanas realmente distintas
+
+
+def test_pnl_period_starts_with_signal_no_sharpe_dilution():
+    """Señal que arranca a mitad de la historia de precios (hallazgo R en K4-17): Sharpe y retorno
+    anual se miden sobre el tramo con señal; total, maxDD y trades no cambian."""
+    close, z, _ = _market(n=2000, seed=31)
+    late = z.iloc[1000:]
+    r = battery.continuous(late, close, ["1D"], expected_sign=1, n_perm=100, rule=np.sign)
+    p = r["pnl"]
+    assert p["period"][0] == str(late.index[0]) and p["bars"] == 1000
+    full_pos = pnl.hold_positions(pd.Series(np.sign(late.to_numpy()), index=late.index), close.index, None)
+    diluted = pnl.backtest(close, full_pos)  # comportamiento anterior: toda la serie de precios
+    trimmed = pnl.backtest(close.iloc[1000:], full_pos.iloc[1000:])
+    assert p["total"] == pytest.approx(diluted["total"]) and p["n_trades"] == diluted["n_trades"]
+    assert p["max_dd"] == pytest.approx(diluted["max_dd"])
+    assert p["sharpe"] == pytest.approx(trimmed["sharpe"])
+    assert p["sharpe"] == pytest.approx(diluted["sharpe"] / np.sqrt(0.5), rel=0.02)
+    assert p["ann_return"] == pytest.approx(diluted["ann_return"] / 0.5, rel=0.01)
+
+
+def test_event_pnl_period_is_event_span():
+    rng = np.random.default_rng(16)
+    n = 24 * 365 * 3
+    idx = pd.date_range("2019-01-01", periods=n, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(n))), index=idx)
+    ev = pd.date_range("2020-06-03 14:00", periods=30, freq="13D", tz="UTC")
+    r = battery.event(close, ev, "-24h", "0h", expected_sign=1, n_placebo=200)
+    assert r["pnl"]["period"][0] == str(ev[0] - pd.Timedelta("24h"))
+    assert pd.Timestamp(r["pnl"]["period"][1]) == ev[-1] + pd.Timedelta("1h")
+    assert r["pnl"]["n_trades"] == 30
+
+
+def test_pnl_window_low_exposure_full_coverage_unchanged():
+    """(b) Señal que existe en toda la serie pero opera poco: la ventana es toda la serie, los días flat
+    siguen contando como P&L 0 y el Sharpe es idéntico al de la versión sin recorte."""
+    close, z, _ = _market(n=1500, seed=33)
+    rule = lambda s: np.where(s > 2.0, 1.0, 0.0)  # noqa: E731  exposición baja
+    r = battery.continuous(z, close, ["1D"], expected_sign=1, n_perm=100, rule=rule)
+    p = r["pnl"]
+    assert p["exposure"] < 0.1 and p["coverage"] == pytest.approx(1.0)
+    assert p["window_start"] == str(close.index[0]) and p["window_end"] == str(close.index[-1])
+    full_pos = pnl.hold_positions(pd.Series(rule(z), index=z.index, dtype=float), close.index, None)
+    old = pnl.backtest(close, full_pos)
+    assert p["sharpe"] == pytest.approx(old["sharpe"]) and p["ann_return"] == pytest.approx(old["ann_return"])
+    assert p["bars"] == old["bars"]
+
+
+def test_pnl_window_coverage_half():
+    close, z, _ = _market(n=2000, seed=31)
+    p = battery.continuous(z.iloc[1000:], close, ["1D"], expected_sign=1, n_perm=50, rule=np.sign)["pnl"]
+    assert p["coverage"] == pytest.approx(0.5) and p["window_start"] == str(close.index[1000])
+
+
+def test_data_end_cut_continuous_and_event(tmp_path, monkeypatch):
+    """OT_DATA_END recorta precio, señal, controles y funding; resultado idéntico a recortar a mano.
+    Sin la variable no cambia nada. El JSON registra data_end."""
+    import harness
+    close, z, _ = _market(n=1200, seed=41)
+    fund = pd.Series(0.0001, index=pd.date_range(close.index[0], close.index[-1], freq="8h"))
+    ctrl = {"c1": z.rolling(5).mean()}
+    end = close.index[800]
+    kw = dict(expected_sign=1, n_perm=200, rule=np.sign)
+    monkeypatch.delenv("OT_DATA_END", raising=False)
+    assert harness.data_end() is None and harness.cut_to_data_end(z) is z
+    full = battery.continuous(z, close, ["1D"], controls=ctrl, funding=fund, **kw)
+    manual = battery.continuous(z[z.index <= end], close[close.index <= end], ["1D"],
+                                controls={"c1": ctrl["c1"][ctrl["c1"].index <= end]},
+                                funding=fund[fund.index <= end], **kw)
+    monkeypatch.setenv("OT_DATA_END", end.strftime("%Y-%m-%dT%H:%MZ"))
+    assert harness.data_end() == end
+    cut = battery.continuous(z, close, ["1D"], controls=ctrl, funding=fund, **kw)
+    assert cut["data_end"] == str(end) and full["data_end"] is None
+    for k in ("ic_nonoverlap", "p_perm", "n_overlap"):
+        assert cut["horizons"]["1D"][k] == pytest.approx(manual["horizons"]["1D"][k])
+    assert cut["pnl"]["total"] == pytest.approx(manual["pnl"]["total"])
+    assert cut["pnl"]["sharpe"] == pytest.approx(manual["pnl"]["sharpe"])
+    assert pd.Timestamp(cut["range"][1]) <= end < pd.Timestamp(full["range"][1])
+    # eventos: los que no tienen la ventana completa antes del corte se descartan
+    rng = np.random.default_rng(17)
+    n = 24 * 365 * 2
+    idx = pd.date_range("2020-01-01", periods=n, freq="1h", tz="UTC")
+    px = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(n))), index=idx)
+    ev = pd.date_range("2020-02-03 14:00", periods=40, freq="17D", tz="UTC")
+    eend = ev[29] + pd.Timedelta("1h")
+    monkeypatch.setenv("OT_DATA_END", eend.isoformat())
+    re = battery.event(px, ev, "-24h", "0h", expected_sign=1, n_placebo=200)
+    monkeypatch.delenv("OT_DATA_END")
+    rm = battery.event(px[px.index <= eend], ev[:30], "-24h", "0h", expected_sign=1, n_placebo=200)
+    assert re["n_events"] == rm["n_events"] == 30 and re["data_end"] == str(eend)
+    assert re["mean"] == pytest.approx(rm["mean"]) and re["p_placebo"] == pytest.approx(rm["p_placebo"])
+    monkeypatch.setenv("OT_RESULTS_DIR", str(tmp_path))
+    doc = verdict.write_result("K1-93", "cut", variants=[{"name": "a", "result": cut, "primary": True}],
+                               data_sources=[{"name": "s", "url": "file://x", "range": ""}])
+    assert doc["data_end"] == str(end)
+
+
+def test_data_end_two_runs_bit_identical(monkeypatch):
+    """Punto 4 de R: dos corridas con el mismo OT_DATA_END dan resultados idénticos bit a bit,
+    aunque la serie de entrada siga creciendo después del corte."""
+    close, z, _ = _market(n=1200, seed=42)
+    fund = pd.Series(0.0001, index=pd.date_range(close.index[0], close.index[-1], freq="8h"))
+    monkeypatch.setenv("OT_DATA_END", close.index[900].isoformat())
+    kw = dict(expected_sign=1, n_perm=300, rule=np.sign, funding=fund)
+    a = verdict.clean(battery.continuous(z.iloc[:1000], close.iloc[:1000], ["1D", "3D"], **kw), ndigits=17)
+    b = verdict.clean(battery.continuous(z, close, ["1D", "3D"], **kw), ndigits=17)  # más datos después del corte
+    assert a == b
+    rng = np.random.default_rng(18)
+    idx = pd.date_range("2020-01-01", periods=24 * 500, freq="1h", tz="UTC")
+    px = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(len(idx)))), index=idx)
+    ev = pd.date_range("2020-02-03 14:00", periods=30, freq="15D", tz="UTC")
+    monkeypatch.setenv("OT_DATA_END", ev[20].isoformat())
+    e1 = verdict.clean(battery.event(px.iloc[: 24 * 400], ev[:25], "-24h", "0h", expected_sign=1, n_placebo=300),
+                       ndigits=17)
+    e2 = verdict.clean(battery.event(px, ev, "-24h", "0h", expected_sign=1, n_placebo=300), ndigits=17)
+    assert e1 == e2
