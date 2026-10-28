@@ -34,12 +34,12 @@
   "partial_ic_vol": -0.0696318,
   "partial_p_vol": 0.224955,
   "lookahead_suspicious": false,
-  "pnl_total": 0.757278,
-  "sharpe": 0.207193,
+  "pnl_total": 0.748046,
+  "sharpe": 0.20463,
   "max_dd": -0.772113,
-  "ann_return": 0.0823692,
+  "ann_return": 0.0813408,
   "n_trades": 43,
-  "sharpe_bull": 0.405033,
+  "sharpe_bull": 0.399335,
   "sharpe_bear": 0.0447637
  },
  "metrics": {
@@ -188,31 +188,31 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-27 16:00:00+00:00",
-    "events": 7812
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 7815
    },
-   "bars": 3358,
+   "bars": 3359,
    "periods_per_year": 365.25,
-   "exposure": 0.410066,
+   "exposure": 0.410241,
    "n_trades": 43,
    "win_rate": 0.534884,
-   "avg_trade": 0.0176111,
-   "gross_total": 1.05747,
+   "avg_trade": 0.0173964,
+   "gross_total": 1.048,
    "cost_total": 0.0344,
-   "funding_total": -0.265791,
-   "total": 0.757278,
-   "ann_return": 0.0823692,
-   "ann_vol": 0.397549,
-   "sharpe": 0.207193,
+   "funding_total": -0.26555,
+   "total": 0.748046,
+   "ann_return": 0.0813408,
+   "ann_vol": 0.397502,
+   "sharpe": 0.20463,
    "max_dd": -0.772113,
    "by_regime": {
     "BULL": {
-     "total": 0.673999,
-     "ann_return": 0.147944,
-     "ann_vol": 0.365263,
-     "sharpe": 0.405033,
+     "total": 0.664768,
+     "ann_return": 0.14583,
+     "ann_vol": 0.365181,
+     "sharpe": 0.399335,
      "max_dd": -0.682636,
-     "bars": 1664,
+     "bars": 1665,
      "n_trades": 20,
      "win_rate": 0.65
     },
@@ -227,7 +227,7 @@
      "win_rate": 0.434783
     }
    },
-   "hold": null
+   "hold": "10D"
   }
  },
  "n": {
@@ -254,12 +254,12 @@
     "partial_ic_vol": -0.0696318,
     "partial_p_vol": 0.224955,
     "lookahead_suspicious": false,
-    "pnl_total": 0.757278,
-    "sharpe": 0.207193,
+    "pnl_total": 0.748046,
+    "sharpe": 0.20463,
     "max_dd": -0.772113,
-    "ann_return": 0.0823692,
+    "ann_return": 0.0813408,
     "n_trades": 43,
-    "sharpe_bull": 0.405033,
+    "sharpe_bull": 0.399335,
     "sharpe_bear": 0.0447637
    }
   },
@@ -324,12 +324,12 @@
   {
    "name": "Binance spot BTCUSDT 1d",
    "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1d/",
-   "range": "2017-08-18..2026-10-27"
+   "range": "2017-08-18..2026-10-28"
   },
   {
    "name": "Binance USDT-M fundingRate BTCUSDT",
    "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
-   "range": "2019-09-10..2026-10-27"
+   "range": "2019-09-10..2026-10-28"
   }
  ],
  "date_range": {
@@ -340,6 +340,6 @@
  "script": "research/round3/tests/K3-07.py",
  "tester": "H",
  "harness_version": "r3-h-1.0",
- "git_commit": "002d694",
- "generated_at": "2026-10-27T22:36:39+00:00"
+ "git_commit": "92d97fd",
+ "generated_at": "2026-10-28T14:54:00+00:00"
 }
