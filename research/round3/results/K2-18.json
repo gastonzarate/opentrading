@@ -11,7 +11,7 @@
  "checks": {
   "p": 0.343531,
   "p_adj_bonferroni": 1.0,
-  "n_variants": 8,
+  "n_variants": 9,
   "sign_matches_mechanism": true,
   "oos_ok": true,
   "vol_ok": true,
@@ -3403,6 +3403,30 @@
    }
   },
   {
+   "name": "hours_0_60m_weekday",
+   "description": "06:00-17:30 ET [t,+60m] con placebo emparejado por día de la semana (pedido del TL)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0min",
+     "60min"
+    ],
+    "n_events": 605,
+    "n_raw": 639,
+    "n_unique": 623,
+    "mean_car": 0.00973394,
+    "placebo_mean": 0.0100223,
+    "p_placebo": 0.454509,
+    "hit_rate": 1.0,
+    "is_mean": 0.011085,
+    "oos_mean": 0.00770735,
+    "oos_p": 0.9996,
+    "volnorm_mean": 2.10632,
+    "volnorm_p": 0.962607
+   }
+  },
+  {
    "name": "hours_0_15m",
    "description": "idem [t,+15m]",
    "primary": false,
@@ -3451,7 +3475,7 @@
    }
   }
  ],
- "n_variants": 8,
+ "n_variants": 9,
  "multiple_comparisons": {
   "method": "bonferroni",
   "p_raw": 0.343531,
@@ -3482,6 +3506,6 @@
  "script": "research/round3/tests/K2-18.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "8034f07",
- "generated_at": "2026-10-28T22:21:24+00:00"
+ "git_commit": "160481a",
+ "generated_at": "2026-10-28T22:21:48+00:00"
 }
