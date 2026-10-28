@@ -80,6 +80,6 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", research_o
      "range": f"{au['ts'].iloc[0]:%Y-%m-%d}..{au['ts'].iloc[-1]:%Y-%m-%d} ({len(au)} updates; {len(big)} con salto>0.3 %)"},
     {"name": "Aave V3 LiquidationCall (eth_getLogs RPC público)", "url": "https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2#events", "range": f"{liq.index[0]:%Y-%m-%d}..{liq.index[-1]:%Y-%m-%d} ({len(liq)})"},
     {"name": "Binance spot ETHUSDT 1h", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/1h/", "range": f"{eth.index[0]:%Y-%m-%d}..{eth.index[-1]:%Y-%m-%d}"}],
-    notes=(f"RESEARCH-ONLY (acción sub-minuto). Concentración: {obs:.1%} del USD liquidado cae dentro de 5 bloques tras un update con salto>0.3 % "
+    notes=(f"Concentración mecánica: las liquidaciones solo se habilitan con el update del oráculo; descriptivo, no señal. RESEARCH-ONLY (acción sub-minuto). Concentración: {obs:.1%} del USD liquidado cae dentro de 5 bloques tras un update con salto>0.3 % "
            f"(esos bloques cubren {cover:.2%} del tiempo); null circular medio {nulls.mean():.1%}, p={p_conc:.4f}. Aave V3 mainnet únicamente."))
 print(doc["verdict"], doc["verdict_auto"], doc["verdict_reasons"])
