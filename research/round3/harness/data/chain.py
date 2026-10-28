@@ -33,6 +33,7 @@ ETH_RPCS = ["https://rpc.mevblocker.io", "https://gateway.tenderly.co/public/mai
 CHUNK_BLOCKS = 500_000
 LEDGER = CACHE_ROOT / "bq-ledger.csv"
 TESTER = "T4"
+MIN_GAP = {"https://arb1.arbitrum.io/rpc": 0.7}
 _rr = itertools.count()
 _lock = threading.Lock()
 _last = {}
@@ -44,14 +45,14 @@ class RpcError(Exception):
 
 def _post(url: str, payload, timeout=60):
     with _lock:
-        w = _last.get(url, 0) + 0.12 - time.monotonic()
+        w = _last.get(url, 0) + MIN_GAP.get(url, 0.12) - time.monotonic()
         if w > 0:
             time.sleep(w)
         _last[url] = time.monotonic()
     return requests.post(url, json=payload, timeout=timeout)
 
 
-def rpc(method: str, params: list, rpcs: list[str] | None = None, retries: int = 6):
+def rpc(method: str, params: list, rpcs: list[str] | None = None, retries: int = 12):
     rpcs = rpcs or ETH_RPCS
     delay, last = 1.0, None
     for a in range(retries):
@@ -63,11 +64,12 @@ def rpc(method: str, params: list, rpcs: list[str] | None = None, retries: int =
             time.sleep(delay); delay = min(delay * 2, 30); continue
         if "error" in r:
             msg = str(r["error"])
-            if any(k in msg.lower() for k in ("range", "limit", "too many", "more than", "exceed", "10000", "response size")) \
-                    and "rate" not in msg.lower():
+            ml = msg.lower()
+            if any(k in ml for k in ("range", "limit", "more than", "exceed", "10000", "response size")) \
+                    and not any(k in ml for k in ("rate", "429", "too many requests")):
                 raise RpcError("RANGE:" + msg[:200])
             last = msg[:160]
-            time.sleep(delay); delay = min(delay * 2, 30); continue
+            time.sleep(delay); delay = min(delay * 2, 60); continue
         return r["result"]
     raise RpcError(f"{method} agotó reintentos: {last}")
 
@@ -445,3 +447,21 @@ def eth_balance_series(name: str, addrs: list[str], freq: str = "6h", start: str
         return df
     df = cached_frame("eth_balance", f"{name}_{freq}_{start}", fetch, ttl=86400 * 3650, meta={"url": BATCH_RPC, "addrs": ",".join(addrs)})
     return df["eth"]
+
+
+# ------------------------------------------------------------------ Arbitrum One: retiros L2->L1 (ArbSys)
+ARB_RPC = ["https://arb1.arbitrum.io/rpc"]
+ARBSYS = "0x0000000000000000000000000000000000000064"
+ARB_NITRO_BLOCK = 22_207_817
+
+
+def arb_withdrawals() -> pd.DataFrame:
+    """L2ToL1Tx de ArbSys (retiros iniciados en Arbitrum One). Índice = timestamp L2 del evento (available_at).
+    callvalue_eth = ETH enviado en el retiro (puede ser 0 para mensajes)."""
+    T = topic("L2ToL1Tx(address,address,uint256,uint256,uint256,uint256,uint256,uint256,bytes)")
+    lg = get_logs(ARBSYS, T, ARB_NITRO_BLOCK, None, "arb_l2tol1tx", rpcs=ARB_RPC, sub_chunk=100_000)
+    w = lg["data"].map(hex_words)
+    lg["ts"] = pd.to_datetime(w.map(lambda x: x[3]), unit="s", utc=True)
+    lg["callvalue_eth"] = w.map(lambda x: x[4]) / 1e18
+    lg["dest"] = lg["t1"].map(topic_addr)
+    return lg.set_index("ts").sort_index()
