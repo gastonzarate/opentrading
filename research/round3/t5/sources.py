@@ -1,0 +1,236 @@
+"""Loaders de fuentes públicas de T5. Cada serie se indexa por available_at (UTC)."""
+from __future__ import annotations
+
+import time
+
+import pandas as pd
+
+from harness.cache import cached_frame
+from harness.http import get_json
+
+
+def btc_difficulty() -> pd.DataFrame:
+    """Ajustes de dificultad de BTC (mempool.space). Índice = timestamp del bloque del ajuste
+    (instante en que el nuevo valor es público). Columnas: height, difficulty, change (fracción)."""
+    url = "https://mempool.space/api/v1/mining/difficulty-adjustments"
+
+    def fetch():
+        rows = get_json(url)
+        df = pd.DataFrame(rows, columns=["ts", "height", "difficulty", "change_pct"])
+        df["available_at"] = pd.to_datetime(df["ts"], unit="s", utc=True)
+        df["change"] = df["change_pct"] - 1.0  # el 4º campo es el cociente nuevo/anterior
+        return df.set_index("available_at").sort_index()[["height", "difficulty", "change"]]
+
+    return cached_frame("mempool", "difficulty_adjustments", fetch, ttl=6 * 3600, meta={"url": url})
+
+
+def wikipedia_pageviews(article: str, start: str = "20150701", agent: str = "user") -> pd.Series:
+    """Pageviews diarios (all-access, agent=user) de un artículo de en.wikipedia. Índice =
+    día + 36 h (el día D, 00:00-24:00 UTC, se cierra a D+1 00:00; margen de 12 h para que la
+    API lo publique), es decir available_at conservador."""
+    import urllib.parse
+    end = pd.Timestamp.now(tz="UTC").strftime("%Y%m%d")
+    art = urllib.parse.quote(article, safe="")
+    url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/"
+           f"{agent}/{art}/daily/{start}/{end}")
+
+    def fetch():
+        items = get_json(url)["items"]
+        df = pd.DataFrame(items)
+        day = pd.to_datetime(df["timestamp"].str[:8], format="%Y%m%d", utc=True)
+        return pd.DataFrame({"views": df["views"].astype(float).to_numpy()},
+                            index=pd.DatetimeIndex(day + pd.Timedelta("36h"), name="available_at"))
+
+    df = cached_frame("wikimedia", f"pv_{article}_{agent}", fetch, ttl=12 * 3600, meta={"url": url})
+    return df["views"]
+
+
+def binance_announcements(catalog_id: int) -> pd.DataFrame:
+    """Todos los artículos de un catálogo de anuncios de Binance (CMS público). Índice =
+    releaseDate (instante de publicación, UTC). Columnas: title, code, id."""
+    url = "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query"
+
+    def fetch():
+        rows, page = [], 1
+        while True:
+            d = get_json(url, params={"type": 1, "catalogId": catalog_id, "pageNo": page, "pageSize": 50})
+            cat = d["data"]["catalogs"][0]
+            arts = cat["articles"]
+            rows += arts
+            if not arts or len(rows) >= cat["total"]:
+                break
+            page += 1
+        df = pd.DataFrame(rows)
+        df["available_at"] = pd.to_datetime(df["releaseDate"], unit="ms", utc=True)
+        return df.set_index("available_at").sort_index()[["title", "code", "id"]]
+
+    return cached_frame("binance_cms", f"catalog_{catalog_id}", fetch, ttl=6 * 3600, meta={"url": url + f"?catalogId={catalog_id}"})
+
+
+def binance_spot_delistings() -> pd.DataFrame:
+    """Un renglón por (anuncio, token) de 'Binance Will Delist A, B and C on YYYY-MM-DD' (spot).
+    t = releaseDate del anuncio (público); effective = fecha de baja anunciada."""
+    import re
+    ann = binance_announcements(161)
+    rows = []
+    for t, title in ann["title"].items():
+        m = re.match(r"^Binance Will Delist (.+?)(?: and Cease Redemption.*)? on (\d{4}-\d{2}-\d{2})\s*$", title.strip())
+        if not m:
+            continue
+        toks = [x for x in re.split(r",|\band\b|&", m.group(1)) for x in [x.strip()] if x]
+        for tok in toks:
+            if re.fullmatch(r"[A-Z0-9]{2,12}", tok):
+                rows.append({"t": t, "token": tok, "effective": pd.Timestamp(m.group(2), tz="UTC"), "title": title})
+    return pd.DataFrame(rows)
+
+
+def _article_text(code: str) -> str:
+    """Texto plano del cuerpo de un artículo del CMS de Binance (árbol JSON -> texto)."""
+    d = get_json("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query", params={"articleCode": code})
+    body = d["data"]["body"]
+    import json
+
+    def walk(n):
+        if isinstance(n, dict):
+            if n.get("node") == "text":
+                return n.get("text", "")
+            return "".join(walk(c) for c in n.get("child", []))
+        return ""
+
+    return walk(json.loads(body)) if body else ""
+
+
+def binance_spot_listings() -> pd.DataFrame:
+    """Anuncios 'Binance Will List X (SYM) ...' con la hora de apertura de trading publicada en el
+    cuerpo. t = releaseDate (publicación); open_at = primera fecha-hora UTC tras 'open trading'."""
+    import re
+    ann = binance_announcements(48)
+    ann = ann[ann["title"].str.match(r"^Binance Will List ")]
+
+    def fetch():
+        rows = []
+        for t, r in ann.iterrows():
+            m = re.search(r"\(([A-Z0-9]{2,12})\)", r["title"])
+            sym = m.group(1) if m else None
+            txt = ""
+            for attempt in range(4):
+                try:
+                    time.sleep(1.5)
+                    txt = _article_text(r["code"])
+                    break
+                except Exception:
+                    time.sleep(30 * (attempt + 1))
+            mo = re.search(r"open trading[^.]{0,400}?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*\(UTC\)", txt, flags=re.S)
+            if not mo:
+                mo = re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*\(UTC\)", txt)
+            rows.append({"t": t, "symbol": sym, "title": r["title"], "code": r["code"],
+                         "open_at": pd.Timestamp(mo.group(1), tz="UTC") if mo else pd.NaT})
+        return pd.DataFrame(rows)
+
+    return cached_frame("binance_cms", "spot_listings_v2", fetch, ttl=24 * 3600, meta={"url": "https://www.binance.com/en/support/announcement/list/48"})
+
+
+def prefetch_klines(tasks, workers: int = 8):
+    """tasks: iterable de (symbol, interval, market, start, end). Descarga en paralelo (la caché
+    del harness ya serializa por clave) y devuelve {(symbol, market): Series de cierres}; los símbolos
+    sin datos quedan en el segundo valor {(symbol, market): 'error'}."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from harness.data import binance
+
+    out, err = {}, {}
+
+    def one(t):
+        sym, itv, mkt, st, en = t
+        st = None if st is None else pd.Timestamp(st).tz_convert(None) if pd.Timestamp(st).tzinfo else pd.Timestamp(st)
+        en = None if en is None else pd.Timestamp(en).tz_convert(None) if pd.Timestamp(en).tzinfo else pd.Timestamp(en)
+        try:
+            return (sym, mkt), binance.klines(sym, itv, mkt, start=st, end=en)["close"], None
+        except Exception as exc:
+            return (sym, mkt), None, f"{type(exc).__name__}: {str(exc)[:120]}"
+
+    with ThreadPoolExecutor(workers) as ex:
+        for k, v, e in ex.map(one, list(tasks)):
+            if v is not None and len(v):
+                out[k] = v
+            else:
+                err[k] = e or "vacío"
+    return out, err
+
+
+def binance_perp_debuts() -> pd.DataFrame:
+    """Debuts de perps USDT-M anunciados en el CMS: token, t_ann (publicación) y t (primera vela 1h del
+    perp en fapi = instante de debut, ya anunciado). Excluye tokens cuyo spot (1d) aparece < 14 días antes
+    del perp (el evento es 'primera vez apalancable' de un token que ya tenía spot)."""
+    import re
+
+    from harness.data import binance
+
+    ann = binance_announcements(48)
+    ann = ann[ann["title"].str.contains(r"Futures Will Launch .*USD[^\s]*-M(?:argined)? ")]
+    ann = ann[~ann["title"].str.contains("Coin-Margined|TradFi|Multiple")]
+    rows = []
+    for t, title in ann["title"].items():
+        m = re.search(r"USD[^\s]*-M(?:argined)?\s+(.+?)\s+Perpetual Contracts?", title)
+        if not m:
+            continue
+        for tok in re.split(r",|\band\b|&", m.group(1)):
+            tok = tok.strip().replace("USDT", "")
+            if re.fullmatch(r"[A-Z0-9]{2,15}", tok):
+                rows.append({"t_ann": t, "token": tok, "title": title})
+    df = pd.DataFrame(rows)
+
+    def first(sym, mkt):
+        try:
+            return binance.first_kline_time(sym, mkt, "1h")
+        except Exception:
+            return pd.NaT
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(6) as ex:
+        perp = list(ex.map(lambda x: first(x + "USDT", "um"), df["token"]))
+        spot_sym = [x[4:] if x.startswith("1000") else x for x in df["token"]]
+        spot = list(ex.map(lambda x: first(x + "USDT", "spot"), spot_sym))
+    df["t"] = pd.to_datetime(perp, utc=True)
+    df["spot_first"] = pd.to_datetime(spot, utc=True)
+    df["spot_symbol"] = [x + "USDT" for x in spot_sym]
+    return df
+
+
+TENDERLY = "https://gateway.tenderly.co/public/mainnet"  # RPC público; acepta rangos largos y devuelve blockTimestamp
+EVM_GOVERNORS = {  # token: [(address, nombre)]
+    "COMP": [("0xc0dA01a04C3f3E0be433606045bB7017A7323E38", "GovernorAlpha"), ("0xc0Da02939E1441F497fd74F78cE7Decb17B66529", "GovernorBravo")],
+    "UNI": [("0xC4e172459f1E7939D522503B81AFAaC1014CE6F6", "GovernorAlpha"), ("0x408ED6354d4973f66138C91495F2f2FCbd8724C3", "GovernorBravo")],
+    "ENS": [("0x323A76393544d5ecca80cd6ef2A560C6a395b7E3", "Governor")],
+    "GTC": [("0x9D4C63565D5618310271bF3F3c01b2954C1D1639", "GovernorBravo")],
+}
+TOPIC_QUEUED = "0x9a2e42fd6722813d69113e7d0079d3d940171428df7373df9c7f7617cfda2892"  # ProposalQueued(uint256,uint256)
+
+
+def _eth_logs(address: str, topic: str, a: int, b: int) -> list:
+    import requests
+    for attempt in range(5):
+        r = requests.post(TENDERLY, json={"jsonrpc": "2.0", "id": 1, "method": "eth_getLogs", "params": [
+            {"address": address, "fromBlock": hex(a), "toBlock": hex(b), "topics": [topic]}]}, timeout=90)
+        j = r.json()
+        if "result" in j:
+            return j["result"]
+        time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"eth_getLogs falló {address}: {str(j)[:200]}")
+
+
+def governance_queued() -> pd.DataFrame:
+    """Propuestas puestas en cola en el Timelock (voto aprobado, delay de ejecución corriendo).
+    t = blockTimestamp del evento ProposalQueued (instante público); eta = hora mínima de ejecución."""
+    def fetch():
+        rows = []
+        for tok, lst in EVM_GOVERNORS.items():
+            for addr, name in lst:
+                for lg in _eth_logs(addr, TOPIC_QUEUED, 9_000_000, 99_000_000):
+                    data = lg["data"][2:]
+                    rows.append({"token": tok, "governor": name, "proposal_id": str(int(data[:64], 16)),
+                                 "t": pd.Timestamp(int(lg["blockTimestamp"], 16), unit="s", tz="UTC"),
+                                 "eta": pd.Timestamp(min(int(data[64:128], 16), 4_000_000_000), unit="s", tz="UTC"), "block": int(lg["blockNumber"], 16)})
+        return pd.DataFrame(rows).sort_values("t").reset_index(drop=True)
+
+    return cached_frame("evm_gov", "queued_v1", fetch, ttl=24 * 3600, meta={"url": TENDERLY})
