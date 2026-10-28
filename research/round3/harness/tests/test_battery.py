@@ -436,3 +436,19 @@ def test_event_anchors_in_same_bar_count_once(tmp_path, monkeypatch):
                                data_sources=[{"name": "s", "url": "file://x", "range": ""}])
     assert "3 por mismo instante y 8 por misma vela" in doc["notes"]
     assert (doc["n"]["events_raw"], doc["n"]["events_unique"]) == (43, 32)
+
+
+def test_event_anchors_close_but_different_bars_not_merged():
+    """13:55 y 14:05 con velas 1h (fin de vela a las 14:00): 10 min de distancia pero velas distintas,
+    ventanas distintas -> NO se fusionan (criterio 2 de R)."""
+    rng = np.random.default_rng(15)
+    n = 24 * 365 * 2
+    idx = pd.date_range("2020-01-01", periods=n, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(n))), index=idx)
+    a = pd.date_range("2020-02-03 13:55", periods=25, freq="23D", tz="UTC")
+    b = a + pd.Timedelta("10min")  # 14:05
+    r = battery.event(close, a.append(b), "0h", "24h", expected_sign=1, n_placebo=200, seed=5)
+    assert (r["n_raw"], r["n_dup_instant"], r["n_dup_bar"], r["n_unique"]) == (50, 0, 0, 50)
+    ra = battery.event(close, a, "0h", "24h", expected_sign=1, n_placebo=200, seed=5)
+    rb = battery.event(close, b, "0h", "24h", expected_sign=1, n_placebo=200, seed=5)
+    assert ra["mean"] != pytest.approx(rb["mean"])  # ventanas realmente distintas
