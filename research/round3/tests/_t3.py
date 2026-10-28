@@ -147,7 +147,7 @@ INDEX_ATTEMPTS = [
 ]
 
 
-def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placebo=5000, seed=0, cost_leg=0.0008, oos_frac=0.6, vol_win=30):
+def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placebo=5000, seed=0, cost_leg=0.0008, oos_frac=0.6, vol_win=30, start_days=0):
     """Event-study agrupado sobre varios activos, retorno RELATIVO a un benchmark (p. ej. token/BTC).
 
     events: DataFrame con columnas key, avail (UTC, instante en que el evento es público). series_by_key: {key: Serie de
@@ -155,6 +155,8 @@ def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placeb
     Entrada: primer fin de vela >= avail (nunca antes de que sea público). CAR = ln(rel[t+h]) − ln(rel[t]).
     Placebo: por evento, una entrada aleatoria del MISMO activo con régimen de benchmark igual (bench > SMA200) cuya
     ventana no toque ventanas de eventos de ese activo; media sobre eventos; n_placebo réplicas.
+    start_days: desplazamiento de la entrada respecto del primer cierre >= avail (negativo = ventana previa, diagnóstico ex post no operable).
+    Si events trae columna 'sign' (+1 alta / −1 baja) el CAR se multiplica por ese signo (long entrantes / short salientes).
     Devuelve un dict compatible con verdict (kind='event').
     """
     from harness.align import regime as _reg
@@ -168,12 +170,13 @@ def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placeb
             continue
         idx = rel.index
         ev = events[events["key"] == k]
-        ents = []
-        for a in ev["avail"]:
-            pos = idx.searchsorted(a, side="left")
-            if pos + h_days >= len(idx) or pos < vol_win + 1 or (idx[pos] - a) > pd.Timedelta("2D"):
+        ents, sg = [], {}
+        sgn_col = ev["sign"].to_numpy() if "sign" in ev.columns else np.ones(len(ev))
+        for a, sgn_v in zip(ev["avail"], sgn_col):
+            pos = idx.searchsorted(a, side="left") + start_days
+            if pos + h_days >= len(idx) or pos < vol_win + 1 or (idx[pos - start_days] - a) > pd.Timedelta("2D"):
                 continue
-            ents.append(pos)
+            ents.append(pos); sg[pos] = sgn_v
         ents = sorted(set(ents))
         if not ents:
             continue
@@ -189,7 +192,7 @@ def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placeb
         cand[k] = (np.where(cmask)[0], car_all, regv, rv)
         for p in ep:
             if ok[p] and np.isfinite(regv[p]) and np.isfinite(rv[p]) and rv[p] > 0:
-                rows.append({"key": k, "t": idx[p], "car": car_all[p], "reg": regv[p], "rv": rv[p]})
+                rows.append({"key": k, "t": idx[p], "car": sg[p] * car_all[p], "reg": regv[p], "rv": rv[p], "sgn": sg[p]})
     ev = pd.DataFrame(rows).sort_values("t").reset_index(drop=True)
     n = len(ev)
     if n < 8:
@@ -204,7 +207,7 @@ def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placeb
             m = ix[regv[ix] == r["reg"]]
             if len(m) == 0:
                 m = ix
-            v = car[m] / (rv[m] * np.sqrt(h_days)) if norm else car[m]
+            v = r["sgn"] * car[m] / (rv[m] * np.sqrt(h_days)) if norm else r["sgn"] * car[m]
             pools.append(v[np.isfinite(v)])
         null = np.mean([rng.choice(p, size=n_placebo) for p in pools], axis=0)
         mval, c = float(np.mean(vals)), float(np.mean(null))
@@ -213,7 +216,7 @@ def pooled_event(events, series_by_key, bench, h_days, expected_sign=1, n_placeb
         return {"mean": mval, "placebo_mean": c, "placebo_sd": float(np.std(null)), "p_placebo": float(p_two), "p_one_sided": float(p_one), "n": len(sub)}
 
     out = test(ev)
-    out.update({"kind": "event", "window": [f"0D", f"{h_days}D"], "n_events": n, "n_candidates": int(sum(len(v[0]) for v in cand.values())),
+    out.update({"kind": "event", "window": [f"{start_days}D", f"{start_days + h_days}D"], "n_events": n, "n_candidates": int(sum(len(v[0]) for v in cand.values())),
                 "expected_sign": expected_sign, "n_assets": int(ev["key"].nunique()),
                 "hit_rate": float(np.mean(np.sign(ev["car"]) == expected_sign)), "median": float(ev["car"].median()),
                 "by_asset": {k: [float(g["car"].mean()), int(len(g))] for k, g in ev.groupby("key")}})
