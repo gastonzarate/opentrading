@@ -42,11 +42,11 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": -2.5848,
-  "sharpe": -1.67976,
+  "sharpe": -1.67975,
   "max_dd": -2.71671,
-  "ann_return": -0.281518,
+  "ann_return": -0.281513,
   "n_trades": 1195,
-  "sharpe_bull": -1.96959,
+  "sharpe_bull": -1.96956,
   "sharpe_bear": -1.70609
  },
  "metrics": {
@@ -268,9 +268,9 @@
     "to": "2026-10-28 08:00:00+00:00",
     "events": 7816
    },
-   "bars": 321946,
+   "bars": 321951,
    "periods_per_year": 35064.0,
-   "exposure": 0.0296944,
+   "exposure": 0.029694,
    "n_trades": 1195,
    "win_rate": 0.429289,
    "avg_trade": -0.00216301,
@@ -278,18 +278,18 @@
    "cost_total": 0.956,
    "funding_total": -0.0141001,
    "total": -2.5848,
-   "ann_return": -0.281518,
-   "ann_vol": 0.167594,
-   "sharpe": -1.67976,
+   "ann_return": -0.281513,
+   "ann_vol": 0.167593,
+   "sharpe": -1.67975,
    "max_dd": -2.71671,
    "by_regime": {
     "BULL": {
      "total": -1.33128,
-     "ann_return": -0.292457,
-     "ann_vol": 0.148486,
-     "sharpe": -1.96959,
+     "ann_return": -0.292448,
+     "ann_vol": 0.148484,
+     "sharpe": -1.96956,
      "max_dd": -1.43706,
-     "bars": 159613,
+     "bars": 159618,
      "n_trades": 582,
      "win_rate": 0.419244
     },
@@ -350,11 +350,11 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -2.5848,
-    "sharpe": -1.67976,
+    "sharpe": -1.67975,
     "max_dd": -2.71671,
-    "ann_return": -0.281518,
+    "ann_return": -0.281513,
     "n_trades": 1195,
-    "sharpe_bull": -1.96959,
+    "sharpe_bull": -1.96956,
     "sharpe_bear": -1.70609
    }
   },
@@ -384,11 +384,11 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -0.817396,
-    "sharpe": -0.565522,
+    "sharpe": -0.565517,
     "max_dd": -1.15798,
-    "ann_return": -0.0890248,
+    "ann_return": -0.0890234,
     "n_trades": 1412,
-    "sharpe_bull": -0.9828,
+    "sharpe_bull": -0.982784,
     "sharpe_bear": -0.54291
    }
   },
@@ -456,6 +456,6 @@
  "script": "research/round3/tests/K3-22.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "57c515e-dirty",
- "generated_at": "2026-10-28T15:19:44+00:00"
+ "git_commit": "b0240bf",
+ "generated_at": "2026-10-28T16:29:57+00:00"
 }

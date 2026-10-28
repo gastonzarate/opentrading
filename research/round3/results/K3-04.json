@@ -402,11 +402,11 @@
     "volnorm_mean": -0.116318,
     "volnorm_p": 0.189937,
     "pnl_total": -0.355349,
-    "sharpe": -0.229802,
+    "sharpe": -0.2298,
     "max_dd": -0.538605,
-    "ann_return": -0.0386956,
+    "ann_return": -0.0386951,
     "n_trades": 105,
-    "sharpe_bull": -0.185012,
+    "sharpe_bull": -0.18501,
     "sharpe_bear": -0.241503
    }
   }
@@ -447,6 +447,6 @@
  "script": "research/round3/tests/K3-04.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "57c515e-dirty",
- "generated_at": "2026-10-28T15:19:08+00:00"
+ "git_commit": "b0240bf",
+ "generated_at": "2026-10-28T16:29:18+00:00"
 }
