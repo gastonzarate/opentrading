@@ -1,0 +1,411 @@
+{
+ "schema_version": 1,
+ "id": "K3-25",
+ "block": "K3",
+ "title": "Triple-Witching Spillover (equities -> vol BTC)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.65067 (efecto 0.108879)"
+ ],
+ "checks": {
+  "p": 0.65067,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "d0_24h_wd",
+  "kind": "event",
+  "window": [
+   "0h",
+   "24h"
+  ],
+  "n_events": 35,
+  "mean_car": 0.108879,
+  "placebo_mean": 0.103805,
+  "p_placebo": 0.65067,
+  "hit_rate": 1.0,
+  "is_mean": 0.121661,
+  "oos_mean": 0.0897068,
+  "oos_p": 0.553689,
+  "volnorm_mean": 4.80294,
+  "volnorm_p": 0.721856
+ },
+ "metrics": {
+  "window": [
+   "0h",
+   "24h"
+  ],
+  "n_events": 35,
+  "n_candidates": 77080,
+  "match": [
+   "regime",
+   "hour",
+   "weekday"
+  ],
+  "expected_sign": 1,
+  "mean": 0.108879,
+  "placebo_mean": 0.103805,
+  "placebo_sd": 0.0123643,
+  "p_placebo": 0.65067,
+  "p_one_sided": 0.276545,
+  "strata_without_candidates": [],
+  "median": 0.0857677,
+  "hit_rate": 1.0,
+  "t_vs_pool": 0.328288,
+  "sign_test_p": 5.82077e-11,
+  "vol_normalized": {
+   "mean": 4.80294,
+   "placebo_mean": 4.92428,
+   "placebo_sd": 0.349225,
+   "p_placebo": 0.721856,
+   "p_one_sided": 0.627075,
+   "strata_without_candidates": [],
+   "n": 35
+  },
+  "oos": {
+   "is": {
+    "n": 21,
+    "from": "2018-03-16 00:00:00+00:00",
+    "mean": 0.121661,
+    "placebo_mean": 0.115928,
+    "placebo_sd": 0.0184616,
+    "p_placebo": 0.740452,
+    "p_one_sided": 0.310138,
+    "strata_without_candidates": []
+   },
+   "oos": {
+    "n": 14,
+    "from": "2023-06-16 00:00:00+00:00",
+    "mean": 0.0897068,
+    "placebo_mean": 0.0836266,
+    "placebo_sd": 0.0104943,
+    "p_placebo": 0.553689,
+    "p_one_sided": 0.254749,
+    "strata_without_candidates": []
+   }
+  },
+  "by_year": {
+   "2018": 0.143937,
+   "2019": 0.0640912,
+   "2020": 0.139088,
+   "2021": 0.134536,
+   "2022": 0.111088,
+   "2023": 0.0948195,
+   "2024": 0.145175,
+   "2025": 0.0649765,
+   "2026": 0.0733065
+  },
+  "events": [
+   {
+    "anchor": "2018-03-16 00:00:00+00:00",
+    "ret": 0.210011,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-06-15 00:00:00+00:00",
+    "ret": 0.0773192,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-09-21 00:00:00+00:00",
+    "ret": 0.0885452,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-12-21 00:00:00+00:00",
+    "ret": 0.199874,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-03-15 00:00:00+00:00",
+    "ret": 0.0364631,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-06-21 00:00:00+00:00",
+    "ret": 0.114938,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-09-20 00:00:00+00:00",
+    "ret": 0.0500014,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-12-20 00:00:00+00:00",
+    "ret": 0.0549623,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-03-20 00:00:00+00:00",
+    "ret": 0.345337,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-06-19 00:00:00+00:00",
+    "ret": 0.0544922,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-09-18 00:00:00+00:00",
+    "ret": 0.0550425,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-12-18 00:00:00+00:00",
+    "ret": 0.101481,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-03-19 00:00:00+00:00",
+    "ret": 0.116378,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-06-18 00:00:00+00:00",
+    "ret": 0.160461,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2021-09-17 00:00:00+00:00",
+    "ret": 0.111953,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-12-17 00:00:00+00:00",
+    "ret": 0.149352,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-03-18 00:00:00+00:00",
+    "ret": 0.0934704,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-06-17 00:00:00+00:00",
+    "ret": 0.172232,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-09-16 00:00:00+00:00",
+    "ret": 0.0866749,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-12-16 00:00:00+00:00",
+    "ret": 0.0919764,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-03-17 00:00:00+00:00",
+    "ret": 0.18391,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-06-16 00:00:00+00:00",
+    "ret": 0.0687364,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-09-15 00:00:00+00:00",
+    "ret": 0.0600037,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-12-15 00:00:00+00:00",
+    "ret": 0.0666282,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-03-15 00:00:00+00:00",
+    "ret": 0.254792,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-06-21 00:00:00+00:00",
+    "ret": 0.0759307,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-09-20 00:00:00+00:00",
+    "ret": 0.0695134,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2024-12-20 00:00:00+00:00",
+    "ret": 0.180465,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-03-21 00:00:00+00:00",
+    "ret": 0.0683458,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2025-06-20 00:00:00+00:00",
+    "ret": 0.0677948,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-09-19 00:00:00+00:00",
+    "ret": 0.0379976,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-12-19 00:00:00+00:00",
+    "ret": 0.0857677,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-03-20 00:00:00+00:00",
+    "ret": 0.0724359,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-06-19 00:00:00+00:00",
+    "ret": 0.0625014,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-09-18 00:00:00+00:00",
+    "ret": 0.0849823,
+    "regime": 1.0
+   }
+  ],
+  "kind": "event",
+  "range": [
+   "2018-03-16 00:00:00+00:00",
+   "2026-09-18 00:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 35,
+  "placebo_candidates": 77080,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "d0_24h_wd",
+   "description": "[0,24h], placebo régimen+hora+weekday",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "24h"
+    ],
+    "n_events": 35,
+    "mean_car": 0.108879,
+    "placebo_mean": 0.103805,
+    "p_placebo": 0.65067,
+    "hit_rate": 1.0,
+    "is_mean": 0.121661,
+    "oos_mean": 0.0897068,
+    "oos_p": 0.553689,
+    "volnorm_mean": 4.80294,
+    "volnorm_p": 0.721856
+   }
+  },
+  {
+   "name": "d0_48h_wd",
+   "description": "[0,48h], placebo régimen+hora+weekday",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "48h"
+    ],
+    "n_events": 35,
+    "mean_car": 0.192808,
+    "placebo_mean": 0.173501,
+    "p_placebo": 0.295341,
+    "hit_rate": 1.0,
+    "is_mean": 0.232553,
+    "oos_mean": 0.13319,
+    "oos_p": 0.643871,
+    "volnorm_mean": 5.89655,
+    "volnorm_p": 0.70126
+   }
+  },
+  {
+   "name": "d0_24h",
+   "description": "[0,24h], placebo régimen+hora",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "24h"
+    ],
+    "n_events": 35,
+    "mean_car": 0.108879,
+    "placebo_mean": 0.0954216,
+    "p_placebo": 0.184963,
+    "hit_rate": 1.0,
+    "is_mean": 0.121661,
+    "oos_mean": 0.0897068,
+    "oos_p": 0.14797,
+    "volnorm_mean": 4.80294,
+    "volnorm_p": 0.591682
+   }
+  },
+  {
+   "name": "us_session",
+   "description": "[13h,21h] sesión US, placebo régimen+hora+weekday",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "13h",
+     "21h"
+    ],
+    "n_events": 35,
+    "mean_car": 0.0390001,
+    "placebo_mean": 0.0387666,
+    "p_placebo": 0.959408,
+    "hit_rate": 1.0,
+    "is_mean": 0.0418226,
+    "oos_mean": 0.0347663,
+    "oos_p": 0.781244,
+    "volnorm_mean": 3.09234,
+    "volnorm_p": 0.510298
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.65067,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Binance spot BTCUSDT 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1h/",
+   "range": "2017-08-17..2026-10-28"
+  },
+  {
+   "name": "Calendario triple witching (3er viernes mar/jun/sep/dic, derivado)",
+   "url": "https://www.cmegroup.com/trading-hours.html",
+   "range": "35 eventos"
+  }
+ ],
+ "date_range": {
+  "start": "2018-03-16 00:00:00+00:00",
+  "end": "2026-09-18 00:00:00+00:00"
+ },
+ "notes": "Medida = suma de |ret 1h| (movimiento absoluto), no retorno direccional. n=35 eventos. Sin SPY/VIX: el test es sobre la ventana de calendario, no sobre el shock de equities; si no hay efecto en la ventana tampoco lo habría condicionando a la magnitud del witching. Sin P&L (señal de régimen de vol).",
+ "script": "research/round3/tests/K3-25.py",
+ "tester": "T2",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "42a5f3e",
+ "generated_at": "2026-10-28T14:52:45+00:00"
+}

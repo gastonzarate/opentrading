@@ -1,0 +1,179 @@
+"""On-chain (T4): JSON-RPC público con paginado por rango de bloques y BigQuery con tope y ledger.
+
+- `get_logs(address, topic0, start, end, key)`: eth_getLogs paginado, cacheado por tramos de
+  `CHUNK_BLOCKS` bloques. Parte el rango solo si el nodo rechaza por límite de rango/resultados.
+- `call_at(...)`, `block_time(...)`: lecturas puntuales (eth_call histórico, timestamps).
+- `bq_query(sql, hid, ...)`: dry-run obligatorio, `maximum_bytes_billed`, ledger en
+  ~/.cache/opentrading-research/bq-ledger.csv. Credenciales solo por GOOGLE_APPLICATION_CREDENTIALS.
+- `eth_blocks()`: number/timestamp/base_fee_per_gas de crypto_ethereum.blocks (desde Londres).
+
+Causalidad: el índice de cada log es el timestamp de su bloque (`available_at` = bloque minado).
+"""
+from __future__ import annotations
+
+import csv
+import itertools
+import logging
+import os
+import threading
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+from ..cache import cached_frame
+from ..paths import CACHE_ROOT
+
+log = logging.getLogger("harness.chain")
+
+ETH_RPCS = ["https://rpc.mevblocker.io", "https://gateway.tenderly.co/public/mainnet"]
+CHUNK_BLOCKS = 500_000
+LEDGER = CACHE_ROOT / "bq-ledger.csv"
+TESTER = "T4"
+_rr = itertools.count()
+_lock = threading.Lock()
+_last = {}
+
+
+class RpcError(Exception):
+    pass
+
+
+def _post(url: str, payload, timeout=60):
+    with _lock:
+        w = _last.get(url, 0) + 0.12 - time.monotonic()
+        if w > 0:
+            time.sleep(w)
+        _last[url] = time.monotonic()
+    return requests.post(url, json=payload, timeout=timeout)
+
+
+def rpc(method: str, params: list, rpcs: list[str] | None = None, retries: int = 6):
+    rpcs = rpcs or ETH_RPCS
+    delay, last = 1.0, None
+    for a in range(retries):
+        url = rpcs[next(_rr) % len(rpcs)]
+        try:
+            r = _post(url, {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).json()
+        except Exception as e:  # noqa: BLE001
+            last = f"{type(e).__name__}"
+            time.sleep(delay); delay = min(delay * 2, 30); continue
+        if "error" in r:
+            msg = str(r["error"])
+            if any(k in msg.lower() for k in ("range", "limit", "too many", "more than", "exceed", "10000", "response size")) \
+                    and "rate" not in msg.lower():
+                raise RpcError("RANGE:" + msg[:200])
+            last = msg[:160]
+            time.sleep(delay); delay = min(delay * 2, 30); continue
+        return r["result"]
+    raise RpcError(f"{method} agotó reintentos: {last}")
+
+
+def _logs_range(address, topics, a, b, rpcs):
+    flt = {"fromBlock": hex(a), "toBlock": hex(b), "topics": topics}
+    if address:
+        flt["address"] = address
+    try:
+        return rpc("eth_getLogs", [flt], rpcs)
+    except RpcError as e:
+        if not str(e).startswith("RANGE") or b <= a:
+            raise
+        m = (a + b) // 2
+        return _logs_range(address, topics, a, m, rpcs) + _logs_range(address, topics, m + 1, b, rpcs)
+
+
+def head_block(rpcs=None) -> int:
+    return int(rpc("eth_blockNumber", [], rpcs), 16)
+
+
+def _to_df(logs: list[dict]) -> pd.DataFrame:
+    rows = []
+    for l in logs:
+        t = l["topics"] + [None] * (4 - len(l["topics"]))
+        rows.append((int(l["blockNumber"], 16), int(l["logIndex"], 16), l["address"].lower(), t[0], t[1], t[2], t[3],
+                     l["data"], l["transactionHash"]))
+    df = pd.DataFrame(rows, columns=["block", "log_index", "address", "t0", "t1", "t2", "t3", "data", "tx"])
+    return df.astype({"block": "int64", "log_index": "int64"})
+
+
+def get_logs(address, topic0, start: int, end: int | None = None, key: str = "", topics_extra=(), rpcs=None,
+             sub_chunk: int = 100_000) -> pd.DataFrame:
+    """Logs [start, end] (bloques). `key` identifica la consulta en la caché (única por address+topics)."""
+    head = head_block(rpcs)
+    end = min(end or head, head)
+    topics = [topic0, *topics_extra] if topic0 else list(topics_extra)
+    out = []
+    c0 = (start // CHUNK_BLOCKS) * CHUNK_BLOCKS
+    for cs in range(c0, end + 1, CHUNK_BLOCKS):
+        ce = cs + CHUNK_BLOCKS - 1
+        a, b = max(cs, start), min(ce, end)
+        closed = ce < head - 200
+
+        def fetch(a=cs, b=min(ce, end)):
+            res = []
+            for s in range(a, b + 1, sub_chunk):
+                res += _logs_range(address, topics, s, min(s + sub_chunk - 1, b), rpcs)
+            return _to_df(res)
+        df = cached_frame("eth_logs", f"{key}/{cs}", fetch, ttl=None if closed else 3600,
+                          meta={"url": "eth_getLogs " + ",".join(ETH_RPCS), "address": str(address), "topics": str(topics)})
+        out.append(df[(df.block >= a) & (df.block <= b)])
+    return pd.concat(out, ignore_index=True) if out else _to_df([])
+
+
+def hex_words(data: str) -> list[int]:
+    d = data[2:]
+    return [int(d[i:i + 64], 16) for i in range(0, len(d), 64)]
+
+
+def signed(x: int) -> int:
+    return x - (1 << 256) if x >= 1 << 255 else x
+
+
+def topic_addr(t: str) -> str:
+    return "0x" + t[-40:]
+
+
+# ------------------------------------------------------------------ BigQuery
+def _ledger(hid: str, gb: float, note: str):
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    new = not LEDGER.exists()
+    with open(LEDGER, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["date", "tester", "id", "gb", "note"])
+        w.writerow([datetime.now(timezone.utc).isoformat(timespec="seconds"), TESTER, hid, round(gb, 4), note])
+
+
+def bq_query(sql: str, hid: str, key: str, max_gb: float = 20.0) -> pd.DataFrame:
+    """Dry-run -> si > max_gb aborta; ejecuta con maximum_bytes_billed; cachea el resultado en parquet."""
+    def fetch():
+        from google.cloud import bigquery
+        assert os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"), "falta GOOGLE_APPLICATION_CREDENTIALS"
+        c = bigquery.Client()
+        dry = c.query(sql, job_config=bigquery.QueryJobConfig(dry_run=True, use_query_cache=False))
+        gb = dry.total_bytes_processed / 1e9
+        if gb > max_gb:
+            raise RuntimeError(f"dry-run {gb:.1f} GB > tope {max_gb} GB; no se ejecuta")
+        job = c.query(sql, job_config=bigquery.QueryJobConfig(maximum_bytes_billed=int(max_gb * 1e9) + 1))
+        df = job.to_dataframe()
+        _ledger(hid, (job.total_bytes_billed or 0) / 1e9, f"{key} dry={gb:.2f}GB")
+        return df
+    return cached_frame("bq", key, fetch, ttl=None, meta={"url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=crypto_ethereum", "sql": sql[:500]})
+
+
+def eth_blocks() -> pd.DataFrame:
+    """Bloques post-Londres: index=block number, columnas ts (UTC, = available_at) y base_fee (wei)."""
+    sql = ("select number, timestamp as ts, base_fee_per_gas as base_fee "
+           "from `bigquery-public-data.crypto_ethereum.blocks` where timestamp >= '2021-08-05' order by number")
+    df = bq_query(sql, "K4-17/18", "eth_blocks_2021-08", max_gb=2.0)
+    df["ts"] = pd.to_datetime(df["ts"], utc=True)
+    return df.set_index("number")
+
+
+def block_ts(blocks: pd.Series | list[int]) -> pd.Series:
+    """Timestamp UTC de cada número de bloque (>= London) usando eth_blocks()."""
+    b = eth_blocks()
+    s = pd.Series(blocks)
+    return pd.Series(b["ts"].reindex(s.values).values, index=s.index)

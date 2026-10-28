@@ -1,0 +1,390 @@
+{
+ "schema_version": 1,
+ "id": "K3-02",
+ "block": "K3",
+ "title": "Quarterly-Expiry Gamma Flip (vol post-trimestral)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.29994 (efecto 0.422045)"
+ ],
+ "checks": {
+  "p": 0.29994,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "post120_wd",
+  "kind": "event",
+  "window": [
+   "0h",
+   "120h"
+  ],
+  "n_events": 31,
+  "mean_car": 0.422045,
+  "placebo_mean": 0.466916,
+  "p_placebo": 0.29994,
+  "hit_rate": 1.0,
+  "is_mean": 0.506115,
+  "oos_mean": 0.30564,
+  "oos_p": 0.0553889,
+  "volnorm_mean": 9.5999,
+  "volnorm_p": 0.623675
+ },
+ "metrics": {
+  "window": [
+   "0h",
+   "120h"
+  ],
+  "n_events": 31,
+  "n_candidates": 65478,
+  "match": [
+   "regime",
+   "hour",
+   "weekday"
+  ],
+  "expected_sign": 1,
+  "mean": 0.422045,
+  "placebo_mean": 0.466916,
+  "placebo_sd": 0.0432689,
+  "p_placebo": 0.29994,
+  "p_one_sided": 0.85243,
+  "strata_without_candidates": [],
+  "median": 0.351215,
+  "hit_rate": 1.0,
+  "t_vs_pool": -2.59331,
+  "sign_test_p": 9.31323e-10,
+  "vol_normalized": {
+   "mean": 9.5999,
+   "placebo_mean": 9.92359,
+   "placebo_sd": 0.645145,
+   "p_placebo": 0.623675,
+   "p_one_sided": 0.674465,
+   "strata_without_candidates": [],
+   "n": 31
+  },
+  "oos": {
+   "is": {
+    "n": 18,
+    "from": "2019-03-29 08:00:00+00:00",
+    "mean": 0.506115,
+    "placebo_mean": 0.511698,
+    "placebo_sd": 0.0642252,
+    "p_placebo": 0.929614,
+    "p_one_sided": 0.509498,
+    "strata_without_candidates": []
+   },
+   "oos": {
+    "n": 13,
+    "from": "2023-09-29 08:00:00+00:00",
+    "mean": 0.30564,
+    "placebo_mean": 0.376854,
+    "placebo_sd": 0.0385062,
+    "p_placebo": 0.0553889,
+    "p_one_sided": 0.980804,
+    "strata_without_candidates": []
+   }
+  },
+  "by_year": {
+   "2019": 0.659983,
+   "2020": 0.495685,
+   "2021": 0.647643,
+   "2022": 0.338257,
+   "2023": 0.305083,
+   "2024": 0.331713,
+   "2025": 0.24544,
+   "2026": 0.329393
+  },
+  "events": [
+   {
+    "anchor": "2019-03-29 08:00:00+00:00",
+    "ret": 0.485723,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-06-28 08:00:00+00:00",
+    "ret": 1.38404,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-09-27 08:00:00+00:00",
+    "ret": 0.516767,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-12-27 08:00:00+00:00",
+    "ret": 0.253397,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-03-27 08:00:00+00:00",
+    "ret": 0.684603,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-06-26 08:00:00+00:00",
+    "ret": 0.265189,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-09-25 08:00:00+00:00",
+    "ret": 0.249118,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-12-25 08:00:00+00:00",
+    "ret": 0.783829,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-03-26 08:00:00+00:00",
+    "ret": 0.53694,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-06-25 08:00:00+00:00",
+    "ret": 0.910662,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2021-09-24 08:00:00+00:00",
+    "ret": 0.654577,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2021-12-31 08:00:00+00:00",
+    "ret": 0.488393,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-03-25 08:00:00+00:00",
+    "ret": 0.355342,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-06-24 08:00:00+00:00",
+    "ret": 0.516502,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-09-30 08:00:00+00:00",
+    "ret": 0.344825,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-12-30 08:00:00+00:00",
+    "ret": 0.13636,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-03-31 08:00:00+00:00",
+    "ret": 0.335818,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-06-30 08:00:00+00:00",
+    "ret": 0.207987,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-09-29 08:00:00+00:00",
+    "ret": 0.268957,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-12-29 08:00:00+00:00",
+    "ret": 0.407572,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-03-29 08:00:00+00:00",
+    "ret": 0.375334,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-06-28 08:00:00+00:00",
+    "ret": 0.276509,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-09-27 08:00:00+00:00",
+    "ret": 0.310563,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-12-27 08:00:00+00:00",
+    "ret": 0.364448,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-03-28 08:00:00+00:00",
+    "ret": 0.344339,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2025-06-27 08:00:00+00:00",
+    "ret": 0.20965,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-09-26 08:00:00+00:00",
+    "ret": 0.208876,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-12-26 08:00:00+00:00",
+    "ret": 0.218896,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-03-27 08:00:00+00:00",
+    "ret": 0.386389,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-06-26 08:00:00+00:00",
+    "ret": 0.351215,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-09-25 08:00:00+00:00",
+    "ret": 0.250576,
+    "regime": 1.0
+   }
+  ],
+  "kind": "event",
+  "range": [
+   "2019-03-29 08:00:00+00:00",
+   "2026-09-25 08:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 31,
+  "placebo_candidates": 65478,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "post120_wd",
+   "description": "[0,120h] expected +1, placebo régimen+hora+weekday",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "120h"
+    ],
+    "n_events": 31,
+    "mean_car": 0.422045,
+    "placebo_mean": 0.466916,
+    "p_placebo": 0.29994,
+    "hit_rate": 1.0,
+    "is_mean": 0.506115,
+    "oos_mean": 0.30564,
+    "oos_p": 0.0553889,
+    "volnorm_mean": 9.5999,
+    "volnorm_p": 0.623675
+   }
+  },
+  {
+   "name": "post72_wd",
+   "description": "[0,72h] expected +1",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "72h"
+    ],
+    "n_events": 31,
+    "mean_car": 0.237128,
+    "placebo_mean": 0.25685,
+    "p_placebo": 0.471106,
+    "hit_rate": 1.0,
+    "is_mean": 0.296767,
+    "oos_mean": 0.15455,
+    "oos_p": 0.0671866,
+    "volnorm_mean": 6.60178,
+    "volnorm_p": 0.475105
+   }
+  },
+  {
+   "name": "post120",
+   "description": "[0,120h] expected +1, sin weekday",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "120h"
+    ],
+    "n_events": 31,
+    "mean_car": 0.422045,
+    "placebo_mean": 0.484776,
+    "p_placebo": 0.161968,
+    "hit_rate": 1.0,
+    "is_mean": 0.506115,
+    "oos_mean": 0.30564,
+    "oos_p": 0.0175965,
+    "volnorm_mean": 9.5999,
+    "volnorm_p": 0.231154
+   }
+  },
+  {
+   "name": "pre120_wd",
+   "description": "PRE [-120h,0] expected -1 (supresión previa)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-120h",
+     "0h"
+    ],
+    "n_events": 31,
+    "mean_car": 0.518213,
+    "placebo_mean": 0.506448,
+    "p_placebo": 0.788242,
+    "hit_rate": 0.0,
+    "is_mean": 0.625568,
+    "oos_mean": 0.369567,
+    "oos_p": 0.15137,
+    "volnorm_mean": 11.2321,
+    "volnorm_p": 0.95081
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.29994,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Binance spot BTCUSDT 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1h/",
+   "range": "2017-08-17..2026-10-28"
+  },
+  {
+   "name": "Calendario expiries Deribit (último viernes 08:00 UTC, derivado)",
+   "url": "https://www.deribit.com/kb/deribit-options-expiry-specs",
+   "range": "31 expiries trimestrales"
+  }
+ ],
+ "date_range": {
+  "start": "2019-03-29 08:00:00+00:00",
+  "end": "2026-09-25 08:00:00+00:00"
+ },
+ "notes": "n=31 eventos. Test de calendario sobre movimiento absoluto; el gamma agregado (OI por strike) no es observable históricamente (ver K3-01/K3-06 DATA-GATED). Sin P&L: señal de régimen de vol.",
+ "script": "research/round3/tests/K3-02.py",
+ "tester": "T2",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "42a5f3e",
+ "generated_at": "2026-10-28T14:53:10+00:00"
+}
