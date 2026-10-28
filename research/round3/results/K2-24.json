@@ -447,10 +447,10 @@
   "start": "2018-07-17 00:00:00+00:00",
   "end": "2026-10-17 00:00:00+00:00"
  },
- "notes": "34 burns usables (nominal) de 37 publicados. Fechas reales entre el 15 y 24 del mes: la ventana pre se ancla al día 17 nominal. Costo por 2 patas (0.16 % RT, par BNB/BTC). Sesgo de supervivencia: BNB existe y es líquido hoy. Solo BNB (único burn trimestral con fórmula y calendario públicos). tester=T3 (apoyo a T5).",
+ "notes": "34 burns usables (nominal) de 37 publicados. Fechas reales entre el 15 y 24 del mes: la ventana pre se ancla al día 17 nominal. Costo por 2 patas (0.16 % RT, par BNB/BTC). Sesgo de supervivencia: BNB existe y es líquido hoy. La variante post [0,+5d] se ancla a las 00:00 UTC del día del burn y arranca <1 día antes de que la tx sea pública (referencia, no causal estricta); la primaria (día nominal 17) sí es causal. Solo BNB (único burn trimestral con fórmula y calendario públicos). tester=T3 (apoyo a T5).",
  "script": "research/round3/tests/K2-24.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:30:11+00:00"
+ "git_commit": "9094bf7",
+ "generated_at": "2026-10-28T16:42:15+00:00"
 }

@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "id": "K2-17",
+ "block": "K2",
+ "title": "Airdrop Snapshot-Date Farming Unwind",
+ "verdict": "DATA-GATED",
+ "verdict_auto": "DATA-GATED",
+ "verdict_reasons": [
+  "sin datos tras agotar fuentes"
+ ],
+ "metrics": {},
+ "n": {},
+ "variants_tested": [],
+ "n_variants": 0,
+ "data_sources": [
+  {
+   "name": "DefiLlama airdrops / datasets",
+   "url": "https://api.llama.fi/airdrops",
+   "range": null,
+   "notes": "sin respuesta (no existe endpoint público de airdrops)"
+  },
+  {
+   "name": "DefiLlama emissions API",
+   "url": "https://api.llama.fi/emissions",
+   "range": null,
+   "notes": "HTTP 402: requiere plan de pago"
+  },
+  {
+   "name": "airdrops.io / listados de airdrops",
+   "url": "https://airdrops.io/",
+   "range": null,
+   "notes": "200 con airdrops vigentes; sin histórico fechado de snapshots ni de su anuncio"
+  },
+  {
+   "name": "Anuncios oficiales de cada protocolo (blogs/X)",
+   "url": "https://defillama.com/docs/api",
+   "range": null,
+   "notes": "snapshot casi siempre retroactivo: la fecha se conoce DESPUÉS (con el anuncio del TGE), cuando el desarme ya ocurrió; sin timestamp de anuncio estructurado; el TVL de DefiLlama sí está (api.llama.fi/protocol/<slug>) pero falta el evento fechado causalmente"
+  }
+ ],
+ "attempts": [
+  {
+   "source": "DefiLlama airdrops / datasets",
+   "url": "https://api.llama.fi/airdrops",
+   "result": "sin respuesta (no existe endpoint público de airdrops)",
+   "price": "n/d"
+  },
+  {
+   "source": "DefiLlama emissions API",
+   "url": "https://api.llama.fi/emissions",
+   "result": "HTTP 402: requiere plan de pago",
+   "price": "plan Pro de DefiLlama (precio en su suscripción)"
+  },
+  {
+   "source": "airdrops.io / listados de airdrops",
+   "url": "https://airdrops.io/",
+   "result": "200 con airdrops vigentes; sin histórico fechado de snapshots ni de su anuncio",
+   "price": "gratis"
+  },
+  {
+   "source": "Anuncios oficiales de cada protocolo (blogs/X)",
+   "url": "https://defillama.com/docs/api",
+   "result": "snapshot casi siempre retroactivo: la fecha se conoce DESPUÉS (con el anuncio del TGE), cuando el desarme ya ocurrió; sin timestamp de anuncio estructurado; el TVL de DefiLlama sí está (api.llama.fi/protocol/<slug>) pero falta el evento fechado causalmente",
+   "price": "curación manual de ~15-20 eventos con fuente por evento"
+  }
+ ],
+ "date_range": {
+  "start": null,
+  "end": null
+ },
+ "notes": "Causalidad: si el snapshot es retroactivo, available_at (anuncio) llega después del desarme, y no hay operación posible; solo habría un test descriptivo ex post. Se puede curar manualmente si el TL lo pide.",
+ "tester": "T3 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "78230c6",
+ "generated_at": "2026-10-28T16:48:28+00:00"
+}

@@ -308,6 +308,6 @@
  "script": "research/round3/tests/K2-20.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:30:07+00:00"
+ "git_commit": "9094bf7",
+ "generated_at": "2026-10-28T16:42:14+00:00"
 }
