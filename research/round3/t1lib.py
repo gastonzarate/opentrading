@@ -108,7 +108,7 @@ def cm_quarterlies(base: str = "BTCUSD", first_exp: str = "2020-09-25") -> dict[
 
 # ----------------------------------------------------------------- bateria cross-seccional (panel de alts)
 def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps: int, step: str, *, expected_sign: int, rv: pd.DataFrame | None = None,
-                     regime_close: pd.Series | None = None, n_perm: int = 2000, seed: int = 0, cost_rt: float = 0.0008, name: str | None = None) -> dict:
+                     regime_close: pd.Series | None = None, n_perm: int = 2000, seed: int = 0, cost_rt: float = 0.0016, name: str | None = None) -> dict:
     """IC cross-seccional (Spearman por fecha entre activos), no solapado cada `horizon_steps` decisiones. Mismo formato que battery.continuous
     (clave `horizons`) para que verdict.write_result lo acepte. signals: indice=ts de decision (available_at), columnas=activos.
     closes: cierres horarios por activo. horizon = horizon_steps * step."""
@@ -162,7 +162,9 @@ def panel_continuous(signals: pd.DataFrame, closes: pd.DataFrame, horizon_steps:
     hac = float(sm.OLS(y.values, np.ones(len(y))).fit(cov_type="HAC", cov_kwds={"maxlags": max(1, k)}).tvalues[0]) if len(y) > 10 else None
     p = perm_p(*non, ic_non)
     cut = int(len(ics_non) * 0.6)
-    res_h = {"ic_overlap": float(np.nanmean(ics_all)), "hac_t_overlap": hac, "ic_nonoverlap": ic_non, "ic_nonoverlap_offsets": offsets, "p_perm": p,
+    res_h = {"ic_overlap": float(np.nanmean(ics_all)), "hac_t_overlap": hac, "ic_nonoverlap": ic_non, "ic_nonoverlap_offsets": {"min": min(offsets), "max": max(offsets), "mean": float(np.mean(offsets)), "values": offsets},
+             "phase": {"mean": float(np.mean(offsets)), "min": min(offsets), "max": max(offsets), "n": k, "n_total": k},
+             "phase_ok": __import__("harness.stats", fromlist=["x"]).phase_consistent(ic_non, float(np.mean(offsets)), k), "p_perm": p,
              "n_nonoverlap": int(len(ics_non)), "n_overlap": int(len(ics_all)), "n_assets": int(S.shape[1]),
              "oos": {"is_ic": float(np.nanmean(ics_non.iloc[:cut])), "oos_ic": float(np.nanmean(ics_non.iloc[cut:]))}}
     if RV is not None:  # parcial: quitar la parte explicada por el rank de vol realizada, por fecha
@@ -269,3 +271,28 @@ def cm_liq_hourly(sym: str = "BTCUSD_PERP") -> pd.DataFrame:
                       "liq_short": df.loc[df["side"] == "BUY", "usd"].resample("1h", label="right", closed="right").sum(),
                       "n": df["usd"].resample("1h", label="right", closed="right").count()})
     return h.fillna(0.0)
+
+
+# ----------------------------------------------------------------- OKX funding historico (market-data-history module=3, desde 2022-03)
+def okx_funding(coin: str, start: str = "2022-03-01") -> pd.Series:
+    """Funding de OKX (swap USDT) desde los archivos mensuales de https://www.okx.com/historical-data. ts = funding_time (UTC)."""
+    import io, zipfile
+    from harness.http import get
+    inst = f"{coin}-USDT-SWAP"
+    months = pd.period_range(pd.Timestamp(start).to_period("M"), pd.Timestamp.now(tz="UTC").tz_convert(None).to_period("M"), freq="M")
+    cur = months[-1]
+    parts = []
+    for m in months:
+        url = f"https://static.okx.com/cdn/okex/traderecords/swaprates/monthly/{m:%Y%m}/{inst}-fundingrates-{m:%Y-%m}.zip"
+
+        def fetch(url=url):
+            with zipfile.ZipFile(io.BytesIO(get(url).content)) as z:
+                df = pd.read_csv(z.open(z.namelist()[0]))
+            idx = pd.DatetimeIndex(pd.to_datetime(df["funding_time"], unit="ms", utc=True)).as_unit("ns").rename("ts")
+            return pd.DataFrame({"funding_rate": df["funding_rate"].astype(float).values}, index=idx).sort_index()
+        try:
+            parts.append(cached_frame("t1", f"okx_funding/{inst}/{m}", fetch, ttl=(3600 if m >= cur else None), meta={"url": url}))
+        except NotFound:
+            continue
+    s = pd.concat(parts)["funding_rate"].sort_index()
+    return s[~s.index.duplicated(keep="last")]
