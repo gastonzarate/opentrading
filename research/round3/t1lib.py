@@ -232,3 +232,40 @@ def llama_apy(pool: str, key: str) -> pd.Series:
 
 
 STETH_POOL = "747c1d2a-c668-4682-b9f9-296708a3dd90"   # Lido stETH (DefiLlama yields)
+
+
+# ----------------------------------------------------------------- Liquidaciones COIN-M (data.binance.vision liquidationSnapshot, 2023-06-25 .. 2024-10-14)
+CM_CONTRACT_USD = {"BTCUSD_PERP": 100.0, "ETHUSD_PERP": 10.0}
+
+
+def cm_liq_hourly(sym: str = "BTCUSD_PERP") -> pd.DataFrame:
+    """Liquidaciones por hora (USD): liq_long (SELL = longs liquidados), liq_short (BUY = shorts liquidados), n. ts = fin de hora.
+    NOTA: 'liquidationSnapshot' de Binance es un snapshot (maximo 1 orden por segundo por simbolo): subestima volumen en cascadas."""
+    import io, re, requests, zipfile
+    from harness.http import get
+    base = "https://data.binance.vision/data/futures/cm/daily/liquidationSnapshot"
+    days = pd.date_range("2023-06-25", "2024-10-14", freq="D")
+
+    def day(d):
+        name = f"{sym}-liquidationSnapshot-{d:%Y-%m-%d}"
+        url = f"{base}/{sym}/{name}.zip"
+
+        def fetch():
+            with zipfile.ZipFile(io.BytesIO(get(url).content)) as z:
+                df = pd.read_csv(z.open(z.namelist()[0]))
+            df = df.drop_duplicates()
+            df["ts"] = pd.to_datetime(df["time"], unit="ms", utc=True).dt.as_unit("ns")
+            df["usd"] = df["original_quantity"].astype(float) * CM_CONTRACT_USD[sym]
+            return df[["ts", "side", "usd", "average_price"]].set_index("ts")
+        try:
+            return cached_frame("t1", f"cm_liq/{sym}/{d:%Y-%m-%d}", fetch, meta={"url": url})
+        except NotFound:
+            return None
+
+    with ThreadPoolExecutor(6) as ex:
+        parts = [p for p in ex.map(day, days) if p is not None and len(p)]
+    df = pd.concat(parts).sort_index()
+    h = pd.DataFrame({"liq_long": df.loc[df["side"] == "SELL", "usd"].resample("1h", label="right", closed="right").sum(),
+                      "liq_short": df.loc[df["side"] == "BUY", "usd"].resample("1h", label="right", closed="right").sum(),
+                      "n": df["usd"].resample("1h", label="right", closed="right").count()})
+    return h.fillna(0.0)
