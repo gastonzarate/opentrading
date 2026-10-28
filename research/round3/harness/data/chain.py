@@ -379,3 +379,27 @@ def chainlink_series(feed: str, freq: str = "1h", start: str = "2021-08-06") -> 
     out["age_s"] = (raw["ts_block"] - out["updated_at"]).dt.total_seconds()
     out["round_id"] = raw["raw"].map(lambda r: word(r, 0))
     return out.dropna(subset=["price"])
+
+
+# ------------------------------------------------------------------ Lido withdrawal queue
+LIDO_WQ = "0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1"
+LIDO_WQ_FIRST_BLOCK = 17_150_000
+
+
+def lido_withdrawals() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(requests, finalizations) indexados por timestamp de bloque.
+    requests: eth (stETH pedido, ~ETH), shares; finalizations: eth_locked, from_id, to_id."""
+    tr = topic("WithdrawalRequested(uint256,address,address,uint256,uint256)")
+    tf = topic("WithdrawalsFinalized(uint256,uint256,uint256,uint256,uint256)")
+    rq = get_logs(LIDO_WQ, tr, LIDO_WQ_FIRST_BLOCK, None, "lido_wq_requested")
+    fn = get_logs(LIDO_WQ, tf, LIDO_WQ_FIRST_BLOCK, None, "lido_wq_finalized")
+    w = rq["data"].map(hex_words)
+    rq["eth"] = w.map(lambda x: x[0]) / 1e18
+    rq["shares"] = w.map(lambda x: x[1]) / 1e18
+    rq["id"] = rq["t1"].map(lambda t: int(t, 16))
+    w = fn["data"].map(hex_words)
+    fn["eth_locked"] = w.map(lambda x: x[0]) / 1e18
+    fn["from_id"] = fn["t1"].map(lambda t: int(t, 16)); fn["to_id"] = fn["t2"].map(lambda t: int(t, 16))
+    for d in (rq, fn):
+        d["ts"] = block_ts(d["block"]).array
+    return rq.dropna(subset=["ts"]).set_index("ts").sort_index(), fn.dropna(subset=["ts"]).set_index("ts").sort_index()
