@@ -100,6 +100,7 @@ def summarize(res: dict) -> dict:
     if p:
         s.update({"pnl_total": p.get("total"), "sharpe": p.get("sharpe"), "max_dd": p.get("max_dd"),
                   "ann_return": p.get("ann_return"), "n_trades": p.get("n_trades"),
+                  "pnl_coverage": p.get("coverage"), "pnl_window": [p.get("window_start"), p.get("window_end")],
                   "sharpe_bull": p.get("by_regime", {}).get("BULL", {}).get("sharpe"),
                   "sharpe_bear": p.get("by_regime", {}).get("BEAR", {}).get("sharpe")})
     return clean(s)
@@ -276,6 +277,7 @@ def write_result(
         "multiple_comparisons": {"method": "bonferroni", "p_raw": checks.get("p"), "p_adj": checks.get("p_adj_bonferroni")},
         "data_sources": data_sources,
         "date_range": {"start": rng[0] if rng else None, "end": rng[1] if rng else None},
+        "data_end": res.get("data_end"),
         "notes": notes,
         "script": script or _script_path(),
         "tester": tester,
