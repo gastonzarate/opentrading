@@ -99,6 +99,15 @@ Ver `tests/K3-07.py` (señal semanal publicada con retraso, `decision="on_update
 `decision="each_bar"` (default) para señales que se actualizan cada barra;
 `decision="on_update"` para datos esporádicos (semanales/mensuales): se evalúa en la primera
 barra posterior a cada publicación, así las observaciones no se repiten.
+Con datos esporádicos: (a) el greedy no solapado descarta las decisiones que caen a menos de
+un horizonte de la anterior (semanas con feriado o atrasos). Cuando la separación mediana de
+decisiones es ≥ el horizonte, el resultado marca `sparse_decisions=True` y `n_effective = n_overlap`
+(va al JSON como `n.observations_effective`); la p del veredicto sigue siendo la no solapada.
+(b) Si no pasás `hold` ni `max_age`, el P&L cierra las posiciones cuando el dato es más viejo que
+`max(1.5 × mediana(diffs), 1.1 × p95(diffs), 1 barra)`, con diffs = intervalos entre `available_at`
+de la señal (días hábiles → 3.3D, COT → 11D, mensual → 46.5D, funding 8 h sobre velas 1d → 1D).
+Así se cortan los huecos anómalos (cierres de gobierno) y no los regulares (fines de semana). El valor
+queda en `pnl.stale_guard.max_age` (también `pnl.max_age_default`) y en `notes`. Con `hold` o `max_age` explícitos no se aplica.
 
 `battery.event(close, events, start_off, end_off, expected_sign=±1, match=("regime","hour"))`:
 CAR por evento, placebo de fechas aleatorias (mismo n, mismo régimen y hora; ventanas que no
@@ -132,6 +141,21 @@ mismo sub-período, media por año y P&L de la regla "posición durante la venta
 | `fred` | `series(id)`, `available_at(idx, lag, hora_ET)`, `first_release(id)` (ALFRED, requiere `FRED_API_KEY`) |
 | `cftc` | `tff(code, combined=False)`, `cot(code, dataset)`, `release_time(report_date)`; códigos 133741 BTC CME, 133742 Micro BTC, 146021 ETH CME |
 | `calendars` | `fomc_meetings(first_year)` (scheduled / unscheduled / notation_vote / cancelled, `announce_at` UTC) |
+| `bigquery` | `query(sql, tester=, hid=, max_gb=)`, `dry_run_gb(sql)`, `ledger()`, `used_gb(tester)` |
+
+### BigQuery
+
+```bash
+export GOOGLE_APPLICATION_CREDENTIALS=/Users/gaston/Documents/Code/opentrading/sleekreply-433021-014477b97f6d.json  # solo la RUTA
+```
+
+`bigquery.query(sql, tester="T4", hid="K4-03", max_gb=20)` hace el dry-run, rechaza
+(`QuotaError`) si la estimación supera `max_gb`, el cupo restante del tester (T4/T5 400 GB,
+el resto 50 GB) o el total de 1 TB, ejecuta con `maximum_bytes_billed`, anota la fila en
+`~/.cache/opentrading-research/bq-ledger.csv` (`date,tester,id,gb,dry_run_gb,cache_hit,job_id,note`)
+y cachea el resultado en parquet por hash del SQL. No abras, leas ni copies el archivo de
+credenciales; el módulo tampoco lo hace. Filtrar siempre por la columna de partición
+(`block_timestamp`, `timestamp`) para que el dry-run dé poco.
 
 Fuente nueva: escribir una función `fetch()` que devuelva un DataFrame indexado por
 `available_at` y envolverla en `cache.cached_frame("<fuente>", "<clave>", fetch, ttl=..., meta={"url": ...})`.
