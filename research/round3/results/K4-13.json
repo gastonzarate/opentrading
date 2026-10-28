@@ -28,6 +28,8 @@
    "24h"
   ],
   "n_events": 194,
+  "n_raw": 194,
+  "n_unique": 194,
   "mean_car": -0.000361119,
   "placebo_mean": 0.000222415,
   "p_placebo": 0.857048,
@@ -38,11 +40,11 @@
   "volnorm_mean": 0.0155721,
   "volnorm_p": 0.85938,
   "pnl_total": -0.151787,
-  "sharpe": -0.111377,
+  "sharpe": -0.111376,
   "max_dd": -0.57857,
-  "ann_return": -0.0165282,
+  "ann_return": -0.016528,
   "n_trades": 194,
-  "sharpe_bull": -0.218506,
+  "sharpe_bull": -0.218504,
   "sharpe_bear": -0.0178206
  },
  "metrics": {
@@ -51,7 +53,12 @@
    "24h"
   ],
   "n_events": 194,
-  "n_candidates": 63801,
+  "n_raw": 194,
+  "n_unique": 194,
+  "n_dup_instant": 0,
+  "n_dup_bar": 0,
+  "n_duplicates_dropped": 0,
+  "n_candidates": 63802,
   "match": [
    "regime",
    "hour"
@@ -65,7 +72,7 @@
   "strata_without_candidates": [],
   "median": 0.000173933,
   "hit_rate": 0.494845,
-  "t_vs_pool": -0.367005,
+  "t_vs_pool": -0.367069,
   "sign_test_p": 0.942789,
   "vol_normalized": {
    "mean": 0.0155721,
@@ -1085,9 +1092,9 @@
     "to": "2026-10-28 16:00:00+00:00",
     "events": 7583
    },
-   "bars": 80503,
+   "bars": 80504,
    "periods_per_year": 8766.0,
-   "exposure": 0.0578364,
+   "exposure": 0.0578356,
    "n_trades": 194,
    "win_rate": 0.469072,
    "avg_trade": -0.00078241,
@@ -1095,18 +1102,18 @@
    "cost_total": 0.1552,
    "funding_total": 0.0343674,
    "total": -0.151787,
-   "ann_return": -0.0165282,
-   "ann_vol": 0.148399,
-   "sharpe": -0.111377,
+   "ann_return": -0.016528,
+   "ann_vol": 0.148398,
+   "sharpe": -0.111376,
    "max_dd": -0.57857,
    "by_regime": {
     "BULL": {
      "total": -0.139654,
-     "ann_return": -0.0315827,
-     "ann_vol": 0.144539,
-     "sharpe": -0.218506,
+     "ann_return": -0.0315819,
+     "ann_vol": 0.144537,
+     "sharpe": -0.218504,
      "max_dd": -0.479269,
-     "bars": 38762,
+     "bars": 38763,
      "n_trades": 99,
      "win_rate": 0.454545
     },
@@ -1129,8 +1136,12 @@
  },
  "n": {
   "events": 194,
-  "placebo_candidates": 63801,
-  "trades": 194
+  "events_raw": 194,
+  "events_unique": 194,
+  "placebo_candidates": 63802,
+  "trades": 194,
+  "events_dup_instant": 0,
+  "events_dup_bar": 0
  },
  "variants_tested": [
   {
@@ -1144,6 +1155,8 @@
      "24h"
     ],
     "n_events": 194,
+    "n_raw": 194,
+    "n_unique": 194,
     "mean_car": -0.000361119,
     "placebo_mean": 0.000222415,
     "p_placebo": 0.857048,
@@ -1154,11 +1167,11 @@
     "volnorm_mean": 0.0155721,
     "volnorm_p": 0.85938,
     "pnl_total": -0.151787,
-    "sharpe": -0.111377,
+    "sharpe": -0.111376,
     "max_dd": -0.57857,
-    "ann_return": -0.0165282,
+    "ann_return": -0.016528,
     "n_trades": 194,
-    "sharpe_bull": -0.218506,
+    "sharpe_bull": -0.218504,
     "sharpe_bear": -0.0178206
    }
   },
@@ -1173,6 +1186,8 @@
      "24h"
     ],
     "n_events": 194,
+    "n_raw": 194,
+    "n_unique": 194,
     "mean_car": -0.000719178,
     "placebo_mean": -1.80501e-05,
     "p_placebo": 0.844052,
@@ -1183,11 +1198,11 @@
     "volnorm_mean": -0.0329221,
     "volnorm_p": 0.726091,
     "pnl_total": -0.0636749,
-    "sharpe": -0.0528608,
+    "sharpe": -0.0528605,
     "max_dd": -0.332574,
-    "ann_return": -0.00693358,
+    "ann_return": -0.0069335,
     "n_trades": 194,
-    "sharpe_bull": 0.336509,
+    "sharpe_bull": 0.336504,
     "sharpe_bear": -0.455086
    }
   },
@@ -1202,6 +1217,8 @@
      "24h"
     ],
     "n_events": 194,
+    "n_raw": 194,
+    "n_unique": 194,
     "mean_car": -0.00124311,
     "placebo_mean": 0.000181318,
     "p_placebo": 0.663779,
@@ -1212,11 +1229,11 @@
     "volnorm_mean": -0.0153154,
     "volnorm_p": 0.8987,
     "pnl_total": 0.0321972,
-    "sharpe": 0.0252189,
+    "sharpe": 0.0252187,
     "max_dd": -0.799685,
-    "ann_return": 0.00350597,
+    "ann_return": 0.00350592,
     "n_trades": 194,
-    "sharpe_bull": -0.515378,
+    "sharpe_bull": -0.515371,
     "sharpe_bear": 0.619237
    }
   },
@@ -1258,7 +1275,7 @@
   {
    "name": "Arbitrum One ArbSys L2ToL1Tx (eth_getLogs, RPC público arb1.arbitrum.io)",
    "url": "https://docs.arbitrum.io/build-decentralized-apps/arbsys",
-   "range": "2022-10-01..2026-10-28 (163291 retiros, 195 días con z>1)"
+   "range": "2022-10-01..2026-10-28 (163292 retiros, 195 días con z>1)"
   },
   {
    "name": "Binance spot ETHUSDT 1h / 1d",
@@ -1274,6 +1291,6 @@
  "script": "research/round3/tests/K4-13.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a9c12e4-dirty",
- "generated_at": "2026-10-28T18:11:39+00:00"
+ "git_commit": "7defff0",
+ "generated_at": "2026-10-28T19:59:45+00:00"
 }

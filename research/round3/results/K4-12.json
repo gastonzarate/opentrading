@@ -15,7 +15,7 @@
   "sign_matches_mechanism": true,
   "oos_ok": true,
   "vol_ok": true,
-  "pnl_ok": true,
+  "pnl_ok": false,
   "phase_ok": false
  },
  "override_reason": null,
@@ -42,13 +42,13 @@
   "ic_phase_max": 0.0136959,
   "n_phases": 2,
   "n_phases_total": 2,
-  "pnl_total": 0.00956982,
-  "sharpe": 0.00556687,
-  "max_dd": -0.636369,
-  "ann_return": 0.0010406,
+  "pnl_total": -0.0776302,
+  "sharpe": -0.0451539,
+  "max_dd": -0.709569,
+  "ann_return": -0.00844133,
   "n_trades": 109,
-  "sharpe_bull": 0.600071,
-  "sharpe_bear": -0.331975
+  "sharpe_bull": 0.53998,
+  "sharpe_bear": -0.395906
  },
  "metrics": {
   "kind": "continuous",
@@ -290,42 +290,42 @@
    "suspicious": false
   },
   "pnl": {
-   "cost_rt": 0.0008,
+   "cost_rt": 0.0016,
    "funding": null,
    "bars": 3359,
    "periods_per_year": 365.25,
    "exposure": 0.0419768,
    "n_trades": 109,
-   "win_rate": 0.46789,
-   "avg_trade": 8.77965e-05,
+   "win_rate": 0.440367,
+   "avg_trade": -0.000712204,
    "gross_total": 0.0967698,
-   "cost_total": 0.0872,
+   "cost_total": 0.1744,
    "funding_total": 0.0,
-   "total": 0.00956982,
-   "ann_return": 0.0010406,
-   "ann_vol": 0.186927,
-   "sharpe": 0.00556687,
-   "max_dd": -0.636369,
+   "total": -0.0776302,
+   "ann_return": -0.00844133,
+   "ann_vol": 0.186946,
+   "sharpe": -0.0451539,
+   "max_dd": -0.709569,
    "by_regime": {
     "BULL": {
-     "total": 0.303207,
-     "ann_return": 0.25755,
-     "ann_vol": 0.429199,
-     "sharpe": 0.600071,
-     "max_dd": -0.342732,
+     "total": 0.272807,
+     "ann_return": 0.231728,
+     "ann_vol": 0.429141,
+     "sharpe": 0.53998,
+     "max_dd": -0.359132,
      "bars": 430,
      "n_trades": 39,
-     "win_rate": 0.538462
+     "win_rate": 0.512821
     },
     "BEAR": {
-     "total": -0.293637,
-     "ann_return": -0.0392861,
-     "ann_vol": 0.11834,
-     "sharpe": -0.331975,
-     "max_dd": -0.388994,
+     "total": -0.350437,
+     "ann_return": -0.0468854,
+     "ann_vol": 0.118426,
+     "sharpe": -0.395906,
+     "max_dd": -0.432209,
      "bars": 2730,
      "n_trades": 70,
-     "win_rate": 0.428571
+     "win_rate": 0.4
     }
    },
    "hold": "2D",
@@ -368,13 +368,13 @@
     "ic_phase_max": 0.0136959,
     "n_phases": 2,
     "n_phases_total": 2,
-    "pnl_total": 0.00956982,
-    "sharpe": 0.00556687,
-    "max_dd": -0.636369,
-    "ann_return": 0.0010406,
+    "pnl_total": -0.0776302,
+    "sharpe": -0.0451539,
+    "max_dd": -0.709569,
+    "ann_return": -0.00844133,
     "n_trades": 109,
-    "sharpe_bull": 0.600071,
-    "sharpe_bear": -0.331975
+    "sharpe_bull": 0.53998,
+    "sharpe_bear": -0.395906
    }
   },
   {
@@ -454,10 +454,10 @@
   "start": "2022-10-31 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
- "notes": "Δ saldo del escrow = depósitos - retiros finalizados (no separa los dos flujos). No incluye stables ni bridges de terceros. Control blob-fee de la ficha no usado (ya refutado en §4b).",
+ "notes": "P&L con cost_rt=0.16 % (canasta vs BTC, dos patas). Canasta OP/ARB de tokens existentes hoy (solo se usan los disponibles en cada fecha). Δ saldo del escrow = depósitos - retiros finalizados (no separa los dos flujos). No incluye stables ni bridges de terceros. Control blob-fee de la ficha no usado (ya refutado en §4b).",
  "script": "research/round3/tests/K4-12.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "910e438-dirty",
- "generated_at": "2026-10-28T15:55:28+00:00"
+ "git_commit": "7defff0",
+ "generated_at": "2026-10-28T20:02:07+00:00"
 }

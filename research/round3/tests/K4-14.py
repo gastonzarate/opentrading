@@ -59,5 +59,5 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sourc
     {"name": "OP Stack SuperchainConfig/OptimismPortal (OP, Base) Paused/Unpaused (eth_getLogs RPC público)", "url": "https://docs.optimism.io/op-stack/fault-proofs/fp-security",
      "range": f"2023-05..2026-10 ({len(ev)} eventos brutos)"},
     {"name": "Binance spot OPUSDT 1h", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/OPUSDT/1h/", "range": f"{px.index[0]:%Y-%m-%d}..{px.index[-1]:%Y-%m-%d}"}],
-    notes=f"INCONCLUSO, no refuta el mecanismo: el harness devuelve REFUTADA porque n<5 impide calcular la métrica primaria (el criterio del protocolo no tiene una etiqueta para sub-potencia). SUB-POWERED: {len(pa)} pausas y {len(un)} despausas distintas. Las pausas OP Stack observadas son sobre todo mantenimiento/upgrade coordinado, no incidentes.")
+    notes=f"REFUTADA por falta de potencia (n=4 pausas; n<5 impide la métrica primaria). No es evidencia contra el mecanismo. SUB-POWERED: {len(pa)} pausas y {len(un)} despausas distintas. Las pausas OP Stack observadas son sobre todo mantenimiento/upgrade coordinado, no incidentes.")
 print(doc["verdict"], doc["verdict_reasons"])

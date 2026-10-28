@@ -407,6 +407,6 @@
  "script": "research/round3/tests/K4-06.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "60ed6d6",
- "generated_at": "2026-10-28T16:44:04+00:00"
+ "git_commit": "7defff0",
+ "generated_at": "2026-10-28T20:11:06+00:00"
 }

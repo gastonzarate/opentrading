@@ -39,5 +39,5 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sourc
     {"name": "MakerDAO/Sky Jug.ilks(ETH-A) (eth_call histórico, RPC público mevblocker)", "url": "https://etherscan.io/address/0x19c0976f590D67707E62397C87829d896Dc0f1F1",
      "range": f"{chg.index[0]:%Y-%m-%d}..{chg.index[-1]:%Y-%m-%d} ({len(chg)} cambios: {len(up)} subidas, {len(dn)} bajadas)"},
     {"name": "Binance spot ETHUSDT 1h / 1d", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/", "range": f"{px1h.index[0]:%Y-%m-%d}..{px1h.index[-1]:%Y-%m-%d}"}],
-    notes="SUB-POWERED. Las subidas de fee coinciden en fecha con cambios de DSR (mismos spells): confunde con K4-21.")
+    notes="REFUTADA por falta de potencia (n=32 cambios; null p=0.72). SUB-POWERED. Las subidas de fee coinciden en fecha con cambios de DSR (mismos spells): confunde con K4-21.")
 print(doc["verdict"], doc["verdict_reasons"])

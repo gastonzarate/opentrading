@@ -35,7 +35,7 @@ sa = z(bal["arbitrum"].diff(4) / bal["arbitrum"].rolling(120).mean()).dropna()
 so = z((bal["optimism"] + bal["base"]).diff(4) / (bal["optimism"] + bal["base"]).rolling(120).mean()).dropna()
 variants = [
     {"name": "agg_z30", "primary": True, "description": "net-flow 24h (3 escrows)/saldo medio, z30; z>1 long canasta-BTC hold 2D",
-     "result": battery.continuous(sig, close=basket, rule=rule, hold="2D", **common)},
+     "result": battery.continuous(sig, close=basket, rule=rule, hold="2D", cost_rt=0.0016, **common)},
     {"name": "arb_only", "description": "Arbitrum net-flow vs ARB-BTC", "result": battery.continuous(sa, close=arb_btc, **common)},
     {"name": "op_base", "description": "Optimism+Base net-flow vs OP-BTC", "result": battery.continuous(so, close=op_btc, **common)},
 ]
@@ -45,5 +45,5 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sourc
     {"name": "eth_getBalance de Arbitrum Bridge / OptimismPortal+ETHLockbox / Base OptimismPortal (RPC público mevblocker)",
      "url": "https://docs.optimism.io/op-stack/bridging/cross-domain", "range": f"{sig.index[0]:%Y-%m-%d}..{sig.index[-1]:%Y-%m-%d} (cada 6h)"},
     {"name": "Binance spot OPUSDT/ARBUSDT/BTCUSDT 1d", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/", "range": f"{basket.index[0]:%Y-%m-%d}..{basket.index[-1]:%Y-%m-%d}"}],
-    notes="Δ saldo del escrow = depósitos - retiros finalizados (no separa los dos flujos). No incluye stables ni bridges de terceros. Control blob-fee de la ficha no usado (ya refutado en §4b).")
+    notes="P&L con cost_rt=0.16 % (canasta vs BTC, dos patas). Canasta OP/ARB de tokens existentes hoy (solo se usan los disponibles en cada fecha). Δ saldo del escrow = depósitos - retiros finalizados (no separa los dos flujos). No incluye stables ni bridges de terceros. Control blob-fee de la ficha no usado (ya refutado en §4b).")
 print(doc["verdict"], doc["verdict_reasons"])

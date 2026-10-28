@@ -69,7 +69,7 @@ rule = lambda s: np.where(s > 1, 1.0, 0.0)  # noqa: E731
 common = dict(horizons=["1D", "2D", "3D"], primary="2D", expected_sign=1, controls={"canon_eth_flow": eth_flow}, n_perm=3000)
 variants = [
     {"name": "agg_l2", "primary": True, "description": "net-flow USDC 24h a OP+ARB+BASE, z30; z>1 long canasta-BTC hold 2D",
-     "result": battery.continuous(zsig([2, 3, 6]), close=basket, rule=rule, hold="2D", **common)},
+     "result": battery.continuous(zsig([2, 3, 6]), close=basket, rule=rule, hold="2D", cost_rt=0.0016, **common)},
     {"name": "arb_only", "description": "dominio 3 vs ARB-BTC", "result": battery.continuous(zsig([3]), close=arb_btc, **common)},
     {"name": "op_only", "description": "dominio 2 vs OP-BTC", "result": battery.continuous(zsig([2]), close=op_btc, **common)},
 ]
@@ -80,5 +80,5 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sourc
     {"name": "Circle CCTP v1 TokenMessenger DepositForBurn + MessageTransmitter MessageReceived en Ethereum (eth_getLogs RPC público)",
      "url": "https://developers.circle.com/cctp/references/technical-guide", "range": f"{idx[0]:%Y-%m-%d}..{idx[-1]:%Y-%m-%d}"},
     {"name": "Binance spot OPUSDT/ARBUSDT/BTCUSDT 1d", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/", "range": f"{basket.index[0]:%Y-%m-%d}..{basket.index[-1]:%Y-%m-%d}"}],
-    notes=f"USDC quemado en L1 por dominio destino (USDC): {tot_b}; recibido en L1 por dominio origen: {tot_m}. Control: net-flow canónico ETH (K4-12).")
+    notes=f"P&L con cost_rt=0.16 % (canasta vs BTC, dos patas). USDC quemado en L1 por dominio destino (USDC): {tot_b}; recibido en L1 por dominio origen: {tot_m}. Control: net-flow canónico ETH (K4-12).")
 print(doc["verdict"], doc["verdict_reasons"])

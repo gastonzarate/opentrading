@@ -38,5 +38,5 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sourc
     {"name": "Chainlink ETH/USD proxy latestRoundData (eth_call histórico, RPC público mevblocker)",
      "url": "https://data.chain.link/feeds/ethereum/mainnet/eth-usd", "range": f"{gap.index[0]:%Y-%m-%d}..{gap.index[-1]:%Y-%m-%d} (cada 1h)"},
     {"name": "Binance spot ETHUSDT 1h", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/1h/", "range": f"{px.index[0]:%Y-%m-%d}..{px.index[-1]:%Y-%m-%d}"}],
-    notes="Muestreo horario (no por evento AnswerUpdated): la parte sub-minuto del mecanismo no se testea (research-only). Se mide el estado 'DeFi rezagado'.")
+    notes="Señal invertida = reversión intrahoraria genérica del spot (componente stale IC +0.029; basis/USDT +0.010 n.s.); no es candidata nueva. Descomposición de R en review/T4_rerun.py (commit 8ff3183). Muestreo horario (no por evento AnswerUpdated): la parte sub-minuto del mecanismo no se testea (research-only). Se mide el estado 'DeFi rezagado'.")
 print(doc["verdict"], doc["verdict_reasons"])

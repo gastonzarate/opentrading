@@ -27,7 +27,7 @@ rule = lambda s: np.where(s > 1, 1.0, np.where(s < -1, -1.0, 0.0))  # noqa: E731
 common = dict(close=px, horizons=["1D", "2D", "3D"], primary="2D", expected_sign=1, controls={"cex_volume_z": volz}, n_perm=3000)
 variants = [
     {"name": "z30_mean", "primary": True, "description": "z30 de log baseFee medio diario; regla |z|>1, hold 2D",
-     "result": battery.continuous(z(lm), rule=rule, hold="2D", **common)},
+     "result": battery.continuous(z(lm), rule=rule, hold="2D", cost_rt=0.0016, **common)},
     {"name": "z30_median", "description": "z30 de log baseFee mediano", "result": battery.continuous(z(lmed), **common)},
     {"name": "level", "description": "log baseFee medio (nivel)", "result": battery.continuous(lm, **common)},
     {"name": "d7", "description": "cambio 7d del log baseFee medio", "result": battery.continuous(lm.diff(7), **common)},
@@ -39,5 +39,5 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sourc
      "range": f"{fee.index[0]:%Y-%m-%d}..{fee.index[-1]:%Y-%m-%d} ({len(fee)} días)"},
     {"name": "Binance spot 1d (BTC + 8 alts)", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
      "range": f"{px.index[0]:%Y-%m-%d}..{px.index[-1]:%Y-%m-%d}"}],
-    notes="Canasta alts-BTC sintética (retornos log equiponderados, tickers disponibles en cada fecha). Sin funding en el P&L (long/short spot sintético).")
+    notes="P&L con cost_rt=0.16 % (dos patas, regla del TL; R: Sharpe ~0.8 con ese costo). SESGO DE SUPERVIVENCIA: las 8 alts se eligieron hoy, no point-in-time. Canasta alts-BTC sintética (retornos log equiponderados, tickers disponibles en cada fecha). Sin funding en el P&L (long/short spot sintético).")
 print(doc["verdict"], doc["verdict_reasons"])

@@ -2,406 +2,167 @@
  "schema_version": 1,
  "id": "K4-04",
  "block": "K4",
- "title": "Bad debt / deficit en Aave v3 (DeficitCreated) y retorno del token de gobernanza AAVE",
+ "title": "Bad-Debt / Insolvency Flag Spillover",
  "verdict": "REFUTADA",
  "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "null: p=0.741629 (efecto -0.0226217)"
+  "sin métrica primaria calculable (muestra insuficiente)"
  ],
  "checks": {
-  "p": 0.741629,
-  "p_adj_bonferroni": 1.0,
-  "n_variants": 2,
-  "sign_matches_mechanism": true,
-  "oos_ok": false,
-  "vol_ok": true,
-  "pnl_ok": false,
-  "phase_ok": true
+  "kind": "event",
+  "window": null,
+  "n_events": 0,
+  "n_raw": 0,
+  "n_unique": 0,
+  "mean_car": null,
+  "placebo_mean": null,
+  "p_placebo": null,
+  "hit_rate": null,
+  "is_mean": null,
+  "oos_mean": null,
+  "oos_p": null,
+  "volnorm_mean": null,
+  "volnorm_p": null
  },
- "override_reason": "REFUTADA por falta de potencia (n=4 dias con deficit material >1k USD; n=12 con >10 USD) en la unica ventana con datos (2025-02-26 en adelante, v3.3): casi todo el deficit es polvo.",
+ "override_reason": null,
  "research_only": false,
  "primary": {
-  "variant": "continuo-log1p(deficit USD)",
-  "kind": "continuous",
-  "horizon": "3D",
-  "ic_overlap": -0.0311536,
-  "hac_t_overlap": -0.674961,
-  "ic_nonoverlap": -0.0226217,
-  "p_perm": 0.741629,
-  "n_nonoverlap": 202,
-  "n_overlap": 606,
-  "n_effective": 202,
-  "is_ic": -0.0797504,
-  "oos_ic": 0.0547802,
-  "partial_ic_vol": -0.0236724,
-  "partial_p_vol": 0.749625,
-  "lookahead_suspicious": false,
-  "phase_ok": true,
-  "ic_phase_mean": -0.0347741,
-  "ic_phase_min": -0.0731309,
-  "ic_phase_max": -0.00856988,
-  "n_phases": 3,
-  "n_phases_total": 3,
-  "pnl_total": -0.074924,
-  "sharpe": -0.337377,
-  "max_dd": -0.117805,
-  "ann_return": -0.0124221,
-  "n_trades": 3,
-  "sharpe_bull": null,
-  "sharpe_bear": -0.457285
+  "variant": "ev50k",
+  "kind": "event",
+  "window": null,
+  "n_events": 0,
+  "n_raw": 0,
+  "n_unique": 0,
+  "mean_car": null,
+  "placebo_mean": null,
+  "p_placebo": null,
+  "hit_rate": null,
+  "is_mean": null,
+  "oos_mean": null,
+  "oos_p": null,
+  "volnorm_mean": null,
+  "volnorm_p": null
  },
  "metrics": {
-  "kind": "continuous",
-  "expected_sign": -1,
-  "primary": "3D",
-  "decision": "each_bar",
-  "vol_window_bars": 30,
-  "range": [
-   "2025-02-27 00:00:00+00:00",
-   "2026-10-28 00:00:00+00:00"
-  ],
-  "horizons": {
-   "1D": {
-    "horizon": "1D",
-    "n_overlap": 608,
-    "ic_overlap": -0.0648237,
-    "hac_t_overlap": -1.6996,
-    "overlap_bars_per_horizon": 1,
-    "decision_spacing": "1 days 00:00:00",
-    "sparse_decisions": true,
-    "ic_nonoverlap_offsets": {
-     "mean": -0.0648237,
-     "min": -0.0648237,
-     "max": -0.0648237,
-     "k": 1
-    },
-    "ic_nonoverlap": -0.0648237,
-    "p_perm": 0.123938,
-    "n_nonoverlap": 608,
-    "perm_block": 8,
-    "n_perm": 2000,
-    "null_abs_ic_p95": 0.0809937,
-    "n_effective": 608,
-    "phase": {
-     "mean": -0.0648237,
-     "min": -0.0648237,
-     "max": -0.0648237,
-     "n": 1,
-     "n_total": 1
-    },
-    "phase_ok": true,
-    "phase_same_sign_share": 1.0,
-    "oos": {
-     "is_ic": -0.0456659,
-     "oos_ic": -0.0929671,
-     "is_n": 364,
-     "oos_n": 244,
-     "oos_p_perm": 0.135932,
-     "split_at": "2026-02-26 00:00:00+00:00"
-    },
-    "walk_forward": {
-     "fold_ic": [
-      -0.115998,
-      0.0571007,
-      -0.0533057,
-      -0.0217876,
-      -0.18156
-     ],
-     "same_sign_share": 0.8
-    },
-    "partial": {
-     "controls": [
-      "rv"
-     ],
-     "ic": -0.069469,
-     "p_perm": 0.093953,
-     "n": 608
-    },
-    "fwd_mean_by_quintile": [
-     0.00520137,
-     -0.00346847,
-     -0.00554957,
-     0.00580021,
-     -0.00536704
-    ]
-   },
-   "3D": {
-    "horizon": "3D",
-    "n_overlap": 606,
-    "ic_overlap": -0.0311536,
-    "hac_t_overlap": -0.674961,
-    "overlap_bars_per_horizon": 3,
-    "decision_spacing": "1 days 00:00:00",
-    "sparse_decisions": false,
-    "ic_nonoverlap_offsets": {
-     "mean": -0.0347741,
-     "min": -0.0731309,
-     "max": -0.00856988,
-     "k": 3
-    },
-    "ic_nonoverlap": -0.0226217,
-    "p_perm": 0.741629,
-    "n_nonoverlap": 202,
-    "perm_block": 6,
-    "n_perm": 2000,
-    "null_abs_ic_p95": 0.133853,
-    "n_effective": 202,
-    "phase": {
-     "mean": -0.0347741,
-     "min": -0.0731309,
-     "max": -0.00856988,
-     "n": 3,
-     "n_total": 3
-    },
-    "phase_ok": true,
-    "phase_same_sign_share": 1.0,
-    "oos": {
-     "is_ic": -0.0797504,
-     "oos_ic": 0.0547802,
-     "is_n": 121,
-     "oos_n": 81,
-     "oos_p_perm": 0.593703,
-     "split_at": "2026-02-25 00:00:00+00:00"
-    },
-    "walk_forward": {
-     "fold_ic": [
-      -0.185631,
-      null,
-      -0.0750945,
-      0.195904,
-      -0.183776
-     ],
-     "same_sign_share": 0.75
-    },
-    "partial": {
-     "controls": [
-      "rv"
-     ],
-     "ic": -0.0236724,
-     "p_perm": 0.749625,
-     "n": 202
-    },
-    "fwd_mean_by_quintile": [
-     0.00919038,
-     -0.0104679,
-     -0.0162299,
-     0.0125123,
-     -0.00500586
-    ]
-   },
-   "5D": {
-    "horizon": "5D",
-    "n_overlap": 604,
-    "ic_overlap": -0.0325038,
-    "hac_t_overlap": -0.697234,
-    "overlap_bars_per_horizon": 5,
-    "decision_spacing": "1 days 00:00:00",
-    "sparse_decisions": false,
-    "ic_nonoverlap_offsets": {
-     "mean": -0.031384,
-     "min": -0.0549965,
-     "max": 0.00657368,
-     "k": 5
-    },
-    "ic_nonoverlap": 0.00657368,
-    "p_perm": 0.944028,
-    "n_nonoverlap": 121,
-    "perm_block": 5,
-    "n_perm": 2000,
-    "null_abs_ic_p95": 0.179968,
-    "n_effective": 121,
-    "phase": {
-     "mean": -0.031384,
-     "min": -0.0549965,
-     "max": 0.00657368,
-     "n": 5,
-     "n_total": 5
-    },
-    "phase_ok": false,
-    "phase_same_sign_share": 0.2,
-    "oos": {
-     "is_ic": -0.0324632,
-     "oos_ic": 0.0557519,
-     "is_n": 72,
-     "oos_n": 49,
-     "oos_p_perm": 0.717641,
-     "split_at": "2026-02-22 00:00:00+00:00"
-    },
-    "walk_forward": {
-     "fold_ic": [
-      -0.157823,
-      -0.0753066,
-      0.0407963,
-      0.128968,
-      null
-     ],
-     "same_sign_share": 0.5
-    },
-    "partial": {
-     "controls": [
-      "rv"
-     ],
-     "ic": 0.00105501,
-     "p_perm": 0.992504,
-     "n": 121
-    },
-    "fwd_mean_by_quintile": [
-     0.0221253,
-     -0.0169323,
-     -0.0444927,
-     0.0363686,
-     -0.0140348
-    ]
-   }
-  },
-  "lookahead_probe": {
-   "ic_lag0": -0.0311536,
-   "ic_lag1": -0.00317381,
-   "signal_autocorr": 0.263698,
-   "decay": false,
-   "implausible": false,
-   "suspicious": false
-  },
-  "pnl": {
-   "cost_rt": 0.0008,
-   "funding": null,
-   "bars": 2203,
-   "periods_per_year": 365.25,
-   "exposure": 0.00181571,
-   "n_trades": 3,
-   "win_rate": 0.666667,
-   "avg_trade": -0.0249747,
-   "gross_total": -0.072524,
-   "cost_total": 0.0024,
-   "funding_total": 0.0,
-   "total": -0.074924,
-   "ann_return": -0.0124221,
-   "ann_vol": 0.0368197,
-   "sharpe": -0.337377,
-   "max_dd": -0.117805,
-   "by_regime": {
-    "BULL": {
-     "total": 0.0,
-     "ann_return": 0.0,
-     "ann_vol": 0.0,
-     "sharpe": null,
-     "max_dd": 0.0,
-     "bars": 805,
-     "n_trades": 0,
-     "win_rate": null
-    },
-    "BEAR": {
-     "total": -0.074924,
-     "ann_return": -0.022824,
-     "ann_vol": 0.0499119,
-     "sharpe": -0.457285,
-     "max_dd": -0.117805,
-     "bars": 1199,
-     "n_trades": 3,
-     "win_rate": 0.666667
-    }
-   },
-   "hold": "3D",
-   "stale_guard": {
-    "applied": false
-   },
-   "max_age_default": null
-  }
+  "error": "eventos insuficientes (n=0)",
+  "n_events": 0,
+  "n_raw": 0,
+  "n_unique": 0,
+  "n_dup_instant": 0,
+  "n_dup_bar": 0,
+  "kind": "event"
  },
  "n": {
-  "observations_overlap": 606,
-  "observations_nonoverlap": 202,
-  "observations_effective": 202,
-  "sparse_decisions": false,
-  "trades": 3
+  "events": 0,
+  "events_raw": 0,
+  "events_unique": 0,
+  "placebo_candidates": null,
+  "trades": null,
+  "events_dup_instant": 0,
+  "events_dup_bar": 0
  },
  "variants_tested": [
   {
-   "name": "continuo-log1p(deficit USD)",
-   "description": "log1p del deficit diario creado (USD, todos los activos con precio); short si >1k USD; AAVEUSDT",
+   "name": "ev50k",
+   "description": "salto bad debt >= USD 50k (n=0), CAR AAVE [0,120h]",
    "primary": true,
    "summary": {
-    "kind": "continuous",
-    "horizon": "3D",
-    "ic_overlap": -0.0311536,
-    "hac_t_overlap": -0.674961,
-    "ic_nonoverlap": -0.0226217,
-    "p_perm": 0.741629,
-    "n_nonoverlap": 202,
-    "n_overlap": 606,
-    "n_effective": 202,
-    "is_ic": -0.0797504,
-    "oos_ic": 0.0547802,
-    "partial_ic_vol": -0.0236724,
-    "partial_p_vol": 0.749625,
-    "lookahead_suspicious": false,
-    "phase_ok": true,
-    "ic_phase_mean": -0.0347741,
-    "ic_phase_min": -0.0731309,
-    "ic_phase_max": -0.00856988,
-    "n_phases": 3,
-    "n_phases_total": 3,
-    "pnl_total": -0.074924,
-    "sharpe": -0.337377,
-    "max_dd": -0.117805,
-    "ann_return": -0.0124221,
-    "n_trades": 3,
-    "sharpe_bull": null,
-    "sharpe_bear": -0.457285
+    "kind": "event",
+    "window": null,
+    "n_events": 0,
+    "n_raw": 0,
+    "n_unique": 0,
+    "mean_car": null,
+    "placebo_mean": null,
+    "p_placebo": null,
+    "hit_rate": null,
+    "is_mean": null,
+    "oos_mean": null,
+    "oos_p": null,
+    "volnorm_mean": null,
+    "volnorm_p": null
    }
   },
   {
-   "name": "event-deficit>10",
-   "description": "event-study AAVEUSDT [0,+5d], dias con deficit>10.0 USD",
+   "name": "ev200k",
+   "description": "salto >= USD 200k (n=0)",
    "primary": false,
    "summary": {
     "kind": "event",
-    "window": [
-     "0h",
-     "120h"
-    ],
-    "n_events": 12,
-    "mean_car": -0.0467923,
-    "placebo_mean": 0.00193255,
-    "p_placebo": 0.151924,
-    "hit_rate": 0.666667,
-    "is_mean": -0.0858203,
-    "oos_mean": 0.00784682,
-    "oos_p": 0.729635,
-    "volnorm_mean": -0.313928,
-    "volnorm_p": 0.325837,
-    "pnl_total": 0.24321,
-    "sharpe": 0.268513,
-    "max_dd": -0.348109,
-    "ann_return": 0.0403235,
-    "n_trades": 7,
-    "sharpe_bull": 0.673592,
-    "sharpe_bear": 0.33143
+    "window": null,
+    "n_events": 0,
+    "n_raw": 0,
+    "n_unique": 0,
+    "mean_car": null,
+    "placebo_mean": null,
+    "p_placebo": null,
+    "hit_rate": null,
+    "is_mean": null,
+    "oos_mean": null,
+    "oos_p": null,
+    "volnorm_mean": null,
+    "volnorm_p": null
+   }
+  },
+  {
+   "name": "ratio_z",
+   "description": "z45 snapshots del ratio bad-debt/deuda vs AAVE 1D/3D/5D",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.0280075,
+    "hac_t_overlap": -0.693415,
+    "ic_nonoverlap": -0.0425513,
+    "p_perm": 0.37954,
+    "n_nonoverlap": 432,
+    "n_overlap": 1295,
+    "n_effective": 432,
+    "is_ic": 0.0281342,
+    "oos_ic": -0.0297621,
+    "partial_ic_vol": -0.0447013,
+    "partial_p_vol": 0.353882,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0279634,
+    "ic_phase_min": -0.0425513,
+    "ic_phase_max": -0.00690561,
+    "n_phases": 3,
+    "n_phases_total": 3
    }
   }
  ],
- "n_variants": 2,
+ "n_variants": 3,
  "multiple_comparisons": {
   "method": "bonferroni",
-  "p_raw": 0.741629,
-  "p_adj": 1.0
+  "p_raw": null,
+  "p_adj": null
  },
  "data_sources": [
   {
-   "name": "Aave v3 mainnet Pool.DeficitCreated (eth_getLogs, desde la v3.3 2025-02) + Binance AAVEUSDT 1d",
-   "url": "https://aave.com/docs/resources/glossary",
-   "range": "2025-02-27..2026-10-25",
-   "notes": "Antes de 2025-02 no hay evento de deficit; en los 250 mayores deudores (getUserAccountData diario 2023-01..2026-10) hubo 0 posiciones con HF<1 o deuda>colateral."
+   "name": "Aave V3 Pool.getUserAccountData (eth_call histórico, RPC público) para prestatarios >= USD 5 M",
+   "url": "https://aave.com/docs/aave-v3/smart-contracts/view-contracts",
+   "range": "2023-02-05..2026-10-27 (681 snapshots)"
+  },
+  {
+   "name": "Binance spot AAVEUSDT 1h / 1d",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/AAVEUSDT/",
+   "range": "2020-10-15..2026-10-28"
+  },
+  {
+   "name": "Chaos Labs / Gauntlet risk dashboards",
+   "url": "https://community.chaoslabs.xyz/aave/risk/overview",
+   "range": "no usado: gated"
   }
  ],
  "date_range": {
-  "start": "2025-02-27 00:00:00+00:00",
-  "end": "2026-10-28 00:00:00+00:00"
+  "start": null,
+  "end": null
  },
- "notes": "PROXY top-250 (deficit v3.3 + 250 mayores deudores). Fuente: evento DeficitCreated del Pool v3.3 (1119 eventos, 104 dias, mediana ~0.4 USD/dia). Episodios materiales: 2025-10-10 (~60k USD, dia del crash), 2026-02-02 (~29k) y 2026-05-06 (~125M, un unico evento; el activo sin precio en TOKENS puede sobreestimar). Muestra post-2025-02 solamente. Primaria declarada: serie continua log1p(deficit diario), 3D, short en AAVEUSDT. Variantes event-study solo si n>=5. USD solo para activos con precio (USDC/USDT/GHO/DAI/WETH/WBTC/wstETH/USDe/FRAX/LINK); los demas se omiten (NaN).",
+ "notes": "REFUTADA por falta de potencia (n=0 eventos observables). No es evidencia contra el mecanismo. SUB-POWERED. Eventos ≥50k: 0, ≥200k: 0; bad debt máx observada USD 8. Proxy de posiciones insolventes entre snapshots (2 días), no el deficit contable del protocolo.",
  "script": "research/round3/tests/K4-04.py",
- "tester": "T1 (apoyo a T4)",
+ "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "99e39c0",
- "generated_at": "2026-10-28T17:59:30+00:00"
+ "git_commit": "7defff0",
+ "generated_at": "2026-10-28T20:00:18+00:00"
 }

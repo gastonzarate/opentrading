@@ -387,6 +387,8 @@
      "24h"
     ],
     "n_events": 11,
+    "n_raw": 11,
+    "n_unique": 11,
     "mean_car": 0.00136002,
     "placebo_mean": 8.78495e-05,
     "p_placebo": 0.000333222,
@@ -432,6 +434,6 @@
  "script": "research/round3/tests/K4-09.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "4e01ae3",
- "generated_at": "2026-10-28T15:50:07+00:00"
+ "git_commit": "7defff0",
+ "generated_at": "2026-10-28T20:01:59+00:00"
 }
