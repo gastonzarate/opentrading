@@ -1,0 +1,396 @@
+{
+ "schema_version": 1,
+ "id": "K2-16",
+ "block": "K2",
+ "title": "Fork/Upgrade Activation-Block Countdown (Ethereum)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.35173 (efecto 0.0423289)"
+ ],
+ "checks": {
+  "p": 0.35173,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "pre10d",
+  "kind": "event",
+  "window": [
+   "-240h",
+   "0h"
+  ],
+  "n_events": 13,
+  "n_raw": 13,
+  "n_unique": 13,
+  "mean_car": 0.0423289,
+  "placebo_mean": 0.00388761,
+  "p_placebo": 0.35173,
+  "hit_rate": 0.615385,
+  "is_mean": 0.0360132,
+  "oos_mean": 0.0496972,
+  "oos_p": 0.277744,
+  "volnorm_mean": 0.435101,
+  "volnorm_p": 0.292541,
+  "pnl_total": 0.607285,
+  "sharpe": 0.460691,
+  "max_dd": -0.271484,
+  "ann_return": 0.0745394,
+  "n_trades": 13,
+  "pnl_coverage": 0.887103,
+  "pnl_window": [
+   "2017-10-06 05:00:00+00:00",
+   "2025-12-03 22:00:00+00:00"
+  ],
+  "sharpe_bull": 0.764773,
+  "sharpe_bear": 0.0137952
+ },
+ "metrics": {
+  "window": [
+   "-240h",
+   "0h"
+  ],
+  "n_events": 13,
+  "n_raw": 13,
+  "n_unique": 13,
+  "n_dup_instant": 0,
+  "n_dup_bar": 0,
+  "n_duplicates_dropped": 0,
+  "n_candidates": 68145,
+  "match": [
+   "regime",
+   "hour"
+  ],
+  "expected_sign": 1,
+  "mean": 0.0423289,
+  "placebo_mean": 0.00388761,
+  "placebo_sd": 0.0412804,
+  "p_placebo": 0.35173,
+  "p_one_sided": 0.179364,
+  "strata_without_candidates": [],
+  "median": 0.0362673,
+  "hit_rate": 0.615385,
+  "t_vs_pool": 1.47037,
+  "sign_test_p": 0.581055,
+  "vol_normalized": {
+   "mean": 0.435101,
+   "placebo_mean": 0.0296311,
+   "placebo_sd": 0.392323,
+   "p_placebo": 0.292541,
+   "p_one_sided": 0.14757,
+   "strata_without_candidates": [],
+   "n": 13
+  },
+  "oos": {
+   "is": {
+    "n": 7,
+    "from": "2017-10-16 05:00:00+00:00",
+    "mean": 0.0360132,
+    "placebo_mean": 0.00597556,
+    "placebo_sd": 0.0681241,
+    "p_placebo": 0.655669,
+    "p_one_sided": 0.329534,
+    "strata_without_candidates": []
+   },
+   "oos": {
+    "n": 6,
+    "from": "2022-06-30 10:00:00+00:00",
+    "mean": 0.0496972,
+    "placebo_mean": 0.0031164,
+    "placebo_sd": 0.043666,
+    "p_placebo": 0.277744,
+    "p_one_sided": 0.142372,
+    "strata_without_candidates": []
+   }
+  },
+  "by_year": {
+   "2017": 0.150485,
+   "2019": -0.0512319,
+   "2020": -0.0184729,
+   "2021": 0.0741814,
+   "2022": -0.026236,
+   "2023": 0.0700895,
+   "2024": 0.158388,
+   "2025": 0.0610886
+  },
+  "events": [
+   {
+    "anchor": "2017-10-16 05:00:00+00:00",
+    "ret": 0.150485,
+    "regime": null
+   },
+   {
+    "anchor": "2019-02-28 19:00:00+00:00",
+    "ret": -0.0658972,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-12-08 00:00:00+00:00",
+    "ret": -0.0365667,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-01-02 08:00:00+00:00",
+    "ret": -0.0184729,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2021-04-15 10:00:00+00:00",
+    "ret": 0.180813,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-08-05 12:00:00+00:00",
+    "ret": 0.113225,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-12-09 19:00:00+00:00",
+    "ret": -0.0714943,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2022-06-30 10:00:00+00:00",
+    "ret": -0.0887392,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-09-15 06:00:00+00:00",
+    "ret": 0.0362673,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-04-12 22:00:00+00:00",
+    "ret": 0.0700895,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-03-13 13:00:00+00:00",
+    "ret": 0.158388,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-05-07 10:00:00+00:00",
+    "ret": 0.0182729,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2025-12-03 21:00:00+00:00",
+    "ret": 0.103904,
+    "regime": -1.0
+   }
+  ],
+  "kind": "event",
+  "data_end": null,
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-11-27 08:00:00+00:00",
+    "to": "2026-10-28 16:00:00+00:00",
+    "events": 6596
+   },
+   "bars": 71418,
+   "periods_per_year": 8766.0,
+   "period": [
+    "2017-10-06 05:00:00+00:00",
+    "2025-12-03 22:00:00+00:00"
+   ],
+   "exposure": 0.0436865,
+   "n_trades": 13,
+   "win_rate": 0.615385,
+   "avg_trade": 0.0467142,
+   "gross_total": 0.657876,
+   "cost_total": 0.0104,
+   "funding_total": -0.0401916,
+   "total": 0.607285,
+   "ann_return": 0.0745394,
+   "ann_vol": 0.161799,
+   "sharpe": 0.460691,
+   "max_dd": -0.271484,
+   "by_regime": {
+    "BULL": {
+     "total": 0.438605,
+     "ann_return": 0.10367,
+     "ann_vol": 0.135557,
+     "sharpe": 0.764773,
+     "max_dd": -0.211714,
+     "bars": 37087,
+     "n_trades": 5,
+     "win_rate": 0.8
+    },
+    "BEAR": {
+     "total": 0.00876226,
+     "ann_return": 0.00249634,
+     "ann_vol": 0.180958,
+     "sharpe": 0.0137952,
+     "max_dd": -0.342708,
+     "bars": 30769,
+     "n_trades": 7,
+     "win_rate": 0.428571
+    }
+   },
+   "window_start": "2017-10-06 05:00:00+00:00",
+   "window_end": "2025-12-03 22:00:00+00:00",
+   "coverage": 0.887103
+  },
+  "range": [
+   "2017-10-16 05:00:00+00:00",
+   "2025-12-03 21:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 13,
+  "events_raw": 13,
+  "events_unique": 13,
+  "placebo_candidates": 68145,
+  "trades": 13,
+  "events_dup_instant": 0,
+  "events_dup_bar": 0
+ },
+ "variants_tested": [
+  {
+   "name": "pre10d",
+   "description": "CAR ETH [-10d,0] (n=13), expected +1",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-240h",
+     "0h"
+    ],
+    "n_events": 13,
+    "n_raw": 13,
+    "n_unique": 13,
+    "mean_car": 0.0423289,
+    "placebo_mean": 0.00388761,
+    "p_placebo": 0.35173,
+    "hit_rate": 0.615385,
+    "is_mean": 0.0360132,
+    "oos_mean": 0.0496972,
+    "oos_p": 0.277744,
+    "volnorm_mean": 0.435101,
+    "volnorm_p": 0.292541,
+    "pnl_total": 0.607285,
+    "sharpe": 0.460691,
+    "max_dd": -0.271484,
+    "ann_return": 0.0745394,
+    "n_trades": 13,
+    "pnl_coverage": 0.887103,
+    "pnl_window": [
+     "2017-10-06 05:00:00+00:00",
+     "2025-12-03 22:00:00+00:00"
+    ],
+    "sharpe_bull": 0.764773,
+    "sharpe_bear": 0.0137952
+   }
+  },
+  {
+   "name": "post10d",
+   "description": "CAR ETH [0,+10d], expected -1",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "240h"
+    ],
+    "n_events": 13,
+    "n_raw": 13,
+    "n_unique": 13,
+    "mean_car": -0.0122995,
+    "placebo_mean": -0.00072831,
+    "p_placebo": 0.785443,
+    "hit_rate": 0.692308,
+    "is_mean": -0.026883,
+    "oos_mean": 0.00471447,
+    "oos_p": 0.889222,
+    "volnorm_mean": -0.0523338,
+    "volnorm_p": 0.910418,
+    "pnl_total": 0.0542886,
+    "sharpe": 0.0371499,
+    "max_dd": -0.47745,
+    "ann_return": 0.0066635,
+    "n_trades": 13,
+    "pnl_coverage": 0.887103,
+    "pnl_window": [
+     "2017-10-16 05:00:00+00:00",
+     "2025-12-13 22:00:00+00:00"
+    ],
+    "sharpe_bull": 0.141376,
+    "sharpe_bear": -0.30264
+   }
+  },
+  {
+   "name": "pre10d_ethbtc",
+   "description": "CAR ETH/BTC [-10d,0], expected +1",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-240h",
+     "0h"
+    ],
+    "n_events": 13,
+    "n_raw": 13,
+    "n_unique": 13,
+    "mean_car": 0.0175666,
+    "placebo_mean": -0.00396306,
+    "p_placebo": 0.411318,
+    "hit_rate": 0.615385,
+    "is_mean": 0.0272463,
+    "oos_mean": 0.00627369,
+    "oos_p": 0.610478,
+    "volnorm_mean": 0.303554,
+    "volnorm_p": 0.241952,
+    "pnl_total": 0.263507,
+    "sharpe": 0.305419,
+    "max_dd": -0.301035,
+    "ann_return": 0.0323452,
+    "n_trades": 13,
+    "pnl_coverage": 0.887097,
+    "pnl_window": [
+     "2017-10-06 05:00:00+00:00",
+     "2025-12-03 22:00:00+00:00"
+    ],
+    "sharpe_bull": 0.972473,
+    "sharpe_bear": 0.0727247
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.35173,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Hardforks de Ethereum: bloques/epochs (ethereum.org/history) y timestamps de bloque (eth_getBlockByNumber RPC público)",
+   "url": "https://ethereum.org/en/history/",
+   "range": "2017-10-16..2025-12-03 (13 forks; 13 dentro de datos Binance)"
+  },
+  {
+   "name": "Binance spot ETHUSDT/BTCUSDT 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/1h/",
+   "range": "2017-08-17..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2017-10-16 05:00:00+00:00",
+  "end": "2025-12-03 21:00:00+00:00"
+ },
+ "data_end": null,
+ "notes": "REFUTADA por falta de potencia (n=13; CAR pre +4.2 % con p=0.35, no distinguible del placebo). Solo Ethereum L1 (no otras L1). Fork list: Byzantium, Constantinople/Petersburg, Istanbul, Muir Glacier, Berlin, London, Arrow Glacier, Gray Glacier, Merge, Shanghai, Dencun, Pectra, Fusaka. Homestead/DAO/Tangerine Whistle/Spurious Dragon (2016) fuera de los datos de Binance. n pequeño: sub-powered.",
+ "script": "research/round3/tests/K2-16.py",
+ "tester": "T4 (reasignada desde T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "ef37239",
+ "generated_at": "2026-10-28T22:22:56+00:00"
+}
