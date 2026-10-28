@@ -567,3 +567,43 @@ def test_data_end_two_runs_bit_identical(monkeypatch):
                        ndigits=17)
     e2 = verdict.clean(battery.event(px, ev, "-24h", "0h", expected_sign=1, n_placebo=300), ndigits=17)
     assert e1 == e2
+
+
+def _hourly(seed, days=200):
+    rng = np.random.default_rng(seed)
+    idx = pd.date_range("2021-01-01", periods=24 * days, freq="1h", tz="UTC")
+    return pd.Series(100 * np.exp(np.cumsum(0.004 * rng.standard_normal(len(idx)))), index=idx)
+
+
+def test_event_placebo_all_strata_empty(tmp_path, monkeypatch):
+    """Eventos diarios a las 14:00 con ventana 0-4h y placebo por hora: todo candidato de las 14:00
+    choca con un evento -> no hay placebo válido. p_placebo=None + nota (bug K2-18, auditoría R)."""
+    c = _hourly(1)
+    ev = pd.date_range("2021-01-01 14:00", periods=200, freq="1D", tz="UTC")
+    r = battery.event(c, ev, "0h", "4h", expected_sign=1, match=("hour",), n_placebo=500)
+    assert r["p_placebo"] is None and r["placebo_mean"] is None and r["p_one_sided"] is None
+    assert r["note"] == "[harness] placebo vacío: estratos sin candidatos"
+    assert r["n_tested"] == 0 and r["n_without_placebo"] == r["n_events"] == 200
+    assert r["mean"] is not None  # la CAR observada se sigue reportando
+    v, reasons, _ = verdict.auto_verdict(r)
+    assert v == verdict.REFUTED and "placebo vacío" in reasons[0]
+    monkeypatch.setenv("OT_RESULTS_DIR", str(tmp_path))
+    doc = verdict.write_result("K2-96", "empty", variants=[{"name": "a", "result": r, "primary": True}],
+                               data_sources=[{"name": "s", "url": "file://x", "range": ""}], notes="base")
+    assert doc["primary"]["p_placebo"] is None and "placebo vacío" in doc["notes"]
+    assert doc["n"]["events_without_placebo"] == 200
+
+
+def test_event_placebo_partially_empty_strata_excluded_from_p():
+    """Mezcla: 14:00 diario (estrato vacío) + 03:00 cada 9 días (estrato con candidatos). Los de las
+    14:00 se reportan sin placebo y no entran en el p; no se emparejan contra otra hora."""
+    c = _hourly(2)
+    ev14 = pd.date_range("2021-01-01 14:00", periods=200, freq="1D", tz="UTC")
+    ev03 = pd.date_range("2021-01-08 03:00", periods=20, freq="9D", tz="UTC")
+    r = battery.event(c, ev14.append(ev03), "0h", "4h", expected_sign=1, match=("hour",), n_placebo=500)
+    assert r["n_events"] == 220 and r["n_tested"] == 20 and r["n_without_placebo"] == 200
+    assert r["strata_without_candidates"] == ["14"] and "200 eventos sin placebo" in r["note"]
+    car03 = [e["ret"] for e in r["events"] if pd.Timestamp(e["anchor"]).hour == 3]
+    assert r["mean_tested"] == pytest.approx(np.mean(car03))
+    assert r["p_placebo"] is not None and 0 < r["p_placebo"] <= 1
+    assert r["mean"] == pytest.approx(np.mean([e["ret"] for e in r["events"]]))

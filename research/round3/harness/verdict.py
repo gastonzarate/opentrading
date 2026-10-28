@@ -77,7 +77,8 @@ def summarize(res: dict) -> dict:
     if res.get("kind") == "event":
         oos = res.get("oos", {})
         s = {"kind": "event", "window": res.get("window"), "n_events": res.get("n_events"),
-             "n_raw": res.get("n_raw"), "n_unique": res.get("n_unique"), "mean_car": res.get("mean"), "placebo_mean": res.get("placebo_mean"), "p_placebo": res.get("p_placebo"),
+             "n_raw": res.get("n_raw"), "n_unique": res.get("n_unique"), "mean_car": res.get("mean"),
+             "n_without_placebo": res.get("n_without_placebo"), "placebo_mean": res.get("placebo_mean"), "p_placebo": res.get("p_placebo"),
              "hit_rate": res.get("hit_rate"),
              "is_mean": oos.get("is", {}).get("mean"), "oos_mean": oos.get("oos", {}).get("mean"),
              "oos_p": oos.get("oos", {}).get("p_placebo"),
@@ -125,6 +126,8 @@ def auto_verdict(res: dict, n_variants: int = 1, expected_sign: int | None = Non
         vol_txt = f"IC parcial|vol={part}"
         overlap_sig = s["hac_t_overlap"] is not None and abs(s["hac_t_overlap"]) >= 2
     if eff is None or p is None:
+        if s["kind"] == "event" and res.get("note"):
+            return REFUTED, [f"no evaluable: {res['note']}"], s
         return REFUTED, ["sin métrica primaria calculable (muestra insuficiente)"], s
     p_adj = min(1.0, p * max(1, n_variants))
     sign_ok = np.sign(eff) == sign
@@ -234,6 +237,9 @@ def write_result(
     if res.get("kind") == "event":
         n = {"events": res.get("n_events"), "events_raw": res.get("n_raw"), "events_unique": res.get("n_unique"),
              "placebo_candidates": res.get("n_candidates"), "trades": pnl.get("n_trades")}
+        n["events_without_placebo"] = res.get("n_without_placebo")
+        if res.get("note"):
+            notes = (notes + " " if notes else "") + res["note"] + "."
         n["events_dup_instant"] = res.get("n_dup_instant")
         n["events_dup_bar"] = res.get("n_dup_bar")
         if (res.get("n_raw") or 0) > (res.get("n_unique") or 0):
