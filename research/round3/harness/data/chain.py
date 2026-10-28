@@ -178,3 +178,31 @@ def block_ts(blocks: pd.Series | list[int]) -> pd.Series:
     b = eth_blocks()
     s = pd.Series(blocks)
     return pd.Series(b["ts"].reindex(s.values).values, index=s.index)
+
+
+# ------------------------------------------------------------------ helpers de mercado
+def daily_basefee() -> pd.DataFrame:
+    """baseFee diario (gwei): mean/median/p10/p90 y n bloques. Índice = fin del día UTC (= available_at)."""
+    b = eth_blocks().dropna(subset=["base_fee"])
+    g = (b["base_fee"].astype("float64") / 1e9).groupby(b["ts"].dt.floor("D"))
+    d = pd.DataFrame({"mean": g.mean(), "median": g.median(), "p10": g.quantile(0.1), "p90": g.quantile(0.9),
+                      "n": g.size()})
+    d.index = d.index + pd.Timedelta("1D")
+    return d[d["n"] > 5000]  # días completos (~7200 bloques)
+
+
+ALTS = ["ETHUSDT", "BNBUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "SOLUSDT", "LINKUSDT", "AVAXUSDT"]
+
+
+def alt_minus_btc(interval: str = "1d", alts=ALTS) -> pd.Series:
+    """Índice sintético (close) de canasta equiponderada de alts menos BTC (retornos log). Causal."""
+    from . import binance
+    btc = binance.klines("BTCUSDT", interval, "spot")["close"]
+    rets = {}
+    for s in alts:
+        try:
+            rets[s] = binance.klines(s, interval, "spot")["close"].pipe(lambda x: x.apply("log").diff())
+        except Exception as e:  # noqa: BLE001
+            log.warning("sin %s: %s", s, e)
+    r = pd.DataFrame(rets).reindex(btc.index).mean(axis=1) - btc.apply("log").diff()
+    return r.fillna(0).cumsum().apply("exp").rename("alts_minus_btc")
