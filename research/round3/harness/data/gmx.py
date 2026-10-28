@@ -3,7 +3,8 @@
 URL: https://gmx.squids.live/gmx-synthetics-arbitrum:prod/api/graphql
 - fundingBalanceOiSnapshots: OI long/short en USD (escala 1e30), horario, desde 2023-07-05.
 - fundingRateSnapshots / borrowingRateSnapshots: factores por segundo (escala 1e30).
-Convención: `ts` = snapshotTimestamp (el valor ya está on-chain en ese instante).
+Convención: `snapshotTimestamp` es el INICIO de un bucket horario que se sigue actualizando durante esa hora; el valor
+definitivo se conoce al cierre, así que `ts` = snapshotTimestamp + 1 h y el bucket en curso (ts > ahora) se descarta.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ URL = "https://gmx.squids.live/gmx-synthetics-arbitrum:prod/api/graphql"
 MARKETS_URL = "https://arbitrum-api.gmxinfra.io/markets/info"
 TAIL_TTL = 3600.0
 SCALE = 1e30
+BUCKET = pd.Timedelta(hours=1)
 
 
 def _now():
@@ -82,12 +84,13 @@ def _monthly(source_key, entity, fields, cols, market, start, end):
             if not rows:
                 return pd.DataFrame({c: [] for c in cols}, index=pd.DatetimeIndex([], tz="UTC", name="ts"))
             df = pd.DataFrame(rows).drop_duplicates("snapshotTimestamp")
-            df["ts"] = pd.to_datetime(df["snapshotTimestamp"].astype(int), unit="s", utc=True).dt.as_unit("ns")
+            df["ts"] = (pd.to_datetime(df["snapshotTimestamp"].astype(int), unit="s", utc=True) + BUCKET).dt.as_unit("ns")
+            df = df[df["ts"] <= _now()]  # el bucket en curso todavía cambia: no entra
             for c in cols:  # strings enormes (1e30): pasar por float
                 df[c] = df[c].map(float) / SCALE
             return df.set_index("ts")[cols].sort_index()
 
-        parts.append(cached_frame("gmx", f"{source_key}/{market}/{m}", fetch,
+        parts.append(cached_frame("gmx", f"v2/{source_key}/{market}/{m}", fetch,
                                   ttl=TAIL_TTL if m >= cur else None, meta={"url": URL}))
     parts = [p for p in parts if len(p)]
     if not parts:

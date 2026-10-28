@@ -58,6 +58,6 @@ doc = verdict.write_result(
          "range": f"{iv.index[0]:%Y-%m-%d}..{iv.index[-1]:%Y-%m-%d}"},
         {"name": "Binance spot BTCUSDT/ETHUSDT 1h", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
          "range": f"{r.index[0]:%Y-%m-%d}..{r.index[-1]:%Y-%m-%d}"}],
-    notes="Dispersión de 2 activos (SOL sin DVOL histórico). Objetivo = movimiento absoluto fwd (abs_proxy); sin P&L en las dos primeras variantes. "
+    notes="Cobertura: SOL quedó fuera por falta de índice de vol histórico; el test es solo BTC/ETH (limitación de cobertura, no DATA-GATED). Dispersión de 2 activos. Objetivo = movimiento absoluto fwd (abs_proxy); sin P&L en las dos primeras variantes. "
           f"Variante secundaria stress_abs: IC no solapado {variants[1]['result']['horizons']['3D']['ic_nonoverlap']:+.3f} (p={variants[1]['result']['horizons']['3D']['p_perm']:.3f}) pero IC parcial |rv {variants[1]['result']['horizons']['3D']['partial']['ic'] if isinstance(variants[1]['result']['horizons']['3D']['partial'], dict) else 'ver JSON'}: es el nivel de DVOL (vol persistente), no la dispersión.")
 print(doc["verdict"], doc["verdict_reasons"])

@@ -15,7 +15,8 @@
   "sign_matches_mechanism": false,
   "oos_ok": true,
   "vol_ok": true,
-  "pnl_ok": false
+  "pnl_ok": false,
+  "phase_ok": false
  },
  "override_reason": null,
  "research_only": false,
@@ -23,23 +24,30 @@
   "variant": "BTC_vol",
   "kind": "continuous",
   "horizon": "2D",
-  "ic_overlap": 0.0241029,
-  "hac_t_overlap": 1.37408,
+  "ic_overlap": 0.0241022,
+  "hac_t_overlap": 1.37404,
   "ic_nonoverlap": -0.00430586,
   "p_perm": 0.864068,
   "n_nonoverlap": 1369,
-  "n_overlap": 65651,
+  "n_overlap": 65652,
+  "n_effective": 1369,
   "is_ic": -0.00619481,
   "oos_ic": -0.00259548,
   "partial_ic_vol": -0.00483883,
   "partial_p_vol": 0.853073,
   "lookahead_suspicious": false,
+  "phase_ok": false,
+  "ic_phase_mean": 0.0287299,
+  "ic_phase_min": -0.00430586,
+  "ic_phase_max": 0.0538011,
+  "n_phases": 48,
+  "n_phases_total": 48,
   "pnl_total": -2.52937,
-  "sharpe": -0.895249,
+  "sharpe": -0.895242,
   "max_dd": -2.61559,
-  "ann_return": -0.333832,
+  "ann_return": -0.333827,
   "n_trades": 630,
-  "sharpe_bull": -0.585587,
+  "sharpe_bull": -0.585579,
   "sharpe_bear": -0.886868
  },
  "metrics": {
@@ -50,20 +58,22 @@
   "vol_window_bars": 168,
   "range": [
    "2019-04-29 00:00:00+00:00",
-   "2026-10-28 15:00:00+00:00"
+   "2026-10-28 16:00:00+00:00"
   ],
   "horizons": {
    "1D": {
     "horizon": "1D",
-    "n_overlap": 65675,
-    "ic_overlap": 0.0128099,
-    "hac_t_overlap": 0.929695,
+    "n_overlap": 65676,
+    "ic_overlap": 0.0128117,
+    "hac_t_overlap": 0.929829,
     "overlap_bars_per_horizon": 24,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
-     "mean": 0.0189651,
+     "mean": 0.0200704,
      "min": -0.00711865,
      "max": 0.0341416,
-     "k": 20
+     "k": 24
     },
     "ic_nonoverlap": -0.00711865,
     "p_perm": 0.715142,
@@ -71,6 +81,16 @@
     "perm_block": 14,
     "n_perm": 2000,
     "null_abs_ic_p95": 0.0361803,
+    "n_effective": 2739,
+    "phase": {
+     "mean": 0.0200704,
+     "min": -0.00711865,
+     "max": 0.0341416,
+     "n": 24,
+     "n_total": 24
+    },
+    "phase_ok": false,
+    "phase_same_sign_share": 0.0833333,
     "oos": {
      "is_ic": -0.00565824,
      "oos_ic": -0.0103267,
@@ -116,15 +136,17 @@
    },
    "2D": {
     "horizon": "2D",
-    "n_overlap": 65651,
-    "ic_overlap": 0.0241029,
-    "hac_t_overlap": 1.37408,
+    "n_overlap": 65652,
+    "ic_overlap": 0.0241022,
+    "hac_t_overlap": 1.37404,
     "overlap_bars_per_horizon": 48,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
-     "mean": 0.0273218,
+     "mean": 0.0287299,
      "min": -0.00430586,
-     "max": 0.0528581,
-     "k": 20
+     "max": 0.0538011,
+     "k": 48
     },
     "ic_nonoverlap": -0.00430586,
     "p_perm": 0.864068,
@@ -132,6 +154,16 @@
     "perm_block": 11,
     "n_perm": 2000,
     "null_abs_ic_p95": 0.0509598,
+    "n_effective": 1369,
+    "phase": {
+     "mean": 0.0287299,
+     "min": -0.00430586,
+     "max": 0.0538011,
+     "n": 48,
+     "n_total": 48
+    },
+    "phase_ok": false,
+    "phase_same_sign_share": 0.0625,
     "oos": {
      "is_ic": -0.00619481,
      "oos_ic": -0.00259548,
@@ -177,15 +209,17 @@
    },
    "3D": {
     "horizon": "3D",
-    "n_overlap": 65627,
-    "ic_overlap": 0.0230579,
-    "hac_t_overlap": 1.15966,
+    "n_overlap": 65628,
+    "ic_overlap": 0.0230541,
+    "hac_t_overlap": 1.15949,
     "overlap_bars_per_horizon": 72,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
-     "mean": 0.0195316,
-     "min": -0.0114662,
-     "max": 0.0408036,
-     "k": 20
+     "mean": 0.0188358,
+     "min": -0.0207956,
+     "max": 0.0412398,
+     "k": 72
     },
     "ic_nonoverlap": 0.0119777,
     "p_perm": 0.718141,
@@ -193,6 +227,16 @@
     "perm_block": 10,
     "n_perm": 2000,
     "null_abs_ic_p95": 0.0619746,
+    "n_effective": 913,
+    "phase": {
+     "mean": 0.0188358,
+     "min": -0.0207956,
+     "max": 0.0412398,
+     "n": 72,
+     "n_total": 72
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 0.833333,
     "oos": {
      "is_ic": 0.0122384,
      "oos_ic": 0.0115509,
@@ -238,8 +282,8 @@
    }
   },
   "lookahead_probe": {
-   "ic_lag0": 0.0241029,
-   "ic_lag1": 0.0250984,
+   "ic_lag0": 0.0241022,
+   "ic_lag1": 0.0250976,
    "signal_autocorr": 0.968889,
    "decay": false,
    "implausible": false,
@@ -248,9 +292,9 @@
   "pnl": {
    "cost_rt": 0.0008,
    "funding": null,
-   "bars": 66418,
+   "bars": 66419,
    "periods_per_year": 8766.0,
-   "exposure": 0.314087,
+   "exposure": 0.314082,
    "n_trades": 630,
    "win_rate": 0.48254,
    "avg_trade": -0.00401487,
@@ -258,18 +302,18 @@
    "cost_total": 0.504,
    "funding_total": 0.0,
    "total": -2.52937,
-   "ann_return": -0.333832,
-   "ann_vol": 0.372893,
-   "sharpe": -0.895249,
+   "ann_return": -0.333827,
+   "ann_vol": 0.37289,
+   "sharpe": -0.895242,
    "max_dd": -2.61559,
    "by_regime": {
     "BULL": {
      "total": -0.785693,
-     "ann_return": -0.194202,
-     "ann_vol": 0.331637,
-     "sharpe": -0.585587,
+     "ann_return": -0.194197,
+     "ann_vol": 0.331633,
+     "sharpe": -0.585579,
      "max_dd": -1.23058,
-     "bars": 35465,
+     "bars": 35466,
      "n_trades": 346,
      "win_rate": 0.49422
     },
@@ -284,12 +328,18 @@
      "win_rate": 0.462451
     }
    },
-   "hold": "2D"
+   "hold": "2D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
   }
  },
  "n": {
-  "observations_overlap": 65651,
+  "observations_overlap": 65652,
   "observations_nonoverlap": 1369,
+  "observations_effective": 1369,
+  "sparse_decisions": false,
   "trades": 630
  },
  "variants_tested": [
@@ -300,23 +350,30 @@
    "summary": {
     "kind": "continuous",
     "horizon": "2D",
-    "ic_overlap": 0.0241029,
-    "hac_t_overlap": 1.37408,
+    "ic_overlap": 0.0241022,
+    "hac_t_overlap": 1.37404,
     "ic_nonoverlap": -0.00430586,
     "p_perm": 0.864068,
     "n_nonoverlap": 1369,
-    "n_overlap": 65651,
+    "n_overlap": 65652,
+    "n_effective": 1369,
     "is_ic": -0.00619481,
     "oos_ic": -0.00259548,
     "partial_ic_vol": -0.00483883,
     "partial_p_vol": 0.853073,
     "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": 0.0287299,
+    "ic_phase_min": -0.00430586,
+    "ic_phase_max": 0.0538011,
+    "n_phases": 48,
+    "n_phases_total": 48,
     "pnl_total": -2.52937,
-    "sharpe": -0.895249,
+    "sharpe": -0.895242,
     "max_dd": -2.61559,
-    "ann_return": -0.333832,
+    "ann_return": -0.333827,
     "n_trades": 630,
-    "sharpe_bull": -0.585587,
+    "sharpe_bull": -0.585579,
     "sharpe_bear": -0.886868
    }
   },
@@ -327,23 +384,30 @@
    "summary": {
     "kind": "continuous",
     "horizon": "2D",
-    "ic_overlap": 0.0238006,
-    "hac_t_overlap": 1.35684,
+    "ic_overlap": 0.0237998,
+    "hac_t_overlap": 1.3568,
     "ic_nonoverlap": -0.00484927,
     "p_perm": 0.842579,
     "n_nonoverlap": 1369,
-    "n_overlap": 65651,
+    "n_overlap": 65652,
+    "n_effective": 1369,
     "is_ic": -0.00709572,
     "oos_ic": -0.0025055,
     "partial_ic_vol": -0.00538605,
     "partial_p_vol": 0.837081,
     "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": 0.0284435,
+    "ic_phase_min": -0.00484927,
+    "ic_phase_max": 0.0535926,
+    "n_phases": 48,
+    "n_phases_total": 48,
     "pnl_total": -2.47005,
-    "sharpe": -0.870667,
+    "sharpe": -0.87066,
     "max_dd": -2.55627,
-    "ann_return": -0.326003,
+    "ann_return": -0.325998,
     "n_trades": 631,
-    "sharpe_bull": -0.532035,
+    "sharpe_bull": -0.532027,
     "sharpe_bear": -0.887983
    }
   },
@@ -354,23 +418,30 @@
    "summary": {
     "kind": "continuous",
     "horizon": "2D",
-    "ic_overlap": 0.00813157,
-    "hac_t_overlap": 0.436046,
+    "ic_overlap": 0.00813205,
+    "hac_t_overlap": 0.436072,
     "ic_nonoverlap": 0.00175717,
     "p_perm": 0.955522,
     "n_nonoverlap": 1191,
-    "n_overlap": 57136,
+    "n_overlap": 57137,
+    "n_effective": 1191,
     "is_ic": 0.0432957,
     "oos_ic": -0.0608623,
     "partial_ic_vol": 3.35585e-05,
     "partial_p_vol": 0.997501,
     "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0113504,
+    "ic_phase_min": -0.0183979,
+    "ic_phase_max": 0.0577399,
+    "n_phases": 48,
+    "n_phases_total": 48,
     "pnl_total": -1.44612,
-    "sharpe": -0.521673,
+    "sharpe": -0.521669,
     "max_dd": -2.29764,
-    "ann_return": -0.218929,
+    "ann_return": -0.218925,
     "n_trades": 557,
-    "sharpe_bull": -0.223148,
+    "sharpe_bull": -0.223144,
     "sharpe_bear": -1.05172
    }
   }
@@ -395,12 +466,12 @@
  ],
  "date_range": {
   "start": "2019-04-29 00:00:00+00:00",
-  "end": "2026-10-28 15:00:00+00:00"
+  "end": "2026-10-28 16:00:00+00:00"
  },
  "notes": "Volumen put/call agregado de los trades públicos (incluye bloques). 3 variantes.",
  "script": "research/round3/tests/K1-10.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "a642dbf",
- "generated_at": "2026-10-28T15:44:21+00:00"
+ "git_commit": "27129a4-dirty",
+ "generated_at": "2026-10-28T16:23:25+00:00"
 }
