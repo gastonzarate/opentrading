@@ -41,5 +41,5 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sourc
     {"name": "MakerDAO/Sky Pot.dsr() (eth_call histórico, RPC público mevblocker)", "url": "https://etherscan.io/address/0x197E90f9FAD81970bA7976f33CbD77088E5D7cf7",
      "range": f"{chg.index[0]:%Y-%m-%d}..{chg.index[-1]:%Y-%m-%d} ({len(chg)} cambios: {len(up)} subidas, {len(dn)} bajadas)"},
     {"name": "Binance spot BTCUSDT 1h / 1d", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/", "range": f"{px1h.index[0]:%Y-%m-%d}..{px1h.index[-1]:%Y-%m-%d}"}],
-    notes="SUB-POWERED (n<=~30 cambios, ejecuciones semanales de spells). Se usa la hora de ejecución (marca de 6 h), no el voto previo; el posible edge de anticiparse al voto de gobernanza no se testea aquí (ver K4-24).")
+    notes="REFUTADA por falta de potencia (n=28 cambios; solo aparece en solapado). SUB-POWERED (n<=~30 cambios, ejecuciones semanales de spells). Se usa la hora de ejecución (marca de 6 h), no el voto previo; el posible edge de anticiparse al voto de gobernanza no se testea aquí (ver K4-24).")
 print(doc["verdict"], doc["verdict_reasons"])

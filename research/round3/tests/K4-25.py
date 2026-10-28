@@ -34,5 +34,5 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sourc
      "range": f"{d.executed_ts.min():%Y-%m-%d}..{d.executed_ts.max():%Y-%m-%d} ({len(ev)} onboardings con activo identificado)"},
     {"name": "IPFS gateway ipfs.filebase.io", "url": "https://ipfs.filebase.io/ipfs/", "range": "títulos"},
     {"name": "Binance spot 1h (activo y BTC)", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/", "range": "2021..2026"}],
-    notes="Identificación de activo por título (regex). Los listados llegan a Aave tras votaciones y foros públicos semanas antes: el 'evento' de ejecución llega con la información ya descontada.")
+    notes="P&L con cost_rt=0.16 % (activo vs BTC, dos patas). Identificación de activo por título (regex). Los listados llegan a Aave tras votaciones y foros públicos semanas antes: el 'evento' de ejecución llega con la información ya descontada.")
 print(doc["verdict"], doc["verdict_reasons"])

@@ -19,7 +19,7 @@ def _regime(btc_1h: pd.Series) -> pd.Series:
 
 
 def multi_asset_event(prices: dict[str, pd.Series], btc: pd.Series, events: list[tuple[pd.Timestamp, str]], hours: int, *,
-                      expected_sign: int, n_placebo: int = 3000, seed: int = 0, cost_rt: float = 0.0008, start_hours: int = 0) -> dict:
+                      expected_sign: int, n_placebo: int = 3000, seed: int = 0, cost_rt: float = 0.0016, start_hours: int = 0) -> dict:
     rng = np.random.default_rng(seed)
     lb = np.log(btc.dropna()); lb.index = pd.DatetimeIndex(lb.index).tz_convert("UTC") if lb.index.tz else lb.index.tz_localize("UTC")
     reg = _regime(btc)

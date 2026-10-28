@@ -55,5 +55,5 @@ doc = verdict.write_result(ID, TITLE, variants=variants, tester="T4", data_sourc
      "range": f"{bad.index[0]:%Y-%m-%d}..{bad.index[-1]:%Y-%m-%d} ({len(bad)} snapshots)"},
     {"name": "Binance spot AAVEUSDT 1h / 1d", "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/AAVEUSDT/", "range": f"{aave1h.index[0]:%Y-%m-%d}..{aave1h.index[-1]:%Y-%m-%d}"},
     {"name": "Chaos Labs / Gauntlet risk dashboards", "url": "https://community.chaoslabs.xyz/aave/risk/overview", "range": "no usado: gated"}],
-    notes=f"INCONCLUSO, no refuta el mecanismo: cero eventos observables (el harness devuelve REFUTADA por n<5). SUB-POWERED. Eventos ≥50k: {len(e50)}, ≥200k: {len(e200)}; bad debt máx observada USD {float(bad.max()):,.0f}. Proxy de posiciones insolventes entre snapshots (2 días), no el deficit contable del protocolo.")
+    notes=f"REFUTADA por falta de potencia (n=0 eventos observables). No es evidencia contra el mecanismo. SUB-POWERED. Eventos ≥50k: {len(e50)}, ≥200k: {len(e200)}; bad debt máx observada USD {float(bad.max()):,.0f}. Proxy de posiciones insolventes entre snapshots (2 días), no el deficit contable del protocolo.")
 print(doc["verdict"], doc["verdict_reasons"])
