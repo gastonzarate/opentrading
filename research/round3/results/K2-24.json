@@ -1,0 +1,456 @@
+{
+ "schema_version": 1,
+ "id": "K2-24",
+ "block": "K2",
+ "title": "Scheduled Token Burn Countdown (BNB auto-burn)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.312537 (efecto 0.0166106)"
+ ],
+ "checks": {
+  "p": 0.312537,
+  "p_adj_bonferroni": 0.937611,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": false,
+  "vol_ok": false,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "pre5d_nominal17",
+  "kind": "event",
+  "window": [
+   "-5D",
+   "0D"
+  ],
+  "n_events": 34,
+  "mean_car": 0.0166106,
+  "placebo_mean": 0.00443746,
+  "p_placebo": 0.312537,
+  "hit_rate": 0.558824,
+  "is_mean": 0.0330291,
+  "oos_mean": -0.00684445,
+  "oos_p": 0.417117,
+  "volnorm_mean": 0.304421,
+  "volnorm_p": 0.220156,
+  "pnl_total": 0.615074,
+  "sharpe": 0.518759,
+  "max_dd": -0.234781,
+  "ann_return": 0.0685344,
+  "n_trades": 34,
+  "sharpe_bull": 0.392981,
+  "sharpe_bear": 0.794963
+ },
+ "metrics": {
+  "window": [
+   "-5D",
+   "0D"
+  ],
+  "n_events": 34,
+  "n_candidates": 2559,
+  "match": [
+   "regime"
+  ],
+  "expected_sign": 1,
+  "mean": 0.0166106,
+  "placebo_mean": 0.00443746,
+  "placebo_sd": 0.0123761,
+  "p_placebo": 0.312537,
+  "p_one_sided": 0.155769,
+  "strata_without_candidates": [],
+  "median": 0.0175109,
+  "hit_rate": 0.558824,
+  "t_vs_pool": 1.09477,
+  "sign_test_p": 0.607591,
+  "vol_normalized": {
+   "mean": 0.304421,
+   "placebo_mean": 0.00781044,
+   "placebo_sd": 0.24911,
+   "p_placebo": 0.220156,
+   "p_one_sided": 0.106379,
+   "strata_without_candidates": [],
+   "n": 34
+  },
+  "oos": {
+   "is": {
+    "n": 20,
+    "from": "2018-07-17 00:00:00+00:00",
+    "mean": 0.0330291,
+    "placebo_mean": 0.00544464,
+    "placebo_sd": 0.0193341,
+    "p_placebo": 0.140172,
+    "p_one_sided": 0.0769846,
+    "strata_without_candidates": []
+   },
+   "oos": {
+    "n": 14,
+    "from": "2023-07-17 00:00:00+00:00",
+    "mean": -0.00684445,
+    "placebo_mean": 0.00283869,
+    "placebo_sd": 0.0119984,
+    "p_placebo": 0.417117,
+    "p_one_sided": 0.791042,
+    "strata_without_candidates": []
+   }
+  },
+  "by_year": {
+   "2018": 0.00639559,
+   "2019": 0.0576624,
+   "2020": 0.0472198,
+   "2021": 0.0345835,
+   "2022": 0.0337423,
+   "2023": -0.0196532,
+   "2024": -0.0105928,
+   "2025": -0.000878063,
+   "2026": -0.00409178
+  },
+  "events": [
+   {
+    "anchor": "2018-07-17 00:00:00+00:00",
+    "ret": -0.00278761,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-10-17 00:00:00+00:00",
+    "ret": 0.0155788,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-01-17 00:00:00+00:00",
+    "ret": 0.0244752,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-04-17 00:00:00+00:00",
+    "ret": 0.0815557,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-07-17 00:00:00+00:00",
+    "ret": 0.0233454,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-10-17 00:00:00+00:00",
+    "ret": 0.101273,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-01-17 00:00:00+00:00",
+    "ret": 0.0489411,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-04-17 00:00:00+00:00",
+    "ret": 0.0987812,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-07-17 00:00:00+00:00",
+    "ret": -0.0152855,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-10-17 00:00:00+00:00",
+    "ret": 0.0564425,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-01-17 00:00:00+00:00",
+    "ret": 0.105974,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-04-17 00:00:00+00:00",
+    "ret": -0.0561044,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-07-17 00:00:00+00:00",
+    "ret": 0.0259433,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2021-10-17 00:00:00+00:00",
+    "ret": 0.0625213,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2022-01-17 00:00:00+00:00",
+    "ret": 0.0648015,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-04-17 00:00:00+00:00",
+    "ret": 0.0347014,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-07-17 00:00:00+00:00",
+    "ret": 0.0420146,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-10-17 00:00:00+00:00",
+    "ret": -0.00654835,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-01-17 00:00:00+00:00",
+    "ret": -0.117453,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-04-17 00:00:00+00:00",
+    "ret": 0.0724119,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-07-17 00:00:00+00:00",
+    "ret": -0.0128472,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-10-17 00:00:00+00:00",
+    "ret": -0.0207243,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2024-01-17 00:00:00+00:00",
+    "ret": 0.0940427,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-04-17 00:00:00+00:00",
+    "ret": -0.0245176,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-07-17 00:00:00+00:00",
+    "ret": -0.0326297,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2024-11-17 00:00:00+00:00",
+    "ret": -0.0792667,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-01-17 00:00:00+00:00",
+    "ret": -0.0391554,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-04-17 00:00:00+00:00",
+    "ret": -0.0126005,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2025-07-17 00:00:00+00:00",
+    "ret": 0.0172889,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-10-17 00:00:00+00:00",
+    "ret": 0.0309548,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2026-01-17 00:00:00+00:00",
+    "ret": -0.0119128,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-04-17 00:00:00+00:00",
+    "ret": 0.017733,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-07-17 00:00:00+00:00",
+    "ret": -0.00401125,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-10-17 00:00:00+00:00",
+    "ret": -0.0181761,
+    "regime": 1.0
+   }
+  ],
+  "kind": "event",
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": null,
+   "bars": 3278,
+   "periods_per_year": 365.25,
+   "exposure": 0.0518609,
+   "n_trades": 34,
+   "win_rate": 0.558824,
+   "avg_trade": 0.0180904,
+   "gross_total": 0.642274,
+   "cost_total": 0.0272,
+   "funding_total": 0.0,
+   "total": 0.615074,
+   "ann_return": 0.0685344,
+   "ann_vol": 0.132112,
+   "sharpe": 0.518759,
+   "max_dd": -0.234781,
+   "by_regime": {
+    "BULL": {
+     "total": 0.283527,
+     "ann_return": 0.062197,
+     "ann_vol": 0.15827,
+     "sharpe": 0.392981,
+     "max_dd": -0.203766,
+     "bars": 1665,
+     "n_trades": 16,
+     "win_rate": 0.5625
+    },
+    "BEAR": {
+     "total": 0.331548,
+     "ann_return": 0.0810018,
+     "ann_vol": 0.101894,
+     "sharpe": 0.794963,
+     "max_dd": -0.152995,
+     "bars": 1495,
+     "n_trades": 18,
+     "win_rate": 0.555556
+    }
+   }
+  },
+  "range": [
+   "2018-07-17 00:00:00+00:00",
+   "2026-10-17 00:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 34,
+  "placebo_candidates": 2559,
+  "trades": 34
+ },
+ "variants_tested": [
+  {
+   "name": "pre5d_nominal17",
+   "description": "[−5d,0] vs día nominal 17 (causal), BNB/BTC",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-5D",
+     "0D"
+    ],
+    "n_events": 34,
+    "mean_car": 0.0166106,
+    "placebo_mean": 0.00443746,
+    "p_placebo": 0.312537,
+    "hit_rate": 0.558824,
+    "is_mean": 0.0330291,
+    "oos_mean": -0.00684445,
+    "oos_p": 0.417117,
+    "volnorm_mean": 0.304421,
+    "volnorm_p": 0.220156,
+    "pnl_total": 0.615074,
+    "sharpe": 0.518759,
+    "max_dd": -0.234781,
+    "ann_return": 0.0685344,
+    "n_trades": 34,
+    "sharpe_bull": 0.392981,
+    "sharpe_bear": 0.794963
+   }
+  },
+  {
+   "name": "pre5d_actual",
+   "description": "[−5d,0] vs fecha real del burn (ex post)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-5D",
+     "0D"
+    ],
+    "n_events": 34,
+    "mean_car": 0.00737903,
+    "placebo_mean": 0.00459136,
+    "p_placebo": 0.816837,
+    "hit_rate": 0.441176,
+    "is_mean": 0.0140347,
+    "oos_mean": -0.00212909,
+    "oos_p": 0.631274,
+    "volnorm_mean": -0.0906343,
+    "volnorm_p": 0.65247,
+    "pnl_total": 0.291539,
+    "sharpe": 0.262809,
+    "max_dd": -0.361152,
+    "ann_return": 0.0324846,
+    "n_trades": 34,
+    "sharpe_bull": 0.231626,
+    "sharpe_bear": 0.333477
+   }
+  },
+  {
+   "name": "post5d_actual",
+   "description": "[0,+5d] tras el burn (esperado −: vender la noticia)",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "5D"
+    ],
+    "n_events": 34,
+    "mean_car": 0.00477619,
+    "placebo_mean": 0.00507889,
+    "p_placebo": 0.981204,
+    "hit_rate": 0.470588,
+    "is_mean": 0.0104013,
+    "oos_mean": -0.00325974,
+    "oos_p": 0.579084,
+    "volnorm_mean": -0.0550922,
+    "volnorm_p": 0.721656,
+    "pnl_total": -0.246765,
+    "sharpe": -0.240099,
+    "max_dd": -0.496201,
+    "ann_return": -0.0274957,
+    "n_trades": 34,
+    "sharpe_bull": -0.603026,
+    "sharpe_bear": 0.430171
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.312537,
+  "p_adj": 0.937611
+ },
+ "data_sources": [
+  {
+   "name": "bnbburn.info /api/getQuarterBurns (NodeReal)",
+   "url": "https://www.bnbburn.info/api/getQuarterBurns",
+   "range": "2017-10-18..2026-10-19 (37 burns)"
+  },
+  {
+   "name": "Binance spot BNBUSDT 1d",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BNBUSDT/1d/",
+   "range": "2017-11-07..2026-10-28"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-18..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2018-07-17 00:00:00+00:00",
+  "end": "2026-10-17 00:00:00+00:00"
+ },
+ "notes": "34 burns usables (nominal) de 37 publicados. Fechas reales entre el 15 y 24 del mes: la ventana pre se ancla al día 17 nominal. Solo BNB (único burn trimestral con fórmula y calendario públicos). tester=T3 (apoyo a T5).",
+ "script": "research/round3/tests/K2-24.py",
+ "tester": "T3 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "ffd5da1",
+ "generated_at": "2026-10-28T15:24:51+00:00"
+}

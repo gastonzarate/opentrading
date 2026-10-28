@@ -69,7 +69,8 @@ def finalize(hid, title, variants, data_sources, notes, vol_type=False, **kw):
             and checks.get("oos_ok") and checks.get("vol_ok") and not checks.get("pnl_ok"):
         override, reason = verdict.EDGE, ("hipótesis de volatilidad/régimen: no hay regla direccional con P&L; el resto de "
                                           "criterios (Bonferroni, signo, OOS, control de vol previa) se cumple")
-    doc = verdict.write_result(hid, title, variants=variants, data_sources=data_sources, notes=notes, tester=TESTER,
+    tester = kw.pop("tester", TESTER)
+    doc = verdict.write_result(hid, title, variants=variants, data_sources=data_sources, notes=notes, tester=tester,
                                override=override, override_reason=reason, **kw)
     print(hid, doc["verdict"], doc["verdict_reasons"])
     for v in variants:

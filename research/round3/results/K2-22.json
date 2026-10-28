@@ -1,0 +1,345 @@
+{
+ "schema_version": 1,
+ "id": "K2-22",
+ "block": "K2",
+ "title": "Exchange API Rate-Limit/Spec Change as Flow Tell (Binance spot)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.267347 (efecto 1.00908)"
+ ],
+ "checks": {
+  "p": 0.267347,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": false,
+  "vol_ok": false,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "rl_vol_28d",
+  "kind": "event",
+  "window": [
+   "0D",
+   "28D"
+  ],
+  "n_events": 22,
+  "mean_car": 1.00908,
+  "placebo_mean": -0.821231,
+  "p_placebo": 0.267347,
+  "hit_rate": 0.545455,
+  "is_mean": 3.20987,
+  "oos_mean": -2.16983,
+  "oos_p": 0.723055,
+  "volnorm_mean": 0.91426,
+  "volnorm_p": 0.0973805
+ },
+ "metrics": {
+  "window": [
+   "0D",
+   "28D"
+  ],
+  "n_events": 22,
+  "n_candidates": 1261,
+  "match": [
+   "regime"
+  ],
+  "expected_sign": 1,
+  "mean": 1.00908,
+  "placebo_mean": -0.821231,
+  "placebo_sd": 1.64602,
+  "p_placebo": 0.267347,
+  "p_one_sided": 0.136173,
+  "strata_without_candidates": [],
+  "median": 1.09769,
+  "hit_rate": 0.545455,
+  "t_vs_pool": -1.73796,
+  "sign_test_p": 0.831812,
+  "vol_normalized": {
+   "mean": 0.91426,
+   "placebo_mean": -0.580636,
+   "placebo_sd": 0.893873,
+   "p_placebo": 0.0973805,
+   "p_one_sided": 0.0475905,
+   "strata_without_candidates": [],
+   "n": 22
+  },
+  "oos": {
+   "is": {
+    "n": 13,
+    "from": "2018-07-18 00:00:00+00:00",
+    "mean": 3.20987,
+    "placebo_mean": -1.4714,
+    "placebo_sd": 2.00058,
+    "p_placebo": 0.0211958,
+    "p_one_sided": 0.0105979,
+    "strata_without_candidates": []
+   },
+   "oos": {
+    "n": 9,
+    "from": "2023-02-17 00:00:00+00:00",
+    "mean": -2.16983,
+    "placebo_mean": -1.23678,
+    "placebo_sd": 2.59163,
+    "p_placebo": 0.723055,
+    "p_one_sided": 0.632274,
+    "strata_without_candidates": []
+   }
+  },
+  "by_year": {
+   "2018": 13.8006,
+   "2019": 0.189407,
+   "2020": 4.8941,
+   "2021": 3.05533,
+   "2022": 0.510831,
+   "2023": 4.85608,
+   "2024": -7.3063,
+   "2025": -4.21115,
+   "2026": -6.85069
+  },
+  "events": [
+   {
+    "anchor": "2018-07-18 00:00:00+00:00",
+    "ret": 9.82469,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-11-13 00:00:00+00:00",
+    "ret": 17.7764,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-03-12 00:00:00+00:00",
+    "ret": 7.12206,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-08-15 00:00:00+00:00",
+    "ret": -9.8345,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-11-13 00:00:00+00:00",
+    "ret": 3.28067,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-04-23 00:00:00+00:00",
+    "ret": 4.8941,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2021-04-26 00:00:00+00:00",
+    "ret": 6.69207,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-11-01 00:00:00+00:00",
+    "ret": -0.581403,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2022-02-24 00:00:00+00:00",
+    "ret": 4.90284,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-05-17 00:00:00+00:00",
+    "ret": -1.64167,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-06-15 00:00:00+00:00",
+    "ret": 0.884383,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-08-23 00:00:00+00:00",
+    "ret": 7.44541,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-12-05 00:00:00+00:00",
+    "ret": -9.03681,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-02-17 00:00:00+00:00",
+    "ret": 4.85276,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-08-25 00:00:00+00:00",
+    "ret": -2.43496,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-10-19 00:00:00+00:00",
+    "ret": 12.1504,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-04-02 00:00:00+00:00",
+    "ret": -5.86194,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-06-06 00:00:00+00:00",
+    "ret": -8.75067,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-03-05 00:00:00+00:00",
+    "ret": -8.59686,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-04-07 00:00:00+00:00",
+    "ret": -5.34757,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2025-08-07 00:00:00+00:00",
+    "ret": 1.31099,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2026-03-27 00:00:00+00:00",
+    "ret": -6.85069,
+    "regime": -1.0
+   }
+  ],
+  "kind": "event",
+  "range": [
+   "2018-07-18 00:00:00+00:00",
+   "2026-03-27 00:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 22,
+  "placebo_candidates": 1261,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "rl_vol_28d",
+   "description": "volumen BTCUSDT spot [0,+28d] tras cambio de rate-limit/weight",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "28D"
+    ],
+    "n_events": 22,
+    "mean_car": 1.00908,
+    "placebo_mean": -0.821231,
+    "p_placebo": 0.267347,
+    "hit_rate": 0.545455,
+    "is_mean": 3.20987,
+    "oos_mean": -2.16983,
+    "oos_p": 0.723055,
+    "volnorm_mean": 0.91426,
+    "volnorm_p": 0.0973805
+   }
+  },
+  {
+   "name": "rl_vol_14d",
+   "description": "[0,+14d]",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "14D"
+    ],
+    "n_events": 22,
+    "mean_car": 0.364676,
+    "placebo_mean": -0.593656,
+    "p_placebo": 0.347331,
+    "hit_rate": 0.454545,
+    "is_mean": 0.930404,
+    "oos_mean": -0.452488,
+    "oos_p": 0.710658,
+    "volnorm_mean": 0.482456,
+    "volnorm_p": 0.15177
+   }
+  },
+  {
+   "name": "newep_vol_28d",
+   "description": "eventos 'Added/new endpoint' [0,+28d]",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "28D"
+    ],
+    "n_events": 33,
+    "mean_car": 1.45986,
+    "placebo_mean": -1.27944,
+    "p_placebo": 0.0893821,
+    "hit_rate": 0.545455,
+    "is_mean": 2.6586,
+    "oos_mean": -0.167013,
+    "oos_p": 0.417716,
+    "volnorm_mean": 1.04108,
+    "volnorm_p": 0.0263947
+   }
+  },
+  {
+   "name": "rl_btc_ret_14d",
+   "description": "retorno BTC [0,+14d] tras rate-limit",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0D",
+     "14D"
+    ],
+    "n_events": 22,
+    "mean_car": -0.0045436,
+    "placebo_mean": 0.017006,
+    "p_placebo": 0.402719,
+    "hit_rate": 0.5,
+    "is_mean": -0.0157819,
+    "oos_mean": 0.0116895,
+    "oos_p": 0.919416,
+    "volnorm_mean": -0.511367,
+    "volnorm_p": 0.0515897
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.267347,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "binance-spot-api-docs CHANGELOG.md",
+   "url": "https://raw.githubusercontent.com/binance/binance-spot-api-docs/master/CHANGELOG.md",
+   "range": "2018-01-14..2026-10-27 (144 secciones)"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-18..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2018-07-18 00:00:00+00:00",
+  "end": "2026-03-27 00:00:00+00:00"
+ },
+ "notes": "22 eventos rate-limit/weight y 33 'Added' tras deduplicar (racimos de 28d) y recortar a la muestra de precios. Exploratorio (N chico). Fecha de sección = fecha del cambio documentado; algunas entradas anuncian cambios futuros (no distingue).",
+ "script": "research/round3/tests/K2-22.py",
+ "tester": "T3 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "ffd5da1",
+ "generated_at": "2026-10-28T15:25:13+00:00"
+}
