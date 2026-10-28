@@ -12,6 +12,8 @@
   "kind": "event",
   "window": null,
   "n_events": 0,
+  "n_raw": 0,
+  "n_unique": 0,
   "mean_car": null,
   "placebo_mean": null,
   "p_placebo": null,
@@ -29,6 +31,8 @@
   "kind": "event",
   "window": null,
   "n_events": 0,
+  "n_raw": 0,
+  "n_unique": 0,
   "mean_car": null,
   "placebo_mean": null,
   "p_placebo": null,
@@ -42,12 +46,20 @@
  "metrics": {
   "error": "eventos insuficientes (n=0)",
   "n_events": 0,
+  "n_raw": 0,
+  "n_unique": 0,
+  "n_dup_instant": 0,
+  "n_dup_bar": 0,
   "kind": "event"
  },
  "n": {
   "events": 0,
+  "events_raw": 0,
+  "events_unique": 0,
   "placebo_candidates": null,
-  "trades": null
+  "trades": null,
+  "events_dup_instant": 0,
+  "events_dup_bar": 0
  },
  "variants_tested": [
   {
@@ -58,6 +70,8 @@
     "kind": "event",
     "window": null,
     "n_events": 0,
+    "n_raw": 0,
+    "n_unique": 0,
     "mean_car": null,
     "placebo_mean": null,
     "p_placebo": null,
@@ -77,6 +91,8 @@
     "kind": "event",
     "window": null,
     "n_events": 0,
+    "n_raw": 0,
+    "n_unique": 0,
     "mean_car": null,
     "placebo_mean": null,
     "p_placebo": null,
@@ -143,10 +159,10 @@
   "start": null,
   "end": null
  },
- "notes": "INCONCLUSO, no refuta el mecanismo: cero eventos observables (el harness devuelve REFUTADA por n<5). SUB-POWERED. Eventos ≥50k: 0, ≥200k: 0; bad debt máx observada USD 8. Proxy de posiciones insolventes entre snapshots (2 días), no el deficit contable del protocolo.",
+ "notes": "REFUTADA por falta de potencia (n=0 eventos observables). No es evidencia contra el mecanismo. SUB-POWERED. Eventos ≥50k: 0, ≥200k: 0; bad debt máx observada USD 8. Proxy de posiciones insolventes entre snapshots (2 días), no el deficit contable del protocolo.",
  "script": "research/round3/tests/K4-04.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "01d8843-dirty",
- "generated_at": "2026-10-28T19:57:34+00:00"
+ "git_commit": "7defff0",
+ "generated_at": "2026-10-28T20:00:18+00:00"
 }

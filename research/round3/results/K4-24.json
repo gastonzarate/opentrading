@@ -6,10 +6,10 @@
  "verdict": "REFUTADA",
  "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "null: p=0.536155 (efecto -0.00415088)"
+  "null: p=0.53882 (efecto -0.00415088)"
  ],
  "checks": {
-  "p": 0.536155,
+  "p": 0.53882,
   "p_adj_bonferroni": 1.0,
   "n_variants": 4,
   "sign_matches_mechanism": true,
@@ -28,22 +28,24 @@
    "48h"
   ],
   "n_events": 52,
+  "n_raw": null,
+  "n_unique": null,
   "mean_car": -0.00415088,
-  "placebo_mean": -2.65267e-06,
-  "p_placebo": 0.536155,
+  "placebo_mean": -3.65025e-05,
+  "p_placebo": 0.53882,
   "hit_rate": 0.615385,
   "is_mean": -0.00643436,
   "oos_mean": -0.000780036,
-  "oos_p": 0.934355,
+  "oos_p": 0.927358,
   "volnorm_mean": -0.238285,
-  "volnorm_p": 0.187271,
-  "pnl_total": 0.174246,
-  "sharpe": 0.35557,
-  "max_dd": -0.237431,
-  "ann_return": 0.035279,
+  "volnorm_p": 0.186938,
+  "pnl_total": 0.132646,
+  "sharpe": 0.27068,
+  "max_dd": -0.247831,
+  "ann_return": 0.0268564,
   "n_trades": 52,
-  "sharpe_bull": -0.0293686,
-  "sharpe_bear": 1.67375
+  "sharpe_bull": -0.104886,
+  "sharpe_bear": 1.54334
  },
  "metrics": {
   "kind": "event",
@@ -52,44 +54,44 @@
    "48h"
   ],
   "n_events": 52,
-  "n_candidates": 243925,
+  "n_candidates": 243933,
   "match": [
    "asset",
    "regime"
   ],
   "expected_sign": -1,
   "mean": -0.00415088,
-  "placebo_mean": -2.65267e-06,
-  "placebo_sd": 0.00665162,
-  "p_placebo": 0.536155,
-  "p_one_sided": 0.270576,
+  "placebo_mean": -3.65025e-05,
+  "placebo_sd": 0.00666161,
+  "p_placebo": 0.53882,
+  "p_one_sided": 0.272243,
   "n": 52,
   "median": -0.00446396,
   "hit_rate": 0.615385,
   "vol_normalized": {
    "mean": -0.238285,
-   "placebo_mean": -0.00188844,
-   "placebo_sd": 0.182916,
-   "p_placebo": 0.187271,
-   "p_one_sided": 0.0843052,
+   "placebo_mean": -0.00239657,
+   "placebo_sd": 0.182455,
+   "p_placebo": 0.186938,
+   "p_one_sided": 0.0853049,
    "n": 52
   },
   "oos": {
    "is": {
     "mean": -0.00643436,
-    "placebo_mean": 0.000179932,
-    "placebo_sd": 0.00906326,
-    "p_placebo": 0.450183,
-    "p_one_sided": 0.23059,
+    "placebo_mean": 0.000195652,
+    "placebo_sd": 0.00904856,
+    "p_placebo": 0.449517,
+    "p_one_sided": 0.231923,
     "n": 31,
     "from": "2021-11-01 00:00:00+00:00"
    },
    "oos": {
     "mean": -0.000780036,
-    "placebo_mean": 1.86266e-05,
-    "placebo_sd": 0.00984796,
-    "p_placebo": 0.934355,
-    "p_one_sided": 0.484505,
+    "placebo_mean": 6.28994e-05,
+    "placebo_sd": 0.00987405,
+    "p_placebo": 0.927358,
+    "p_one_sided": 0.477841,
     "n": 21,
     "from": "2024-04-21 21:00:00+00:00"
    }
@@ -121,18 +123,18 @@
    }
   },
   "pnl": {
-   "total": 0.174246,
-   "sharpe": 0.35557,
-   "max_dd": -0.237431,
-   "ann_return": 0.035279,
+   "total": 0.132646,
+   "sharpe": 0.27068,
+   "max_dd": -0.247831,
+   "ann_return": 0.0268564,
    "n_trades": 52,
    "by_regime": {
     "BULL": {
-     "sharpe": -0.0293686,
+     "sharpe": -0.104886,
      "n": 34
     },
     "BEAR": {
-     "sharpe": 1.67375,
+     "sharpe": 1.54334,
      "n": 18
     }
    }
@@ -406,8 +408,12 @@
  },
  "n": {
   "events": 52,
-  "placebo_candidates": 243925,
-  "trades": 52
+  "events_raw": null,
+  "events_unique": null,
+  "placebo_candidates": 243933,
+  "trades": 52,
+  "events_dup_instant": null,
+  "events_dup_bar": null
  },
  "variants_tested": [
   {
@@ -421,22 +427,24 @@
      "48h"
     ],
     "n_events": 52,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.00415088,
-    "placebo_mean": -2.65267e-06,
-    "p_placebo": 0.536155,
+    "placebo_mean": -3.65025e-05,
+    "p_placebo": 0.53882,
     "hit_rate": 0.615385,
     "is_mean": -0.00643436,
     "oos_mean": -0.000780036,
-    "oos_p": 0.934355,
+    "oos_p": 0.927358,
     "volnorm_mean": -0.238285,
-    "volnorm_p": 0.187271,
-    "pnl_total": 0.174246,
-    "sharpe": 0.35557,
-    "max_dd": -0.237431,
-    "ann_return": 0.035279,
+    "volnorm_p": 0.186938,
+    "pnl_total": 0.132646,
+    "sharpe": 0.27068,
+    "max_dd": -0.247831,
+    "ann_return": 0.0268564,
     "n_trades": 52,
-    "sharpe_bull": -0.0293686,
-    "sharpe_bear": 1.67375
+    "sharpe_bull": -0.104886,
+    "sharpe_bear": 1.54334
    }
   },
   {
@@ -450,22 +458,24 @@
      "72h"
     ],
     "n_events": 52,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.00410962,
-    "placebo_mean": 0.000173772,
-    "p_placebo": 0.519494,
+    "placebo_mean": 0.000202175,
+    "p_placebo": 0.517494,
     "hit_rate": 0.653846,
     "is_mean": -0.0071318,
     "oos_mean": 0.000351682,
-    "oos_p": 0.976341,
+    "oos_p": 0.988337,
     "volnorm_mean": -0.251904,
-    "volnorm_p": 0.137954,
-    "pnl_total": 0.1721,
-    "sharpe": 0.312839,
-    "max_dd": -0.291569,
-    "ann_return": 0.0348446,
+    "volnorm_p": 0.141619,
+    "pnl_total": 0.1305,
+    "sharpe": 0.23722,
+    "max_dd": -0.298769,
+    "ann_return": 0.026422,
     "n_trades": 52,
-    "sharpe_bull": -0.00247852,
-    "sharpe_bear": 1.09878
+    "sharpe_bull": -0.077026,
+    "sharpe_bear": 1.01751
    }
   },
   {
@@ -479,22 +489,24 @@
      "48h"
     ],
     "n_events": 8,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.000937745,
-    "placebo_mean": -0.00109972,
-    "p_placebo": 0.993002,
+    "placebo_mean": -0.00107243,
+    "p_placebo": 0.997334,
     "hit_rate": 0.5,
     "is_mean": 0.0118362,
     "oos_mean": -0.0137117,
-    "oos_p": 0.582473,
+    "oos_p": 0.578141,
     "volnorm_mean": 0.0160083,
-    "volnorm_p": 0.858714,
-    "pnl_total": 0.00110196,
-    "sharpe": 0.00884026,
-    "max_dd": -0.0731544,
-    "ann_return": 0.000314692,
+    "volnorm_p": 0.853382,
+    "pnl_total": -0.00529804,
+    "sharpe": -0.0425024,
+    "max_dd": -0.0771544,
+    "ann_return": -0.00151299,
     "n_trades": 8,
     "sharpe_bull": null,
-    "sharpe_bear": 0.118267
+    "sharpe_bear": 0.0730311
    }
   },
   {
@@ -508,6 +520,8 @@
      "48h"
     ],
     "n_events": 630,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.00521233,
     "placebo_mean": 0.000990595,
     "p_placebo": 0.00399867,
@@ -517,20 +531,20 @@
     "oos_p": 0.205265,
     "volnorm_mean": -0.231206,
     "volnorm_p": 0.000333222,
-    "pnl_total": 2.77977,
-    "sharpe": 1.62729,
-    "max_dd": -0.732364,
-    "ann_return": 0.533531,
+    "pnl_total": 2.27577,
+    "sharpe": 1.33225,
+    "max_dd": -0.804364,
+    "ann_return": 0.436797,
     "n_trades": 630,
-    "sharpe_bull": 1.79907,
-    "sharpe_bear": 1.19469
+    "sharpe_bull": 1.52166,
+    "sharpe_bear": 0.844812
    }
   }
  ],
  "n_variants": 4,
  "multiple_comparisons": {
   "method": "bonferroni",
-  "p_raw": 0.536155,
+  "p_raw": 0.53882,
   "p_adj": 1.0
  },
  "data_sources": [
@@ -554,10 +568,10 @@
   "start": "2021-11-01 00:00:00+00:00",
   "end": "2026-10-10 12:00:00+00:00"
  },
- "notes": "No se decodificó el calldata de los payloads (solo título): 'Risk Parameter Updates' genéricos quedan fuera. Muchos TIGHT son congelamientos de activos pequeños/mercados v2 sin impacto sobre ETH. SUB-POWERED. AVISO sobre el control: con 630 eventos no-riesgo (ETH-BTC) el CAR es -0.52 % (p=0.004), es decir ETH rinde peor que BTC alrededor de CUALQUIER ejecución; con tantos eventos las ventanas placebo disponibles (fuera de +-1 ventana de eventos) son pocas y no representativas, así que ese control no es un null limpio y no valida ni invalida el resultado TIGHT.",
+ "notes": "P&L con cost_rt=0.16 % (activo vs BTC, dos patas). No se decodificó el calldata de los payloads (solo título): 'Risk Parameter Updates' genéricos quedan fuera. Muchos TIGHT son congelamientos de activos pequeños/mercados v2 sin impacto sobre ETH. SUB-POWERED. AVISO sobre el control: con 630 eventos no-riesgo (ETH-BTC) el CAR es -0.52 % (p=0.004), es decir ETH rinde peor que BTC alrededor de CUALQUIER ejecución; con tantos eventos las ventanas placebo disponibles (fuera de +-1 ventana de eventos) son pocas y no representativas, así que ese control no es un null limpio y no valida ni invalida el resultado TIGHT.",
  "script": "research/round3/tests/K4-24.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "17bb2f9-dirty",
- "generated_at": "2026-10-28T18:21:31+00:00"
+ "git_commit": "7defff0",
+ "generated_at": "2026-10-28T20:06:57+00:00"
 }

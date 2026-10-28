@@ -6,10 +6,10 @@
  "verdict": "REFUTADA",
  "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "null: p=0.467511 (efecto -0.0136305)"
+  "null: p=0.464179 (efecto -0.0136305)"
  ],
  "checks": {
-  "p": 0.467511,
+  "p": 0.464179,
   "p_adj_bonferroni": 1.0,
   "n_variants": 3,
   "sign_matches_mechanism": false,
@@ -28,22 +28,24 @@
    "168h"
   ],
   "n_events": 34,
+  "n_raw": null,
+  "n_unique": null,
   "mean_car": -0.0136305,
-  "placebo_mean": -0.00214314,
-  "p_placebo": 0.467511,
+  "placebo_mean": -0.00214857,
+  "p_placebo": 0.464179,
   "hit_rate": 0.411765,
   "is_mean": -0.010536,
   "oos_mean": -0.0180513,
-  "oos_p": 0.321559,
+  "oos_p": 0.316894,
   "volnorm_mean": -0.349739,
-  "volnorm_p": 0.136288,
-  "pnl_total": -0.490638,
-  "sharpe": -0.671529,
-  "max_dd": -0.5795,
-  "ann_return": -0.123505,
+  "volnorm_p": 0.137621,
+  "pnl_total": -0.517838,
+  "sharpe": -0.708758,
+  "max_dd": -0.5979,
+  "ann_return": -0.130352,
   "n_trades": 34,
-  "sharpe_bull": -0.384123,
-  "sharpe_bear": -1.47104
+  "sharpe_bull": -0.420671,
+  "sharpe_bear": -1.51179
  },
  "metrics": {
   "kind": "event",
@@ -52,44 +54,44 @@
    "168h"
   ],
   "n_events": 34,
-  "n_candidates": 525149,
+  "n_candidates": 525167,
   "match": [
    "asset",
    "regime"
   ],
   "expected_sign": 1,
   "mean": -0.0136305,
-  "placebo_mean": -0.00214314,
-  "placebo_sd": 0.0158902,
-  "p_placebo": 0.467511,
-  "p_one_sided": 0.763745,
+  "placebo_mean": -0.00214857,
+  "placebo_sd": 0.0158625,
+  "p_placebo": 0.464179,
+  "p_one_sided": 0.766411,
   "n": 34,
   "median": -0.0128243,
   "hit_rate": 0.411765,
   "vol_normalized": {
    "mean": -0.349739,
-   "placebo_mean": -0.0178944,
-   "placebo_sd": 0.225601,
-   "p_placebo": 0.136288,
-   "p_one_sided": 0.940353,
+   "placebo_mean": -0.0185945,
+   "placebo_sd": 0.22595,
+   "p_placebo": 0.137621,
+   "p_one_sided": 0.939354,
    "n": 34
   },
   "oos": {
    "is": {
     "mean": -0.010536,
-    "placebo_mean": -0.00431553,
-    "placebo_sd": 0.0240003,
-    "p_placebo": 0.783072,
-    "p_one_sided": 0.596135,
+    "placebo_mean": -0.00429462,
+    "placebo_sd": 0.0240339,
+    "p_placebo": 0.784738,
+    "p_one_sided": 0.596468,
     "n": 20,
     "from": "2022-01-28 21:00:00+00:00"
    },
    "oos": {
     "mean": -0.0180513,
-    "placebo_mean": 0.00137804,
-    "placebo_sd": 0.0193374,
-    "p_placebo": 0.321559,
-    "p_one_sided": 0.842053,
+    "placebo_mean": 0.00136253,
+    "placebo_sd": 0.0193165,
+    "p_placebo": 0.316894,
+    "p_one_sided": 0.844385,
     "n": 14,
     "from": "2024-06-01 09:00:00+00:00"
    }
@@ -144,18 +146,18 @@
    }
   },
   "pnl": {
-   "total": -0.490638,
-   "sharpe": -0.671529,
-   "max_dd": -0.5795,
-   "ann_return": -0.123505,
+   "total": -0.517838,
+   "sharpe": -0.708758,
+   "max_dd": -0.5979,
+   "ann_return": -0.130352,
    "n_trades": 34,
    "by_regime": {
     "BULL": {
-     "sharpe": -0.384123,
+     "sharpe": -0.420671,
      "n": 24
     },
     "BEAR": {
-     "sharpe": -1.47104,
+     "sharpe": -1.51179,
      "n": 10
     }
    }
@@ -339,8 +341,12 @@
  },
  "n": {
   "events": 34,
-  "placebo_candidates": 525149,
-  "trades": 34
+  "events_raw": null,
+  "events_unique": null,
+  "placebo_candidates": 525167,
+  "trades": 34,
+  "events_dup_instant": null,
+  "events_dup_bar": null
  },
  "variants_tested": [
   {
@@ -354,22 +360,24 @@
      "168h"
     ],
     "n_events": 34,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.0136305,
-    "placebo_mean": -0.00214314,
-    "p_placebo": 0.467511,
+    "placebo_mean": -0.00214857,
+    "p_placebo": 0.464179,
     "hit_rate": 0.411765,
     "is_mean": -0.010536,
     "oos_mean": -0.0180513,
-    "oos_p": 0.321559,
+    "oos_p": 0.316894,
     "volnorm_mean": -0.349739,
-    "volnorm_p": 0.136288,
-    "pnl_total": -0.490638,
-    "sharpe": -0.671529,
-    "max_dd": -0.5795,
-    "ann_return": -0.123505,
+    "volnorm_p": 0.137621,
+    "pnl_total": -0.517838,
+    "sharpe": -0.708758,
+    "max_dd": -0.5979,
+    "ann_return": -0.130352,
     "n_trades": 34,
-    "sharpe_bull": -0.384123,
-    "sharpe_bear": -1.47104
+    "sharpe_bull": -0.420671,
+    "sharpe_bear": -1.51179
    }
   },
   {
@@ -383,22 +391,24 @@
      "72h"
     ],
     "n_events": 34,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.00771742,
-    "placebo_mean": -0.00110371,
-    "p_placebo": 0.486171,
+    "placebo_mean": -0.0010935,
+    "p_placebo": 0.493502,
     "hit_rate": 0.264706,
     "is_mean": -0.00700381,
     "oos_mean": -0.00873687,
     "oos_p": 0.452183,
     "volnorm_mean": -0.188276,
-    "volnorm_p": 0.463179,
-    "pnl_total": -0.289592,
-    "sharpe": -0.814034,
-    "max_dd": -0.289592,
-    "ann_return": -0.0728971,
+    "volnorm_p": 0.459513,
+    "pnl_total": -0.316792,
+    "sharpe": -0.890492,
+    "max_dd": -0.316792,
+    "ann_return": -0.0797439,
     "n_trades": 34,
-    "sharpe_bull": -0.243321,
-    "sharpe_bear": -3.27892
+    "sharpe_bull": -0.315764,
+    "sharpe_bear": -3.39545
    }
   },
   {
@@ -412,29 +422,31 @@
      "168h"
     ],
     "n_events": 11,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.0116332,
-    "placebo_mean": -0.011112,
-    "p_placebo": 0.99067,
+    "placebo_mean": -0.011023,
+    "p_placebo": 0.989004,
     "hit_rate": 0.454545,
     "is_mean": 0.00575517,
     "oos_mean": -0.0324992,
-    "oos_p": 0.675108,
+    "oos_p": 0.666111,
     "volnorm_mean": -0.276238,
-    "volnorm_p": 0.697767,
-    "pnl_total": -0.136765,
-    "sharpe": -0.364648,
-    "max_dd": -0.268405,
-    "ann_return": -0.0676874,
+    "volnorm_p": 0.6991,
+    "pnl_total": -0.145565,
+    "sharpe": -0.388111,
+    "max_dd": -0.273205,
+    "ann_return": -0.0720427,
     "n_trades": 11,
-    "sharpe_bull": -0.418657,
-    "sharpe_bear": -0.249181
+    "sharpe_bull": -0.439992,
+    "sharpe_bear": -0.278851
    }
   }
  ],
  "n_variants": 3,
  "multiple_comparisons": {
   "method": "bonferroni",
-  "p_raw": 0.467511,
+  "p_raw": 0.464179,
   "p_adj": 1.0
  },
  "data_sources": [
@@ -458,10 +470,10 @@
   "start": "2022-01-28 21:00:00+00:00",
   "end": "2026-01-19 14:00:00+00:00"
  },
- "notes": "Identificación de activo por título (regex). Los listados llegan a Aave tras votaciones y foros públicos semanas antes: el 'evento' de ejecución llega con la información ya descontada.",
+ "notes": "P&L con cost_rt=0.16 % (activo vs BTC, dos patas). Identificación de activo por título (regex). Los listados llegan a Aave tras votaciones y foros públicos semanas antes: el 'evento' de ejecución llega con la información ya descontada.",
  "script": "research/round3/tests/K4-25.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "17bb2f9-dirty",
- "generated_at": "2026-10-28T18:21:34+00:00"
+ "git_commit": "7defff0",
+ "generated_at": "2026-10-28T20:07:02+00:00"
 }
