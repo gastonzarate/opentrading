@@ -18,7 +18,7 @@
   "pnl_ok": false,
   "phase_ok": true
  },
- "override_reason": "El diseño fijado exigía que el IC sobreviva al control por vol realizada Y por movimiento absoluto pasado de 7d. partial_all_controls: IC 0.031 (p=0.72) vs IC bruto 0.26: la señal es clustering de vol (actividad de exchanges ~ régimen de vol), no información adicional. El auto-veredicto solo miró el control por rv (0.156, p=0.04).",
+ "override_reason": "El diseño fijado exigía que el IC sobreviva al control por vol realizada Y por movimiento absoluto pasado de 7d. partial_all_controls: IC 0.031 (p=0.72) vs IC bruto 0.26: la señal es clustering de vol (actividad de exchanges ~ régimen de vol), no información adicional. El auto-veredicto solo miró el control por rv (0.156, p=0.04). Redundante con la persistencia de la vol (parcial HAR 0,078, p=0,055; heterogéneo entre fases, fase 2 0,14), según review/K2-09_check.py (df26f9f) de R: control HAR (|r| pasado 1D/7D/30D) sobre el diario completo; fases 0.025/0.065/0.142; correlación de la señal con el |r| de 7d ≈ 0.4. Mismo criterio que K1-21 (❌ por parcial no significativo).",
  "research_only": false,
  "primary": {
   "variant": "c2h_eth_btc",
@@ -431,6 +431,6 @@
  "script": "research/round3/tests/K2-09.py",
  "tester": "T2 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "7b23c2b-dirty",
- "generated_at": "2026-10-28T19:07:55+00:00"
+ "git_commit": "37d2b83",
+ "generated_at": "2026-10-28T19:11:26+00:00"
 }
