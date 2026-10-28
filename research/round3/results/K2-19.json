@@ -1,0 +1,390 @@
+{
+ "schema_version": 1,
+ "id": "K2-19",
+ "block": "K2",
+ "title": "Mining-Difficulty-Adjustment Timing (BTC)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.141429 (efecto -0.0991868)"
+ ],
+ "checks": {
+  "p": 0.141429,
+  "p_adj_bonferroni": 0.424287,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "ic_5D",
+  "kind": "continuous",
+  "horizon": "5D",
+  "ic_overlap": -0.0991868,
+  "hac_t_overlap": -1.57659,
+  "ic_nonoverlap": -0.0991868,
+  "p_perm": 0.141429,
+  "n_nonoverlap": 244,
+  "n_overlap": 244,
+  "is_ic": -0.129377,
+  "oos_ic": -0.0474915,
+  "partial_ic_vol": -0.0904492,
+  "partial_p_vol": 0.157921,
+  "lookahead_suspicious": false,
+  "pnl_total": 0.80798,
+  "sharpe": 0.225009,
+  "max_dd": -0.632776,
+  "ann_return": 0.0879856,
+  "n_trades": 164,
+  "sharpe_bull": 0.375201,
+  "sharpe_bear": 0.0545071
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": -1,
+  "primary": "5D",
+  "decision": "on_update",
+  "vol_window_bars": 30,
+  "range": [
+   "2017-08-24 02:00:00+00:00",
+   "2026-10-16 13:00:00+00:00"
+  ],
+  "horizons": {
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 244,
+    "ic_overlap": -0.111783,
+    "hac_t_overlap": -1.88833,
+    "overlap_bars_per_horizon": 1,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.111783,
+     "min": -0.111783,
+     "max": -0.111783,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.111783,
+    "p_perm": 0.105947,
+    "n_nonoverlap": 244,
+    "perm_block": 6,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.133872,
+    "oos": {
+     "is_ic": -0.144465,
+     "oos_ic": -0.0417918,
+     "is_n": 146,
+     "oos_n": 98,
+     "oos_p_perm": 0.692654,
+     "split_at": "2023-02-12 08:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.122245,
+      -0.193571,
+      -0.239082,
+      -0.170612,
+      0.126248
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.112486,
+     "p_perm": 0.0844578,
+     "n": 244
+    },
+    "fwd_mean_by_quintile": [
+     -0.000349367,
+     0.00469514,
+     0.00783639,
+     -0.00262699,
+     -0.019535
+    ]
+   },
+   "5D": {
+    "horizon": "5D",
+    "n_overlap": 244,
+    "ic_overlap": -0.0991868,
+    "hac_t_overlap": -1.57659,
+    "overlap_bars_per_horizon": 1,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0991868,
+     "min": -0.0991868,
+     "max": -0.0991868,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0991868,
+    "p_perm": 0.141429,
+    "n_nonoverlap": 244,
+    "perm_block": 6,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.13317,
+    "oos": {
+     "is_ic": -0.129377,
+     "oos_ic": -0.0474915,
+     "is_n": 146,
+     "oos_n": 98,
+     "oos_p_perm": 0.629185,
+     "split_at": "2023-02-12 08:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.181735,
+      -0.109592,
+      -0.140816,
+      -0.123776,
+      0.0764221
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0904492,
+     "p_perm": 0.157921,
+     "n": 244
+    },
+    "fwd_mean_by_quintile": [
+     0.000840751,
+     0.00130042,
+     -0.0043941,
+     0.00270865,
+     -0.0340951
+    ]
+   },
+   "7D": {
+    "horizon": "7D",
+    "n_overlap": 244,
+    "ic_overlap": -0.0822093,
+    "hac_t_overlap": -1.29257,
+    "overlap_bars_per_horizon": 1,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0822093,
+     "min": -0.0822093,
+     "max": -0.0822093,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0822093,
+    "p_perm": 0.205897,
+    "n_nonoverlap": 244,
+    "perm_block": 6,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.127081,
+    "oos": {
+     "is_ic": -0.148088,
+     "oos_ic": 0.0239275,
+     "is_n": 146,
+     "oos_n": 98,
+     "oos_p_perm": 0.810095,
+     "split_at": "2023-02-12 08:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.104388,
+      -0.163265,
+      -0.218673,
+      -0.0426531,
+      0.156101
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0815934,
+     "p_perm": 0.196902,
+     "n": 244
+    },
+    "fwd_mean_by_quintile": [
+     0.0078359,
+     0.0121045,
+     -0.00633577,
+     0.0116371,
+     -0.0270175
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.0991868,
+   "ic_lag1": 0.102665,
+   "signal_autocorr": -0.0721991,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 08:00:00+00:00",
+    "events": 7816
+   },
+   "bars": 80499,
+   "periods_per_year": 8766.0,
+   "exposure": 0.243804,
+   "n_trades": 164,
+   "win_rate": 0.54878,
+   "avg_trade": 0.00492671,
+   "gross_total": 0.846727,
+   "cost_total": 0.1312,
+   "funding_total": 0.0924523,
+   "total": 0.80798,
+   "ann_return": 0.0879856,
+   "ann_vol": 0.391031,
+   "sharpe": 0.225009,
+   "max_dd": -0.632776,
+   "by_regime": {
+    "BULL": {
+     "total": 0.496506,
+     "ann_return": 0.109055,
+     "ann_vol": 0.290657,
+     "sharpe": 0.375201,
+     "max_dd": -0.429298,
+     "bars": 39910,
+     "n_trades": 76,
+     "win_rate": 0.539474
+    },
+    "BEAR": {
+     "total": 0.0819101,
+     "ann_return": 0.0200375,
+     "ann_vol": 0.367612,
+     "sharpe": 0.0545071,
+     "max_dd": -0.820958,
+     "bars": 35834,
+     "n_trades": 75,
+     "win_rate": 0.533333
+    }
+   },
+   "hold": "5D"
+  }
+ },
+ "n": {
+  "observations_overlap": 244,
+  "observations_nonoverlap": 244,
+  "trades": 164
+ },
+ "variants_tested": [
+  {
+   "name": "ic_5D",
+   "description": "IC change% -> fwd 5D, no solapado, regla +/-2%",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "5D",
+    "ic_overlap": -0.0991868,
+    "hac_t_overlap": -1.57659,
+    "ic_nonoverlap": -0.0991868,
+    "p_perm": 0.141429,
+    "n_nonoverlap": 244,
+    "n_overlap": 244,
+    "is_ic": -0.129377,
+    "oos_ic": -0.0474915,
+    "partial_ic_vol": -0.0904492,
+    "partial_p_vol": 0.157921,
+    "lookahead_suspicious": false,
+    "pnl_total": 0.80798,
+    "sharpe": 0.225009,
+    "max_dd": -0.632776,
+    "ann_return": 0.0879856,
+    "n_trades": 164,
+    "sharpe_bull": 0.375201,
+    "sharpe_bear": 0.0545071
+   }
+  },
+  {
+   "name": "ic_7D",
+   "description": "mismo, primaria 7D",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "7D",
+    "ic_overlap": -0.0822093,
+    "hac_t_overlap": -1.29257,
+    "ic_nonoverlap": -0.0822093,
+    "p_perm": 0.205897,
+    "n_nonoverlap": 244,
+    "n_overlap": 244,
+    "is_ic": -0.148088,
+    "oos_ic": 0.0239275,
+    "partial_ic_vol": -0.0815934,
+    "partial_p_vol": 0.196902,
+    "lookahead_suspicious": false,
+    "pnl_total": 0.80798,
+    "sharpe": 0.225009,
+    "max_dd": -0.632776,
+    "ann_return": 0.0879856,
+    "n_trades": 164,
+    "sharpe_bull": 0.375201,
+    "sharpe_bear": 0.0545071
+   }
+  },
+  {
+   "name": "event_up3",
+   "description": "evento ajuste > +3 %, [0,5D], placebo régimen+hora",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "0h",
+     "120h"
+    ],
+    "n_events": 110,
+    "mean_car": -0.0119148,
+    "placebo_mean": 0.00671931,
+    "p_placebo": 0.00666445,
+    "hit_rate": 0.509091,
+    "is_mean": -0.0162075,
+    "oos_mean": -0.00547568,
+    "oos_p": 0.592802,
+    "volnorm_mean": -0.121565,
+    "volnorm_p": 0.136954,
+    "pnl_total": 0.859023,
+    "sharpe": 0.270069,
+    "max_dd": -0.605234,
+    "ann_return": 0.093544,
+    "n_trades": 110,
+    "sharpe_bull": 0.624982,
+    "sharpe_bear": 0.0421118
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.141429,
+  "p_adj": 0.424287
+ },
+ "data_sources": [
+  {
+   "name": "mempool.space difficulty-adjustments",
+   "url": "https://mempool.space/api/v1/mining/difficulty-adjustments",
+   "range": "2017-08-24..2026-10-16 (244 ajustes)"
+  },
+  {
+   "name": "Binance spot BTCUSDT 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1h/",
+   "range": "2017-08-17..2026-10-28"
+  },
+  {
+   "name": "Binance fundingRate",
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate",
+   "range": "2019-09.."
+  }
+ ],
+ "date_range": {
+  "start": "2017-08-24 02:00:00+00:00",
+  "end": "2026-10-16 13:00:00+00:00"
+ },
+ "notes": "3 variantes (Bonferroni x3). Ajuste conocido al minarse el bloque; decisión en la 1ª vela 1h posterior.",
+ "script": "research/round3/tests/K2-19.py",
+ "tester": "T5",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "3bf0830",
+ "generated_at": "2026-10-28T14:49:59+00:00"
+}
