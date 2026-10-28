@@ -313,8 +313,9 @@ def md_line(doc: dict) -> str:
                f"n={p.get('n_nonoverlap')}{', n_ef=' + str(p.get('n_effective')) if p.get('n_effective') not in (None, p.get('n_nonoverlap')) else ''}) · solap {_fmt(p.get('ic_overlap'))} · OOS {_fmt(p.get('oos_ic'))} · "
                f"parcial(vol) {_fmt(p.get('partial_ic_vol'))}")
         if (p.get("n_phases") or 0) > 1:
-            key += (f" · fases μ {_fmt(p.get('ic_phase_mean'))} [{_fmt(p.get('ic_phase_min'))}, "
-                    f"{_fmt(p.get('ic_phase_max'))}] n={p.get('n_phases')}" + ("" if p.get("phase_ok") else " ⚠"))
+            sg = lambda x: "—" if x is None else f"{x:+.3f}"  # noqa: E731
+            key += (f" · fases μ={sg(p.get('ic_phase_mean'))} [{sg(p.get('ic_phase_min'))},{sg(p.get('ic_phase_max'))}] "
+                    f"k={p.get('n_phases')}" + ("" if p.get("phase_ok") else " ⚠"))
     if p.get("sharpe") is not None:
         key += f" · Sharpe {_fmt(p.get('sharpe'), 2)} (BULL {_fmt(p.get('sharpe_bull'), 2)} / BEAR {_fmt(p.get('sharpe_bear'), 2)})"
     v = doc["verdict"]

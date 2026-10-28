@@ -346,8 +346,9 @@ def test_phase_lucky_end_to_end_not_edge():
     assert abs(h["phase"]["mean"]) < 0.25 * abs(h["ic_nonoverlap"]) and h["phase_ok"] is False
     v, reasons, checks = verdict.auto_verdict(res)
     assert v not in (verdict.EDGE, verdict.WEAK) and "IC dependiente de fase" in reasons[0]
-    assert "fases μ" in verdict.md_line({"id": "K1-94", "title": "t", "verdict": v, "n_variants": 1,
-                                         "primary": verdict.summarize(res)})
+    line = verdict.md_line({"id": "K1-94", "title": "t", "verdict": v, "n_variants": 1,
+                            "primary": verdict.summarize(res)})
+    assert "fases μ=" in line and "k=72 ⚠" in line
 
 
 def test_phase_ok_true_with_real_signal_and_edge():
