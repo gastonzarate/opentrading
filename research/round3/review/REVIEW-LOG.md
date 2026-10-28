@@ -1,0 +1,17 @@
+# Ronda 3 — registro de revisión (R)
+
+Estado de auditoría por hipótesis. Fuente para `results/SUMMARY.md`.
+Re-corridas independientes en `review/<ID>_rerun.py`: no importan el harness, leen los
+parquet crudos de `~/.cache/opentrading-research/data` y reimplementan fechado, retorno
+forward, IC no solapado, permutación y OOS.
+
+Muestra del 10 % de REFUTADA: se sortea con `numpy.random.default_rng(20261028)` sobre la
+lista ordenada de IDs REFUTADA cuando estén todas; K3-07 y K3-12 se re-corrieron igual
+porque validan el harness.
+
+Estados: `aceptada` · `aceptada con notas` · `pendiente de corrección` · `re-corrida`.
+
+| id | tester | commit | veredicto | revisión | re-corrida | notas |
+|---|---|---|---|---|---|---|
+| K3-07 | H | 3bf0830 | ❌ REFUTADA | aceptada con notas | sí: IC no solap 7D −0.058 (p 0.24–0.29, n=407); OOS +0.05; con +7 días de retraso −0.061 | Fechado COT verificado contra PR 7864-19 (2018-19) y la tabla del 9-dic-2025; feriados y +1 día solo retrasan. El greedy no solapado descarta el reporte siguiente a cada publicación corrida a lunes (420→380 obs): conservador, no cambia el signo. P&L sin `max_age`: mantiene la posición 6 semanas durante el cierre 2018-19 (solo afecta P&L). |
+| K3-12 | H | 3bf0830 | ❌ REFUTADA | aceptada con notas | sí: mismas 72 reuniones, CAR +0.647 % vs placebo +0.06 % (p bilateral 0.11–0.16); OOS +0.05 %; sin 2020 CAR +0.22 % (p=0.66) | Calendario FOMC cotejado reunión por reunión (2017-09 → 2026-09, excluye 18-mar-2020 cancelada, DST correcto). El close 1h indexado por fin de vela es anterior al statement. CAR/vol p=0.046 sin ajustar; con Bonferroni ×4 = 0.19. El efecto bruto lo explica 2020 (7 reuniones). |
