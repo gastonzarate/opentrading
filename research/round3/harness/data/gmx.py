@@ -51,8 +51,10 @@ def market_address(index: str = "BTC", stable: str = "USDC") -> str:
 
 def _paged(entity: str, fields: str, market: str, lo: int, hi: int):
     rows = []
+    key = "address_eq" if entity in ("borrowingRateSnapshots", "cumulativePoolValues") else "marketAddress_eq"
+    extra = ", isSnapshot_eq: true" if entity == "cumulativePoolValues" else ""
     while lo < hi:
-        q = (f'{{ {entity}(limit: 1000, orderBy: snapshotTimestamp_ASC, where: {{{ "marketAddress_eq" if entity != "borrowingRateSnapshots" else "address_eq"}: "{market}", '
+        q = (f'{{ {entity}(limit: 1000, orderBy: snapshotTimestamp_ASC, where: {{{key}: "{market}"{extra}, '
              f'snapshotTimestamp_gte: {lo}, snapshotTimestamp_lt: {hi}}}) {{ snapshotTimestamp {fields} }} }}')
         d = gql(q)[entity]
         if not d:
@@ -105,3 +107,8 @@ def funding_rate(market: str, start="2023-07-01", end=None) -> pd.DataFrame:
     """Factores de funding por segundo (long/short); escala dividida por 1e30."""
     return _monthly("funding", "fundingRateSnapshots", "fundingFactorPerSecondLong fundingFactorPerSecondShort",
                     ["fundingFactorPerSecondLong", "fundingFactorPerSecondShort"], market, start, end)
+
+
+def pool_value(market: str, start="2023-09-01", end=None) -> pd.DataFrame:
+    """Valor del pool (USD) horario (cumulativePoolValues snapshots), desde 2023-09-25."""
+    return _monthly("poolvalue", "cumulativePoolValues", "lastPoolValue", ["lastPoolValue"], market, start, end)
