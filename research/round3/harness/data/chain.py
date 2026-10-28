@@ -136,14 +136,15 @@ def topic_addr(t: str) -> str:
 
 
 # ------------------------------------------------------------------ BigQuery
-def _ledger(hid: str, gb: float, note: str):
+def _ledger(hid: str, gb: float, note: str, dry_gb: float = 0.0, job_id: str = ""):
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     new = not LEDGER.exists()
     with open(LEDGER, "a", newline="") as f:
         w = csv.writer(f)
         if new:
-            w.writerow(["date", "tester", "id", "gb", "note"])
-        w.writerow([datetime.now(timezone.utc).isoformat(timespec="seconds"), TESTER, hid, round(gb, 4), note])
+            w.writerow(["date", "tester", "id", "gb", "dry_run_gb", "cache_hit", "job_id", "note"])
+        w.writerow([datetime.now(timezone.utc).isoformat(timespec="seconds"), TESTER, hid, round(gb, 4), round(dry_gb, 4),
+                    False, job_id, note])
 
 
 def bq_query(sql: str, hid: str, key: str, max_gb: float = 20.0) -> pd.DataFrame:
@@ -158,7 +159,7 @@ def bq_query(sql: str, hid: str, key: str, max_gb: float = 20.0) -> pd.DataFrame
             raise RuntimeError(f"dry-run {gb:.1f} GB > tope {max_gb} GB; no se ejecuta")
         job = c.query(sql, job_config=bigquery.QueryJobConfig(maximum_bytes_billed=int(max_gb * 1e9) + 1))
         df = job.to_dataframe()
-        _ledger(hid, (job.total_bytes_billed or 0) / 1e9, f"{key} dry={gb:.2f}GB")
+        _ledger(hid, (job.total_bytes_billed or 0) / 1e9, key, dry_gb=gb, job_id=job.job_id)
         return df
     return cached_frame("bq", key, fetch, ttl=None, meta={"url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=crypto_ethereum", "sql": sql[:500]})
 
