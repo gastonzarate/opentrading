@@ -391,6 +391,6 @@
  "script": "research/round3/tests/K2-16.py",
  "tester": "T4 (reasignada desde T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "ef37239",
- "generated_at": "2026-10-28T22:22:56+00:00"
+ "git_commit": "ac95233",
+ "generated_at": "2026-10-28T22:23:04+00:00"
 }
