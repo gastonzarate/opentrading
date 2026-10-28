@@ -145,6 +145,9 @@ Paneles propios que no pasan por battery: `harness.cut_to_data_end(serie)` / `ha
   con |OOS| ≥ 0.3·|IS|, sobrevive vol, P&L neto > 0) · **DÉBIL-REAL** (p<0.05 con el signo,
   falla algo de lo anterior) · **REFUTADA** (el resto, incluido "significativo con signo
   invertido" y "solo en solapado"). `override=` + `override_reason=` si el tester discrepa.
+- Si la métrica primaria no se puede calcular (placebo vacío, muestra insuficiente), el motivo empieza
+  con `NO-EVALUABLE:` y la línea del .md lleva `⚠ NO-EVALUABLE`: no es una refutación y requiere
+  revisión individual (u override con motivo).
 - `research_only=True` para señales sub-minuto (queda 🔬 y conserva el veredicto estadístico).
 - Sin datos: `verdict.write_data_gated(ID, título, attempts=[{"source", "url", "result", "price"}])`
   con **cada** fuente intentada.
