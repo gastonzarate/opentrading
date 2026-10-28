@@ -133,6 +133,10 @@ OT_DATA_END=2026-10-28T00:00Z python research/round3/tests/K3-07.py
 `battery.continuous` y `battery.event` recortan precio, señal, controles, funding y eventos a
 `ts <= OT_DATA_END` antes de calcular; el JSON registra `data_end`. Sin la variable no cambia nada.
 Paneles propios que no pasan por battery: `harness.cut_to_data_end(serie)` / `harness.data_end()`.
+Si el resultado no trae `data_end`, `verdict.write_result` registra el de `OT_DATA_END`.
+Fuentes sin histórico (p. ej. `hl_wallets.leaderboard`, snapshot en vivo): la fecha del snapshot es
+explícita (`snapshot_date`; si no, la fecha de `OT_DATA_END`; si no, hoy). Un snapshot pasado que no
+está en caché da error en vez de bajarse el de hoy. Registrarlo con `hl_wallets.snapshot_source()`.
 
 ## Veredicto
 

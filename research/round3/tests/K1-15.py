@@ -22,6 +22,7 @@ from _hl_proxy import concentration, load_panel  # noqa: E402
 
 from harness import battery, verdict  # noqa: E402
 from harness.data import binance  # noqa: E402
+from harness.data import hl_wallets as hw  # noqa: E402
 
 ID, TITLE = "K1-15", "Hyperliquid: concentración del OI por wallet [PROXY top-N, sin universo completo de wallets]"
 rule = lambda s: np.where(s > 1, -1, np.where(s < -1, 1, 0))  # noqa: E731
@@ -50,7 +51,7 @@ for v in variants:
 doc = verdict.write_result(
     ID, TITLE, variants=variants, tester="T2",
     data_sources=[
-        {"name": "Hyperliquid leaderboard (stats-data)", "url": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard", "range": "snapshot actual"},
+        hw.snapshot_source(),  # fecha del snapshot del leaderboard (OT_DATA_END o snapshot_date)
         {"name": "Hyperliquid info API userFillsByTime", "url": "https://api.hyperliquid.xyz/info",
          "range": f"{len(used)} wallets, panel desde {tstart:%Y-%m-%d %H:%M} hasta {px.index[-1]:%Y-%m-%d}"},
         {"name": "Binance USDT-M klines 1h", "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/klines/", "range": "2025-06.."}],

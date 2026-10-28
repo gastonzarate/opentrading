@@ -16,14 +16,35 @@ import time
 import pandas as pd
 import requests
 
-from ..cache import cached_frame
+from ..align import data_end
+from ..cache import cache_file, cached_frame
 from ..http import HttpError, session
 from .hyperliquid import URL, post
 
 LEADERBOARD = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard"
 
 
-def leaderboard() -> pd.DataFrame:
+def resolve_snapshot_date(snapshot_date=None) -> str:
+    """Fecha del snapshot del leaderboard: parámetro explícito; si no, la fecha de OT_DATA_END; si no, hoy (UTC)."""
+    if snapshot_date is not None:
+        return pd.Timestamp(snapshot_date).strftime("%Y-%m-%d")
+    end = data_end()
+    if end is not None:
+        return end.strftime("%Y-%m-%d")
+    return pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
+
+
+def leaderboard(snapshot_date=None) -> pd.DataFrame:
+    """Leaderboard público de Hyperliquid. Es un snapshot EN VIVO (sin histórico): solo se puede bajar el de hoy.
+    Para otra fecha tiene que existir en caché; si no, falla en vez de guardar el de hoy bajo otra fecha.
+    La fecha usada queda en df.attrs["snapshot_date"]; registrarla con snapshot_source()."""
+    d = resolve_snapshot_date(snapshot_date)
+    key = f"leaderboard/{d}"
+    today = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d")
+    if d != today and not cache_file("hl_wallets", key).exists():
+        raise RuntimeError(f"no hay snapshot del leaderboard del {d} en caché y la API solo entrega el actual ({today}); "
+                           "pasar snapshot_date de un snapshot cacheado o ajustar OT_DATA_END")
+
     def fetch():
         rows = session().get(LEADERBOARD, timeout=300).json()["leaderboardRows"]
         out = []
@@ -34,8 +55,20 @@ def leaderboard() -> pd.DataFrame:
                         "vlm_all": float(w["allTime"]["vlm"]), "pnl_all": float(w["allTime"]["pnl"])})
         return pd.DataFrame(out).set_index("address")
 
-    return cached_frame("hl_wallets", f"leaderboard/{pd.Timestamp.now(tz='UTC'):%Y-%m-%d}", fetch, ttl=None,
-                        meta={"url": LEADERBOARD})
+    df = cached_frame("hl_wallets", key, fetch, ttl=None, meta={"url": LEADERBOARD, "snapshot_date": d})
+    df.attrs["snapshot_date"] = d
+    return df
+
+
+def snapshot_source(snapshot_date=None) -> dict:
+    """Entrada para data_sources del veredicto con la fecha del snapshot usado (no descarga nada)."""
+    d = resolve_snapshot_date(snapshot_date)
+    meta = cache_file("hl_wallets", f"leaderboard/{d}").with_suffix(".parquet.meta.json")
+    fetched = json.loads(meta.read_text()).get("fetched_at") if meta.exists() else None
+    return {"name": "Hyperliquid leaderboard (stats-data), snapshot único", "url": LEADERBOARD,
+            "range": f"snapshot {d}" + (f" (descargado {fetched})" if fetched else " (no está en caché)"),
+            "snapshot_date": d, "fetched_at": fetched,
+            "notes": "snapshot único del leaderboard: sesgo de supervivencia (universo elegido por estado actual)"}
 
 
 def fills(address: str, start_ms: int | None = None) -> pd.DataFrame:

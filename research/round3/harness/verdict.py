@@ -30,6 +30,7 @@ import numpy as np
 import pandas as pd
 from filelock import FileLock
 
+from .align import data_end
 from .paths import ROUND3_DIR, results_dir
 
 SCHEMA_VERSION = 1
@@ -284,7 +285,7 @@ def write_result(
         "multiple_comparisons": {"method": "bonferroni", "p_raw": checks.get("p"), "p_adj": checks.get("p_adj_bonferroni")},
         "data_sources": data_sources,
         "date_range": {"start": rng[0] if rng else None, "end": rng[1] if rng else None},
-        "data_end": res.get("data_end"),
+        "data_end": res.get("data_end") or (str(data_end()) if data_end() is not None else None),
         "notes": notes,
         "script": script or _script_path(),
         "tester": tester,
