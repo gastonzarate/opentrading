@@ -28,6 +28,8 @@
    "120h"
   ],
   "n_events": 31,
+  "n_raw": 31,
+  "n_unique": 31,
   "mean_car": 0.422045,
   "placebo_mean": 0.466916,
   "p_placebo": 0.29994,
@@ -44,7 +46,10 @@
    "120h"
   ],
   "n_events": 31,
-  "n_candidates": 65482,
+  "n_raw": 31,
+  "n_unique": 31,
+  "n_duplicates_dropped": 0,
+  "n_candidates": 65483,
   "match": [
    "regime",
    "hour",
@@ -59,7 +64,7 @@
   "strata_without_candidates": [],
   "median": 0.351215,
   "hit_rate": 1.0,
-  "t_vs_pool": -2.59292,
+  "t_vs_pool": -2.59282,
   "sign_test_p": 9.31323e-10,
   "vol_normalized": {
    "mean": 9.5999,
@@ -267,7 +272,9 @@
  },
  "n": {
   "events": 31,
-  "placebo_candidates": 65482,
+  "events_raw": 31,
+  "events_unique": 31,
+  "placebo_candidates": 65483,
   "trades": null
  },
  "variants_tested": [
@@ -282,6 +289,8 @@
      "120h"
     ],
     "n_events": 31,
+    "n_raw": 31,
+    "n_unique": 31,
     "mean_car": 0.422045,
     "placebo_mean": 0.466916,
     "p_placebo": 0.29994,
@@ -304,6 +313,8 @@
      "72h"
     ],
     "n_events": 31,
+    "n_raw": 31,
+    "n_unique": 31,
     "mean_car": 0.237128,
     "placebo_mean": 0.25685,
     "p_placebo": 0.471106,
@@ -326,6 +337,8 @@
      "120h"
     ],
     "n_events": 31,
+    "n_raw": 31,
+    "n_unique": 31,
     "mean_car": 0.422045,
     "placebo_mean": 0.484776,
     "p_placebo": 0.161968,
@@ -348,6 +361,8 @@
      "0h"
     ],
     "n_events": 31,
+    "n_raw": 31,
+    "n_unique": 31,
     "mean_car": 0.518213,
     "placebo_mean": 0.506448,
     "p_placebo": 0.788242,
@@ -386,6 +401,6 @@
  "script": "research/round3/tests/K3-02.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "54ec8b7",
- "generated_at": "2026-10-28T18:24:02+00:00"
+ "git_commit": "3097979",
+ "generated_at": "2026-10-28T19:46:14+00:00"
 }
