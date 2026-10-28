@@ -48,6 +48,8 @@
   "n_events": 31,
   "n_raw": 31,
   "n_unique": 31,
+  "n_dup_instant": 0,
+  "n_dup_bar": 0,
   "n_duplicates_dropped": 0,
   "n_candidates": 65483,
   "match": [
@@ -275,7 +277,9 @@
   "events_raw": 31,
   "events_unique": 31,
   "placebo_candidates": 65483,
-  "trades": null
+  "trades": null,
+  "events_dup_instant": 0,
+  "events_dup_bar": 0
  },
  "variants_tested": [
   {
@@ -401,6 +405,6 @@
  "script": "research/round3/tests/K3-02.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "3097979",
- "generated_at": "2026-10-28T19:46:14+00:00"
+ "git_commit": "68e402f",
+ "generated_at": "2026-10-28T19:47:24+00:00"
 }
