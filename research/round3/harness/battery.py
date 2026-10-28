@@ -26,6 +26,16 @@ def _daily(close: pd.Series) -> pd.Series:
     return c if step >= pd.Timedelta("1D") else to_daily_close(c)
 
 
+def _signal_period(c: pd.Series, pos: pd.Series, start, end) -> tuple[pd.Series, pd.Series]:
+    """Recorta precio y posición a [start, end] + 1 barra (la barra siguiente cobra el último retorno).
+    Fuera de ese tramo no hay señal: incluirlo diluye Sharpe y retorno anual por sqrt/fracción."""
+    bars = c.index
+    i0 = int(bars.searchsorted(pd.Timestamp(start), side="left"))
+    i1 = int(min(len(bars) - 1, bars.searchsorted(pd.Timestamp(end), side="right")))
+    i0 = min(i0, i1)
+    return c.iloc[i0:i1 + 1], pos.iloc[i0:i1 + 1]
+
+
 def continuous(
     signal: pd.Series,
     close: pd.Series,
@@ -120,7 +130,13 @@ def continuous(
                     guard["stale_decisions"] = int(stale.sum())
                     decided[stale] = 0.0
         pos = _pnl.hold_positions(decided, bars, eff_hold)
-        bt = _pnl.backtest(c, pos, cost_rt=cost_rt, funding=funding, regime=reg)
+        # Sharpe/retorno anual sobre el período con señal, no sobre toda la historia de precios.
+        if len(dts):
+            end = dts[-1] + pd.Timedelta(eff_hold) if eff_hold is not None else bars[-1]
+            cs, ps = _signal_period(c, pos, dts[0], end)
+        else:
+            cs, ps = c, pos
+        bt = _pnl.backtest(cs, ps, cost_rt=cost_rt, funding=funding, regime=reg)
         out["_equity"] = bt.pop("equity")
         bt["hold"] = str(eff_hold) if eff_hold is not None else None
         bt["stale_guard"] = guard
@@ -165,7 +181,8 @@ def event(
     s, e = pd.Timedelta(start_off), pd.Timedelta(end_off)
     if trade:
         pos = _pnl.positions_from_windows(c.index, [(t + s, t + e, expected_sign) for t in ev])
-        bt = _pnl.backtest(c, pos, cost_rt=cost_rt, funding=funding, regime=reg)
+        cs, ps = _signal_period(c, pos, ev[0] + s, ev[-1] + e)
+        bt = _pnl.backtest(cs, ps, cost_rt=cost_rt, funding=funding, regime=reg)
         res["_equity"] = bt.pop("equity")
         res["pnl"] = bt
     res["range"] = [str(ev[0]), str(ev[-1])]

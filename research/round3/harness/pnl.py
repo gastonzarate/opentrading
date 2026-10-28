@@ -94,6 +94,7 @@ def backtest(
         i = j + 1
     tr_ret = np.array([t[2] for t in trades])
     out = {"cost_rt": cost_rt, "funding": funding_info, "bars": int(len(bars)), "periods_per_year": float(ppy),
+           "period": [str(bars[0]), str(bars[-1])] if len(bars) else None,
            "exposure": float(np.mean(pos != 0)) if len(pos) else 0.0, "n_trades": len(trades),
            "win_rate": float(np.mean(tr_ret > 0)) if len(tr_ret) else np.nan,
            "avg_trade": float(np.mean(tr_ret)) if len(tr_ret) else np.nan,

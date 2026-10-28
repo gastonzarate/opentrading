@@ -452,3 +452,33 @@ def test_event_anchors_close_but_different_bars_not_merged():
     ra = battery.event(close, a, "0h", "24h", expected_sign=1, n_placebo=200, seed=5)
     rb = battery.event(close, b, "0h", "24h", expected_sign=1, n_placebo=200, seed=5)
     assert ra["mean"] != pytest.approx(rb["mean"])  # ventanas realmente distintas
+
+
+def test_pnl_period_starts_with_signal_no_sharpe_dilution():
+    """Señal que arranca a mitad de la historia de precios (hallazgo R en K4-17): Sharpe y retorno
+    anual se miden sobre el tramo con señal; total, maxDD y trades no cambian."""
+    close, z, _ = _market(n=2000, seed=31)
+    late = z.iloc[1000:]
+    r = battery.continuous(late, close, ["1D"], expected_sign=1, n_perm=100, rule=np.sign)
+    p = r["pnl"]
+    assert p["period"][0] == str(late.index[0]) and p["bars"] == 1000
+    full_pos = pnl.hold_positions(pd.Series(np.sign(late.to_numpy()), index=late.index), close.index, None)
+    diluted = pnl.backtest(close, full_pos)  # comportamiento anterior: toda la serie de precios
+    trimmed = pnl.backtest(close.iloc[1000:], full_pos.iloc[1000:])
+    assert p["total"] == pytest.approx(diluted["total"]) and p["n_trades"] == diluted["n_trades"]
+    assert p["max_dd"] == pytest.approx(diluted["max_dd"])
+    assert p["sharpe"] == pytest.approx(trimmed["sharpe"])
+    assert p["sharpe"] == pytest.approx(diluted["sharpe"] / np.sqrt(0.5), rel=0.02)
+    assert p["ann_return"] == pytest.approx(diluted["ann_return"] / 0.5, rel=0.01)
+
+
+def test_event_pnl_period_is_event_span():
+    rng = np.random.default_rng(16)
+    n = 24 * 365 * 3
+    idx = pd.date_range("2019-01-01", periods=n, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.005 * rng.standard_normal(n))), index=idx)
+    ev = pd.date_range("2020-06-03 14:00", periods=30, freq="13D", tz="UTC")
+    r = battery.event(close, ev, "-24h", "0h", expected_sign=1, n_placebo=200)
+    assert r["pnl"]["period"][0] == str(ev[0] - pd.Timedelta("24h"))
+    assert pd.Timestamp(r["pnl"]["period"][1]) == ev[-1] + pd.Timedelta("1h")
+    assert r["pnl"]["n_trades"] == 30
