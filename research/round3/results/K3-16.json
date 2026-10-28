@@ -15,7 +15,8 @@
   "sign_matches_mechanism": true,
   "oos_ok": false,
   "vol_ok": false,
-  "pnl_ok": false
+  "pnl_ok": false,
+  "phase_ok": false
  },
  "override_reason": null,
  "research_only": false,
@@ -29,11 +30,18 @@
   "p_perm": 0.776645,
   "n_nonoverlap": 1119,
   "n_overlap": 3356,
+  "n_effective": 1119,
   "is_ic": -0.00691571,
   "oos_ic": null,
   "partial_ic_vol": 0.0003229,
   "partial_p_vol": 0.992402,
-  "lookahead_suspicious": false
+  "lookahead_suspicious": false,
+  "phase_ok": false,
+  "ic_phase_mean": 0.00156005,
+  "ic_phase_min": -0.0265261,
+  "ic_phase_max": 0.0222988,
+  "n_phases": 3,
+  "n_phases_total": 3
  },
  "metrics": {
   "kind": "continuous",
@@ -52,6 +60,8 @@
     "ic_overlap": 0.00138333,
     "hac_t_overlap": 0.0689346,
     "overlap_bars_per_horizon": 3,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
     "ic_nonoverlap_offsets": {
      "mean": 0.00156005,
      "min": -0.0265261,
@@ -64,6 +74,16 @@
     "perm_block": 10,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.0579645,
+    "n_effective": 1119,
+    "phase": {
+     "mean": 0.00156005,
+     "min": -0.0265261,
+     "max": 0.0222988,
+     "n": 3,
+     "n_total": 3
+    },
+    "phase_ok": false,
+    "phase_same_sign_share": 0.666667,
     "oos": {
      "is_ic": -0.00691571,
      "oos_ic": null,
@@ -122,6 +142,8 @@
  "n": {
   "observations_overlap": 3356,
   "observations_nonoverlap": 1119,
+  "observations_effective": 1119,
+  "sparse_decisions": false,
   "trades": null
  },
  "variants_tested": [
@@ -138,11 +160,18 @@
     "p_perm": 0.776645,
     "n_nonoverlap": 1119,
     "n_overlap": 3356,
+    "n_effective": 1119,
     "is_ic": -0.00691571,
     "oos_ic": null,
     "partial_ic_vol": 0.0003229,
     "partial_p_vol": 0.992402,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": 0.00156005,
+    "ic_phase_min": -0.0265261,
+    "ic_phase_max": 0.0222988,
+    "n_phases": 3,
+    "n_phases_total": 3
    }
   },
   {
@@ -158,11 +187,18 @@
     "p_perm": 0.467307,
     "n_nonoverlap": 1119,
     "n_overlap": 3356,
+    "n_effective": 1119,
     "is_ic": 0.0121406,
     "oos_ic": -0.0663462,
     "partial_ic_vol": -0.0376457,
     "partial_p_vol": 0.207159,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0271069,
+    "ic_phase_min": -0.0512276,
+    "ic_phase_max": -0.00937603,
+    "n_phases": 3,
+    "n_phases_total": 3
    }
   },
   {
@@ -172,17 +208,24 @@
    "summary": {
     "kind": "continuous",
     "horizon": "3D",
-    "ic_overlap": 0.0862327,
-    "hac_t_overlap": 3.79618,
-    "ic_nonoverlap": 0.0883819,
-    "p_perm": 0.00079984,
+    "ic_overlap": 0.0878309,
+    "hac_t_overlap": 3.86468,
+    "ic_nonoverlap": 0.0913064,
+    "p_perm": 0.00039992,
     "n_nonoverlap": 1119,
     "n_overlap": 3356,
+    "n_effective": 1119,
     "is_ic": 0.0893672,
-    "oos_ic": 0.112469,
-    "partial_ic_vol": 0.112669,
-    "partial_p_vol": 0.00079984,
-    "lookahead_suspicious": false
+    "oos_ic": 0.118367,
+    "partial_ic_vol": 0.115455,
+    "partial_p_vol": 0.00059988,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0878161,
+    "ic_phase_min": 0.0795114,
+    "ic_phase_max": 0.0926304,
+    "n_phases": 3,
+    "n_phases_total": 3
    }
   }
  ],
@@ -208,10 +251,10 @@
   "start": "2017-08-18 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
- "notes": "Medias del movimiento abs. 3D fwd (media, n días): {'none': (0.06728847587756412, 2721), 'expiry_only': (0.06714527749306859, 109), 'macro_only': (0.0796013911986766, 527), 'both': (0.0942218388139624, 2), 'collision_flag': (0.06610465308851261, 6)}. Interacción (both − suma marginales) = 0.014763645999781333. Pocos eventos: ~2 colisiones (power limitado). Observación NO primaria: la variante macro_only (FOMC/CPI en 3D) sí predice vol (ver variants_tested); no se usa para el veredicto de K3-16.",
+ "notes": "Medias del movimiento abs. 3D fwd (media, n días): {'none': (0.06726066454880736, 2724), 'expiry_only': (0.06714527749306859, 109), 'macro_only': (0.07981769984646316, 524), 'both': (0.0942218388139624, 2), 'collision_flag': (0.06610465308851261, 6)}. Interacción (both − suma marginales) = 0.014519526023238027. Pocos eventos: ~2 colisiones (power limitado). Observación NO primaria: la variante macro_only (FOMC/CPI en 3D) sí predice vol (ver variants_tested); no se usa para el veredicto de K3-16.",
  "script": "research/round3/tests/K3-16.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "9b21f99",
- "generated_at": "2026-10-28T15:04:26+00:00"
+ "git_commit": "57c515e-dirty",
+ "generated_at": "2026-10-28T15:19:29+00:00"
 }

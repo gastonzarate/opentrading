@@ -15,7 +15,8 @@
   "sign_matches_mechanism": true,
   "oos_ok": true,
   "vol_ok": true,
-  "pnl_ok": true
+  "pnl_ok": true,
+  "phase_ok": true
  },
  "override_reason": null,
  "research_only": false,
@@ -29,11 +30,18 @@
   "p_perm": 0.512098,
   "n_nonoverlap": 36,
   "n_overlap": 36,
+  "n_effective": 36,
   "is_ic": -0.124675,
   "oos_ic": -0.207143,
   "partial_ic_vol": -0.0899752,
   "partial_p_vol": 0.583683,
   "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": -0.105792,
+  "ic_phase_min": -0.105792,
+  "ic_phase_max": -0.105792,
+  "n_phases": 1,
+  "n_phases_total": 1,
   "pnl_total": 0.316786,
   "sharpe": 0.296656,
   "max_dd": -0.243944,
@@ -59,6 +67,8 @@
     "ic_overlap": -0.105792,
     "hac_t_overlap": -0.538956,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "91 days 00:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": -0.105792,
      "min": -0.105792,
@@ -71,6 +81,16 @@
     "perm_block": 3,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.313012,
+    "n_effective": 36,
+    "phase": {
+     "mean": -0.105792,
+     "min": -0.105792,
+     "max": -0.105792,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": -0.124675,
      "oos_ic": -0.207143,
@@ -111,6 +131,8 @@
     "ic_overlap": -0.0259974,
     "hac_t_overlap": -0.145437,
     "overlap_bars_per_horizon": 1,
+    "decision_spacing": "91 days 00:00:00",
+    "sparse_decisions": true,
     "ic_nonoverlap_offsets": {
      "mean": -0.0259974,
      "min": -0.0259974,
@@ -123,6 +145,16 @@
     "perm_block": 3,
     "n_perm": 5000,
     "null_abs_ic_p95": 0.312227,
+    "n_effective": 36,
+    "phase": {
+     "mean": -0.0259974,
+     "min": -0.0259974,
+     "max": -0.0259974,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
     "oos": {
      "is_ic": 0.0,
      "oos_ic": -0.121429,
@@ -209,12 +241,18 @@
      "win_rate": 0.611111
     }
    },
-   "hold": "3D"
+   "hold": "3D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
   }
  },
  "n": {
   "observations_overlap": 36,
   "observations_nonoverlap": 36,
+  "observations_effective": 36,
+  "sparse_decisions": true,
   "trades": 36
  },
  "variants_tested": [
@@ -231,11 +269,18 @@
     "p_perm": 0.512098,
     "n_nonoverlap": 36,
     "n_overlap": 36,
+    "n_effective": 36,
     "is_ic": -0.124675,
     "oos_ic": -0.207143,
     "partial_ic_vol": -0.0899752,
     "partial_p_vol": 0.583683,
     "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.105792,
+    "ic_phase_min": -0.105792,
+    "ic_phase_max": -0.105792,
+    "n_phases": 1,
+    "n_phases_total": 1,
     "pnl_total": 0.316786,
     "sharpe": 0.296656,
     "max_dd": -0.243944,
@@ -258,11 +303,18 @@
     "p_perm": 0.545091,
     "n_nonoverlap": 36,
     "n_overlap": 36,
+    "n_effective": 36,
     "is_ic": -0.124675,
     "oos_ic": -0.2,
     "partial_ic_vol": -0.0966771,
     "partial_p_vol": 0.546691,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0967825,
+    "ic_phase_min": -0.0967825,
+    "ic_phase_max": -0.0967825,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   },
   {
@@ -278,11 +330,18 @@
     "p_perm": 0.882024,
     "n_nonoverlap": 109,
     "n_overlap": 109,
+    "n_effective": 109,
     "is_ic": -0.0515734,
     "oos_ic": 0.0232558,
     "partial_ic_vol": -0.0112719,
     "partial_p_vol": 0.907818,
-    "lookahead_suspicious": false
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0143916,
+    "ic_phase_min": -0.0143916,
+    "ic_phase_max": -0.0143916,
+    "n_phases": 1,
+    "n_phases_total": 1
    }
   }
  ],
@@ -317,6 +376,6 @@
  "script": "research/round3/tests/K3-23.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "3fe518e-dirty",
- "generated_at": "2026-10-28T15:02:38+00:00"
+ "git_commit": "57c515e-dirty",
+ "generated_at": "2026-10-28T15:19:46+00:00"
 }

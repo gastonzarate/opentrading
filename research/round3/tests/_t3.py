@@ -98,3 +98,47 @@ def calendars_all():
     exp, isq = last_fridays()
     return {"fomc": fomc, "cpi": macro_cal.release_times("cpi"), "nfp": macro_cal.release_times("nfp"),
             "witch": macro_cal.triple_witching(), "expiry_m": exp, "expiry_q": exp[isq]}
+
+
+def cme_front_basis():
+    """Basis del futuro CME BTC front (Yahoo BTC=F, continuo) contra spot Binance, y días a vencimiento.
+
+    Causalidad: la sesión Globex cierra a las 17:00 ET (16:00 CT); el precio de Yahoo del día se conoce desde ahí
+    (+5 min de margen). Spot = cierre de la vela 1h de Binance a las 17:00 ET. Vencimiento = último viernes del mes
+    (CME BTC mensual). DTE desde la fecha de la sesión. Sin los precios de cada contrato por separado, el contrato front
+    se asume el del próximo último viernes >= sesión (Yahoo rota en el vencimiento).
+    Devuelve DataFrame indexado por available_at con columnas fut, spot, basis=ln(F/S), dte, ann=basis*365/dte.
+    """
+    from harness.data import tradfi
+    d = tradfi.daily("BTC=F")
+    sess = d.index.tz_convert("America/New_York").normalize().tz_localize(None)  # fecha de sesión
+    av = (sess + pd.Timedelta("17h05m")).tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
+    out = pd.DataFrame({"fut": d["close"].to_numpy(), "sess": sess}, index=av).dropna()
+    out = out[~out.index.isna()]
+    out.index = out.index.as_unit("ns")
+    spot = asof(btc("1h"), out.index - pd.Timedelta("5min"))
+    out["spot"] = spot.to_numpy()
+    ex = pd.DatetimeIndex([x.tz_localize(None).normalize() for x in last_fridays(2017, 2027)[0]])
+    pos = ex.searchsorted(out["sess"].to_numpy(), side="left")
+    nxt = ex[np.clip(pos, 0, len(ex) - 1)]
+    out["dte"] = (nxt - pd.DatetimeIndex(out["sess"])).days
+    out["basis"] = np.log(out["fut"] / out["spot"])
+    out["ann"] = out["basis"] * 365.0 / out["dte"].where(out["dte"] > 0)
+    out["expiry"] = nxt
+    return out.dropna(subset=["spot"])
+
+
+INDEX_ATTEMPTS = [
+    {"source": "CoinDesk Indices (CoinDesk 20 / CD5) — anuncios y metodología", "url": "https://indices.coindesk.com/insights-and-announcements",
+     "result": "200 OK pero sin anuncios de reconstitución con fechas ni histórico de constituyentes (0 coincidencias 'reconstitution'); CD20 rebalancea trimestral y CD5 trimestral según la home; el histórico de composición es dato licenciado", "price": "licencia de datos CoinDesk Indices (sin precio público)"},
+    {"source": "CoinDesk Data API (data-api.coindesk.com) — composición histórica", "url": "https://data-api.coindesk.com/index/cc/v1/historical/days",
+     "result": "HTTP 401 sin API key (tier gratuito no incluye constituyentes de índices)", "price": "plan de pago no cotizado públicamente"},
+    {"source": "Bitwise 10 Crypto Index (BITW) — holdings vía Wayback Machine", "url": "https://web.archive.org/cdx/search/cdx?url=bitwiseinvestments.com/crypto-funds/bitw",
+     "result": "40 snapshots 2021-11→2025-12, solo 13 con tabla de holdings legible (2022-05→2024-01) y huecos de 1-4 meses: ~8 cambios de constituyentes, la mayoría vaivenes Cosmos/Chainlink en el puesto 10; no se pueden fechar anuncio ni ejecución (rebalanceo mensual), sin fecha no hay event-study causal", "price": "gratis"},
+    {"source": "MarketVector Digital Assets — metodología e histórico", "url": "https://www.marketvector.com/indexes/digital-assets",
+     "result": "HTTP 403", "price": "n/d"},
+    {"source": "CF Benchmarks (CME CF indices) — constituyentes y calendario", "url": "https://www.cfbenchmarks.com/data/indices/BRR",
+     "result": "200 OK pero SPA con precios actuales de BRR; sin descarga histórica de composición ni calendario de rebalanceos de CF Digital Asset indices", "price": "datos históricos por licencia CF Benchmarks"},
+    {"source": "Grayscale/Bitwise/otros fondos indexados — comunicados de rebalanceo", "url": "https://bitwiseinvestments.com/crypto-funds/bitw",
+     "result": "la página muestra solo la cartera vigente (en snapshots recientes la tabla no se renderiza en Wayback); no hay feed de anuncios de rebalanceo", "price": "gratis"},
+]
