@@ -103,9 +103,11 @@ Con datos esporádicos: (a) el greedy no solapado descarta las decisiones que ca
 un horizonte de la anterior (semanas con feriado o atrasos). Cuando la separación mediana de
 decisiones es ≥ el horizonte, el resultado marca `sparse_decisions=True` y `n_effective = n_overlap`
 (va al JSON como `n.observations_effective`); la p del veredicto sigue siendo la no solapada.
-(b) Si no pasás `hold` ni `max_age`, el P&L cierra las posiciones tras 1.5 × la periodicidad nativa
-de la señal (mediana de los diffs de su `available_at`; semanal → 10.5D, diaria → 36 h), con piso
-de 1 barra, y lo anota en `pnl.max_age_default`, `pnl.stale_guard` y `notes`. Con `hold` o `max_age` explícitos no se aplica.
+(b) Si no pasás `hold` ni `max_age`, el P&L cierra las posiciones cuando el dato es más viejo que
+`max(1.5 × mediana(diffs), 1.1 × p95(diffs), 1 barra)`, con diffs = intervalos entre `available_at`
+de la señal (días hábiles → 3.3D, COT → 11D, mensual → 46.5D, funding 8 h sobre velas 1d → 1D).
+Así se cortan los huecos anómalos (cierres de gobierno) y no los regulares (fines de semana). El valor
+queda en `pnl.stale_guard.max_age` (también `pnl.max_age_default`) y en `notes`. Con `hold` o `max_age` explícitos no se aplica.
 
 `battery.event(close, events, start_off, end_off, expected_sign=±1, match=("regime","hour"))`:
 CAR por evento, placebo de fechas aleatorias (mismo n, mismo régimen y hora; ventanas que no
