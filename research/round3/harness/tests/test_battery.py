@@ -174,3 +174,71 @@ def test_regime_split_present():
     res = battery.continuous(z, close, ["1D"], expected_sign=1, n_perm=100, rule=np.sign)
     br = res["pnl"]["by_regime"]
     assert set(br) == {"BULL", "BEAR"} and br["BULL"]["bars"] + br["BEAR"]["bars"] == len(close) - 199
+
+
+def _weekly(gap=True, seed=4):
+    """Precio diario + señal semanal publicada los viernes 20:30 UTC, con un hueco de 6 semanas."""
+    rng = np.random.default_rng(seed)
+    idx = pd.date_range("2019-01-01", periods=900, freq="1D", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.02 * rng.standard_normal(900))), index=idx)
+    pub = pd.date_range("2019-01-04 20:30", "2021-06-01", freq="7D", tz="UTC")
+    if gap:
+        pub = pub[(pub < "2020-01-01") | (pub > "2020-02-15")]
+    return close, pd.Series(1 + 0.1 * rng.random(len(pub)), index=pub)  # señal siempre "larga"
+
+
+def test_n_effective_for_sparse_decisions():
+    close, sig = _weekly(gap=False)
+    sig = pd.Series(np.random.default_rng(1).standard_normal(len(sig)), index=sig.index)
+    r = battery.continuous(sig, close, ["7D", "14D"], expected_sign=1, decision="on_update", n_perm=200)
+    h7, h14 = r["horizons"]["7D"], r["horizons"]["14D"]
+    assert h7["sparse_decisions"] and h7["n_effective"] == h7["n_overlap"]
+    assert not h14["sparse_decisions"] and h14["n_effective"] == h14["n_nonoverlap"]
+    # la p del auto-veredicto sigue siendo la no solapada
+    assert verdict.auto_verdict(r)[2]["p"] == pytest.approx(h7["p_perm"])
+    daily = battery.continuous(sig, close, ["7D"], expected_sign=1, n_perm=100)["horizons"]["7D"]
+    assert not daily["sparse_decisions"] and daily["n_effective"] == daily["n_nonoverlap"]
+
+
+def test_stale_guard_default_on_update():
+    close, sig = _weekly()
+    r = battery.continuous(sig, close, ["7D"], expected_sign=1, decision="on_update", n_perm=50, rule=np.sign)
+    g = r["pnl"]["stale_guard"]
+    assert g["applied"] and pd.Timedelta(g["max_age"]) == pd.Timedelta("10.5D")
+    pos = r["_equity"].index  # grilla
+    held = pnl.hold_positions(pd.Series(1.0, index=sig.index), pos, "10.5D")
+    gap = held["2020-01-15":"2020-02-14"]
+    assert (gap == 0).all()  # no arrastra la posición durante el hueco
+    assert r["pnl"]["exposure"] < 0.97
+
+
+def test_stale_guard_not_applied_when_explicit():
+    close, sig = _weekly()
+    r1 = battery.continuous(sig, close, ["7D"], expected_sign=1, decision="on_update", n_perm=50, rule=np.sign,
+                            hold="30D")
+    r2 = battery.continuous(sig, close, ["7D"], expected_sign=1, decision="on_update", n_perm=50, rule=np.sign,
+                            max_age="60D")
+    assert not r1["pnl"]["stale_guard"]["applied"] and r1["pnl"]["hold"] == "30D"
+    assert not r2["pnl"]["stale_guard"]["applied"]
+    assert r2["pnl"]["exposure"] > r1["pnl"]["exposure"] - 1e-9  # sin tope arrastra el hueco
+
+
+def test_stale_guard_uses_signal_periodicity_not_bars():
+    # señal diaria evaluada en barras de 1 h: el tope debe ser 36 h (1.5 × 1D), no 1.5 h.
+    rng = np.random.default_rng(2)
+    idx = pd.date_range("2022-01-01", periods=24 * 200, freq="1h", tz="UTC")
+    close = pd.Series(100 * np.exp(np.cumsum(0.004 * rng.standard_normal(len(idx)))), index=idx)
+    sig = pd.Series(rng.standard_normal(200), index=pd.date_range("2022-01-01", periods=200, freq="1D", tz="UTC"))
+    r = battery.continuous(sig, close, ["1D"], expected_sign=1, n_perm=50, rule=np.sign)
+    g = r["pnl"]["stale_guard"]
+    assert pd.Timedelta(g["max_age"]) == pd.Timedelta("36h") and g["stale_decisions"] == 0
+    assert r["pnl"]["exposure"] > 0.99
+
+
+def test_stale_guard_note_in_verdict(tmp_path, monkeypatch):
+    monkeypatch.setenv("OT_RESULTS_DIR", str(tmp_path))
+    close, sig = _weekly()
+    r = battery.continuous(sig, close, ["7D"], expected_sign=1, decision="on_update", n_perm=50, rule=np.sign)
+    doc = verdict.write_result("K1-95", "guard", variants=[{"name": "a", "result": r, "primary": True}],
+                               data_sources=[{"name": "s", "url": "file://x", "range": ""}], notes="base")
+    assert "1.5 × periodicidad" in doc["notes"] and doc["n"]["observations_effective"] is not None
