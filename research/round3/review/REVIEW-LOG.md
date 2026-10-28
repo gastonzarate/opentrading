@@ -100,3 +100,10 @@ Estados: `aceptada` · `aceptada con notas` · `pendiente de corrección` · `re
 | 898fd4d (H) | test: anclas 13:55 y 14:05 en velas 1h distintas no se fusionan | OK. Solo test; suite 47/47. |
 | 452d584 (T4) | re-corrida de las 23 sobre 5600f91, árbol limpio (7defff0) | OK. Bloque T4 cerrado: 1 🟡 (K4-17), 2 🔬 (K4-06 mecánico, K4-16), 1 ⛔ (K4-11), resto ❌. **Hallazgo de harness**: `pnl.backtest` calcula Sharpe y retorno anual sobre toda la serie de precios aunque la señal empiece después → los diluye por √(fracción con señal). No cambia veredictos (pnl_ok usa el signo del total), pero sí los números de SUMMARY. |
 | 40322df (H) | P&L recortado al período con señal (battery._signal_period), pnl.period | **OK** con un faltante. Suite 49/49. K4-17: Sharpe 0.596 (= mi 0.596), período 2021-09-05 → hoy; K3-12: 0.515 con exposición 2.2 % (los días sin posición siguen contando: no se infla); total/max_dd sin cambio. Falta `pnl.coverage` (pedido del TL) y el test de baja exposición (cubierto empíricamente por K3-12). |
+
+## Re-corrida final (decisión TL, a2304ede)
+
+- Una sola pasada desde caché en la rama integrada, con el harness final (40322df + `pnl.coverage` + test de baja exposición), coordinada por R.
+- Se refrescan **todos** los números de P&L de SUMMARY, incluidos K3-07 y K3-12. Veredictos y p no se tocan.
+- K3-12 queda en 72 reuniones: end-date fijo que excluye la FOMC del 2026-10-28.
+- Chequeo de R al terminar: diff de JSON por hipótesis limitado a campos de P&L, git_commit y generated_at; cualquier cambio de veredicto o de p se reporta como hallazgo.
