@@ -407,10 +407,10 @@
   "start": "2019-06-23 00:00:00+00:00",
   "end": "2026-10-28 16:00:00+00:00"
  },
- "notes": "IV de trades como proxy de la superficie (sin snapshots diarios de mark IV). Sin P&L en la primaria (señal de régimen).",
+ "notes": "IV de trades como proxy de la superficie (sin snapshots diarios de mark IV). Sin P&L en la primaria: categoría 'feature de vol para sizing' (sizing de riesgo en el bot), no trade direccional; contra retorno firmado es null. Control HAR+DVOL (auditoría independiente de R, review/K1-07_rerun.py, e446e1d; el 'rv' del harness sobre abs_proxy es el desvío del |r| a 7d, no el nivel): controlando por movimiento absoluto pasado a 1D/7D/30D más nivel de DVOL, IC parcial vs sum|r| fwd 3D (n=497 por fase, 3 fases): fase0 0.253, fase1 0.235, fase2 0.272 (p<0.001 en todas); IC bruto 0.308/0.354/0.304; OOS 0.41/0.44/0.35; OOS parcial 0.39/0.36/0.27. El movimiento de 7D por sí solo da IC 0.70 (clustering de vol) y la pendiente agrega ~0.25 de IC parcial.",
  "script": "research/round3/tests/K1-07.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "27129a4-dirty",
- "generated_at": "2026-10-28T16:22:01+00:00"
+ "git_commit": "2ed3cfe-dirty",
+ "generated_at": "2026-10-28T16:38:02+00:00"
 }
