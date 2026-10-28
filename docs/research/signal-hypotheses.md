@@ -618,4 +618,52 @@ research-only (sub-minuto) y ~21 no tienen historia pública gratis.
 batería completa (IC no-solapado + permutación + OOS + control por vol + P&L neto
 de costos). Las que no tengan historia pública se buscan en fuentes alternativas o
 vendors; si aun así no hay datos, quedan DATA-GATED con la evidencia del intento.
-Los veredictos irán en §4k.
+Los veredictos están en §4k.
+
+## 4k. Ronda 3 — veredictos end-to-end de las 100 (2026-10-28)
+
+Las 100 fichas de §4j se backtestearon con el harness común de
+`research/round3/harness` y la batería del protocolo
+(`docs/research/round3/BACKTEST-PROTOCOL.md`). El equipo fueron 5 testers, H
+(harness) y R (revisor). R re-corrió de forma independiente cada ✅/🟡 y una
+muestra del 10 % de las ❌. La re-corrida final usa el corte fijo
+`OT_DATA_END=2026-10-28T00:00Z` y es reproducible bit a bit. La tabla completa,
+con métrica, p, Sharpe y revisión de cada ficha, está en
+**`research/round3/SUMMARY.md`**, y el registro de auditoría en
+`research/round3/review/REVIEW-LOG.md`.
+
+| ✅ EDGE | 🟡 DÉBIL-REAL | ❌ REFUTADA | 🔬 RESEARCH-ONLY | ⛔ DATA-GATED | ⏳ PENDIENTE |
+|---|---|---|---|---|---|
+| 0 | 7 | 85 | 2 | 3 | 3 |
+
+**Conclusión:** ninguna ficha llega a ✅. La ronda deja features, no
+estrategias nuevas.
+
+- **K1-07**, la pendiente de la term-structure de IV (7d/30d), es la señal más
+  fuerte: IC 0.32 a 3D, sobrevive al control HAR + DVOL en las 3 fases y OOS.
+  Predice magnitud, no dirección, así que sirve como **feature de vol para el
+  sizing** de #6.
+- **K4-17** (régimen de base fee de L1, Sharpe 0.60) sirve como filtro de
+  régimen. **K2-25** y **K3-24** sirven como features de timing alrededor del
+  settlement de funding.
+- **K3-13** (fade post CPI/NFP) es reversión genérica de las 08:30 ET, no un
+  efecto del dato.
+- **Familia "token recién listado/deslistado cae"** (K2-08, K2-01, K2-11, K2-02
+  y la réplica de T3): la dirección es robusta, pero la ejecución se come el
+  efecto. Pesan el funding en contra del short (−3.8 %/trade en K2-08), los
+  squeezes de cola (peor trade −98.7 % a 1x) y que el 77 % de los tokens no
+  tiene perp el día 0.
+- **Lecciones de método:** suerte de la fase 0 (`phase_ok`), look-ahead en los
+  loaders (GMX +1 h, crt.sh antedatado), placebo contemporáneo y no el mismo
+  token maduro, control HAR para señales de magnitud y fallas silenciosas de
+  los loaders. Las 13 lecciones están en `SUMMARY.md` §7.
+
+**Pendientes (⏳):**
+- **K2-11** (debut del perp, ✅ provisional de T5). Falta el P&L sobre el perp
+  con funding y slippage, y la re-corrida independiente de R con los 5
+  criterios del TL. Si falla el placebo emparejado, el OOS o el P&L, queda 🟡.
+- **K1-08 y K3-01**: cuota de Tardis agotada (HTTP 429). Van en un segundo pase
+  en un PR aparte, junto con las re-pruebas de K1-04/K1-05.
+
+**Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
+van solo por variable de entorno.
