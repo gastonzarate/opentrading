@@ -20,6 +20,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 
@@ -136,14 +137,15 @@ def topic_addr(t: str) -> str:
 
 
 # ------------------------------------------------------------------ BigQuery
-def _ledger(hid: str, gb: float, note: str):
+def _ledger(hid: str, gb: float, note: str, dry_gb: float = 0.0, job_id: str = ""):
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     new = not LEDGER.exists()
     with open(LEDGER, "a", newline="") as f:
         w = csv.writer(f)
         if new:
-            w.writerow(["date", "tester", "id", "gb", "note"])
-        w.writerow([datetime.now(timezone.utc).isoformat(timespec="seconds"), TESTER, hid, round(gb, 4), note])
+            w.writerow(["date", "tester", "id", "gb", "dry_run_gb", "cache_hit", "job_id", "note"])
+        w.writerow([datetime.now(timezone.utc).isoformat(timespec="seconds"), TESTER, hid, round(gb, 4), round(dry_gb, 4),
+                    False, job_id, note])
 
 
 def bq_query(sql: str, hid: str, key: str, max_gb: float = 20.0) -> pd.DataFrame:
@@ -158,7 +160,7 @@ def bq_query(sql: str, hid: str, key: str, max_gb: float = 20.0) -> pd.DataFrame
             raise RuntimeError(f"dry-run {gb:.1f} GB > tope {max_gb} GB; no se ejecuta")
         job = c.query(sql, job_config=bigquery.QueryJobConfig(maximum_bytes_billed=int(max_gb * 1e9) + 1))
         df = job.to_dataframe()
-        _ledger(hid, (job.total_bytes_billed or 0) / 1e9, f"{key} dry={gb:.2f}GB")
+        _ledger(hid, (job.total_bytes_billed or 0) / 1e9, key, dry_gb=gb, job_id=job.job_id)
         return df
     return cached_frame("bq", key, fetch, ttl=None, meta={"url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=crypto_ethereum", "sql": sql[:500]})
 
@@ -176,4 +178,204 @@ def block_ts(blocks: pd.Series | list[int]) -> pd.Series:
     """Timestamp UTC de cada número de bloque (>= London) usando eth_blocks()."""
     b = eth_blocks()
     s = pd.Series(blocks)
-    return pd.Series(b["ts"].reindex(s.values).values, index=s.index)
+    return pd.Series(b["ts"].reindex(s.values).array, index=s.index)
+
+
+# ------------------------------------------------------------------ helpers de mercado
+def daily_basefee() -> pd.DataFrame:
+    """baseFee diario (gwei): mean/median/p10/p90 y n bloques. Índice = fin del día UTC (= available_at)."""
+    b = eth_blocks().dropna(subset=["base_fee"])
+    g = (b["base_fee"].astype("float64") / 1e9).groupby(b["ts"].dt.floor("D"))
+    d = pd.DataFrame({"mean": g.mean(), "median": g.median(), "p10": g.quantile(0.1), "p90": g.quantile(0.9),
+                      "n": g.size()})
+    d.index = d.index + pd.Timedelta("1D")
+    return d[d["n"] > 5000]  # días completos (~7200 bloques)
+
+
+ALTS = ["ETHUSDT", "BNBUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "SOLUSDT", "LINKUSDT", "AVAXUSDT"]
+
+
+def alt_minus_btc(interval: str = "1d", alts=ALTS) -> pd.Series:
+    """Índice sintético (close) de canasta equiponderada de alts menos BTC (retornos log). Causal."""
+    from . import binance
+    btc = binance.klines("BTCUSDT", interval, "spot")["close"]
+    rets = {}
+    for s in alts:
+        try:
+            rets[s] = binance.klines(s, interval, "spot")["close"].pipe(lambda x: x.apply("log").diff())
+        except Exception as e:  # noqa: BLE001
+            log.warning("sin %s: %s", s, e)
+    r = pd.DataFrame(rets).reindex(btc.index).mean(axis=1) - btc.apply("log").diff()
+    return r.fillna(0).cumsum().apply("exp").rename("alts_minus_btc")
+
+
+def topic(sig: str) -> str:
+    """topic0 = keccak256(firma del evento)."""
+    from Crypto.Hash import keccak
+    return "0x" + keccak.new(digest_bits=256, data=sig.encode()).hexdigest()
+
+
+# ------------------------------------------------------------------ Aave V3 (Ethereum mainnet)
+AAVE_V3_POOL = "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+AAVE_V3_FIRST_BLOCK = 16_291_127
+TOKENS = {  # address -> (symbol, decimals, USD proxy: 'usd' | par de Binance | ('ETH', ratio))
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": ("USDC", 6, "usd"),
+    "0xdac17f958d2ee523a2206206994597c13d831ec7": ("USDT", 6, "usd"),
+    "0x6b175474e89094c44da98b954eedeac495271d0f": ("DAI", 18, "usd"),
+    "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f": ("GHO", 18, "usd"),
+    "0x4c9edd5852cd905f086c759e8383e09bff1e68b3": ("USDe", 18, "usd"),
+    "0x853d955acef822db058eb8505911ed77f175b99e": ("FRAX", 18, "usd"),
+    "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": ("WETH", 18, "ETHUSDT"),
+    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": ("WBTC", 8, "BTCUSDT"),
+    "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0": ("wstETH", 18, "ETHUSDT*1.15"),
+    "0x514910771af9ca656af840dff83e8264ecf986ca": ("LINK", 18, "LINKUSDT"),
+}
+
+
+def aave_liquidations() -> pd.DataFrame:
+    """LiquidationCall del pool Aave V3 mainnet. Índice = timestamp del bloque (available_at)."""
+    T = topic("LiquidationCall(address,address,address,uint256,uint256,address,bool)")
+    lg = get_logs(AAVE_V3_POOL, T, AAVE_V3_FIRST_BLOCK, None, "aave3_liquidationcall")
+    w = lg["data"].map(hex_words)
+    lg["debt_to_cover"] = w.map(lambda x: x[0])
+    lg["collateral_amt"] = w.map(lambda x: x[1])
+    lg["collateral"] = lg["t1"].map(topic_addr)
+    lg["debt"] = lg["t2"].map(topic_addr)
+    lg["user"] = lg["t3"].map(topic_addr)
+    lg["ts"] = block_ts(lg["block"]).array
+    return lg.dropna(subset=["ts"]).set_index("ts").sort_index()
+
+
+def usd_value(df: pd.DataFrame, col: str, token_col: str, prices: dict[str, pd.Series]) -> pd.Series:
+    """USD aproximado de cantidades `col` del token `token_col` en el momento del evento (df indexado por ts).
+    prices: {'ETHUSDT': close 1h, 'BTCUSDT': ..., 'LINKUSDT': ...}. Tokens desconocidos -> NaN."""
+    out = pd.Series(np.nan, index=df.index, dtype="float64")
+    for addr, (sym, dec, proxy) in TOKENS.items():
+        m = (df[token_col] == addr).to_numpy()
+        if not m.any():
+            continue
+        amt = df.loc[m, col].astype("float64") / 10 ** dec
+        if proxy == "usd":
+            out[m] = amt
+            continue
+        ratio = 1.0
+        if "*" in proxy:
+            proxy, r = proxy.split("*"); ratio = float(r)
+        p = prices[proxy].reindex(df.index[m], method="ffill")
+        out[m] = amt.to_numpy() * p.to_numpy() * ratio
+    return out
+
+
+# ------------------------------------------------------------------ eth_call histórico en lote
+BATCH_RPC = "https://rpc.mevblocker.io"
+
+
+def eth_call_batch(calls: list[tuple[str, str, int]], batch: int = 100, url: str = BATCH_RPC) -> list[str | None]:
+    """calls = [(to, data, block)] -> lista de resultados hex (None si revierte/ no existe aún)."""
+    out: list[str | None] = []
+    for i in range(0, len(calls), batch):
+        part = calls[i:i + batch]
+        payload = [{"jsonrpc": "2.0", "id": k, "method": "eth_call", "params": [{"to": t, "data": d}, hex(b)]}
+                   for k, (t, d, b) in enumerate(part)]
+        delay = 1.0
+        for a in range(8):
+            try:
+                r = _post(url, payload, timeout=120)
+                j = r.json()
+                if isinstance(j, dict) or r.status_code == 429:
+                    raise RpcError(str(j)[:100])
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(delay); delay = min(delay * 2, 30)
+        else:
+            raise RpcError("eth_call_batch agotó reintentos")
+        res = {x["id"]: x.get("result") for x in j}
+        out += [res.get(k) for k in range(len(part))]
+    return out
+
+
+def sample_blocks(freq: str = "4h", start: str = "2021-08-06", end: str | None = None) -> pd.DataFrame:
+    """Último bloque minado en o antes de cada marca de `freq`. Columnas: block, ts_block (available_at)."""
+    b = eth_blocks()
+    end_ts = pd.Timestamp(end, tz="UTC") if end else b["ts"].iloc[-1]
+    grid = pd.date_range(pd.Timestamp(start, tz="UTC"), end_ts, freq=freq)
+    ts = b["ts"]
+    pos = ts.searchsorted(grid, side="right") - 1
+    pos = pos[pos >= 0]
+    return pd.DataFrame({"block": b.index.to_numpy()[pos], "ts_block": ts.iloc[pos].array}, index=grid[-len(pos):])
+
+
+def call_series(key: str, to: str, data: str, freq: str = "4h", start: str = "2023-01-05", end: str | None = None) -> pd.DataFrame:
+    """Resultado crudo (hex) de eth_call(to, data) muestreado en la grilla `freq`. Index = grilla (instante en que se conoce)."""
+    def fetch():
+        sb = sample_blocks(freq, start, end)
+        res = eth_call_batch([(to, data, int(b)) for b in sb["block"]])
+        df = sb.copy(); df["raw"] = res
+        return df
+    return cached_frame("eth_call", f"{key}_{freq}_{start}", fetch, ttl=86400 * 3650,
+                        meta={"url": BATCH_RPC, "to": to, "data": data})
+
+
+def word(raw: str | None, i: int, signed_: bool = False) -> float:
+    if not isinstance(raw, str) or len(raw) < 2 + 64 * (i + 1):
+        return float("nan")
+    v = int(raw[2 + 64 * i: 2 + 64 * (i + 1)], 16)
+    return float(signed(v) if signed_ else v)
+
+
+AAVE_ADDR_PROVIDER = "0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e"
+AAVE_ASSETS = {"USDC": "a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", "USDT": "dac17f958d2ee523a2206206994597c13d831ec7",
+               "WETH": "c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2", "DAI": "6b175474e89094c44da98b954eedeac495271d0f",
+               "wstETH": "7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"}
+
+
+def aave_reserve_series(sym: str, freq: str = "4h", start: str = "2023-01-05") -> pd.DataFrame:
+    """Aave V3 mainnet, estado del reserve en la grilla: supply_rate, variable_borrow_rate (APR, ray/1e27),
+    utilization = totalVariableDebt/totalAToken, total_atoken (unidades del token). Index = grilla (conocido en el bloque)."""
+    asset = AAVE_ASSETS[sym]
+    data = "0x35ea6a75" + "0" * 24 + asset
+    dec = next(v[1] for k, v in TOKENS.items() if k.endswith(asset))
+
+    def fetch():
+        sb = sample_blocks(freq, start)
+        prov = eth_call_batch([(AAVE_ADDR_PROVIDER, topic("getPoolDataProvider()")[:10], int(b)) for b in sb["block"]])
+        calls, ok = [], []
+        for p, b in zip(prov, sb["block"]):
+            ok.append(bool(p))
+            calls.append(("0x" + p[-40:] if p else AAVE_ADDR_PROVIDER, data, int(b)))
+        res = eth_call_batch(calls)
+        df = sb.copy()
+        df["raw"] = [r if o else None for r, o in zip(res, ok)]
+        return df
+    df = cached_frame("eth_call", f"aave3_reserve_{sym}_{freq}_{start}", fetch, ttl=86400 * 3650,
+                      meta={"url": "Aave V3 PoolDataProvider.getReserveData via " + BATCH_RPC})
+    out = pd.DataFrame(index=df.index)
+    out["total_atoken"] = df["raw"].map(lambda r: word(r, 2)) / 10 ** dec
+    out["total_var_debt"] = df["raw"].map(lambda r: word(r, 4)) / 10 ** dec
+    out["supply_rate"] = df["raw"].map(lambda r: word(r, 5)) / 1e27
+    out["variable_borrow_rate"] = df["raw"].map(lambda r: word(r, 6)) / 1e27
+    out["utilization"] = out["total_var_debt"] / out["total_atoken"]
+    return out.dropna()
+
+
+# ------------------------------------------------------------------ Chainlink (proxy.latestRoundData)
+CHAINLINK = {  # proxy en Ethereum mainnet, decimales
+    "ETH/USD": ("0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419", 8),
+    "BTC/USD": ("0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c", 8),
+    "stETH/ETH": ("0x86392dC19c0b719886221c78AB11eb8Cf5c52812", 18),
+    "stETH/USD": ("0xCfE54B5cD566aB89272946F602D76Ea879CAb4a8", 8),
+}
+
+
+def chainlink_series(feed: str, freq: str = "1h", start: str = "2021-08-06") -> pd.DataFrame:
+    """Estado de un feed Chainlink en cada marca de la grilla: price, updated_at (UTC), age (s desde el último update).
+    Index = grilla. Se conoce en el último bloque <= marca."""
+    proxy, dec = CHAINLINK[feed]
+    raw = call_series(f"chainlink_{feed.replace('/', '_')}", proxy, "0xfeaf968c", freq, start)
+    out = pd.DataFrame(index=raw.index)
+    out["price"] = raw["raw"].map(lambda r: word(r, 1)) / 10 ** dec
+    upd = raw["raw"].map(lambda r: word(r, 3))
+    out["updated_at"] = pd.to_datetime(upd, unit="s", utc=True)
+    out["age_s"] = (raw["ts_block"] - out["updated_at"]).dt.total_seconds()
+    out["round_id"] = raw["raw"].map(lambda r: word(r, 0))
+    return out.dropna(subset=["price"])
