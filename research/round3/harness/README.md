@@ -104,8 +104,8 @@ un horizonte de la anterior (semanas con feriado o atrasos). Cuando la separaci�
 decisiones es ≥ el horizonte, el resultado marca `sparse_decisions=True` y `n_effective = n_overlap`
 (va al JSON como `n.observations_effective`); la p del veredicto sigue siendo la no solapada.
 (b) Si no pasás `hold` ni `max_age`, el P&L cierra las posiciones tras 1.5 × la periodicidad nativa
-de la señal (mediana de los diffs de su `available_at`; semanal → 10.5D, diaria → 36 h), y lo anota
-en `pnl.stale_guard` y en `notes`. Con `hold` o `max_age` explícitos no se aplica.
+de la señal (mediana de los diffs de su `available_at`; semanal → 10.5D, diaria → 36 h), con piso
+de 1 barra, y lo anota en `pnl.max_age_default`, `pnl.stale_guard` y `notes`. Con `hold` o `max_age` explícitos no se aplica.
 
 `battery.event(close, events, start_off, end_off, expected_sign=±1, match=("regime","hour"))`:
 CAR por evento, placebo de fechas aleatorias (mismo n, mismo régimen y hora; ventanas que no

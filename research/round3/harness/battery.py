@@ -104,8 +104,9 @@ def continuous(
             pub = utc_index(signal.dropna().index).unique().sort_values()
             if len(pub) > 2:
                 period = pd.Timedelta(int(np.median(np.diff(pub.asi8))))
-                limit = 1.5 * period
-                guard = {"applied": True, "periodicity": str(period), "max_age": str(limit)}
+                bar = pd.Timedelta(int(np.median(np.diff(bars.asi8)))) if len(bars) > 1 else pd.Timedelta(0)
+                limit = max(1.5 * period, bar)  # piso = 1 barra (señal más rápida que las velas)
+                guard = {"applied": True, "periodicity": str(period), "bar": str(bar), "max_age": str(limit)}
                 if decision == "on_update":
                     eff_hold = limit
                 else:
@@ -118,6 +119,7 @@ def continuous(
         out["_equity"] = bt.pop("equity")
         bt["hold"] = str(eff_hold) if eff_hold is not None else None
         bt["stale_guard"] = guard
+        bt["max_age_default"] = guard.get("max_age")  # None si no se aplicó
         out["pnl"] = bt
     return out
 
