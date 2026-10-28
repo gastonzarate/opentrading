@@ -1,6 +1,8 @@
 """Loaders de fuentes públicas de T5. Cada serie se indexa por available_at (UTC)."""
 from __future__ import annotations
 
+import time
+
 import pandas as pd
 
 from harness.cache import cached_frame
@@ -80,3 +82,116 @@ def binance_spot_delistings() -> pd.DataFrame:
             if re.fullmatch(r"[A-Z0-9]{2,12}", tok):
                 rows.append({"t": t, "token": tok, "effective": pd.Timestamp(m.group(2), tz="UTC"), "title": title})
     return pd.DataFrame(rows)
+
+
+def _article_text(code: str) -> str:
+    """Texto plano del cuerpo de un artículo del CMS de Binance (árbol JSON -> texto)."""
+    d = get_json("https://www.binance.com/bapi/composite/v1/public/cms/article/detail/query", params={"articleCode": code})
+    body = d["data"]["body"]
+    import json
+
+    def walk(n):
+        if isinstance(n, dict):
+            if n.get("node") == "text":
+                return n.get("text", "")
+            return "".join(walk(c) for c in n.get("child", []))
+        return ""
+
+    return walk(json.loads(body)) if body else ""
+
+
+def binance_spot_listings() -> pd.DataFrame:
+    """Anuncios 'Binance Will List X (SYM) ...' con la hora de apertura de trading publicada en el
+    cuerpo. t = releaseDate (publicación); open_at = primera fecha-hora UTC tras 'open trading'."""
+    import re
+    ann = binance_announcements(48)
+    ann = ann[ann["title"].str.match(r"^Binance Will List ")]
+
+    def fetch():
+        rows = []
+        for t, r in ann.iterrows():
+            m = re.search(r"\(([A-Z0-9]{2,12})\)", r["title"])
+            sym = m.group(1) if m else None
+            txt = ""
+            for attempt in range(4):
+                try:
+                    time.sleep(1.5)
+                    txt = _article_text(r["code"])
+                    break
+                except Exception:
+                    time.sleep(30 * (attempt + 1))
+            mo = re.search(r"open trading[^.]{0,400}?(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*\(UTC\)", txt, flags=re.S)
+            if not mo:
+                mo = re.search(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*\(UTC\)", txt)
+            rows.append({"t": t, "symbol": sym, "title": r["title"], "code": r["code"],
+                         "open_at": pd.Timestamp(mo.group(1), tz="UTC") if mo else pd.NaT})
+        return pd.DataFrame(rows)
+
+    return cached_frame("binance_cms", "spot_listings_v2", fetch, ttl=24 * 3600, meta={"url": "https://www.binance.com/en/support/announcement/list/48"})
+
+
+def prefetch_klines(tasks, workers: int = 8):
+    """tasks: iterable de (symbol, interval, market, start, end). Descarga en paralelo (la caché
+    del harness ya serializa por clave) y devuelve {(symbol, market): Series de cierres}; los símbolos
+    sin datos quedan en el segundo valor {(symbol, market): 'error'}."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from harness.data import binance
+
+    out, err = {}, {}
+
+    def one(t):
+        sym, itv, mkt, st, en = t
+        st = None if st is None else pd.Timestamp(st).tz_convert(None) if pd.Timestamp(st).tzinfo else pd.Timestamp(st)
+        en = None if en is None else pd.Timestamp(en).tz_convert(None) if pd.Timestamp(en).tzinfo else pd.Timestamp(en)
+        try:
+            return (sym, mkt), binance.klines(sym, itv, mkt, start=st, end=en)["close"], None
+        except Exception as exc:
+            return (sym, mkt), None, f"{type(exc).__name__}: {str(exc)[:120]}"
+
+    with ThreadPoolExecutor(workers) as ex:
+        for k, v, e in ex.map(one, list(tasks)):
+            if v is not None and len(v):
+                out[k] = v
+            else:
+                err[k] = e or "vacío"
+    return out, err
+
+
+def binance_perp_debuts() -> pd.DataFrame:
+    """Debuts de perps USDT-M anunciados en el CMS: token, t_ann (publicación) y t (primera vela 1h del
+    perp en fapi = instante de debut, ya anunciado). Excluye tokens cuyo spot (1d) aparece < 14 días antes
+    del perp (el evento es 'primera vez apalancable' de un token que ya tenía spot)."""
+    import re
+
+    from harness.data import binance
+
+    ann = binance_announcements(48)
+    ann = ann[ann["title"].str.contains(r"Futures Will Launch .*USD[^\s]*-M(?:argined)? ")]
+    ann = ann[~ann["title"].str.contains("Coin-Margined|TradFi|Multiple")]
+    rows = []
+    for t, title in ann["title"].items():
+        m = re.search(r"USD[^\s]*-M(?:argined)?\s+(.+?)\s+Perpetual Contracts?", title)
+        if not m:
+            continue
+        for tok in re.split(r",|\band\b|&", m.group(1)):
+            tok = tok.strip().replace("USDT", "")
+            if re.fullmatch(r"[A-Z0-9]{2,15}", tok):
+                rows.append({"t_ann": t, "token": tok, "title": title})
+    df = pd.DataFrame(rows)
+
+    def first(sym, mkt):
+        try:
+            return binance.first_kline_time(sym, mkt, "1h")
+        except Exception:
+            return pd.NaT
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(6) as ex:
+        perp = list(ex.map(lambda x: first(x + "USDT", "um"), df["token"]))
+        spot_sym = [x[4:] if x.startswith("1000") else x for x in df["token"]]
+        spot = list(ex.map(lambda x: first(x + "USDT", "spot"), spot_sym))
+    df["t"] = pd.to_datetime(perp, utc=True)
+    df["spot_first"] = pd.to_datetime(spot, utc=True)
+    df["spot_symbol"] = [x + "USDT" for x in spot_sym]
+    return df
