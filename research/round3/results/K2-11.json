@@ -10,8 +10,8 @@
  ],
  "checks": {
   "p": 0.0669866,
-  "p_adj_bonferroni": 0.267946,
-  "n_variants": 4,
+  "p_adj_bonferroni": 0.334933,
+  "n_variants": 5,
   "sign_matches_mechanism": true,
   "oos_ok": true,
   "vol_ok": false,
@@ -872,6 +872,35 @@
    }
   },
   {
+   "name": "vol_pre_5d_diag",
+   "description": "DIAGNÓSTICO vol relativa [−5d,0] antes del debut (+1): si ya está alta, el efecto vol es selección de tokens calientes",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-5D",
+     "0D"
+    ],
+    "n_events": 164,
+    "mean_car": 0.42521,
+    "placebo_mean": 0.102855,
+    "p_placebo": 0.00019996,
+    "hit_rate": 0.97561,
+    "is_mean": 0.358331,
+    "oos_mean": 0.524516,
+    "oos_p": 0.00019996,
+    "volnorm_mean": 4.88037,
+    "volnorm_p": 0.00019996,
+    "pnl_total": 69.4721,
+    "sharpe": 4.0163,
+    "max_dd": -2.8331,
+    "ann_return": 12.288,
+    "n_trades": 164,
+    "sharpe_bull": null,
+    "sharpe_bear": null
+   }
+  },
+  {
    "name": "vol_0_5d",
    "description": "vol relativa [debut,+5d] (+1)",
    "primary": false,
@@ -901,11 +930,11 @@
    }
   }
  ],
- "n_variants": 4,
+ "n_variants": 5,
  "multiple_comparisons": {
   "method": "bonferroni",
   "p_raw": 0.0669866,
-  "p_adj": 0.267946
+  "p_adj": 0.334933
  },
  "data_sources": [
   {
@@ -923,10 +952,10 @@
   "start": "2019-11-28 00:00:00+00:00",
   "end": "2025-07-24 00:00:00+00:00"
  },
- "notes": "171 tokens usables de 560 extraídos de los títulos (389 descartados: {'sin klines': 310, 'spot < 30d antes': 77, 'sin datos': 2}). Debut = primer cierre diario del perp (resolución diaria: el anuncio precede al debut por horas). Costo 2 patas (token/BTC). Perps TradFi/COIN-M excluidos.",
+ "notes": "171 tokens usables de 560 extraídos de los títulos (389 descartados: {'sin klines': 310, 'spot < 30d antes': 77, 'sin datos': 2}). Debut = primer cierre diario del perp (resolución diaria: el anuncio precede al debut por horas). Costo 2 patas (token/BTC). Perps TradFi/COIN-M excluidos. SUPERVIVENCIA: los perps deslistados no tienen klines por REST (310 de 389 descartes 'sin klines', entre ellos deslistados y títulos no parseables): la muestra son perps aún listados. Los eventos suelen ocurrir tras un pico de atención del token: la variante de vol post-debut debe leerse junto al diagnóstico previo [−5d,0].",
  "script": "research/round3/tests/K2-11.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "a5ce94a",
- "generated_at": "2026-10-28T19:32:59+00:00"
+ "git_commit": "a63e388",
+ "generated_at": "2026-10-28T19:35:55+00:00"
 }
