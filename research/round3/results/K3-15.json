@@ -47,11 +47,17 @@
   "max_dd": -1.83789,
   "ann_return": 0.0877849,
   "n_trades": 209,
+  "pnl_coverage": 1.0,
+  "pnl_window": [
+   "2017-08-18 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
   "sharpe_bull": -0.411585,
   "sharpe_bear": 0.987502
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "7D",
   "decision": "on_update",
@@ -293,11 +299,15 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
     "events": 7815
    },
    "bars": 3359,
    "periods_per_year": 365.25,
+   "period": [
+    "2017-08-18 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
    "exposure": 0.774933,
    "n_trades": 209,
    "win_rate": 0.521531,
@@ -332,6 +342,9 @@
      "win_rate": 0.547368
     }
    },
+   "window_start": "2017-08-18 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 1.0,
    "hold": "7D",
    "stale_guard": {
     "applied": false
@@ -377,6 +390,11 @@
     "max_dd": -1.83789,
     "ann_return": 0.0877849,
     "n_trades": 209,
+    "pnl_coverage": 1.0,
+    "pnl_window": [
+     "2017-08-18 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
     "sharpe_bull": -0.411585,
     "sharpe_bear": 0.987502
    }
@@ -461,7 +479,7 @@
   {
    "name": "Yahoo Finance chart DX-Y.NYB",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB",
-   "range": "2017-01-03..2026-10-27"
+   "range": "2017-01-03..2026-10-28"
   },
   {
    "name": "Binance spot BTCUSDT klines",
@@ -478,10 +496,11 @@
   "start": "2017-08-18 00:00:00+00:00",
   "end": "2026-10-23 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "available_at = jueves 16:30 ET (H.4.1) con el nivel del miércoles; RRP = valor del miércoles. Series FRED con la última revisión (sin ALFRED). Control extra: DXY 5 sesiones (partial_all_controls). n semanas=696.",
  "script": "research/round3/tests/K3-15.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:39+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:17+00:00"
 }

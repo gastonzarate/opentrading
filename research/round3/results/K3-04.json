@@ -43,15 +43,21 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": 0.76621,
-  "sharpe": 0.522717,
+  "sharpe": 0.538251,
   "max_dd": -0.272433,
-  "ann_return": 0.083316,
+  "ann_return": 0.0883391,
   "n_trades": 105,
-  "sharpe_bull": 0.209925,
+  "pnl_coverage": 0.943138,
+  "pnl_window": [
+   "2018-01-25 00:00:00+00:00",
+   "2026-09-27 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.211906,
   "sharpe_bear": 0.882075
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "2D",
   "decision": "on_update",
@@ -266,12 +272,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7815
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7722
    },
-   "bars": 3359,
+   "bars": 3168,
    "periods_per_year": 365.25,
-   "exposure": 0.0625186,
+   "period": [
+    "2018-01-25 00:00:00+00:00",
+    "2026-09-27 00:00:00+00:00"
+   ],
+   "exposure": 0.0662879,
    "n_trades": 105,
    "win_rate": 0.52381,
    "avg_trade": 0.00729724,
@@ -279,18 +289,18 @@
    "cost_total": 0.084,
    "funding_total": 0.00457356,
    "total": 0.76621,
-   "ann_return": 0.083316,
-   "ann_vol": 0.15939,
-   "sharpe": 0.522717,
+   "ann_return": 0.0883391,
+   "ann_vol": 0.164123,
+   "sharpe": 0.538251,
    "max_dd": -0.272433,
    "by_regime": {
     "BULL": {
      "total": 0.148638,
-     "ann_return": 0.0326065,
-     "ann_vol": 0.155324,
-     "sharpe": 0.209925,
+     "ann_return": 0.0332251,
+     "ann_vol": 0.156792,
+     "sharpe": 0.211906,
      "max_dd": -0.223059,
-     "bars": 1665,
+     "bars": 1634,
      "n_trades": 55,
      "win_rate": 0.490909
     },
@@ -305,6 +315,9 @@
      "win_rate": 0.5625
     }
    },
+   "window_start": "2018-01-25 00:00:00+00:00",
+   "window_end": "2026-09-27 00:00:00+00:00",
+   "coverage": 0.943138,
    "hold": "2D",
    "stale_guard": {
     "applied": false
@@ -346,11 +359,16 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": 0.76621,
-    "sharpe": 0.522717,
+    "sharpe": 0.538251,
     "max_dd": -0.272433,
-    "ann_return": 0.083316,
+    "ann_return": 0.0883391,
     "n_trades": 105,
-    "sharpe_bull": 0.209925,
+    "pnl_coverage": 0.943138,
+    "pnl_window": [
+     "2018-01-25 00:00:00+00:00",
+     "2026-09-27 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.211906,
     "sharpe_bear": 0.882075
    }
   },
@@ -392,7 +410,10 @@
      "48h"
     ],
     "n_events": 105,
+    "n_raw": 105,
+    "n_unique": 105,
     "mean_car": -0.004447,
+    "n_without_placebo": 0,
     "placebo_mean": 0.00158064,
     "p_placebo": 0.175941,
     "hit_rate": 0.419048,
@@ -402,11 +423,16 @@
     "volnorm_mean": -0.116318,
     "volnorm_p": 0.189937,
     "pnl_total": -0.355349,
-    "sharpe": -0.2298,
+    "sharpe": -0.236717,
     "max_dd": -0.538605,
-    "ann_return": -0.0386951,
+    "ann_return": -0.0410597,
     "n_trades": 105,
-    "sharpe_bull": -0.18501,
+    "pnl_coverage": 0.942598,
+    "pnl_window": [
+     "2018-01-24 23:00:00+00:00",
+     "2026-09-25 22:00:00+00:00"
+    ],
+    "sharpe_bull": -0.186859,
     "sharpe_bear": -0.241503
    }
   }
@@ -421,7 +447,7 @@
   {
    "name": "Yahoo Finance chart BTC=F",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC=F",
-   "range": "2017-12-18..2026-10-27"
+   "range": "2017-12-18..2026-10-28"
   },
   {
    "name": "Binance spot BTCUSDT klines",
@@ -443,10 +469,11 @@
   "start": "2018-01-25 00:00:00+00:00",
   "end": "2026-09-24 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Riesgo de roll: BTC=F continuo, contrato asumido rotado en el último viernes (basis medio monótono con DTE). 105 vencimientos mensuales; proxy de basis front (sin curva por contrato). 1 obs/mes -> power limitado.",
  "script": "research/round3/tests/K3-04.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:18+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:43+00:00"
 }

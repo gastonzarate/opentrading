@@ -43,15 +43,21 @@
   "n_phases": 5,
   "n_phases_total": 5,
   "pnl_total": 2.09915,
-  "sharpe": 0.561485,
+  "sharpe": 0.563926,
   "max_dd": -0.779789,
-  "ann_return": 0.228257,
+  "ann_return": 0.230245,
   "n_trades": 191,
+  "pnl_coverage": 0.991366,
+  "pnl_window": [
+   "2017-09-16 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
   "sharpe_bull": 0.586758,
   "sharpe_bear": 0.153745
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "5D",
   "decision": "each_bar",
@@ -293,12 +299,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
     "events": 7815
    },
-   "bars": 3359,
+   "bars": 3330,
    "periods_per_year": 365.25,
-   "exposure": 0.357547,
+   "period": [
+    "2017-09-16 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.360661,
    "n_trades": 191,
    "win_rate": 0.502618,
    "avg_trade": 0.0109903,
@@ -306,9 +316,9 @@
    "cost_total": 0.1528,
    "funding_total": -0.242154,
    "total": 2.09915,
-   "ann_return": 0.228257,
-   "ann_vol": 0.406524,
-   "sharpe": 0.561485,
+   "ann_return": 0.230245,
+   "ann_vol": 0.408289,
+   "sharpe": 0.563926,
    "max_dd": -0.779789,
    "by_regime": {
     "BULL": {
@@ -332,6 +342,9 @@
      "win_rate": 0.494737
     }
    },
+   "window_start": "2017-09-16 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.991366,
    "hold": "5D",
    "stale_guard": {
     "applied": false
@@ -373,10 +386,15 @@
     "n_phases": 5,
     "n_phases_total": 5,
     "pnl_total": 2.09915,
-    "sharpe": 0.561485,
+    "sharpe": 0.563926,
     "max_dd": -0.779789,
-    "ann_return": 0.228257,
+    "ann_return": 0.230245,
     "n_trades": 191,
+    "pnl_coverage": 0.991366,
+    "pnl_window": [
+     "2017-09-16 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
     "sharpe_bull": 0.586758,
     "sharpe_bear": 0.153745
    }
@@ -446,7 +464,7 @@
   {
    "name": "Yahoo Finance chart ^NDX",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/^NDX",
-   "range": "2017-01-03..2026-10-27"
+   "range": "2017-01-03..2026-10-28"
   },
   {
    "name": "Binance spot BTCUSDT klines",
@@ -463,10 +481,11 @@
   "start": "2017-09-16 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "BTC muestreado al cierre NDX; rolling 20 sesiones (autocorrelado) -> manda el IC no solapado. Control NDX ret20 en partial_all_controls.",
  "script": "research/round3/tests/K3-20.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:50+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:26+00:00"
 }

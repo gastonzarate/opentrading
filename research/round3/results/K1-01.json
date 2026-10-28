@@ -43,15 +43,21 @@
   "n_phases": 6,
   "n_phases_total": 6,
   "pnl_total": -0.308944,
-  "sharpe": -0.511937,
+  "sharpe": -0.518292,
   "max_dd": -0.407616,
-  "ann_return": -0.0498116,
+  "ann_return": -0.0510559,
   "n_trades": 37,
-  "sharpe_bull": -1.02813,
+  "pnl_coverage": 0.975917,
+  "pnl_window": [
+   "2020-09-10 00:00:00+00:00",
+   "2026-10-03 03:00:00+00:00"
+  ],
+  "sharpe_bull": -1.04,
   "sharpe_bear": 0.0590282
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "2D",
   "decision": "each_bar",
@@ -293,12 +299,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2020-08-11 00:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 6693
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 6528
    },
-   "bars": 54369,
+   "bars": 53044,
    "periods_per_year": 8766.0,
-   "exposure": 0.0238371,
+   "period": [
+    "2020-09-10 00:00:00+00:00",
+    "2026-10-03 03:00:00+00:00"
+   ],
+   "exposure": 0.0244325,
    "n_trades": 37,
    "win_rate": 0.513514,
    "avg_trade": -0.00834985,
@@ -306,18 +316,18 @@
    "cost_total": 0.0296,
    "funding_total": 0.0515647,
    "total": -0.308944,
-   "ann_return": -0.0498116,
-   "ann_vol": 0.0973002,
-   "sharpe": -0.511937,
+   "ann_return": -0.0510559,
+   "ann_vol": 0.0985079,
+   "sharpe": -0.518292,
    "max_dd": -0.407616,
    "by_regime": {
     "BULL": {
      "total": -0.290588,
-     "ann_return": -0.0942848,
-     "ann_vol": 0.0917053,
-     "sharpe": -1.02813,
+     "ann_return": -0.0964738,
+     "ann_vol": 0.0927636,
+     "sharpe": -1.04,
      "max_dd": -0.31424,
-     "bars": 27017,
+     "bars": 26404,
      "n_trades": 21,
      "win_rate": 0.428571
     },
@@ -332,6 +342,9 @@
      "win_rate": 0.571429
     }
    },
+   "window_start": "2020-09-10 00:00:00+00:00",
+   "window_end": "2026-10-03 03:00:00+00:00",
+   "coverage": 0.975917,
    "hold": "2D",
    "stale_guard": {
     "applied": false
@@ -373,11 +386,16 @@
     "n_phases": 6,
     "n_phases_total": 6,
     "pnl_total": -0.308944,
-    "sharpe": -0.511937,
+    "sharpe": -0.518292,
     "max_dd": -0.407616,
-    "ann_return": -0.0498116,
+    "ann_return": -0.0510559,
     "n_trades": 37,
-    "sharpe_bull": -1.02813,
+    "pnl_coverage": 0.975917,
+    "pnl_window": [
+     "2020-09-10 00:00:00+00:00",
+     "2026-10-03 03:00:00+00:00"
+    ],
+    "sharpe_bull": -1.04,
     "sharpe_bear": 0.0590282
    }
   },
@@ -454,10 +472,11 @@
   "start": "2020-09-10 00:00:00+00:00",
   "end": "2026-10-01 02:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Primaria declarada: z30d del spread (funding anualizado perp - base anualizada del trimestral frontal con >=10 dias), horizonte 2D, short si z>2. Decision diaria 00:00 UTC. 3 variantes. Solo COIN-M (BTC); los trimestrales USDT-M no se probaron.",
  "script": "research/round3/tests/K1-01.py",
  "tester": "T1",
  "harness_version": "r3-h-1.0",
- "git_commit": "fe997bc",
- "generated_at": "2026-10-28T16:08:25+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:32:58+00:00"
 }

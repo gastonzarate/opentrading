@@ -43,15 +43,21 @@
   "n_phases": 2,
   "n_phases_total": 2,
   "pnl_total": -0.159554,
-  "sharpe": -0.10722,
+  "sharpe": -0.16966,
   "max_dd": -0.604261,
-  "ann_return": -0.0173495,
+  "ann_return": -0.0434578,
   "n_trades": 34,
-  "sharpe_bull": -0.157769,
-  "sharpe_bear": -0.0717924
+  "pnl_coverage": 0.399226,
+  "pnl_window": [
+   "2023-02-26 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -0.23457,
+  "sharpe_bear": -0.114126
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "2D",
   "decision": "each_bar",
@@ -220,12 +226,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-11-27 08:00:00+00:00",
-    "to": "2026-10-28 16:00:00+00:00",
-    "events": 7581
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 4020
    },
-   "bars": 3359,
+   "bars": 1341,
    "periods_per_year": 365.25,
-   "exposure": 0.0833581,
+   "period": [
+    "2023-02-26 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.208799,
    "n_trades": 34,
    "win_rate": 0.529412,
    "avg_trade": -0.00469275,
@@ -233,32 +243,35 @@
    "cost_total": 0.0272,
    "funding_total": 0.0569297,
    "total": -0.159554,
-   "ann_return": -0.0173495,
-   "ann_vol": 0.161812,
-   "sharpe": -0.10722,
+   "ann_return": -0.0434578,
+   "ann_vol": 0.256147,
+   "sharpe": -0.16966,
    "max_dd": -0.604261,
    "by_regime": {
     "BULL": {
      "total": -0.103697,
-     "ann_return": -0.0234232,
-     "ann_vol": 0.148465,
-     "sharpe": -0.157769,
+     "ann_return": -0.051813,
+     "ann_vol": 0.220884,
+     "sharpe": -0.23457,
      "max_dd": -0.420661,
-     "bars": 1617,
+     "bars": 731,
      "n_trades": 21,
      "win_rate": 0.571429
     },
     "BEAR": {
      "total": -0.0558567,
-     "ann_return": -0.0132221,
-     "ann_vol": 0.184171,
-     "sharpe": -0.0717924,
+     "ann_return": -0.0334453,
+     "ann_vol": 0.293056,
+     "sharpe": -0.114126,
      "max_dd": -0.387222,
-     "bars": 1543,
+     "bars": 610,
      "n_trades": 13,
      "win_rate": 0.461538
     }
    },
+   "window_start": "2023-02-26 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.399226,
    "hold": "2D",
    "stale_guard": {
     "applied": false
@@ -300,12 +313,17 @@
     "n_phases": 2,
     "n_phases_total": 2,
     "pnl_total": -0.159554,
-    "sharpe": -0.10722,
+    "sharpe": -0.16966,
     "max_dd": -0.604261,
-    "ann_return": -0.0173495,
+    "ann_return": -0.0434578,
     "n_trades": 34,
-    "sharpe_bull": -0.157769,
-    "sharpe_bear": -0.0717924
+    "pnl_coverage": 0.399226,
+    "pnl_window": [
+     "2023-02-26 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.23457,
+    "sharpe_bear": -0.114126
    }
   },
   {
@@ -417,10 +435,11 @@
   "start": "2023-02-26 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Kink fijo 0.92 (el óptimo de USDC cambió poco en el período; no se modeló la curva histórica exacta).",
  "script": "research/round3/tests/K4-03.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:13:57+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:43:07+00:00"
 }

@@ -43,15 +43,21 @@
   "n_phases": 2,
   "n_phases_total": 2,
   "pnl_total": 0.735707,
-  "sharpe": 0.445594,
+  "sharpe": 0.595672,
   "max_dd": -0.501205,
-  "ann_return": 0.0799991,
+  "ann_return": 0.142935,
   "n_trades": 303,
-  "sharpe_bull": 0.456853,
-  "sharpe_bear": 0.461908
+  "pnl_coverage": 0.55969,
+  "pnl_window": [
+   "2021-09-05 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.680521,
+  "sharpe_bear": 0.553479
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "2D",
   "decision": "each_bar",
@@ -292,9 +298,13 @@
   "pnl": {
    "cost_rt": 0.0016,
    "funding": null,
-   "bars": 3359,
+   "bars": 1880,
    "periods_per_year": 365.25,
-   "exposure": 0.223281,
+   "period": [
+    "2021-09-05 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.398936,
    "n_trades": 303,
    "win_rate": 0.49835,
    "avg_trade": 0.00242808,
@@ -302,32 +312,35 @@
    "cost_total": 0.4848,
    "funding_total": 0.0,
    "total": 0.735707,
-   "ann_return": 0.0799991,
-   "ann_vol": 0.179534,
-   "sharpe": 0.445594,
+   "ann_return": 0.142935,
+   "ann_vol": 0.239955,
+   "sharpe": 0.595672,
    "max_dd": -0.501205,
    "by_regime": {
     "BULL": {
      "total": 0.316585,
-     "ann_return": 0.0886074,
-     "ann_vol": 0.193952,
-     "sharpe": 0.456853,
+     "ann_return": 0.196654,
+     "ann_vol": 0.288976,
+     "sharpe": 0.680521,
      "max_dd": -0.318389,
-     "bars": 1305,
+     "bars": 588,
      "n_trades": 90,
      "win_rate": 0.522222
     },
     "BEAR": {
      "total": 0.419122,
-     "ann_return": 0.0825252,
-     "ann_vol": 0.178661,
-     "sharpe": 0.461908,
+     "ann_return": 0.118486,
+     "ann_vol": 0.214076,
+     "sharpe": 0.553479,
      "max_dd": -0.345362,
-     "bars": 1855,
+     "bars": 1292,
      "n_trades": 213,
      "win_rate": 0.488263
     }
    },
+   "window_start": "2021-09-05 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.55969,
    "hold": "2D",
    "stale_guard": {
     "applied": false
@@ -369,12 +382,17 @@
     "n_phases": 2,
     "n_phases_total": 2,
     "pnl_total": 0.735707,
-    "sharpe": 0.445594,
+    "sharpe": 0.595672,
     "max_dd": -0.501205,
-    "ann_return": 0.0799991,
+    "ann_return": 0.142935,
     "n_trades": 303,
-    "sharpe_bull": 0.456853,
-    "sharpe_bear": 0.461908
+    "pnl_coverage": 0.55969,
+    "pnl_window": [
+     "2021-09-05 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.680521,
+    "sharpe_bear": 0.553479
    }
   },
   {
@@ -481,10 +499,11 @@
   "start": "2021-09-05 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "P&L con cost_rt=0.16 % (dos patas, regla del TL; R: Sharpe ~0.8 con ese costo). SESGO DE SUPERVIVENCIA: las 8 alts se eligieron hoy, no point-in-time. Canasta alts-BTC sintética (retornos log equiponderados, tickers disponibles en cada fecha). Sin funding en el P&L (long/short spot sintético).",
  "script": "research/round3/tests/K4-17.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:13:54+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:49:00+00:00"
 }

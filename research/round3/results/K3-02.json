@@ -6,10 +6,10 @@
  "verdict": "REFUTADA",
  "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "null: p=0.29994 (efecto 0.422045)"
+  "null: p=0.294741 (efecto 0.422045)"
  ],
  "checks": {
-  "p": 0.29994,
+  "p": 0.294741,
   "p_adj_bonferroni": 1.0,
   "n_variants": 4,
   "sign_matches_mechanism": true,
@@ -31,14 +31,15 @@
   "n_raw": 31,
   "n_unique": 31,
   "mean_car": 0.422045,
-  "placebo_mean": 0.466916,
-  "p_placebo": 0.29994,
+  "n_without_placebo": 0,
+  "placebo_mean": 0.467087,
+  "p_placebo": 0.294741,
   "hit_rate": 1.0,
   "is_mean": 0.506115,
   "oos_mean": 0.30564,
-  "oos_p": 0.0553889,
+  "oos_p": 0.0523895,
   "volnorm_mean": 9.5999,
-  "volnorm_p": 0.623675
+  "volnorm_p": 0.610278
  },
  "metrics": {
   "window": [
@@ -51,7 +52,7 @@
   "n_dup_instant": 0,
   "n_dup_bar": 0,
   "n_duplicates_dropped": 0,
-  "n_candidates": 65483,
+  "n_candidates": 65464,
   "match": [
    "regime",
    "hour",
@@ -59,22 +60,30 @@
   ],
   "expected_sign": 1,
   "mean": 0.422045,
-  "placebo_mean": 0.466916,
-  "placebo_sd": 0.0432689,
-  "p_placebo": 0.29994,
-  "p_one_sided": 0.85243,
+  "n_tested": 31,
+  "n_without_placebo": 0,
+  "n_events_no_placebo": 0,
   "strata_without_candidates": [],
+  "mean_tested": 0.422045,
+  "placebo_mean": 0.467087,
+  "placebo_sd": 0.0431118,
+  "p_placebo": 0.294741,
+  "p_one_sided": 0.85243,
   "median": 0.351215,
   "hit_rate": 1.0,
-  "t_vs_pool": -2.59282,
+  "t_vs_pool": -2.59471,
   "sign_test_p": 9.31323e-10,
   "vol_normalized": {
    "mean": 9.5999,
-   "placebo_mean": 9.92359,
-   "placebo_sd": 0.645145,
-   "p_placebo": 0.623675,
-   "p_one_sided": 0.674465,
+   "n_tested": 31,
+   "n_without_placebo": 0,
+   "n_events_no_placebo": 0,
    "strata_without_candidates": [],
+   "mean_tested": 9.5999,
+   "placebo_mean": 9.9258,
+   "placebo_sd": 0.643972,
+   "p_placebo": 0.610278,
+   "p_one_sided": 0.685263,
    "n": 31
   },
   "oos": {
@@ -82,21 +91,29 @@
     "n": 18,
     "from": "2019-03-29 08:00:00+00:00",
     "mean": 0.506115,
+    "n_tested": 18,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.506115,
     "placebo_mean": 0.511698,
     "placebo_sd": 0.0642252,
     "p_placebo": 0.929614,
-    "p_one_sided": 0.509498,
-    "strata_without_candidates": []
+    "p_one_sided": 0.509498
    },
    "oos": {
     "n": 13,
     "from": "2023-09-29 08:00:00+00:00",
     "mean": 0.30564,
-    "placebo_mean": 0.376854,
-    "placebo_sd": 0.0385062,
-    "p_placebo": 0.0553889,
-    "p_one_sided": 0.980804,
-    "strata_without_candidates": []
+    "n_tested": 13,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.30564,
+    "placebo_mean": 0.377618,
+    "placebo_sd": 0.037697,
+    "p_placebo": 0.0523895,
+    "p_one_sided": 0.983403
    }
   },
   "by_year": {
@@ -267,6 +284,7 @@
    }
   ],
   "kind": "event",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "range": [
    "2019-03-29 08:00:00+00:00",
    "2026-09-25 08:00:00+00:00"
@@ -276,8 +294,9 @@
   "events": 31,
   "events_raw": 31,
   "events_unique": 31,
-  "placebo_candidates": 65483,
+  "placebo_candidates": 65464,
   "trades": null,
+  "events_without_placebo": 0,
   "events_dup_instant": 0,
   "events_dup_bar": 0
  },
@@ -296,14 +315,15 @@
     "n_raw": 31,
     "n_unique": 31,
     "mean_car": 0.422045,
-    "placebo_mean": 0.466916,
-    "p_placebo": 0.29994,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.467087,
+    "p_placebo": 0.294741,
     "hit_rate": 1.0,
     "is_mean": 0.506115,
     "oos_mean": 0.30564,
-    "oos_p": 0.0553889,
+    "oos_p": 0.0523895,
     "volnorm_mean": 9.5999,
-    "volnorm_p": 0.623675
+    "volnorm_p": 0.610278
    }
   },
   {
@@ -320,6 +340,7 @@
     "n_raw": 31,
     "n_unique": 31,
     "mean_car": 0.237128,
+    "n_without_placebo": 0,
     "placebo_mean": 0.25685,
     "p_placebo": 0.471106,
     "hit_rate": 1.0,
@@ -344,14 +365,15 @@
     "n_raw": 31,
     "n_unique": 31,
     "mean_car": 0.422045,
-    "placebo_mean": 0.484776,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.484829,
     "p_placebo": 0.161968,
     "hit_rate": 1.0,
     "is_mean": 0.506115,
     "oos_mean": 0.30564,
-    "oos_p": 0.0175965,
+    "oos_p": 0.0179964,
     "volnorm_mean": 9.5999,
-    "volnorm_p": 0.231154
+    "volnorm_p": 0.229954
    }
   },
   {
@@ -368,6 +390,7 @@
     "n_raw": 31,
     "n_unique": 31,
     "mean_car": 0.518213,
+    "n_without_placebo": 0,
     "placebo_mean": 0.506448,
     "p_placebo": 0.788242,
     "hit_rate": 0.0,
@@ -382,7 +405,7 @@
  "n_variants": 4,
  "multiple_comparisons": {
   "method": "bonferroni",
-  "p_raw": 0.29994,
+  "p_raw": 0.294741,
   "p_adj": 1.0
  },
  "data_sources": [
@@ -401,10 +424,11 @@
   "start": "2019-03-29 08:00:00+00:00",
   "end": "2026-09-25 08:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "n=31 eventos. Test de calendario sobre movimiento absoluto; el gamma agregado (OI por strike) no es observable históricamente (ver K3-01/K3-06 DATA-GATED). Sin P&L: señal de régimen de vol.",
  "script": "research/round3/tests/K3-02.py",
  "tester": "T2",
  "harness_version": "r3-h-1.0",
- "git_commit": "68e402f",
- "generated_at": "2026-10-28T19:47:24+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:38+00:00"
 }

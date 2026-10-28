@@ -43,15 +43,21 @@
   "n_phases": 5,
   "n_phases_total": 5,
   "pnl_total": -1.12521,
-  "sharpe": -0.371576,
+  "sharpe": -0.480479,
   "max_dd": -1.63413,
-  "ann_return": -0.122353,
+  "ann_return": -0.204572,
   "n_trades": 47,
-  "sharpe_bull": -0.508746,
-  "sharpe_bear": -0.256986
+  "pnl_coverage": 0.598095,
+  "pnl_window": [
+   "2021-04-29 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -0.636131,
+  "sharpe_bear": -0.323357
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "5D",
   "decision": "each_bar",
@@ -293,12 +299,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7815
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 6024
    },
-   "bars": 3359,
+   "bars": 2009,
    "periods_per_year": 365.25,
-   "exposure": 0.328074,
+   "period": [
+    "2021-04-29 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.548532,
    "n_trades": 47,
    "win_rate": 0.595745,
    "avg_trade": -0.0239407,
@@ -306,32 +316,35 @@
    "cost_total": 0.0376,
    "funding_total": -0.10639,
    "total": -1.12521,
-   "ann_return": -0.122353,
-   "ann_vol": 0.329282,
-   "sharpe": -0.371576,
+   "ann_return": -0.204572,
+   "ann_vol": 0.425766,
+   "sharpe": -0.480479,
    "max_dd": -1.63413,
    "by_regime": {
     "BULL": {
      "total": -0.750103,
-     "ann_return": -0.16455,
-     "ann_vol": 0.323442,
-     "sharpe": -0.508746,
+     "ann_return": -0.257254,
+     "ann_vol": 0.404404,
+     "sharpe": -0.636131,
      "max_dd": -1.023,
-     "bars": 1665,
+     "bars": 1065,
      "n_trades": 30,
      "win_rate": 0.666667
     },
     "BEAR": {
      "total": -0.375111,
-     "ann_return": -0.0916449,
-     "ann_vol": 0.356615,
-     "sharpe": -0.256986,
+     "ann_return": -0.145137,
+     "ann_vol": 0.448844,
+     "sharpe": -0.323357,
      "max_dd": -0.852212,
-     "bars": 1495,
+     "bars": 944,
      "n_trades": 17,
      "win_rate": 0.470588
     }
    },
+   "window_start": "2021-04-29 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.598095,
    "hold": "5D",
    "stale_guard": {
     "applied": false
@@ -373,12 +386,17 @@
     "n_phases": 5,
     "n_phases_total": 5,
     "pnl_total": -1.12521,
-    "sharpe": -0.371576,
+    "sharpe": -0.480479,
     "max_dd": -1.63413,
-    "ann_return": -0.122353,
+    "ann_return": -0.204572,
     "n_trades": 47,
-    "sharpe_bull": -0.508746,
-    "sharpe_bear": -0.256986
+    "pnl_coverage": 0.598095,
+    "pnl_window": [
+     "2021-04-29 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.636131,
+    "sharpe_bear": -0.323357
    }
   },
   {
@@ -446,7 +464,7 @@
   {
    "name": "Yahoo Finance chart MSTR",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/MSTR",
-   "range": "2017-08-17..2026-10-27"
+   "range": "2017-08-17..2026-10-28"
   },
   {
    "name": "Binance spot BTCUSDT klines",
@@ -473,10 +491,11 @@
   "start": "2021-04-29 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "v2 con holdings reales (tabla de compras de Strategy). Acciones solo desde 2025-06-30 (variante 2, n corto). Dilución pre-2025 absorbida por la media móvil de 180 sesiones. Reflexividad documentada.",
  "script": "research/round3/tests/K3-21.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:53+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:27+00:00"
 }

@@ -43,15 +43,21 @@
   "n_phases": 3,
   "n_phases_total": 3,
   "pnl_total": -0.0844204,
-  "sharpe": -0.0479511,
+  "sharpe": -0.0796428,
   "max_dd": -0.325642,
-  "ann_return": -0.00917968,
+  "ann_return": -0.0253365,
   "n_trades": 46,
-  "sharpe_bull": 0.298919,
-  "sharpe_bear": -0.404936
+  "pnl_coverage": 0.36231,
+  "pnl_window": [
+   "2023-06-30 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.487729,
+  "sharpe_bear": -0.643929
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "3D",
   "decision": "each_bar",
@@ -293,45 +299,52 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-11-27 08:00:00+00:00",
-    "to": "2026-10-28 16:00:00+00:00",
-    "events": 7581
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 3648
    },
-   "bars": 3359,
+   "bars": 1217,
    "periods_per_year": 365.25,
-   "exposure": 0.0672819,
+   "period": [
+    "2023-06-30 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.185703,
    "n_trades": 46,
    "win_rate": 0.391304,
    "avg_trade": -0.00183523,
    "gross_total": -0.097931,
    "cost_total": 0.0368,
-   "funding_total": 0.0503106,
+   "funding_total": 0.0503107,
    "total": -0.0844204,
-   "ann_return": -0.00917968,
-   "ann_vol": 0.191439,
-   "sharpe": -0.0479511,
+   "ann_return": -0.0253365,
+   "ann_vol": 0.318127,
+   "sharpe": -0.0796428,
    "max_dd": -0.325642,
    "by_regime": {
     "BULL": {
      "total": 0.25778,
-     "ann_return": 0.0582278,
-     "ann_vol": 0.194795,
-     "sharpe": 0.298919,
+     "ann_return": 0.155114,
+     "ann_vol": 0.318033,
+     "sharpe": 0.487729,
      "max_dd": -0.186834,
-     "bars": 1617,
+     "bars": 607,
      "n_trades": 20,
      "win_rate": 0.35
     },
     "BEAR": {
      "total": -0.342201,
-     "ann_return": -0.0810038,
-     "ann_vol": 0.200041,
-     "sharpe": -0.404936,
+     "ann_return": -0.2049,
+     "ann_vol": 0.318203,
+     "sharpe": -0.643929,
      "max_dd": -0.404008,
-     "bars": 1543,
+     "bars": 610,
      "n_trades": 26,
      "win_rate": 0.423077
     }
    },
+   "window_start": "2023-06-30 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.36231,
    "hold": "3D",
    "stale_guard": {
     "applied": false
@@ -373,12 +386,17 @@
     "n_phases": 3,
     "n_phases_total": 3,
     "pnl_total": -0.0844204,
-    "sharpe": -0.0479511,
+    "sharpe": -0.0796428,
     "max_dd": -0.325642,
-    "ann_return": -0.00917968,
+    "ann_return": -0.0253365,
     "n_trades": 46,
-    "sharpe_bull": 0.298919,
-    "sharpe_bear": -0.404936
+    "pnl_coverage": 0.36231,
+    "pnl_window": [
+     "2023-06-30 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.487729,
+    "sharpe_bear": -0.643929
    }
   },
   {
@@ -442,12 +460,12 @@
    "summary": {
     "kind": "continuous",
     "horizon": "3D",
-    "ic_overlap": 0.0538485,
-    "hac_t_overlap": 1.64623,
+    "ic_overlap": 0.0538166,
+    "hac_t_overlap": 1.64477,
     "ic_nonoverlap": 0.0149732,
     "p_perm": 0.681106,
     "n_nonoverlap": 405,
-    "n_overlap": 7284,
+    "n_overlap": 7281,
     "n_effective": 405,
     "is_ic": -0.00756196,
     "oos_ic": 0.0408052,
@@ -455,9 +473,9 @@
     "partial_p_vol": 0.802066,
     "lookahead_suspicious": false,
     "phase_ok": true,
-    "ic_phase_mean": 0.0546767,
+    "ic_phase_mean": 0.0547172,
     "ic_phase_min": 0.0118405,
-    "ic_phase_max": 0.12731,
+    "ic_phase_max": 0.127068,
     "n_phases": 18,
     "n_phases_total": 18
    }
@@ -495,10 +513,11 @@
   "start": "2023-06-30 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "No usa la cola de salida de validadores de la beacon chain (requiere beaconcha.in key); es la cola interna de Lido, el mecanismo directo de redención stETH->ETH. stETH pedido ~ ETH (rebase 1:1).",
  "script": "research/round3/tests/K4-08.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:15:50+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:47:50+00:00"
 }

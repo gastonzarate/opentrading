@@ -28,7 +28,10 @@
    "0h"
   ],
   "n_events": 72,
+  "n_raw": 72,
+  "n_unique": 72,
   "mean_car": 0.0064741,
+  "n_without_placebo": 0,
   "placebo_mean": 0.000732139,
   "p_placebo": 0.156969,
   "hit_rate": 0.597222,
@@ -38,11 +41,16 @@
   "volnorm_mean": 0.304893,
   "volnorm_p": 0.0463907,
   "pnl_total": 0.430165,
-  "sharpe": 0.509032,
+  "sharpe": 0.514827,
   "max_dd": -0.15215,
-  "ann_return": 0.0468426,
+  "ann_return": 0.0479152,
   "n_trades": 72,
-  "sharpe_bull": 0.270877,
+  "pnl_coverage": 0.977797,
+  "pnl_window": [
+   "2017-09-19 18:00:00+00:00",
+   "2026-09-16 19:00:00+00:00"
+  ],
+  "sharpe_bull": 0.27435,
   "sharpe_bear": 0.912336
  },
  "metrics": {
@@ -51,29 +59,42 @@
    "0h"
   ],
   "n_events": 72,
-  "n_candidates": 73493,
+  "n_raw": 72,
+  "n_unique": 72,
+  "n_dup_instant": 0,
+  "n_dup_bar": 0,
+  "n_duplicates_dropped": 0,
+  "n_candidates": 73478,
   "match": [
    "regime",
    "hour"
   ],
   "expected_sign": 1,
   "mean": 0.0064741,
+  "n_tested": 72,
+  "n_without_placebo": 0,
+  "n_events_no_placebo": 0,
+  "strata_without_candidates": [],
+  "mean_tested": 0.0064741,
   "placebo_mean": 0.000732139,
   "placebo_sd": 0.00404776,
   "p_placebo": 0.156969,
   "p_one_sided": 0.0777844,
-  "strata_without_candidates": [],
   "median": 0.00579999,
   "hit_rate": 0.597222,
-  "t_vs_pool": 1.50407,
+  "t_vs_pool": 1.50475,
   "sign_test_p": 0.124918,
   "vol_normalized": {
    "mean": 0.304893,
+   "n_tested": 72,
+   "n_without_placebo": 0,
+   "n_events_no_placebo": 0,
+   "strata_without_candidates": [],
+   "mean_tested": 0.304893,
    "placebo_mean": 0.0278891,
    "placebo_sd": 0.137502,
    "p_placebo": 0.0463907,
    "p_one_sided": 0.025195,
-   "strata_without_candidates": [],
    "n": 72
   },
   "oos": {
@@ -81,21 +102,29 @@
     "n": 43,
     "from": "2017-09-20 18:00:00+00:00",
     "mean": 0.0104811,
+    "n_tested": 43,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.0104811,
     "placebo_mean": 0.000504716,
     "placebo_sd": 0.00608133,
     "p_placebo": 0.0995801,
-    "p_one_sided": 0.045191,
-    "strata_without_candidates": []
+    "p_one_sided": 0.045191
    },
    "oos": {
     "n": 29,
     "from": "2023-03-22 18:00:00+00:00",
     "mean": 0.000532661,
+    "n_tested": 29,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.000532661,
     "placebo_mean": 0.0010791,
     "placebo_sd": 0.00414722,
     "p_placebo": 0.893021,
-    "p_one_sided": 0.55169,
-    "strata_without_candidates": []
+    "p_one_sided": 0.55169
    }
   },
   "by_year": {
@@ -473,16 +502,21 @@
    }
   ],
   "kind": "event",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "pnl": {
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7816
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7691
    },
-   "bars": 80500,
+   "bars": 78698,
    "periods_per_year": 8766.0,
-   "exposure": 0.0214658,
+   "period": [
+    "2017-09-19 18:00:00+00:00",
+    "2026-09-16 19:00:00+00:00"
+   ],
+   "exposure": 0.0219574,
    "n_trades": 72,
    "win_rate": 0.597222,
    "avg_trade": 0.00597451,
@@ -490,18 +524,18 @@
    "cost_total": 0.0576,
    "funding_total": -0.0173572,
    "total": 0.430165,
-   "ann_return": 0.0468426,
-   "ann_vol": 0.0920228,
-   "sharpe": 0.509032,
+   "ann_return": 0.0479152,
+   "ann_vol": 0.0930704,
+   "sharpe": 0.514827,
    "max_dd": -0.15215,
    "by_regime": {
     "BULL": {
      "total": 0.0935622,
-     "ann_return": 0.0205499,
-     "ann_vol": 0.0758643,
-     "sharpe": 0.270877,
+     "ann_return": 0.0210802,
+     "ann_vol": 0.0768369,
+     "sharpe": 0.27435,
      "max_dd": -0.149977,
-     "bars": 39911,
+     "bars": 38907,
      "n_trades": 35,
      "win_rate": 0.571429
     },
@@ -515,7 +549,10 @@
      "n_trades": 33,
      "win_rate": 0.606061
     }
-   }
+   },
+   "window_start": "2017-09-19 18:00:00+00:00",
+   "window_end": "2026-09-16 19:00:00+00:00",
+   "coverage": 0.977797
   },
   "range": [
    "2017-09-20 18:00:00+00:00",
@@ -524,8 +561,13 @@
  },
  "n": {
   "events": 72,
-  "placebo_candidates": 73493,
-  "trades": 72
+  "events_raw": 72,
+  "events_unique": 72,
+  "placebo_candidates": 73478,
+  "trades": 72,
+  "events_without_placebo": 0,
+  "events_dup_instant": 0,
+  "events_dup_bar": 0
  },
  "variants_tested": [
   {
@@ -539,7 +581,10 @@
      "0h"
     ],
     "n_events": 72,
+    "n_raw": 72,
+    "n_unique": 72,
     "mean_car": 0.0064741,
+    "n_without_placebo": 0,
     "placebo_mean": 0.000732139,
     "p_placebo": 0.156969,
     "hit_rate": 0.597222,
@@ -549,11 +594,16 @@
     "volnorm_mean": 0.304893,
     "volnorm_p": 0.0463907,
     "pnl_total": 0.430165,
-    "sharpe": 0.509032,
+    "sharpe": 0.514827,
     "max_dd": -0.15215,
-    "ann_return": 0.0468426,
+    "ann_return": 0.0479152,
     "n_trades": 72,
-    "sharpe_bull": 0.270877,
+    "pnl_coverage": 0.977797,
+    "pnl_window": [
+     "2017-09-19 18:00:00+00:00",
+     "2026-09-16 19:00:00+00:00"
+    ],
+    "sharpe_bull": 0.27435,
     "sharpe_bear": 0.912336
    }
   },
@@ -568,7 +618,10 @@
      "0h"
     ],
     "n_events": 72,
+    "n_raw": 72,
+    "n_unique": 72,
     "mean_car": 0.00382341,
+    "n_without_placebo": 0,
     "placebo_mean": 0.00128862,
     "p_placebo": 0.65147,
     "hit_rate": 0.597222,
@@ -578,11 +631,16 @@
     "volnorm_mean": 0.186701,
     "volnorm_p": 0.287143,
     "pnl_total": 0.263358,
-    "sharpe": 0.217107,
+    "sharpe": 0.219545,
     "max_dd": -0.340454,
-    "ann_return": 0.0286782,
+    "ann_return": 0.0293259,
     "n_trades": 72,
-    "sharpe_bull": 0.124362,
+    "pnl_coverage": 0.978095,
+    "pnl_window": [
+     "2017-09-18 18:00:00+00:00",
+     "2026-09-16 19:00:00+00:00"
+    ],
+    "sharpe_bull": 0.125957,
     "sharpe_bear": 0.514224
    }
   },
@@ -597,7 +655,10 @@
      "0h"
     ],
     "n_events": 72,
+    "n_raw": 72,
+    "n_unique": 72,
     "mean_car": 0.00530955,
+    "n_without_placebo": 0,
     "placebo_mean": 0.000547324,
     "p_placebo": 0.116177,
     "hit_rate": 0.611111,
@@ -607,11 +668,16 @@
     "volnorm_mean": 0.335735,
     "volnorm_p": 0.0253949,
     "pnl_total": 0.333288,
-    "sharpe": 0.54974,
+    "sharpe": 0.556041,
     "max_dd": -0.153756,
-    "ann_return": 0.0362932,
+    "ann_return": 0.0371299,
     "n_trades": 72,
-    "sharpe_bull": 0.612359,
+    "pnl_coverage": 0.977648,
+    "pnl_window": [
+     "2017-09-20 06:00:00+00:00",
+     "2026-09-16 19:00:00+00:00"
+    ],
+    "sharpe_bull": 0.620209,
     "sharpe_bear": 0.578907
    }
   },
@@ -626,7 +692,10 @@
      "0h"
     ],
     "n_events": 72,
+    "n_raw": 72,
+    "n_unique": 72,
     "mean_car": 0.0064741,
+    "n_without_placebo": 0,
     "placebo_mean": 0.00175437,
     "p_placebo": 0.275545,
     "hit_rate": 0.597222,
@@ -636,11 +705,16 @@
     "volnorm_mean": 0.304893,
     "volnorm_p": 0.0871826,
     "pnl_total": 0.430165,
-    "sharpe": 0.509032,
+    "sharpe": 0.514827,
     "max_dd": -0.15215,
-    "ann_return": 0.0468426,
+    "ann_return": 0.0479152,
     "n_trades": 72,
-    "sharpe_bull": 0.270877,
+    "pnl_coverage": 0.977797,
+    "pnl_window": [
+     "2017-09-19 18:00:00+00:00",
+     "2026-09-16 19:00:00+00:00"
+    ],
+    "sharpe_bull": 0.27435,
     "sharpe_bear": 0.912336
    }
   }
@@ -677,10 +751,11 @@
   "start": "2017-09-20 18:00:00+00:00",
   "end": "2026-09-16 18:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Event-study con 1 obs por reunión (no solapado por construcción). Statement 14:00 ET. Primaria: CAR +0.0065 vs placebo +0.0007 (p bilateral 0.157, unilateral 0.078); IS +0.0105 -> OOS (desde 2023-03-22) +0.0005. La CAR normalizada por vol da p=0.046, pero no compensa el null crudo ni el OOS nulo. Media por año: {'2017': -0.0063, '2018': 0.0011, '2019': 0.0066, '2020': 0.0461, '2021': -0.0051, '2022': 0.0163, '2023': 0.006, '2024': -0.002, '2025': 0.0013, '2026': -0.0051} (concentrado en 2020 y 2022). P&L long solo en la ventana; funding perp desde 2019-09, antes solo costo de 0.08 % RT.",
  "script": "research/round3/tests/K3-12.py",
  "tester": "H",
  "harness_version": "r3-h-1.0",
- "git_commit": "dff8062",
- "generated_at": "2026-10-28T15:09:39+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:05+00:00"
 }

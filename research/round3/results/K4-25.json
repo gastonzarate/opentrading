@@ -6,10 +6,10 @@
  "verdict": "REFUTADA",
  "verdict_auto": "REFUTADA",
  "verdict_reasons": [
-  "null: p=0.768116 (efecto -0.0233268)"
+  "null: p=0.777111 (efecto -0.0233268)"
  ],
  "checks": {
-  "p": 0.768116,
+  "p": 0.777111,
   "p_adj_bonferroni": 1.0,
   "n_variants": 4,
   "sign_matches_mechanism": false,
@@ -28,20 +28,28 @@
    "168h"
   ],
   "n_events": 11,
+  "n_raw": null,
+  "n_unique": null,
   "mean_car": -0.0233268,
-  "placebo_mean": -0.0127876,
-  "p_placebo": 0.768116,
+  "n_without_placebo": null,
+  "placebo_mean": -0.0128231,
+  "p_placebo": 0.777111,
   "hit_rate": 0.454545,
   "is_mean": -0.0170735,
   "oos_mean": -0.0308307,
   "oos_p": 0.703648,
   "volnorm_mean": -0.237481,
-  "volnorm_p": 0.594703,
+  "volnorm_p": 0.592704,
   "pnl_total": -0.274195,
   "sharpe": -1.58381,
   "max_dd": null,
   "ann_return": -0.388177,
   "n_trades": 11,
+  "pnl_coverage": null,
+  "pnl_window": [
+   null,
+   null
+  ],
   "sharpe_bull": null,
   "sharpe_bear": null
  },
@@ -67,10 +75,10 @@
    "UNIUSDT"
   ],
   "mean": -0.0233268,
-  "placebo_mean": -0.0127876,
-  "placebo_sd": 0.0368219,
-  "p_placebo": 0.768116,
-  "p_one_sided": 0.603698,
+  "placebo_mean": -0.0128231,
+  "placebo_sd": 0.0369171,
+  "p_placebo": 0.777111,
+  "p_one_sided": 0.597201,
   "n": 11,
   "median": -0.00654146,
   "hit_rate": 0.454545,
@@ -96,8 +104,8 @@
    "mean": -0.237481,
    "placebo_mean": 6910.0,
    "placebo_sd": 166458.0,
-   "p_placebo": 0.594703,
-   "p_one_sided": 0.595702,
+   "p_placebo": 0.592704,
+   "p_one_sided": 0.597701,
    "n": 11
   },
   "by_asset": {
@@ -187,8 +195,13 @@
  },
  "n": {
   "events": 11,
+  "events_raw": null,
+  "events_unique": null,
   "placebo_candidates": null,
-  "trades": 11
+  "trades": 11,
+  "events_without_placebo": null,
+  "events_dup_instant": null,
+  "events_dup_bar": null
  },
  "variants_tested": [
   {
@@ -202,20 +215,28 @@
      "168h"
     ],
     "n_events": 11,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.0233268,
-    "placebo_mean": -0.0127876,
-    "p_placebo": 0.768116,
+    "n_without_placebo": null,
+    "placebo_mean": -0.0128231,
+    "p_placebo": 0.777111,
     "hit_rate": 0.454545,
     "is_mean": -0.0170735,
     "oos_mean": -0.0308307,
     "oos_p": 0.703648,
     "volnorm_mean": -0.237481,
-    "volnorm_p": 0.594703,
+    "volnorm_p": 0.592704,
     "pnl_total": -0.274195,
     "sharpe": -1.58381,
     "max_dd": null,
     "ann_return": -0.388177,
     "n_trades": 11,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -231,20 +252,28 @@
      "24h"
     ],
     "n_events": 11,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.0125916,
-    "placebo_mean": -0.00212901,
-    "p_placebo": 0.42079,
+    "n_without_placebo": null,
+    "placebo_mean": -0.00206429,
+    "p_placebo": 0.415292,
     "hit_rate": 0.363636,
     "is_mean": -0.0323919,
     "oos_mean": 0.0111687,
     "oos_p": 0.402799,
     "volnorm_mean": -0.525277,
-    "volnorm_p": 0.393803,
+    "volnorm_p": 0.391804,
     "pnl_total": -0.156108,
     "sharpe": -1.62824,
     "max_dd": null,
     "ann_return": -0.221001,
     "n_trades": 11,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -257,7 +286,10 @@
     "kind": "event",
     "window": null,
     "n_events": 4,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": null,
+    "n_without_placebo": null,
     "placebo_mean": null,
     "p_placebo": null,
     "hit_rate": null,
@@ -279,20 +311,28 @@
      "0h"
     ],
     "n_events": 11,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.0262973,
-    "placebo_mean": -0.0126024,
-    "p_placebo": 0.69915,
+    "n_without_placebo": null,
+    "placebo_mean": -0.01262,
+    "p_placebo": 0.708146,
     "hit_rate": 0.363636,
     "is_mean": -0.00313228,
     "oos_mean": -0.0540954,
     "oos_p": 0.350325,
     "volnorm_mean": -0.276829,
-    "volnorm_p": 0.565217,
+    "volnorm_p": 0.563218,
     "pnl_total": -0.306871,
     "sharpe": -2.2908,
     "max_dd": null,
     "ann_return": -0.434436,
     "n_trades": 11,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -301,7 +341,7 @@
  "n_variants": 4,
  "multiple_comparisons": {
   "method": "bonferroni",
-  "p_raw": 0.768116,
+  "p_raw": 0.777111,
   "p_adj": 1.0
  },
  "data_sources": [
@@ -315,10 +355,11 @@
   "start": "2023-03-08 14:40:23+00:00",
   "end": "2023-11-22 09:26:47+00:00"
  },
+ "data_end": null,
  "notes": "Solo listados de Aave v3 mainnet (v2 y otras redes no); evento = ejecucion on-chain. n posterior al lote inicial=11; el lote inicial (~20 activos el mismo dia) cuenta como una sola fecha y se reporta aparte. Activos con perp en Binance unicamente; LSTs/RWA/PT sin perp se omiten. AR vs BTC (BTC vs ETH). Costo 0.16% RT. Primaria declarada: [0,+7d], long. 4 variantes.",
  "script": "research/round3/tests/K4-25.py",
  "tester": "T1 (apoyo a T4)",
  "harness_version": "r3-h-1.0",
- "git_commit": "2103ffd",
- "generated_at": "2026-10-28T17:12:25+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:51:18+00:00"
 }

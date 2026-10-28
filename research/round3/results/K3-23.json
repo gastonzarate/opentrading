@@ -43,15 +43,21 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": 0.316786,
-  "sharpe": 0.296656,
+  "sharpe": 0.303936,
   "max_dd": -0.243944,
-  "ann_return": 0.0344466,
+  "ann_return": 0.0361582,
   "n_trades": 36,
-  "sharpe_bull": 0.00738094,
+  "pnl_coverage": 0.952664,
+  "pnl_window": [
+   "2017-12-28 00:00:00+00:00",
+   "2026-10-01 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.00744149,
   "sharpe_bear": 0.236356
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "3D",
   "decision": "on_update",
@@ -202,12 +208,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7815
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7734
    },
-   "bars": 3359,
+   "bars": 3200,
    "periods_per_year": 365.25,
-   "exposure": 0.0321524,
+   "period": [
+    "2017-12-28 00:00:00+00:00",
+    "2026-10-01 00:00:00+00:00"
+   ],
+   "exposure": 0.03375,
    "n_trades": 36,
    "win_rate": 0.555556,
    "avg_trade": 0.00879962,
@@ -215,18 +225,18 @@
    "cost_total": 0.0288,
    "funding_total": 0.0134671,
    "total": 0.316786,
-   "ann_return": 0.0344466,
-   "ann_vol": 0.116116,
-   "sharpe": 0.296656,
+   "ann_return": 0.0361582,
+   "ann_vol": 0.118966,
+   "sharpe": 0.303936,
    "max_dd": -0.243944,
    "by_regime": {
     "BULL": {
      "total": 0.00335781,
-     "ann_return": 0.000736602,
-     "ann_vol": 0.0997978,
-     "sharpe": 0.00738094,
+     "ann_return": 0.000748743,
+     "ann_vol": 0.100617,
+     "sharpe": 0.00744149,
      "max_dd": -0.210642,
-     "bars": 1665,
+     "bars": 1638,
      "n_trades": 17,
      "win_rate": 0.470588
     },
@@ -241,6 +251,9 @@
      "win_rate": 0.611111
     }
    },
+   "window_start": "2017-12-28 00:00:00+00:00",
+   "window_end": "2026-10-01 00:00:00+00:00",
+   "coverage": 0.952664,
    "hold": "3D",
    "stale_guard": {
     "applied": false
@@ -282,11 +295,16 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": 0.316786,
-    "sharpe": 0.296656,
+    "sharpe": 0.303936,
     "max_dd": -0.243944,
-    "ann_return": 0.0344466,
+    "ann_return": 0.0361582,
     "n_trades": 36,
-    "sharpe_bull": 0.00738094,
+    "pnl_coverage": 0.952664,
+    "pnl_window": [
+     "2017-12-28 00:00:00+00:00",
+     "2026-10-01 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.00744149,
     "sharpe_bear": 0.236356
    }
   },
@@ -355,7 +373,7 @@
   {
    "name": "Yahoo Finance chart SPY",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY",
-   "range": "2017-01-03..2026-10-27"
+   "range": "2017-01-03..2026-10-28"
   },
   {
    "name": "Binance spot BTCUSDT klines",
@@ -372,10 +390,11 @@
   "start": "2017-12-28 00:00:00+00:00",
   "end": "2026-09-27 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "n trimestres=36 (underpowered). Fin de trimestre calendario (no último día hábil). Ventana QE−3d..QE.",
  "script": "research/round3/tests/K3-23.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:58+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:29+00:00"
 }

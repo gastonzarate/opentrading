@@ -45,6 +45,7 @@
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "3D",
   "decision": "each_bar",
@@ -251,10 +252,11 @@
   "start": "2017-08-18 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Medias del movimiento abs. 3D fwd (media, n días): {'none': (0.06726066454880736, 2724), 'expiry_only': (0.06714527749306859, 109), 'macro_only': (0.07981769984646316, 524), 'both': (0.0942218388139624, 2), 'collision_flag': (0.06610465308851261, 6)}. Interacción (both − suma marginales) = 0.014519526023238027. Pocos eventos: ~2 colisiones (power limitado). Observación NO primaria: la variante macro_only (FOMC/CPI en 3D) sí predice vol (ver variants_tested); no se usa para el veredicto de K3-16.",
  "script": "research/round3/tests/K3-16.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:41+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:19+00:00"
 }

@@ -28,8 +28,11 @@
    "73h"
   ],
   "n_events": 61,
+  "n_raw": null,
+  "n_unique": null,
   "mean_car": -0.223247,
-  "placebo_mean": -0.0161266,
+  "n_without_placebo": null,
+  "placebo_mean": -0.0160996,
   "p_placebo": 0.000333222,
   "hit_rate": 0.803279,
   "is_mean": -0.212556,
@@ -42,6 +45,11 @@
   "max_dd": -0.691574,
   "ann_return": 7.85113,
   "n_trades": 61,
+  "pnl_coverage": null,
+  "pnl_window": [
+   null,
+   null
+  ],
   "sharpe_bull": 4.3243,
   "sharpe_bear": 2.93855
  },
@@ -54,15 +62,15 @@
   "n_events": 61,
   "expected_sign": -1,
   "n_tokens": 61,
-  "n_candidates": 696403,
+  "n_candidates": 695183,
   "match": [
    "token",
    "regime",
    "hour"
   ],
   "mean": -0.223247,
-  "placebo_mean": -0.0161266,
-  "placebo_sd": 0.0122711,
+  "placebo_mean": -0.0160996,
+  "placebo_sd": 0.0122358,
   "p_placebo": 0.000333222,
   "p_one_sided": 0.000333222,
   "n": 61,
@@ -94,8 +102,8 @@
    },
    "oos": {
     "mean": -0.238643,
-    "placebo_mean": -0.0197963,
-    "placebo_sd": 0.0199159,
+    "placebo_mean": -0.0200266,
+    "placebo_sd": 0.0199788,
     "p_placebo": 0.000333222,
     "p_one_sided": 0.000333222,
     "n": 25,
@@ -445,8 +453,13 @@
  },
  "n": {
   "events": 61,
-  "placebo_candidates": 696403,
-  "trades": 61
+  "events_raw": null,
+  "events_unique": null,
+  "placebo_candidates": 695183,
+  "trades": 61,
+  "events_without_placebo": null,
+  "events_dup_instant": null,
+  "events_dup_bar": null
  },
  "variants_tested": [
   {
@@ -460,8 +473,11 @@
      "73h"
     ],
     "n_events": 61,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.223247,
-    "placebo_mean": -0.0161266,
+    "n_without_placebo": null,
+    "placebo_mean": -0.0160996,
     "p_placebo": 0.000333222,
     "hit_rate": 0.803279,
     "is_mean": -0.212556,
@@ -474,6 +490,11 @@
     "max_dd": -0.691574,
     "ann_return": 7.85113,
     "n_trades": 61,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 4.3243,
     "sharpe_bear": 2.93855
    }
@@ -489,8 +510,11 @@
      "25h"
     ],
     "n_events": 61,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.098315,
-    "placebo_mean": -0.00626764,
+    "n_without_placebo": null,
+    "placebo_mean": -0.0061617,
     "p_placebo": 0.000333222,
     "hit_rate": 0.688525,
     "is_mean": -0.0955663,
@@ -503,6 +527,11 @@
     "max_dd": -1.09146,
     "ann_return": 3.42581,
     "n_trades": 61,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 2.25939,
     "sharpe_bear": 0.55047
    }
@@ -518,8 +547,11 @@
      "73h"
     ],
     "n_events": 61,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.124932,
-    "placebo_mean": -0.0109741,
+    "n_without_placebo": null,
+    "placebo_mean": -0.0108721,
     "p_placebo": 0.000333222,
     "hit_rate": 0.786885,
     "is_mean": -0.11699,
@@ -532,6 +564,11 @@
     "max_dd": -0.365345,
     "ann_return": 4.36865,
     "n_trades": 61,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 4.96011,
     "sharpe_bear": 2.62973
    }
@@ -547,20 +584,28 @@
      "73h"
     ],
     "n_events": 53,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.190571,
-    "placebo_mean": -0.0158863,
+    "n_without_placebo": null,
+    "placebo_mean": -0.016139,
     "p_placebo": 0.000333222,
     "hit_rate": 0.773585,
     "is_mean": -0.178616,
     "oos_mean": -0.207416,
     "oos_p": 0.000333222,
     "volnorm_mean": -0.841324,
-    "volnorm_p": 0.00166611,
+    "volnorm_p": 0.00199933,
     "pnl_total": 10.0155,
     "sharpe": 4.03694,
     "max_dd": -0.688363,
     "ann_return": 8.14732,
     "n_trades": 53,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 4.20065,
     "sharpe_bear": 3.20013
    }
@@ -576,13 +621,16 @@
      "73h"
     ],
     "n_events": 188,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.122448,
-    "placebo_mean": -0.00901223,
+    "n_without_placebo": null,
+    "placebo_mean": -0.0089792,
     "p_placebo": 0.000333222,
     "hit_rate": 0.771277,
     "is_mean": -0.17159,
     "oos_mean": -0.050374,
-    "oos_p": 0.000666445,
+    "oos_p": 0.000999667,
     "volnorm_mean": null,
     "volnorm_p": 0.000333222,
     "pnl_total": 23.0651,
@@ -590,6 +638,11 @@
     "max_dd": -2.24545,
     "ann_return": 3.59869,
     "n_trades": 188,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": 2.02549,
     "sharpe_bear": 2.39049
    }
@@ -612,10 +665,11 @@
   "start": "2024-06-20 10:00:00+00:00",
   "end": "2026-03-11 15:00:00+00:00"
  },
+ "data_end": null,
  "notes": "n TGE=61 (HODLer Airdrops desde 2024-07 y Megadrop desde 2024-04), n Will List=188; simbolos sin par USDT o sin klines se omiten. CoinMarketCal exige API key (gated-free); el pre-market de Hyperliquid/Whales Market no tiene historia publica, asi que no se testea la senal condicional pre-TGE de la ficha, solo el drift incondicional del debut. Sesgo de supervivencia: solo tokens que Binance listo. Costo del P&L 0.16% RT (2 patas vs BTC). Primaria declarada: [1h,73h], short. 5 variantes. La variante PERP usa solo los tokens con perp operando a t+1h; sin funding en el P&L (los perps de tokens nuevos pagan funding alto y negativo para shorts a veces). Errores de datos: 11. LECTURA: AR medio -22% vs BTC en [1h,73h] (hit rate 80%, IS -21% / OOS -24%, placebo del mismo token -1.6%), y -19% en perps ejecutables (n=53, Sharpe ~4 con 0.16% RT). El control CAR/vol NO es calculable para debuts (no hay volatilidad previa): `vol_normalized.mean` queda vacio y el auto-veredicto lo cuenta como fallo; por eso queda DEBIL-REAL pese a p=0.0003. El Will List ordinario tambien cae -12% (el efecto es en parte el descenso generico de listings nuevos; TGE es el doble). Advertencias de ejecutabilidad: slippage/spread de perps recien listados >> 0.16%, funding no incluido, y el short debe abrirse tras la primera hora. Candidata a re-corrida independiente por R con un control de vol alternativo (p. ej. vol de BTC o rango de la primera hora).",
  "script": "research/round3/tests/K2-08.py",
  "tester": "T1 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "4d59268",
- "generated_at": "2026-10-28T20:25:37+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:26+00:00"
 }

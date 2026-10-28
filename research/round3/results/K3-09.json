@@ -43,15 +43,21 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": -2.42898,
-  "sharpe": -1.39701,
+  "sharpe": -1.42713,
   "max_dd": -2.66057,
-  "ann_return": -0.264542,
+  "ann_return": -0.276073,
   "n_trades": 2300,
-  "sharpe_bull": -1.71189,
+  "pnl_coverage": 0.958426,
+  "pnl_window": [
+   "2018-01-02 16:00:00+00:00",
+   "2026-10-26 18:15:00+00:00"
+  ],
+  "sharpe_bull": -1.71287,
   "sharpe_bear": -1.45791
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "2H",
   "decision": "on_update",
@@ -266,12 +272,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7816
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7811
    },
-   "bars": 321951,
+   "bars": 308504,
    "periods_per_year": 35064.0,
-   "exposure": 0.0571516,
+   "period": [
+    "2018-01-02 16:00:00+00:00",
+    "2026-10-26 18:15:00+00:00"
+   ],
+   "exposure": 0.0596427,
    "n_trades": 2300,
    "win_rate": 0.462174,
    "avg_trade": -0.00105608,
@@ -279,18 +289,18 @@
    "cost_total": 1.84,
    "funding_total": -0.00995215,
    "total": -2.42898,
-   "ann_return": -0.264542,
-   "ann_vol": 0.189363,
-   "sharpe": -1.39701,
+   "ann_return": -0.276073,
+   "ann_vol": 0.193446,
+   "sharpe": -1.42713,
    "max_dd": -2.66057,
    "by_regime": {
     "BULL": {
      "total": -1.44386,
-     "ann_return": -0.317179,
-     "ann_vol": 0.18528,
-     "sharpe": -1.71189,
+     "ann_return": -0.317545,
+     "ann_vol": 0.185387,
+     "sharpe": -1.71287,
      "max_dd": -1.64182,
-     "bars": 159618,
+     "bars": 159434,
      "n_trades": 1191,
      "win_rate": 0.458438
     },
@@ -305,6 +315,9 @@
      "win_rate": 0.46385
     }
    },
+   "window_start": "2018-01-02 16:00:00+00:00",
+   "window_end": "2026-10-26 18:15:00+00:00",
+   "coverage": 0.958426,
    "hold": "2H",
    "stale_guard": {
     "applied": false
@@ -375,11 +388,16 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -2.42898,
-    "sharpe": -1.39701,
+    "sharpe": -1.42713,
     "max_dd": -2.66057,
-    "ann_return": -0.264542,
+    "ann_return": -0.276073,
     "n_trades": 2300,
-    "sharpe_bull": -1.71189,
+    "pnl_coverage": 0.958426,
+    "pnl_window": [
+     "2018-01-02 16:00:00+00:00",
+     "2026-10-26 18:15:00+00:00"
+    ],
+    "sharpe_bull": -1.71287,
     "sharpe_bear": -1.45791
    }
   },
@@ -394,21 +412,29 @@
      "0min"
     ],
     "n_events": 2300,
+    "n_raw": 2300,
+    "n_unique": 2300,
     "mean_car": -5.57834e-05,
-    "placebo_mean": 6.97612e-05,
-    "p_placebo": 0.184272,
+    "n_without_placebo": 0,
+    "placebo_mean": 6.91241e-05,
+    "p_placebo": 0.178607,
     "hit_rate": 0.505652,
     "is_mean": 7.31725e-06,
     "oos_mean": -0.000150434,
-    "oos_p": 0.00166611,
+    "oos_p": 0.00366544,
     "volnorm_mean": -0.0181229,
-    "volnorm_p": 0.0316561,
+    "volnorm_p": 0.0323226,
     "pnl_total": -2.01723,
-    "sharpe": -2.03473,
+    "sharpe": -2.07863,
     "max_dd": -2.07581,
-    "ann_return": -0.219698,
+    "ann_return": -0.229279,
     "n_trades": 2296,
-    "sharpe_bull": -2.63299,
+    "pnl_coverage": 0.958408,
+    "pnl_window": [
+     "2018-01-02 15:30:00+00:00",
+     "2026-10-26 16:15:00+00:00"
+    ],
+    "sharpe_bull": -2.63457,
     "sharpe_bear": -1.67697
    }
   },
@@ -423,21 +449,29 @@
      "60min"
     ],
     "n_events": 2300,
+    "n_raw": 2300,
+    "n_unique": 2300,
     "mean_car": 0.000133012,
-    "placebo_mean": 0.000256339,
-    "p_placebo": 0.325891,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.000257222,
+    "p_placebo": 0.33089,
     "hit_rate": 0.492174,
     "is_mean": 0.000261413,
     "oos_mean": -5.9589e-05,
-    "oos_p": 0.144285,
+    "oos_p": 0.147284,
     "volnorm_mean": 0.025855,
-    "volnorm_p": 0.444518,
+    "volnorm_p": 0.446185,
     "pnl_total": -2.14747,
-    "sharpe": -1.69286,
+    "sharpe": -1.72938,
     "max_dd": -2.23744,
-    "ann_return": -0.233883,
+    "ann_return": -0.244081,
     "n_trades": 2297,
-    "sharpe_bull": -1.23882,
+    "pnl_coverage": 0.958414,
+    "pnl_window": [
+     "2018-01-02 16:00:00+00:00",
+     "2026-10-26 17:15:00+00:00"
+    ],
+    "sharpe_bull": -1.23955,
     "sharpe_bear": -2.21366
    }
   }
@@ -469,10 +503,11 @@
   "start": "2018-01-02 16:00:00+00:00",
   "end": "2026-10-26 16:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "2300 fixings. Placebo de hora: |IC real|=0.0283, rango p=0.875 entre 24 horas. Horizonte 1H es research-only; primario 2H.",
  "script": "research/round3/tests/K3-09.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:24+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:59+00:00"
 }

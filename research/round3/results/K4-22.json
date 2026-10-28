@@ -45,6 +45,7 @@
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "3D",
   "decision": "on_update",
@@ -305,21 +306,27 @@
     "n_raw": 21,
     "n_unique": 21,
     "mean_car": 0.0182612,
-    "placebo_mean": 0.0034663,
-    "p_placebo": 0.473842,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.00336893,
+    "p_placebo": 0.484505,
     "hit_rate": 0.52381,
     "is_mean": 0.0377577,
     "oos_mean": -0.00773404,
-    "oos_p": 0.955348,
+    "oos_p": 0.948684,
     "volnorm_mean": 0.346863,
-    "volnorm_p": 0.282572,
+    "volnorm_p": 0.272576,
     "pnl_total": -0.448238,
-    "sharpe": -0.477717,
+    "sharpe": -0.784514,
     "max_dd": -0.66865,
-    "ann_return": -0.0488076,
+    "ann_return": -0.131625,
     "n_trades": 21,
-    "sharpe_bull": -0.599683,
-    "sharpe_bear": -0.361721
+    "pnl_coverage": 0.370901,
+    "pnl_window": [
+     "2023-05-18 00:00:00+00:00",
+     "2026-10-12 19:00:00+00:00"
+    ],
+    "sharpe_bull": -0.9573,
+    "sharpe_bear": -0.574934
    }
   },
   {
@@ -336,21 +343,27 @@
     "n_raw": 11,
     "n_unique": 11,
     "mean_car": -0.0174984,
-    "placebo_mean": 0.00190163,
-    "p_placebo": 0.496834,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.00184347,
+    "p_placebo": 0.4995,
     "hit_rate": 0.454545,
     "is_mean": 0.0237923,
     "oos_mean": -0.0670473,
-    "oos_p": 0.0549817,
+    "oos_p": 0.0593136,
     "volnorm_mean": -0.164213,
-    "volnorm_p": 0.589803,
+    "volnorm_p": 0.587471,
     "pnl_total": -0.165344,
-    "sharpe": -0.203336,
+    "sharpe": -0.385898,
     "max_dd": -0.358828,
-    "ann_return": -0.0180039,
+    "ann_return": -0.0648473,
     "n_trades": 11,
-    "sharpe_bull": 0.616839,
-    "sharpe_bear": -0.99773
+    "pnl_coverage": 0.277704,
+    "pnl_window": [
+     "2022-09-10 12:00:00+00:00",
+     "2025-03-29 19:00:00+00:00"
+    ],
+    "sharpe_bull": 1.03478,
+    "sharpe_bear": -2.07229
    }
   }
  ],
@@ -376,10 +389,11 @@
   "start": "2022-09-11 00:00:00+00:00",
   "end": "2026-10-08 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "REFUTADA por falta de potencia (n=32 cambios; null p=0.72). SUB-POWERED. Las subidas de fee coinciden en fecha con cambios de DSR (mismos spells): confunde con K4-21.",
  "script": "research/round3/tests/K4-22.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:22:13+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:50:05+00:00"
 }

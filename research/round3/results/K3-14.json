@@ -45,6 +45,7 @@
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": 1,
   "primary": "3D",
   "decision": "each_bar",
@@ -334,10 +335,11 @@
   "start": "2017-08-18 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Fechas BLS desde ALFRED (bls.gov da 403). Objetivo = movimiento absoluto; sin P&L direccional.",
  "script": "research/round3/tests/K3-14.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:37+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:14+00:00"
 }

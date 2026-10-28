@@ -28,9 +28,10 @@
    "60min"
   ],
   "n_events": 626,
-  "n_raw": 660,
-  "n_unique": 644,
+  "n_raw": 659,
+  "n_unique": 643,
   "mean_car": 0.00964585,
+  "n_without_placebo": 0,
   "placebo_mean": 0.00928982,
   "p_placebo": 0.343531,
   "hit_rate": 1.0,
@@ -46,8 +47,8 @@
    "60min"
   ],
   "n_events": 626,
-  "n_raw": 660,
-  "n_unique": 644,
+  "n_raw": 659,
+  "n_unique": 643,
   "n_dup_instant": 1,
   "n_dup_bar": 15,
   "n_duplicates_dropped": 16,
@@ -58,22 +59,30 @@
   ],
   "expected_sign": 1,
   "mean": 0.00964585,
+  "n_tested": 626,
+  "n_without_placebo": 0,
+  "n_events_no_placebo": 0,
+  "strata_without_candidates": [],
+  "mean_tested": 0.00964585,
   "placebo_mean": 0.00928982,
   "placebo_sd": 0.000375351,
   "p_placebo": 0.343531,
   "p_one_sided": 0.169966,
-  "strata_without_candidates": [],
   "median": 0.00717511,
   "hit_rate": 1.0,
   "t_vs_pool": null,
   "sign_test_p": 7.18212e-189,
   "vol_normalized": {
    "mean": 2.09167,
+   "n_tested": 626,
+   "n_without_placebo": 0,
+   "n_events_no_placebo": 0,
+   "strata_without_candidates": [],
+   "mean_tested": 2.09167,
    "placebo_mean": 1.95187,
    "placebo_sd": 0.0655807,
    "p_placebo": 0.0361928,
    "p_one_sided": 0.0265947,
-   "strata_without_candidates": [],
    "n": 626
   },
   "oos": {
@@ -81,21 +90,29 @@
     "n": 375,
     "from": "2017-09-30 01:58:14+00:00",
     "mean": 0.0108973,
+    "n_tested": 375,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.0108973,
     "placebo_mean": 0.0102745,
     "placebo_sd": 0.000540476,
     "p_placebo": 0.24855,
-    "p_one_sided": 0.126975,
-    "strata_without_candidates": []
+    "p_one_sided": 0.126975
    },
    "oos": {
     "n": 251,
     "from": "2024-03-19 12:04:31+00:00",
     "mean": 0.00777614,
+    "n_tested": 251,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.00777614,
     "placebo_mean": 0.00701063,
     "placebo_sd": 0.00034511,
     "p_placebo": 0.0237952,
-    "p_one_sided": 0.0173965,
-    "strata_without_candidates": []
+    "p_one_sided": 0.0173965
    }
   },
   "by_year": {
@@ -3243,6 +3260,7 @@
    }
   ],
   "kind": "event",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "range": [
    "2017-09-30 01:58:14+00:00",
    "2026-08-24 12:00:15+00:00"
@@ -3250,10 +3268,11 @@
  },
  "n": {
   "events": 626,
-  "events_raw": 660,
-  "events_unique": 644,
+  "events_raw": 659,
+  "events_unique": 643,
   "placebo_candidates": 306571,
   "trades": null,
+  "events_without_placebo": 0,
   "events_dup_instant": 1,
   "events_dup_bar": 15
  },
@@ -3269,9 +3288,10 @@
      "60min"
     ],
     "n_events": 626,
-    "n_raw": 660,
-    "n_unique": 644,
+    "n_raw": 659,
+    "n_unique": 643,
     "mean_car": 0.00964585,
+    "n_without_placebo": 0,
     "placebo_mean": 0.00928982,
     "p_placebo": 0.343531,
     "hit_rate": 1.0,
@@ -3293,9 +3313,10 @@
      "15min"
     ],
     "n_events": 626,
-    "n_raw": 660,
-    "n_unique": 644,
+    "n_raw": 659,
+    "n_unique": 643,
     "mean_car": 0.00254783,
+    "n_without_placebo": 0,
     "placebo_mean": 0.00231381,
     "p_placebo": 0.0741852,
     "hit_rate": 0.998403,
@@ -3317,9 +3338,10 @@
      "240min"
     ],
     "n_events": 626,
-    "n_raw": 660,
-    "n_unique": 644,
+    "n_raw": 659,
+    "n_unique": 643,
     "mean_car": 0.0429403,
+    "n_without_placebo": 0,
     "placebo_mean": 0.0379399,
     "p_placebo": 0.00019996,
     "hit_rate": 1.0,
@@ -3341,17 +3363,18 @@
      "60min"
     ],
     "n_events": 626,
-    "n_raw": 660,
-    "n_unique": 644,
+    "n_raw": 659,
+    "n_unique": 643,
     "mean_car": 0.00964585,
-    "placebo_mean": 0.0100121,
-    "p_placebo": 0.330134,
+    "n_without_placebo": 3,
+    "placebo_mean": 0.0100167,
+    "p_placebo": 0.335133,
     "hit_rate": 1.0,
     "is_mean": 0.0108973,
     "oos_mean": 0.00777614,
-    "oos_p": 0.9998,
+    "oos_p": 0.242352,
     "volnorm_mean": 2.09167,
-    "volnorm_p": 0.9998
+    "volnorm_p": 0.816437
    }
   },
   {
@@ -3365,17 +3388,18 @@
      "240min"
     ],
     "n_events": 626,
-    "n_raw": 660,
-    "n_unique": 644,
+    "n_raw": 659,
+    "n_unique": 643,
     "mean_car": 0.0429403,
-    "placebo_mean": null,
-    "p_placebo": 0.9998,
+    "n_without_placebo": 3,
+    "placebo_mean": 0.040724,
+    "p_placebo": 0.0575885,
     "hit_rate": 1.0,
     "is_mean": 0.0463319,
     "oos_mean": 0.0378732,
-    "oos_p": 0.9992,
+    "oos_p": 0.265347,
     "volnorm_mean": 4.72195,
-    "volnorm_p": 0.9996
+    "volnorm_p": 0.00019996
    }
   },
   {
@@ -3389,9 +3413,10 @@
      "60min"
     ],
     "n_events": 605,
-    "n_raw": 639,
-    "n_unique": 623,
+    "n_raw": 638,
+    "n_unique": 622,
     "mean_car": 0.00973394,
+    "n_without_placebo": 0,
     "placebo_mean": 0.00927459,
     "p_placebo": 0.217357,
     "hit_rate": 1.0,
@@ -3413,17 +3438,18 @@
      "60min"
     ],
     "n_events": 605,
-    "n_raw": 639,
-    "n_unique": 623,
+    "n_raw": 638,
+    "n_unique": 622,
     "mean_car": 0.00973394,
-    "placebo_mean": 0.0100223,
-    "p_placebo": 0.454509,
+    "n_without_placebo": 3,
+    "placebo_mean": 0.0100269,
+    "p_placebo": 0.462707,
     "hit_rate": 1.0,
     "is_mean": 0.011085,
     "oos_mean": 0.00770735,
-    "oos_p": 0.9996,
+    "oos_p": 0.232154,
     "volnorm_mean": 2.10632,
-    "volnorm_p": 0.962607
+    "volnorm_p": 0.932014
    }
   },
   {
@@ -3437,9 +3463,10 @@
      "15min"
     ],
     "n_events": 605,
-    "n_raw": 639,
-    "n_unique": 623,
+    "n_raw": 638,
+    "n_unique": 622,
     "mean_car": 0.00257488,
+    "n_without_placebo": 0,
     "placebo_mean": 0.00230845,
     "p_placebo": 0.0455909,
     "hit_rate": 0.998347,
@@ -3464,6 +3491,7 @@
     "n_raw": 183,
     "n_unique": 175,
     "mean_car": 0.00955895,
+    "n_without_placebo": 0,
     "placebo_mean": 0.00867142,
     "p_placebo": 0.157768,
     "hit_rate": 1.0,
@@ -3502,10 +3530,11 @@
   "start": "2017-09-30 01:58:14+00:00",
   "end": "2026-08-24 12:00:15+00:00"
  },
- "notes": "En horario 06:00-17:30 ET de días hábiles: 639 de 660 (21 fuera). 660 presentaciones (183 ETF/trusts, 477 corporativas). Sin latencia vs medios (no hay timestamps de difusión): se mide la reacción al instante de EDGAR. Materialidad no clasificada (filings rutinarios diluyen). Dockets y 19b-4 fuera de alcance. Resolución 15m: [0,15m] incluye la vela en curso del evento. La variante [0,4h] sin día de la semana da p=0.0002 pero es artefacto del placebo (mezcla fines de semana, que EDGAR no tiene); con emparejamiento por día de la semana los estratos quedan vacíos (placebo sin candidatos, p degenerado) y la de 60 min da p=0.33. [harness] anclas duplicadas descartadas: 1 por mismo instante y 15 por misma vela (n_raw=660, n_unique=644).",
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "En horario 06:00-17:30 ET de días hábiles: 639 de 660 (21 fuera). 660 presentaciones (183 ETF/trusts, 477 corporativas). Sin latencia vs medios (no hay timestamps de difusión): se mide la reacción al instante de EDGAR. Materialidad no clasificada (filings rutinarios diluyen). Dockets y 19b-4 fuera de alcance. Resolución 15m: [0,15m] incluye la vela en curso del evento. La variante [0,4h] sin día de la semana da p=0.0002 pero es artefacto del placebo (mezcla fines de semana, que EDGAR no tiene); con emparejamiento por día de la semana los estratos quedan vacíos (placebo sin candidatos, p degenerado) y la de 60 min da p=0.33. [harness] anclas duplicadas descartadas: 1 por mismo instante y 15 por misma vela (n_raw=659, n_unique=643).",
  "script": "research/round3/tests/K2-18.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "160481a",
- "generated_at": "2026-10-28T22:21:48+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:31+00:00"
 }

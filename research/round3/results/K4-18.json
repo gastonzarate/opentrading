@@ -43,15 +43,21 @@
   "n_phases": 5,
   "n_phases_total": 5,
   "pnl_total": 0.381092,
-  "sharpe": 0.207281,
+  "sharpe": 0.289307,
   "max_dd": -0.411228,
-  "ann_return": 0.0414391,
+  "ann_return": 0.080739,
   "n_trades": 29,
-  "sharpe_bull": -0.0986945,
-  "sharpe_bear": 0.45513
+  "pnl_coverage": 0.513248,
+  "pnl_window": [
+   "2022-02-08 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -0.132454,
+  "sharpe_bear": 0.622146
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "5D",
   "decision": "each_bar",
@@ -293,12 +299,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 16:00:00+00:00",
-    "events": 7815
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 5169
    },
-   "bars": 3359,
+   "bars": 1724,
    "periods_per_year": 365.25,
-   "exposure": 0.15451,
+   "period": [
+    "2022-02-08 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.301044,
    "n_trades": 29,
    "win_rate": 0.655172,
    "avg_trade": 0.0131411,
@@ -306,32 +316,35 @@
    "cost_total": 0.0232,
    "funding_total": -0.0646966,
    "total": 0.381092,
-   "ann_return": 0.0414391,
-   "ann_vol": 0.199918,
-   "sharpe": 0.207281,
+   "ann_return": 0.080739,
+   "ann_vol": 0.279077,
+   "sharpe": 0.289307,
    "max_dd": -0.411228,
    "by_regime": {
     "BULL": {
      "total": -0.0739964,
-     "ann_return": -0.0162326,
-     "ann_vol": 0.164473,
-     "sharpe": -0.0986945,
+     "ann_return": -0.0292502,
+     "ann_vol": 0.220834,
+     "sharpe": -0.132454,
      "max_dd": -0.450512,
-     "bars": 1665,
+     "bars": 924,
      "n_trades": 14,
      "win_rate": 0.5
     },
     "BEAR": {
      "total": 0.455089,
-     "ann_return": 0.111185,
-     "ann_vol": 0.244292,
-     "sharpe": 0.45513,
+     "ann_return": 0.207777,
+     "ann_vol": 0.333968,
+     "sharpe": 0.622146,
      "max_dd": -0.251979,
-     "bars": 1495,
+     "bars": 800,
      "n_trades": 15,
      "win_rate": 0.8
     }
    },
+   "window_start": "2022-02-08 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.513248,
    "hold": "5D",
    "stale_guard": {
     "applied": false
@@ -373,12 +386,17 @@
     "n_phases": 5,
     "n_phases_total": 5,
     "pnl_total": 0.381092,
-    "sharpe": 0.207281,
+    "sharpe": 0.289307,
     "max_dd": -0.411228,
-    "ann_return": 0.0414391,
+    "ann_return": 0.080739,
     "n_trades": 29,
-    "sharpe_bull": -0.0986945,
-    "sharpe_bear": 0.45513
+    "pnl_coverage": 0.513248,
+    "pnl_window": [
+     "2022-02-08 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.132454,
+    "sharpe_bear": 0.622146
    }
   },
   {
@@ -463,10 +481,11 @@
   "start": "2022-02-08 00:00:00+00:00",
   "end": "2026-10-28 00:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "Percentil calculado solo con pasado (a[:-1] < a[-1]). Control por drawdown 90d.",
  "script": "research/round3/tests/K4-18.py",
  "tester": "T4",
  "harness_version": "r3-h-1.0",
- "git_commit": "a54a18a",
- "generated_at": "2026-10-28T20:13:57+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:49:04+00:00"
 }

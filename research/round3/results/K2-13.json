@@ -28,7 +28,10 @@
    "3D"
   ],
   "n_events": 10,
+  "n_raw": null,
+  "n_unique": null,
   "mean_car": -0.0119416,
+  "n_without_placebo": null,
   "placebo_mean": 0.000642861,
   "p_placebo": 0.361528,
   "hit_rate": 0.8,
@@ -42,6 +45,11 @@
   "max_dd": -0.0555349,
   "ann_return": 0.018099,
   "n_trades": 10,
+  "pnl_coverage": null,
+  "pnl_window": [
+   null,
+   null
+  ],
   "sharpe_bull": null,
   "sharpe_bear": null
  },
@@ -112,8 +120,13 @@
  },
  "n": {
   "events": 10,
+  "events_raw": null,
+  "events_unique": null,
   "placebo_candidates": 3087,
-  "trades": 10
+  "trades": 10,
+  "events_without_placebo": null,
+  "events_dup_instant": null,
+  "events_dup_bar": null
  },
  "variants_tested": [
   {
@@ -127,7 +140,10 @@
      "3D"
     ],
     "n_events": 10,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.0119416,
+    "n_without_placebo": null,
     "placebo_mean": 0.000642861,
     "p_placebo": 0.361528,
     "hit_rate": 0.8,
@@ -141,6 +157,11 @@
     "max_dd": -0.0555349,
     "ann_return": 0.018099,
     "n_trades": 10,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -156,7 +177,10 @@
      "3D"
     ],
     "n_events": 16,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.0161232,
+    "n_without_placebo": null,
     "placebo_mean": 8.35179e-05,
     "p_placebo": 0.134373,
     "hit_rate": 0.5625,
@@ -170,6 +194,11 @@
     "max_dd": -0.0857999,
     "ann_return": 0.0406678,
     "n_trades": 16,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -185,7 +214,10 @@
      "3D"
     ],
     "n_events": 30,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.00523491,
+    "n_without_placebo": null,
     "placebo_mean": -1.68962e-05,
     "p_placebo": 0.510898,
     "hit_rate": 0.466667,
@@ -199,6 +231,11 @@
     "max_dd": -0.219331,
     "ann_return": 0.0190846,
     "n_trades": 30,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -214,7 +251,10 @@
      "7D"
     ],
     "n_events": 10,
+    "n_raw": null,
+    "n_unique": null,
     "mean_car": -0.0329296,
+    "n_without_placebo": null,
     "placebo_mean": 0.00226093,
     "p_placebo": 0.113377,
     "hit_rate": 0.8,
@@ -228,6 +268,11 @@
     "max_dd": -0.0406049,
     "ann_return": 0.0548305,
     "n_trades": 10,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
     "sharpe_bull": null,
     "sharpe_bear": null
    }
@@ -265,10 +310,11 @@
   "start": "2020-12-04 00:00:00+00:00",
   "end": "2026-08-22 00:00:00+00:00"
  },
+ "data_end": null,
  "notes": "10 racimos ≥10 (20 ≥5, 37 ≥3) entre 2020-12 y 2026-08. Activo ETH/BTC (no hay LST con par spot). Muestra pequeña: potencia limitada. Operadores sin identificar salvo el vault de Lido (0xb9d7…). Sesgo de supervivencia no aplica (un solo activo).",
  "script": "research/round3/tests/K2-13.py",
  "tester": "T3 (apoyo a T5)",
  "harness_version": "r3-h-1.0",
- "git_commit": "78230c6",
- "generated_at": "2026-10-28T16:48:25+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:22+00:00"
 }

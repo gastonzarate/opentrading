@@ -43,15 +43,21 @@
   "n_phases": 1,
   "n_phases_total": 1,
   "pnl_total": -0.220519,
-  "sharpe": -0.657701,
+  "sharpe": -0.704407,
   "max_dd": -0.26069,
-  "ann_return": -0.024013,
+  "ann_return": -0.0275445,
   "n_trades": 49,
-  "sharpe_bull": -0.961482,
-  "sharpe_bear": -0.180779
+  "pnl_coverage": 0.871964,
+  "pnl_window": [
+   "2017-12-25 23:00:00+00:00",
+   "2026-01-02 02:00:00+00:00"
+  ],
+  "sharpe_bull": -0.982292,
+  "sharpe_bear": -0.19654
  },
  "metrics": {
   "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
   "expected_sign": -1,
   "primary": "2H",
   "decision": "on_update",
@@ -266,12 +272,16 @@
    "cost_rt": 0.0008,
    "funding": {
     "from": "2019-09-10 08:00:00+00:00",
-    "to": "2026-10-28 08:00:00+00:00",
-    "events": 7816
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 6918
    },
-   "bars": 80501,
+   "bars": 70180,
    "periods_per_year": 8766.0,
-   "exposure": 0.00121738,
+   "period": [
+    "2017-12-25 23:00:00+00:00",
+    "2026-01-02 02:00:00+00:00"
+   ],
+   "exposure": 0.00139641,
    "n_trades": 49,
    "win_rate": 0.428571,
    "avg_trade": -0.00450039,
@@ -279,32 +289,35 @@
    "cost_total": 0.0392,
    "funding_total": 0.00199573,
    "total": -0.220519,
-   "ann_return": -0.024013,
-   "ann_vol": 0.0365105,
-   "sharpe": -0.657701,
+   "ann_return": -0.0275445,
+   "ann_vol": 0.0391031,
+   "sharpe": -0.704407,
    "max_dd": -0.26069,
    "by_regime": {
     "BULL": {
      "total": -0.159618,
-     "ann_return": -0.0350575,
-     "ann_vol": 0.0364619,
-     "sharpe": -0.961482,
+     "ann_return": -0.0365913,
+     "ann_vol": 0.0372509,
+     "sharpe": -0.982292,
      "max_dd": -0.165238,
-     "bars": 39912,
+     "bars": 38239,
      "n_trades": 23,
      "win_rate": 0.347826
     },
     "BEAR": {
      "total": -0.0218609,
-     "ann_return": -0.0053478,
-     "ann_vol": 0.029582,
-     "sharpe": -0.180779,
+     "ann_return": -0.00632097,
+     "ann_vol": 0.0321612,
+     "sharpe": -0.19654,
      "max_dd": -0.0839384,
-     "bars": 35834,
+     "bars": 30317,
      "n_trades": 22,
      "win_rate": 0.5
     }
    },
+   "window_start": "2017-12-25 23:00:00+00:00",
+   "window_end": "2026-01-02 02:00:00+00:00",
+   "coverage": 0.871964,
    "hold": "2H",
    "stale_guard": {
     "applied": false
@@ -352,12 +365,17 @@
     "n_phases": 1,
     "n_phases_total": 1,
     "pnl_total": -0.220519,
-    "sharpe": -0.657701,
+    "sharpe": -0.704407,
     "max_dd": -0.26069,
-    "ann_return": -0.024013,
+    "ann_return": -0.0275445,
     "n_trades": 49,
-    "sharpe_bull": -0.961482,
-    "sharpe_bear": -0.180779
+    "pnl_coverage": 0.871964,
+    "pnl_window": [
+     "2017-12-25 23:00:00+00:00",
+     "2026-01-02 02:00:00+00:00"
+    ],
+    "sharpe_bull": -0.982292,
+    "sharpe_bear": -0.19654
    }
   },
   {
@@ -447,10 +465,11 @@
   "start": "2017-12-25 23:00:00+00:00",
   "end": "2026-01-01 23:00:00+00:00"
  },
+ "data_end": "2026-10-28 00:00:00+00:00",
  "notes": "49 huecos de feriado (21 cierres completos; Good Friday cerrado solo en 2018-20 y 2022 (cierre temprano 10:15 CT en 2021 y 2023-26; esos 5 huecos viernes->domingo caen en el filtro de fin de semana y quedan fuera); Columbus/Veterans abiertos; CME cripto 24/7 desde 2026-05-29). Placebo fines de semana normales (n=449): IC feriado=0.139, null=0.138±0.145, p=0.994. Power limitado. v1 usaba feriados federales US (reemplazado).",
  "script": "research/round3/tests/K3-10.py",
  "tester": "T3",
  "harness_version": "r3-h-1.0",
- "git_commit": "b0240bf",
- "generated_at": "2026-10-28T16:29:26+00:00"
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:01+00:00"
 }
