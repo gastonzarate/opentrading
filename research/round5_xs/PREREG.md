@@ -60,3 +60,43 @@ y con N = 32, ambos con el desvío de Sharpe de las 32 variantes de la ronda 5.
 ambas mitades; costos × 2 PnL ≥ 0; OOS PnL > 0; ninguna celda ±20 % cambia de signo y la peor tiene Sharpe ≥ 50 % del
 central; DSR (N = 287) ≥ 0,90. Correlación con la 6 > 0,5 → variante de la 6, no estrategia nueva.
 **Débil** si WF > 0 y PnL IS > 0 pero falla algo. **Refutada** si no. **Sin datos** si no se puede construir.
+
+---
+
+## Addendum T-12 · X7 sin sesgo de supervivencia (escrito y commiteado ANTES de correr)
+
+Autor: @investigacion · 2026-11-29 16:35 ART. Al escribir esto ya se bajaron datos (no se corrió ningún backtest sobre ellos).
+Naturaleza: **corrección de datos, no prueba confirmatoria** (el OOS 2026-06→11 ya se miró en T-9). La confirmación es el
+paper en adelante (T-13). No se cambian parámetros: si X7 cae, se reporta y listo.
+
+**Parámetros congelados (tal cual 48ba7d7 / runner a75be41).** X7: S = z(F7) − z(M7), F7 = media 7 d del funding diario,
+M7 = retorno 7 d; long 5 de menor S, short 5 de mayor S; k = 5, R = 1, 10 % por pata, bruto 100 %, neto 0; < 12 símbolos → plano;
+0,07 % por lado sobre nocional que cambia + funding. X2 (control): L7 R1 k5, misma mecánica. En el WF cada hipótesis
+re-elige entre sus mismas 4 variantes de la grilla original (igual que T-9).
+
+**Única precisión de implementación (declarada antes).** "z en sección" = z sobre los símbolos del universo del día con
+datos válidos (el runner de T-9 lo calculaba sobre el pool de 40 con datos; con un pool de ~900 perps eso metería contratos
+ilíquidos fuera del universo). Es la regla de la ficha que implementa @ejecucion. Como control de esta precisión se reporta
+además X7 sobre el pool viejo de 40 con z-en-universo.
+
+**Universo con deslistados.** Fuente: data.binance.vision (`data/futures/um/monthly/klines/<SYM>/1d/` y
+`.../monthly/fundingRate/<SYM>/`), todos los símbolos USDT-M que terminan en USDT y sin "_" (sin trimestrales ni USDC),
+listados o deslistados (923 símbolos en el índice). Script `research/round5_xs/fetch_delisted.py`. Regla de liquidez:
+la misma de T-9: el día 1 de cada mes, top-25 por suma de quote volume de los 90 días previos, con ≥ 180 días desde el
+primer kline. Barras: kline 1d (close = 00:00 UTC del día siguiente, igual que el close de 23:00 de 1h). Funding del día =
+suma de cobros en (d 00:00, d+1 00:00]. Al deslistarse, la pata se cierra con el último close publicado (luego R = 0 y
+deja de ser elegible). Renombres (p. ej. MATIC→POL) se tratan como símbolos distintos. Índices perp (BTCDOM, DEFI) quedan
+si entran por volumen.
+**Período:** 2020-01-01 → 2026-10-31 (solo meses completos publicados; noviembre 2026 no está en los mensuales).
+IS 2020-01-01→2026-05-31, WF 730/182 desde 2022-01-01, "OOS" 2026-06-01→2026-10-31 (ya mirado, solo informativo).
+Para comparar peras con peras se re-corre también T-9 (pool 40) cortado al 2026-10-31.
+
+**Qué hace pasar o caer a X7 (fijado antes).** Sobre la serie walk-forward del universo con deslistados:
+1. WF PnL neto > 0 **y** WF Sharpe ≥ 0,7;
+2. la pata short aporta ≥ 20 % del PnL antes de costos (aporte por pata = PnL precio + funding de esa pata; equivale a
+   que la pata long no explique > 80 %). Si el short aporta < 0 cuenta como falla;
+3. costos × 2 WF PnL ≥ 0.
+Pasa las 3 → **sigue al paper de T-13 como está**. Falla 1 → **cae** (se reporta, el paper de T-13 se discute con @lead).
+Pasa 1 y falla 2 o 3 → **débil**: va al paper solo si @lead/@validacion lo deciden, con el reparo explícito.
+Se reportan además IS, mitades, años, maxDD, ops/sem, corr con la 6 y DSR (N = 287, sin cambio: esto no suma variantes nuevas
+salvo el control de la precisión de z, que se cuenta: N acumulado = 288).
