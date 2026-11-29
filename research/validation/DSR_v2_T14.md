@@ -19,6 +19,7 @@ Correlación diaria X7–X2: 0,72 en IS y 0,62 en OOS → X2 es una variante de 
 |---|---|---|---|---|---|
 | **X7** | sí (WF 1,06; costos×2 +157%; mitades +80/+133; ±20% peor 0,87, sin cambio de signo; 1.768 trades) | 0,62 | 6,2 (OOS 6,7) | 0,02 con la 6 | **entra** (T-13). Falta: reproducción propia (§0) y que T-12 (con deslistados) no la baje de 5.1.2/5.1.3 |
 | **6** (línea base) | WF no aplica (OOS 1 trade) | 0,05 | 0,38 | — | **ocupa cupo** por decisión previa (T-10); se evalúa igual |
+| **H20** (@quant, ronda 5 HF: 0,5 H1m + 0,5 H19, solo BTC > SMA200) | sí según ficha (WF 1,25; costos×2 +97%; ±20% sin cambio de signo; 1.848 trades) | **0,75** (N = 425) | **0** hoy (BTC < SMA200); 10,1 en días alcistas | −0,01 con X7, 0,00 con la 6 | **en espera**: entra cuando cumpla 5.1.4 (se mira al cierre diario). Falta: reproducción propia (§0) y llenado maker realista. H con SR_p 1,20 (WF; OOS contaminado) = 670 días |
 | X2 | sí (WF 0,77) | 0,07 | 5,9 | 0,72 con X7 | no (variante de X7, DSR bajo) |
 | H1b | no (WF 0,37) | 0,51 | 0 (BTC < SMA200) | — | no |
 | H1m | sí (WF 0,67) | 0,40 | 0 | — | no |
@@ -26,8 +27,8 @@ Correlación diaria X7–X2: 0,72 en IS y 0,62 en OOS → X2 es una variante de 
 | Ronda 3 (K3-13 0,23; K2-08 0,15; resto ≤ 0,05) | — | < 0,50 | — | — | no |
 | K2-01 delisting | sin serie diaria (Sharpe solo por trade) | no calculable | ≈ 0,3 | — | no (no dispara lo suficiente) |
 
-Cupos usados: 2 de 4 (X7 y la 6). Ninguna otra candidata de las rondas 1–5 cumple §5.1; los 2 cupos libres quedan
-para candidatas nuevas que la cumplan (pocas, con razón económica, según la decisión de @lead).
+Cupos usados: 2 de 4 (X7 y la 6). H20 cumple todo menos 5.1.4 y queda primera en espera para el tercer cupo.
+Ninguna otra candidata de las rondas 1–5 cumple §5.1. N del DSR con la ronda 5 HF: 390 + 32 (ronda 5 XS) + 3 = 425.
 
 ## Contra el plazo
 Ver CRITERIO.md §5.7: X7 necesita H = 1.160 días (3,2 años) de paper para la confianza de la regla; hasta el
