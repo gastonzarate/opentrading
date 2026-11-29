@@ -1,10 +1,10 @@
 """Paper trading simulado de X7 (carry + momentum, canasta neutral) sobre datos públicos de Binance USDT-M (mainnet).
 
-Regla congelada de research/round5_xs (PREREG 48ba7d7, run_round5.py X7 k5 R1), sin cambios:
-- Pool: los 40 perps de la caché de la ronda 4c (POOL). Universo del día: top-25 del pool por volumen en USDT de los
-  90 días previos al mes (con >= 180 días de historia al inicio del mes).
-- Score del día d (velas diarias UTC cerradas): z(media 7 d de funding diario) - z(retorno 7 d), z sobre todo el pool
-  con dato. Long los 5 de score más bajo, short los 5 más alto, 10 % del capital por pata. < 12 símbolos -> sin posición.
+Regla: ficha de T-12 (memoria ficha-x7-carry-momentum), parámetros de PREREG 48ba7d7 (X7 k5 R1), sin cambios:
+- Universo del mes: top-25 de los perps USDT-M TRADING por volumen USDT de los 90 días previos al mes, con >= 180 días.
+- Score del día d (velas diarias UTC cerradas): z(media 7 d de funding diario) - z(retorno 7 d), z sobre la sección
+  (universo con dato). Long los 5 de score más bajo, short los 5 más alto, 10 % del equity por pata. < 12 -> plano.
+- mode="runner" reproduce run_round5.py (pool de 40, z sobre el pool) y el test comprueba que da los mismos pesos.
 - Rebalanceo diario apenas cierra el día (00:05 UTC), después del cobro de funding de 00:00.
 
 Simulado: no manda órdenes. Cada orden se llena caminando el libro real de mainnet (taker), con comisión taker 0,05 %.
@@ -22,7 +22,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://fapi.binance.com"
-POOL = sorted([
+POOL40 = sorted([  # pool del backtest de T-9 (solo para el test de equivalencia)
     "1000PEPEUSDT", "ACEUSDT", "ADAUSDT", "AKEUSDT", "BCHUSDT", "BNBUSDT", "BTCUSDT", "BTWUSDT", "BULLAUSDT",
     "DOGEUSDT", "ELSAUSDT", "ENAUSDT", "ETHUSDT", "EVAAUSDT", "FILUSDT", "HYPEUSDT", "IDOLUSDT", "INITUSDT", "LABUSDT",
     "LINKUSDT", "LISTAUSDT", "MMTUSDT", "NEARUSDT", "ONDOUSDT", "OPUSDT", "OUSDT", "PARTIUSDT", "PIEVERSEUSDT",
@@ -104,34 +104,44 @@ def daily_funding(events, day_ms):
     return tot
 
 
-def universe(kl, first_ms, d_ms):
-    """kl[s] = {day_ms: (close, qvol)}. Top-25 por volumen de los 90 d previos al mes de d, con >= 180 d de historia."""
+def universe(kl, first_ms, d_ms, pool=None):
+    """kl[s] = {day_ms: (close, qvol)}. Top-25 por volumen de los 90 d previos al mes de d, con >= 180 d de historia.
+    Candidatos (ficha §1): todos los perps USDT-M TRADING = las claves de kl."""
     m = month_start_ms(d_ms)
     vols = {}
-    for s in POOL:
+    for s in sorted(pool or kl):
         if s not in first_ms or first_ms[s] > m - HIST_DAYS * DAY_MS:
             continue
         vols[s] = sum(q for t, (_, q) in kl.get(s, {}).items() if m - VOL_DAYS * DAY_MS <= t < m)
     return set(sorted(vols, key=lambda s: -vols[s])[:TOP_N])
 
 
-def x7_scores(kl, fund, d_ms):
-    """Score del día d (valor alto = short). kl[s][day_ms] = (close, qvol); fund[s] = [(t_ms, rate)]."""
+def x7_scores(kl, fund, d_ms, syms):
+    """Score del día d (valor alto = short), z sobre `syms`. kl[s][day_ms] = (close, qvol); fund[s] = [(t_ms, rate)]."""
     f7, r7 = {}, {}
-    for s in POOL:
+    for s in syms:
         c = kl.get(s, {})
         c0, c7 = c.get(d_ms), c.get(d_ms - LOOKBACK * DAY_MS)
         r7[s] = (c0[0] / c7[0] - 1) if (c0 and c7) else None
-        # como el backtest (F.fillna(0)): el funding medio entra al z de todo el pool aunque no haya precio
-        f7[s] = mean([daily_funding(fund.get(s, []), d_ms - i * DAY_MS) for i in range(LOOKBACK)])
+        f7[s] = mean([daily_funding(fund.get(s, []), d_ms - i * DAY_MS) for i in range(LOOKBACK)]) if s in fund else None
     zf, zr = zscores(f7), zscores(r7)
-    return {s: (zf[s] - zr[s] if zf[s] is not None and zr[s] is not None else None) for s in POOL}
+    return {s: (zf[s] - zr[s] if zf[s] is not None and zr[s] is not None else None) for s in syms}
 
 
-def x7_weights(kl, fund, first_ms, d_ms):
-    S = x7_scores(kl, fund, d_ms)
-    U = universe(kl, first_ms, d_ms)
-    ok = [s for s in POOL if s in U and S[s] is not None and kl[s].get(d_ms) and kl[s].get(d_ms - DAY_MS)]
+def x7_weights(kl, fund, first_ms, d_ms, mode="ficha"):
+    """mode="ficha" (memoria ficha-x7-carry-momentum, T-12): z sobre la sección (universo con F7 y M7 válidos).
+    mode="runner" (run_round5.py T-9): pool de 40, z sobre todo el pool con funding faltante = 0, exige retorno 1 d."""
+    if mode == "runner":
+        U = universe(kl, first_ms, d_ms, pool=POOL40)
+        fz = {s: fund.get(s, []) for s in POOL40}
+        S = x7_scores(kl, fz, d_ms, POOL40)
+        ok = [s for s in POOL40 if s in U and S[s] is not None and kl[s].get(d_ms) and kl[s].get(d_ms - DAY_MS)]
+    else:
+        U = universe(kl, first_ms, d_ms)
+        S0 = x7_scores(kl, fund, d_ms, sorted(U))
+        sec = [s for s in sorted(U) if S0[s] is not None]
+        S = x7_scores(kl, fund, d_ms, sec)
+        ok = sec
     w = {}
     if len(ok) >= MIN_UNIV:
         order = sorted(ok, key=lambda s: S[s])  # sorted es estable, como argsort(kind="stable")
@@ -156,24 +166,26 @@ def walk_book(levels, qty):
 
 
 # ----------------------------------------------------------------------------- datos de mercado
-def fetch_market(now_ms):
+def fetch_market(now_ms, held=()):
     info = get("/fapi/v1/exchangeInfo")
     meta = {}
     for x in info["symbols"]:
-        if x["symbol"] in POOL:
+        if x.get("contractType") == "PERPETUAL" and x.get("quoteAsset") == "USDT" and x["status"] == "TRADING":
             step = next((float(f["stepSize"]) for f in x["filters"] if f["filterType"] == "MARKET_LOT_SIZE"), None)
             meta[x["symbol"]] = {"status": x["status"], "onboard": x.get("onboardDate"), "step": step}
     today = day_start_ms(now_ms)
     kl, fund, first = {}, {}, {}
-    for s in POOL:
-        if meta.get(s, {}).get("status") != "TRADING":
-            continue
-        rows = get("/fapi/v1/klines", symbol=s, interval="1d", limit=160)
+    for s in sorted(meta):
+        rows = get("/fapi/v1/klines", symbol=s, interval="1d", limit=99)  # peso 1
         kl[s] = {int(r[0]): (float(r[4]), float(r[7])) for r in rows if int(r[0]) < today}  # solo días cerrados
         first[s] = int(meta[s]["onboard"]) if meta[s]["onboard"] else min(kl[s]) if kl[s] else now_ms
+        time.sleep(0.03)
+    U = universe(kl, first, today - DAY_MS)
+    for s in sorted(U | set(held)):  # fundingRate tiene límite propio (500/5 min): solo universo y patas abiertas
+        if s not in meta:
+            continue
         ev = get("/fapi/v1/fundingRate", symbol=s, startTime=today - 10 * DAY_MS, limit=1000)
         fund[s] = [(int(e["fundingTime"]), float(e["fundingRate"])) for e in ev]
-        time.sleep(0.05)
     return meta, kl, fund, first
 
 
@@ -206,11 +218,11 @@ def rebalance(initial=False):
     d_str = dt.datetime.fromtimestamp(d_ms / 1000, dt.timezone.utc).date().isoformat()
     st = load_state()
     log(f"REBAL inicio señal_día={d_str} initial={initial} equity_prev={st['equity']:.2f}")
-    meta, kl, fund, first = fetch_market(now_ms)
+    meta, kl, fund, first = fetch_market(now_ms, held=st["pos"])
 
     # 1) marcar a mercado y funding de lo que se tuvo desde la última corrida
     marks = {}
-    for s in set(st["pos"]) | set(POOL):
+    for s in set(st["pos"]) | set(universe(kl, first, d_ms)):
         if s in kl:
             bt = get("/fapi/v1/ticker/bookTicker", symbol=s)
             marks[s] = (float(bt["bidPrice"]) + float(bt["askPrice"])) / 2
@@ -254,6 +266,8 @@ def rebalance(initial=False):
         mid = marks[s]
         tgt = round_step(w.get(s, 0.0) * eq_before / mid, meta[s]["step"])
         cur = st["pos"].get(s, {}).get("qty", 0.0)
+        if cur and tgt and cur * tgt > 0 and 0.08 <= abs(cur) * mid / eq_before <= 0.12:
+            tgt = cur  # ficha §4: la pata que sigue solo se re-dimensiona si salió de 8-12 % del equity
         dq = tgt - cur
         if abs(dq) * mid < 5:  # menos de 5 USDT: no vale la orden
             if tgt:
@@ -270,7 +284,10 @@ def rebalance(initial=False):
         slip_cost += notional * slip
         traded_notional += notional
         kind = "abrir" if cur == 0 else ("cerrar" if tgt == 0 else ("invertir" if cur * tgt < 0 else "ajustar"))
+        c00 = kl.get(s, {}).get(d_ms, (None,))[0]
+        vs00 = None if not c00 else round((vwap - c00) / c00 * (1 if dq > 0 else -1) * 100, 4)
         orders.append({"symbol": s, "side": "BUY" if dq > 0 else "SELL", "qty": abs(dq), "kind": kind, "mid": mid,
+                       "close_00utc": c00, "slippage_vs_00utc_pct": vs00,
                        "vwap": vwap, "slippage_pct": round(slip * 100, 4), "fee": round(fee, 4), "book_full": full})
         log(f"ORDEN {s} {'BUY' if dq > 0 else 'SELL'} {abs(dq):g} ({kind}) mid={mid:g} vwap={vwap:g} slip={slip:.4%} fee={fee:.2f}")
         drift += cur * (mid - marks[s])  # la pata vieja se marca al mid del libro, no al del ticker

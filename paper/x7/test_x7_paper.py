@@ -37,7 +37,7 @@ class Unit(unittest.TestCase):
         random.seed(1)
         d = 400 * DAY
         kl, fund, first = {}, {}, {}
-        for s in x.POOL:
+        for s in x.POOL40:
             kl[s] = {d - i * DAY: (random.uniform(1, 2), random.uniform(1, 9)) for i in range(150)}
             fund[s] = [(d - i * 8 * 3_600_000, random.uniform(-1e-3, 1e-3)) for i in range(30)]
             first[s] = 0
@@ -49,11 +49,14 @@ class Unit(unittest.TestCase):
         longs = [s for s in w if w[s] > 0]
         shorts = [s for s in w if w[s] < 0]
         self.assertLess(max(S[s] for s in longs), min(S[s] for s in shorts))
+        self.assertEqual(set(S), set(U))  # ficha: z solo sobre la sección del día
+        wr, *_ = x.x7_weights(kl, fund, first, d, mode="runner")
+        self.assertEqual(len(wr), 10)
 
     def test_min_universe(self):
         d = 400 * DAY
-        kl = {s: {} for s in x.POOL}
-        w, *_ = x.x7_weights(kl, {}, {s: 0 for s in x.POOL}, d)
+        kl = {s: {} for s in x.POOL40}
+        w, *_ = x.x7_weights(kl, {}, {s: 0 for s in x.POOL40}, d)
         self.assertEqual(w, {})
 
 
@@ -86,7 +89,7 @@ class EquivalenceWithBacktest(unittest.TestCase):
         for t in random.sample(days, 60) + days[-5:]:
             d_ms = int(t.value // 1_000_000)
             fd = {s: [e for e in ev if d_ms - 9 * DAY < e[0] <= d_ms + DAY] for s, ev in fund.items()}
-            w, *_ = x.x7_weights(kl, fd, first, d_ms)
+            w, *_ = x.x7_weights(kl, fd, first, d_ms, mode="runner")
             ref = {s: v for s, v in W.loc[t].items() if v != 0}
             if w != ref:
                 mism.append((str(t.date()), sorted(set(w.items()) ^ set(ref.items()))))
