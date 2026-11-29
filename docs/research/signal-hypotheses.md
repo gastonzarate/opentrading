@@ -665,3 +665,41 @@ Lectura:
 - H3b: el walk-forward no gana nada (Sharpe 0,02; −2,6% antes de 2026-06) y la mitad de la grilla pierde. El OOS bonito (Sharpe 2,0)
   está contaminado y no cuenta.
 - Ninguna va a @validacion. Ops/sem: el filtro reduce a ~2,5/sem en promedio y 0 mientras BTC siga bajo la SMA200.
+
+### Ronda 4 · FX extremos de funding por perp (@investigacion) — 2026-11-29
+
+Pre-registro: `research/round4_hf/PREREG_fx.md` (commit 2921484, antes de correr). Código `research/round4_hf/run_fx.py`,
+salida `out/results_fx.json` y `out/FX_best_trades.csv`. Universo y caché de 4c (top-25 point-in-time). Peso 1/25 por trade,
+0,14% RT + funding real. **N familia = 8, N ronda 4 = 145.**
+
+| variante | trades IS | ops/sem | neto/trade | bruto/trade | PnL IS | Sharpe IS | maxDD |
+|---|---|---|---|---|---|---|---|
+| **L ≤−0,03% · 24h (elegida)** | 1.842 | 5,5 | +0,41% | +0,43% | +30,3% | 0,50 | −17,5% |
+| L ≤−0,03% · 48h | 1.387 | 4,2 | +0,39% | +0,35% | +21,6% | 0,30 | −18,6% |
+| L ≤−0,05% · 24h | 946 | 2,8 | +0,55% | +0,49% | +20,8% | 0,42 | −10,1% |
+| L ≤−0,05% · 48h | 710 | 2,1 | +0,80% | +0,64% | +22,6% | 0,38 | −12,5% |
+| L ≤−0,10% · 24h | 373 | 1,1 | +1,19% | +0,97% | +17,8% | 0,41 | −8,9% |
+| L ≤−0,10% · 48h | 297 | 0,9 | +0,95% | +0,55% | +11,2% | 0,23 | −11,1% |
+| S ≥+0,10% · 24h | 642 | 1,9 | −0,72% | −0,91% | −18,5% | −0,51 | −27,3% |
+| S ≥+0,10% · 48h | 460 | 1,4 | −1,88% | −2,31% | −34,5% | −0,74 | −36,2% |
+
+Pruebas de la elegida (long, funding ≤ −0,03%/8h, salir a 24h):
+
+| prueba | resultado | umbral | ¿pasa? |
+|---|---|---|---|
+| walk-forward 730/182 (2022→hoy) | Sharpe **0,11**, +4,9%, 1.216 trades, 4,75 ops/sem (corte 2026-05-31: 0,08) | ≥ 0,5 | ❌ |
+| ops/sem | 5,5 IS · 7,3 OOS | ≥ 1 | ✅ |
+| costos × 2 | +20,0% | > 0 | ✅ |
+| OOS 2026-06-01 → hoy | 189 trades, +0,66%/trade neto (bruto −0,42%: todo es funding cobrado), Sharpe 0,75 | neto > 0 | ✅ (por funding) |
+| grilla | 6/8 con PnL IS > 0 (los 2 short pierden) | ≥ 6/8 | ✅ |
+| DSR | 0,38 (N=8) · 0,05 (N=145) | ≥ 0,90 | ❌ |
+| mitades IS | H1 Sharpe 0,77 (+26,2%) · H2 0,15 (+3,9%) | — | se apaga |
+| años | 2020 +4,6 · 2021 +15,5 · 2022 +1,3 · 2023 +9,5 · 2024 +7,0 · 2025 +5,4 · **2026 −13,1** | — | — |
+| sin top-2 trades | +25,8% | — | ok |
+| correlación diaria con la 6 | −0,04 | < 0,5 | ✅ (sería nueva) |
+
+**Veredicto FX: 🟡 débil.** El in-sample gana y no depende de pocos trades, pero la prueba principal falla (WF Sharpe 0,11) y la
+ventaja cae con el tiempo (mitad 2 Sharpe 0,15; 2026 −13%). En el OOS el precio pierde (−0,42%/trade bruto) y lo que queda es el
+funding cobrado (media +0,12%/trade): eso es carry, no squeeze, y depende de que el funding siga negativo. El lado short pierde en
+todas las celdas (el pool con supervivencia favorece longs). No va a @validacion. Idea para la ronda 5 (T-9): el carry de funding
+cross-section neutral (long funding bajo / short funding alto) aísla justo la parte que sí sobrevive.
