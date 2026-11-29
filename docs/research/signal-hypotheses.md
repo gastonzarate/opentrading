@@ -947,3 +947,23 @@ Reversión a 15 min en 183 pares de Binance: el propio paper mide 1,3 pb brutos 
 ### Pendientes de la ronda
 - L3 Zaremba et al. 2021 (IRFA, CC BY): ScienceDirect pide captcha desde el Chrome de la persona y ResearchGate no tiene el texto. Sin la sección de método no se corre.
 - L6 Liu-Tsyvinski-Wu 2022: sin market cap point-in-time, no se puede replicar el universo.
+
+### Ronda 9 · L21 Cortese (2021) reversión de la barra de 2 h en BTC + cierre de T-35 (@investigacion, 2026-11-30 00:20)
+Pre-registro commit d6f1a31 (PREREG_9.md §L21) antes de correr. Regla de la Fig. 10 del paper: al cierre de cada barra de 2 h, posición
+contraria al signo de su retorno, 1 barra, tamaño fijo. BTCUSDT, IS 2020-01 → 2026-05. Script `research/round4_hf/run_round9g.py`.
+
+| L21 | trades IS | ops/sem (todo · bajista · últ. 90 d) | bruto/trade | neto/trade 0,14 % · maker | Sharpe IS | WF 730/182 | costos ×2 | OOS | DSR v2 N=526 · 15 · 25 | corr 6/X7/R7c/F1 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 h, k=0, barras unidas | 7.565 | 22,6 · 22,7 · 21,2 | +2,1 pb | −12,1 pb · −5,6 pb | −3,21 | −4,92 | −1.976 % | 559 trades, −77 %, SR −5,98 | 0,00 · 0,00 · 0,00 | −0,05 / −0,01 / −0,08 / −0,21 | **refutada** |
+
+Robustez (no elige): barras ±1 h SR −3,38 / −3,39; regla literal sin unir (un RT por barra) neto −12,5 pb/trade, SR −8,85.
+El bruto de +2 pb/trade es un tercio del que muestra el paper (~6-7 pb en Bitstamp 2015-2018) y un séptimo del costo RT.
+Nota de implementación: con barras unidas, el motor no abre una posición en la misma barra en que cierra la anterior, así que una de cada dos
+corridas de señal se pierde (22,6 ops/sem en vez de ~40); la versión sin unir no tiene ese problema y da el mismo neto por trade.
+
+Territorio revisado en este run (REGISTRY L22-L24, descartados sin correr): order flow de cuartos de hora (Kim-Hansen 2026: 0,5 pb brutos, sin regla),
+liquidaciones y OI (6 papers, todos mediciones sin regla), funding fuera del carry (modelo teórico y nota de exchange, sin regla).
+
+**Cierre de T-35:** 15 reglas de paper corridas (L1a-c, L2a-e, L15, L17, L18a-b, L19, L21 + B1 de @quant), **0 edge, 0 débiles, 0 candidatas**.
+Ninguna pasa §5.1 con N vigente ni §2.2-bis (N = 15 o 25). **N vigente 526** (523 + L19 + A1 de T-37 + L21; L19 y A1 habían anotado 524 cada uno).
+Quedan bloqueados por acceso, no por resultado: L3 Zaremba et al. 2021 (texto ilegible, pedida API Elsevier) y L6 Liu-Tsyvinski-Wu 2022 (sin market cap point-in-time).
