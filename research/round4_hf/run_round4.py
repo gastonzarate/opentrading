@@ -267,7 +267,7 @@ def main():
         }
         results["hyp"][hid] = res
         d_full.to_csv(os.path.join(OUT, f"{hid}_best_daily.csv"), header=["ret"])
-        t.to_csv(os.path.join(OUT, f"{hid}_best_trades.csv"), index=False)
+        t.drop(columns="legs").to_csv(os.path.join(OUT, f"{hid}_best_trades.csv"), index=False)
 
     sr_std = float(np.std(all_is_sr))
     for hid, res in results["hyp"].items():

@@ -3,8 +3,8 @@
 Reglas en research/round4_hf/PREREG.md. Resumen:
 - Señal con barras cerradas; entrada y salida en el OPEN de barras posteriores (índice entero).
 - Costo 0,14% RT por trade; funding de cada cobro en (entrada, salida].
-- Un trade por par a la vez; 1/6 del capital por par; PnL asignado al día UTC de salida.
-- Sharpe sobre la serie diaria (días vacíos = 0), √365.
+- Un trade por par a la vez; 1/6 del capital por par; PnL diario mark-to-market (convención @lead).
+- Sharpe sobre la serie diaria mark-to-market (días vacíos = 0), √365.
 Datos públicos Binance USDT-M (klines, funding) y Bybit V5 (OI 1h). Caché en ~/.cache/opentrading_round4.
 """
 import math
@@ -147,6 +147,9 @@ def trades_from_signals(bars, sig, hold, funding):
     holds = np.full(n, hold) if np.isscalar(hold) else np.asarray(hold)
     fund_t = funding.index.to_numpy() if len(funding) else np.array([], dtype="datetime64[ns]")
     fund_v = funding.to_numpy() if len(funding) else np.array([])
+    days = idx.normalize()
+    newday = np.r_[False, days[1:] != days[:-1]]
+    nd_pos = np.flatnonzero(newday)
     out = []
     i, busy_until = 0, -1
     nz = np.flatnonzero(sig)
@@ -162,9 +165,21 @@ def trades_from_signals(bars, sig, hold, funding):
         gross = side * (opens[x] / opens[e] - 1.0)
         lo, hi = np.searchsorted(fund_t, t_in.to_datetime64(), "right"), np.searchsorted(fund_t, t_out.to_datetime64(), "right")
         fund = -side * fund_v[lo:hi].sum() if hi > lo else 0.0
-        out.append((t_in, t_out, side, gross, fund, gross + fund - COST))
+        # mark-to-market legs per UTC day (convención @lead): precio de la primera barra de cada día nuevo
+        legs, prev = {}, opens[e]
+        for j in nd_pos[np.searchsorted(nd_pos, e, "right"):np.searchsorted(nd_pos, x, "right")]:
+            d = days[j - 1]
+            legs[d] = legs.get(d, 0.0) + side * (opens[j] - prev) / opens[e]
+            prev = opens[j]
+        legs[days[x]] = legs.get(days[x], 0.0) + side * (opens[x] - prev) / opens[e]
+        legs[days[e]] = legs.get(days[e], 0.0) - COST / 2
+        legs[days[x]] = legs.get(days[x], 0.0) - COST / 2
+        for k in range(lo, hi):
+            d = pd.Timestamp(fund_t[k]).normalize()
+            legs[d] = legs.get(d, 0.0) - side * fund_v[k]
+        out.append((t_in, t_out, side, gross, fund, gross + fund - COST, legs))
         busy_until = x - 1  # can signal again at the bar before exit -> entry at exit bar open
-    return pd.DataFrame(out, columns=["t_in", "t_out", "side", "gross", "funding", "net"])
+    return pd.DataFrame(out, columns=["t_in", "t_out", "side", "gross", "funding", "net", "legs"])
 
 
 def daily_series(trades, n_pairs=len(PAIRS), cost_mult=1.0, start=START, end=None):
@@ -172,8 +187,14 @@ def daily_series(trades, n_pairs=len(PAIRS), cost_mult=1.0, start=START, end=Non
     days = pd.date_range(start.normalize(), end, freq="D")
     if trades.empty:
         return pd.Series(0.0, index=days)
-    net = trades["net"] - (cost_mult - 1.0) * COST
-    s = (net / n_pairs).groupby(trades["t_out"].dt.normalize()).sum()
+    # mark-to-market diario: cada trade aporta sus "legs" (variación de precio por día UTC, costos y funding)
+    agg = {}
+    for legs in trades["legs"]:
+        for d, v in legs.items():
+            agg[d] = agg.get(d, 0.0) + v
+    s = pd.Series(agg, dtype=float).sort_index() / n_pairs
+    if cost_mult != 1.0:  # costo extra se carga el día de salida
+        s = s.add((-(cost_mult - 1.0) * COST / n_pairs) * pd.to_datetime(trades["t_out"]).dt.normalize().value_counts(), fill_value=0.0)
     return s.reindex(days, fill_value=0.0)
 
 

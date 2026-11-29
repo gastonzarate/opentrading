@@ -14,7 +14,11 @@ variante que no esté en esta lista y se pruebe después se suma al N y se anota
   (00/08/16 UTC) con timestamp en (entrada, salida] se paga si long y la tasa es > 0, se cobra si short.
 - Tamaño: 1/6 del capital por par, sin apalancamiento. Un trade por par a la vez (las señales nuevas
   mientras hay posición abierta en ese par se ignoran).
-- Retorno diario del portafolio = suma de los PnL netos de los trades cerrados ese día UTC ×(1/6).
+- Retorno diario del portafolio = PnL mark-to-market de cada día UTC ×(1/6): variación de precio de la posición
+  dentro del día, medio costo el día de entrada y medio el de salida, funding el día del cobro
+  (enmienda 2026-11-29 15:25, ANTES de ver resultados, por la convención de @lead en
+  memory/decisiones/convenciones-backtest.md; antes decía "PnL al día de salida"). No hay stops, así que la
+  regla de re-entrada tras stop no aplica.
   Días sin trades = 0. Sharpe = media/desvío diario × √365.
 - **Fuera de muestra: desde 2026-06-01. No se mira al elegir variantes.** La variante "elegida" de cada
   hipótesis es la de mejor Sharpe diario en 2020-01-01 → 2026-05-31; el OOS se reporta solo para ella.
