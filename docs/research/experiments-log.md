@@ -112,3 +112,26 @@ estrategia 6: desde 2026-08-11.
 - N acumulado de la 6: 18 previas + 1 (R-AND estricto; R-OR y R-dz ya contadas) + 3 = **22**.
   El DSR usa N = 22 y la dispersión de Sharpe de todas las corridas de esta batería.
 - Criterio de éxito (de T-8): walk-forward Sharpe ≥ 0,5 sin bajar ops/sem respecto de v6.2 → tarea a @validacion.
+- **Resultado** (`research/exploit6/e6_simplified.py` → `results/e6_simplified.json`; datos de @validacion
+  bajados 2026-11-29 14:05 UTC; 0,14 % + funding, 1x, Sharpe MTM diario). R-OR reproduce exacto la auditoría
+  de @validacion (144 trades, +53,0 %, Sharpe 0,52, WF 0,26).
+
+  | variante | trades | ops/sem | P&L | Sharpe | maxDD | costos ×2 | WF 730/182 (SR, ops/sem) | peor ±20 % (ratio) | DSR | veredicto |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | R-OR (código) | 144 | 0,38 | +53,0 % | 0,52 | −30,3 % | 0,32 | 0,26 · 0,41 | z_window=24 → 0,20 (0,38) | 0,70 | 🟡 referencia |
+  | R-dz | 134 | 0,36 | +39,4 % | 0,39 | −36,2 % | 0,21 | 0,15 · 0,40 | z_window=24 → 0,08 (0,21) | 0,57 | ❌ peor que OR |
+  | R-AND estricto | 128 | 0,34 | +26,9 % | 0,32 | −28,6 % | 0,11 | −0,02 · 0,36 | cz=0,6 → 0,13 (0,41) | 0,50 | ❌ peor que OR |
+  | S1 sin dispersión | 152 | 0,40 | +51,2 % | 0,47 | −32,2 % | 0,27 | 0,32 · 0,49 | cz=0,6 → 0,12 (0,26) | 0,65 | 🟡 débil |
+  | S2 sin disp_z | 138 | 0,37 | +40,5 % | 0,47 | −26,3 % | 0,25 | 0,28 · 0,42 | cz=0,6 → 0,25 (0,53) | 0,66 | 🟡 débil |
+  | S3 sin z-scores | 4 | 0,01 | +18,1 % | 0,43 | −2,0 % | 0,42 | 0 trades | sma=80 → 0,24 | 0,69 | ❌ refutada (no dispara) |
+
+  - OR vs AND: OR es la regla de diseño y la mejor; AND (cualquiera de las dos lecturas) pierde 10–16 trades,
+    baja el Sharpe a 0,32–0,39 y el walk-forward a −0,02–0,15. No hay nada que cambiar en producción.
+  - Ninguna simplificación llega a walk-forward ≥ 0,5. S1 es la mejor en WF (0,32, 0,49 ops/sem) pero falla
+    sensibilidad (common_z_min=0,6 → 0,12). S2 pasa sensibilidad (0,53) pero WF 0,28. S3: con funding común
+    > 0,01 % y BTC < SMA100 casi no hay días (el funding alto y el mercado bajista casi no coinciden).
+  - El problema de la 6 está en common_z_min y z_window, no en la dispersión: sacar la dispersión (S1) casi no
+    cambia nada (correlación diaria 0,94 con R-OR).
+  - DSR: el script usa como pruebas las 70 corridas de esta batería (más conservador que N = 22); SR0 anual 0,33.
+    Todas < 0,90. OOS verdadero (desde 2026-08-12): 0–1 trade en todas.
+  - Sin tarea a @validacion: ninguna cumple el criterio pre-registrado.

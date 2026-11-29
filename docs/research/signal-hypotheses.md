@@ -680,4 +680,9 @@ Detalle y tablas en `docs/research/experiments-log.md`. Costos 0,14 % ida y vuel
   no AND. 8 variantes declaradas (N acumulado de la 6 = 18): 🟡 débiles; OOS verdadero
   (desde 2026-08-11) de 1–12 trades. La canasta de 5 pares llega a 2 ops/sem con el mismo
   trigger: dimensionamiento de la 6, no estrategia nueva.
+- **#6 OR vs AND y simplificadas (T-8)**, `research/exploit6/e6_simplified.py`: la regla correcta es
+  `cz > 0,5 Y (disp_z < −0,25 O diff(disp) < 0)` (spec y plan del 2026-07-14, igual al código); mi nota de
+  T-2 sobre "AND en el libro" fue una mala lectura. AND da peor (WF −0,02–0,15). Simplificadas
+  (N acumulado 22): S1 sin dispersión 🟡 (WF 0,32), S2 sin disp_z 🟡 (WF 0,28), S3 sin z-scores ❌ (4 trades).
+  Ninguna llega a WF ≥ 0,5; lo frágil es common_z_min/z_window, no la dispersión.
 - **K2-11**: cierre de P&L sobre el perp en curso. **K1-08 / K3-01**: ❌ refutadas (ver §4k).
