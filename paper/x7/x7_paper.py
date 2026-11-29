@@ -319,6 +319,15 @@ def rebalance(initial=False):
     os.makedirs(os.path.join(VAR, "daily"), exist_ok=True)
     json.dump(rec, open(os.path.join(VAR, "daily", f"{rec['run_utc'][:10]}{'-initial' if initial else ''}.json"), "w"), indent=1)
     save_state(st)
+    # CSV de @validacion (CRITERIO v2.1 §5.6): una fila por día cerrado; el día parcial inicial no entra
+    if not initial:
+        csv = os.path.join(VAR, "paper_log.csv")
+        new = not os.path.exists(csv)
+        slip_bps = (slip_cost / traded_notional * 1e4) if traded_notional else 0.0
+        with open(csv, "a") as f:
+            if new:
+                f.write("date,pnl_paper,pnl_shadow,ops,ops_shadow,slip_bps\n")
+            f.write(f"{d_str},{held_ret:.6f},{(bt_day or 0.0):.6f},{rec['ops']},{1 if dW > 1e-12 else 0},{slip_bps:.2f}\n")
     log(f"REBAL fin equity={eq_after:.2f} ops={rec['ops']} fees={fees:.2f} slip={slip_cost:.2f} funding={fund_tot:.2f} ret={held_ret:.4%} bt={bt_day}")
     return rec
 
