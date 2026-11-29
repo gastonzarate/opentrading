@@ -123,7 +123,7 @@ def test_network_cut_stops_error_loop_and_reopens_stream():
     second = FakeTWM.instances[1]
     assert second.running["/ws/listenkey"] is True
     # Fills on the reopened stream still wake the agent.
-    second.push({"e": "ORDER_TRADE_UPDATE", "o": {"s": "BTCUSDT", "S": "SELL", "o": "STOP_MARKET", "X": "FILLED"}})
+    second.push(_order_evt("FILLED"))
     assert wakes == [1]
 
 
