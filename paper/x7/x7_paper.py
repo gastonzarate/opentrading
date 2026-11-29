@@ -48,6 +48,7 @@ VAR = os.environ.get("X7_VAR", os.path.join(HERE, "var"))
 DAY_MS = 86_400_000
 # T-12: X7 no pasó (WF Sharpe 0,63 < 0,7 con deslistadas). El paper sigue igual, solo se etiqueta (@lead, #t-13).
 STATUS = "X7 · descartada, en observación"
+KLINE_LIMIT = 130  # 90 d de volumen antes del inicio de mes + hasta 31 d del mes (con 99 el fin de mes quedaba corto)
 LEG_MOVE_WATCH = 0.20  # aviso si una pata se mueve >20 % en contra en un día (peor día del backtest: -22,5 % por un short)
 
 
@@ -179,7 +180,7 @@ def fetch_market(now_ms, held=()):
     today = day_start_ms(now_ms)
     kl, fund, first = {}, {}, {}
     for s in sorted(meta):
-        rows = get("/fapi/v1/klines", symbol=s, interval="1d", limit=99)  # peso 1
+        rows = get("/fapi/v1/klines", symbol=s, interval="1d", limit=KLINE_LIMIT)  # peso 2 (100-499)
         kl[s] = {int(r[0]): (float(r[4]), float(r[7])) for r in rows if int(r[0]) < today}  # solo días cerrados
         first[s] = int(meta[s]["onboard"]) if meta[s]["onboard"] else min(kl[s]) if kl[s] else now_ms
         time.sleep(0.03)

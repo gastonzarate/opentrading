@@ -140,5 +140,28 @@ class Tracking(unittest.TestCase):
         self.assertTrue(all("[X7 · descartada, en observación]" in l for l in logtxt.splitlines()))
 
 
+ALLPERPS = os.path.expanduser("~/.cache/opentrading_round5/allperps_daily.pkl")
+
+
+@unittest.skipUnless(importlib.util.find_spec("pandas") and os.path.exists(ALLPERPS), "sin pandas o caché con deslistados")
+class UniverseMonthEnd(unittest.TestCase):
+    """Universo de un fin de mes con las velas que baja el paper (KLINE_LIMIT) = universo con toda la historia (backtest)."""
+
+    def test_month_end_same_set(self):
+        import pickle
+        D = pickle.load(open(ALLPERPS, "rb"))
+        Q, C = D["qvol"], D["close"]
+        first = {s: int(D["first"][s].value // 1_000_000) for s in C.columns if D["first"][s] is not None}
+        for end in ("2026-08-31", "2026-10-31"):
+            d = int(__import__("pandas").Timestamp(end).value // 1_000_000)
+            today = d + DAY
+            full = {s: {int(t.value // 1_000_000): (1.0, float(q)) for t, q in Q[s].items() if q == q and t.value // 1_000_000 < today}
+                    for s in C.columns}
+            cut = {s: {t: v for t, v in r.items() if t >= today - x.KLINE_LIMIT * DAY} for s, r in full.items()}
+            old = {s: {t: v for t, v in r.items() if t >= today - 99 * DAY} for s, r in full.items()}
+            self.assertEqual(x.universe(cut, first, d), x.universe(full, first, d), end)
+            self.assertNotEqual(x.universe(old, first, d), x.universe(full, first, d), f"{end}: con 99 velas debería diferir")
+
+
 if __name__ == "__main__":
     unittest.main()
