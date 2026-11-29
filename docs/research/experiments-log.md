@@ -187,3 +187,12 @@ Script: `research/exploit6/e6_8a.py`; salida `research/exploit6/results/e6_8a_<v
 - Meta de la ronda (≥ 2 ops/sem en bajista y WF ≥ 0,5): ninguna de V1–V4. Ninguna pasa §5.1. T-30 se cierra sin
   candidata y sin tarea a @validacion. Lo que se aprende: la frecuencia se consigue (V1, V2), pero el edge de la 6
   vive en la señal diaria agregada de funding sobre BTC; al llevarla a 8 h o a cada par se diluye.
+
+## 2026-11-29 · T-35 · Ronda 9: réplicas literales de papers (pre-registro research/round4_hf/PREREG_9.md, f3d6159, rama research/r9-literature)
+- Registro de 16 papers considerados (research/literature/REGISTRY.md): 1 se corre (L1), 5 por leer (L2, L3, L4, L6, L15), 10 descartados con motivo.
+- L1a/L1b/L1c Shen, Urquhart y Wang (2022), momentum intradía de BTC: posición 21:30 → 22:00 UTC según el signo de
+  «overnight + primera media hora» y/o de la anteúltima media hora. BTCUSDT perp, 15m, IS 2020-01 → 2026-05.
+  2.342 / 2.342 / 1.186 trades (7,0 / 7,0 / 3,5 ops/sem, también en bear y últimos 90 d). Bruto +1,5 / +0,3 / +1,8 pb por trade;
+  neto con 0,14 % RT −12,5 / −13,7 / −12,2 pb; con 0,075 % maker −6,0 / −7,2 / −5,7 pb. Sharpe IS −4,7 / −5,2 / −3,6;
+  WF −6,0 / −6,4 / −4,5; DSR v2 0,00 con N = 513, con N = 16 y con N = 3. Corr con 6, X7, R7c, F1 < 0,07.
+  ±30 min de apertura y cierre: sin cambio de signo. **Veredicto: refutadas las tres.** N vigente 510 → 513.
