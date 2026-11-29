@@ -756,4 +756,4 @@ Lecturas:
 - El carry puro neutral en perps líquidos no sobrevive al WF: la pata long pierde por precio (−44 % en WF) y el funding (+42 %) no alcanza.
 - R7c gana sobre todo por precio de la pata short (+75 % de +93 % en WF), no por funding (+5 %): es un trade alt/BTC
   (dominancia) disparado por funding alto. Sharpe 2,16 en días bear del IS, pero OOS jun→oct −4,5 %. DSR 0,003: no entra a §5.1.
-- El filtro ≥ 365 d no saca todas las memecoins del top-15 (en oct-2026: 1000PEPE, AKE, BANK). Falta medir cuánto de R7c viene de ellas.
+- El filtro ≥ 365 d no saca todas las memecoins del top-15 (en oct-2026: 1000PEPE, AKE, BANK). En R7c (WF desde 2022) las memecoins (DOGE, 1000PEPE, 1000BONK, AKE) aportan 31 % del PnL de símbolo (L7 y L14), más PIPPIN 10 % en L14: no depende solo de ellas, pero el peso es alto. FTM (deslistado) aporta +14 % en L7.
