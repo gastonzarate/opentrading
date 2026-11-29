@@ -875,4 +875,21 @@ Lectura: el bruto de 12,9 pb/trade es casi todo beta larga de BTC en una muestra
 Con maker daría +3,7 pb/trade y Sharpe 0,32, pero la entrada y salida a hora fija no admiten esperar un límite, y aun así fallaría WF y DSR.
 Como esperaba el pre-registro (el paper con 0,03 % de fee ya perdía un tercio del Sharpe y se aplanaba después de 2017).
 
-Pendiente en la ronda: leer y pre-registrar L2 (ResearchGate da 403; falta otra copia), L3, L4, L6, L15 y L18.
+### L18 · Wu y Pinsky (2026), JRFM 19(9):692 — sesiones de 12 h, L18a refutada, L18b débil (beta de ETH)
+Pre-registro commit 721532d (antes de correr). Código `run_round9c.py`; resultados `out/results_9c.json`, series `out/daily_9_L18a.csv` y `out/daily_9_L18b.csv`.
+Reglas seleccionadas por el paper (no elijo nada): L18a BTC, día desde 08:00 UTC, (noche, día) = (Reversal, Reversal); L18b ETH, día desde 05:00 UTC, (Long, Reversal).
+Reversal = −signo del retorno de la misma sesión del día anterior. Perpetuos de Binance, sesiones consecutivas del mismo signo = una posición, funding real.
+**N nuevo = 2; N vigente 514 → 516.** §2.2-bis: N = 6 reglas corridas (también con 18 filas del registro).
+
+| id | regla | trades IS | ops/sem (IS · bear · últ. 90 d) | bruto/trade | neto/trade 0,14 % · 0,075 % | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=516 · N=6 · N=18 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L18a | BTC Rev/Rev, h=08 | 1.212 | 3,6 · 3,7 · 3,7 | +0,061 % | −0,045 % · +0,021 % | −0,20 | −73 % | 0,01 | −224 % | 0,00 · 0,04 · 0,01 | 0,20 · 0,05 · 0,04 · −0,14 | 99 tr, −20,3 %, SR −1,28 | **refutada** |
+| L18b | ETH Long/Rev, h=05 | 1.189 | 3,6 · 3,4 · 3,4 | +0,476 % | +0,290 % · +0,355 % | 0,81 | −78 % | 0,42 | +199 % | 0,16 · 0,77 · 0,58 | −0,21 · −0,11 · −0,27 · −0,15 | 96 tr, −19,9 %, SR −1,05 | **débil** |
+
+h ± 1 hora (solo robustez): L18a Sharpe 0,23 / −0,41; L18b 0,70 / 0,67.
+Lectura: L18a pierde con costos (bruto 6 pb/trade) en ambas mitades, como el holdout BTC del propio paper. L18b es casi toda beta larga de ETH:
+la noche está siempre comprada; correlación diaria con ETH buy-and-hold 0,88, y su Sharpe IS (0,81) queda por debajo del buy-and-hold (0,94) con el mismo maxDD (−78 % vs −79 %).
+Falla WF ≥ 0,5 (0,42) y DSR con N vigente (0,16). Con N = 6 el DSR es 0,77, pero no pasa §2.2-bis porque WF también falla, y el OOS (jun-nov 2026, bajista) es −19,9 %.
+No hay candidata ni aviso a @lead por §2.2-bis.
+
+Pendiente en la ronda: leer y pre-registrar L2 (ResearchGate da 403; falta otra copia), L3, L4, L6 y L15.
