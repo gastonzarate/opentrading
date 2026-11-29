@@ -42,9 +42,9 @@ refutada si WF Sharpe ≤0 o costos ×2 <0; débil en otro caso; sin datos si el
 
 ## A2 · Prima coreana
 
-- **Dato:** velas 1h de Upbit KRW-BTC y KRW-ETH (`api.upbit.com/v1/candles/minutes/60`, pública); USD/KRW diario FRED DEXKOUS (se usa el valor del día hábil anterior, publicado por FRED con rezago ≥1 día).
+- **Dato:** velas 1h de Upbit KRW-BTC y KRW-ETH (`api.upbit.com/v1/candles/minutes/60`, pública); USD/KRW diario FRED DEXKOUS. Enmienda antes de correr: DEXKOUS sale en el H.10 semanal (lunes, semana previa), así que se usa el valor con **10 días corridos de rezago** (USDKRW_{d−10}, último disponible con ffill); el z de 168 h absorbe el nivel.
 - **Mecanismo:** el control de capitales coreano impide el arbitraje directo; la demanda minorista coreana empuja la prima y su variación anticipa flujo que luego se filtra a los mercados en USDT por los pocos arbitrajistas autorizados.
-- **Regla:** K_h = close_Upbit(h) / (close_Binance_perp(h) × USDKRW_{d−1}) − 1; z sobre 168 h como A1; z ≥ +2 → long, z ≤ −2 → short; misma latencia (15 min), salida a 4 h, una posición por par. Pares BTCUSDT, ETHUSDT. Robustez igual que A1.
+- **Regla:** K_h = close_Upbit(h) / (close_Binance_perp(h) × USDKRW_{d−10}) − 1; z sobre 168 h como A1; z ≥ +2 → long, z ≤ −2 → short; misma latencia (15 min), salida a 4 h, una posición por par. Pares BTCUSDT, ETHUSDT. Robustez igual que A1.
 
 ## A3 · Flujos de ETF spot de BTC
 
