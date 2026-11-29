@@ -704,3 +704,32 @@ Sharpe esperado del máximo entre 287 intentos con desvío 0,71 ronda 2). X7 es 
 pasa WF, OOS, mitades, costos ×2, ±20 y años. Recomendación: no forzarla a @validacion como edge; proponer a @lead
 una prueba confirmatoria fresca con N = 1 (universo sin sesgo de supervivencia: perps deslistados incluidos, y paper
 desde hoy) que es lo único que puede levantar el DSR.
+
+### Ronda 5 · T-12 — X7 sin sesgo de supervivencia (2026-11-29) · **X7 cae** por el criterio pre-declarado
+
+Addendum pre-registrado en `research/round5_xs/PREREG.md` (commit fb99590, antes de correr). Corrección de datos, no prueba
+confirmatoria. Parámetros sin cambios (k5, R1, lookback 7 d, 10 % por pata, top-25 point-in-time). Universo: 923 perps USDT-M
+de data.binance.vision (listados + deslistados), misma regla de liquidez (top-25 por quote volume 90 d, ≥ 180 d de historia).
+143 símbolos distintos pasan por el universo; 961 de 1862 miembro-mes no estaban en el pool de 40 de T-9 (91 miembro-mes son
+hoy deslistados: EOS, LUNA, MATIC, SXP, TOMO). Período 2020-01→2026-10-31. z en el universo del día (regla de la ficha).
+Runner `research/round5_xs/run_t12.py`, salida `out_t12/`. N acumulado = 288.
+
+| corrida | WF PnL / SR | WF costos×2 | aporte long / short antes de costos (WF) | short share | IS PnL / SR | mitades IS | OOS jun→oct | ops/sem WF | maxDD WF |
+|---|---|---|---|---|---|---|---|---|---|
+| X7 pool 40, z pool (T-9 reproducido, corte oct) | +170 % / 1,14 | — | +198 / +23 | 0,10 | +213 % / 1,30 | +80 / +133 | −8,5 % | 6,3 | −29 % |
+| X7 pool 40, z universo (control de la precisión) | +139 % / 0,93 | — | +192 / −4 | −0,02 | +188 % / 1,15 | +65 / +122 | +2 % | 5,9 | −39 % |
+| X2 pool 40 (control) | +86 % / 0,56 | −0 % | +135 / +15 | 0,10 | +105 % / 0,62 | +15 / +90 | −7 % | 5,9 | −36 % |
+| **X7 con deslistados, z universo** | **+99 % / 0,63** | +69 % | +64 / +83 | 0,57 | +164 % / 0,78 | +139 / +24 | +79 % (SR 3,0) | 5,1 | −31 % |
+| X2 con deslistados (control) | +11 % / 0,06 | +10 % | −4 / +85 | 1,05 | +49 % / 0,21 | +66 / −18 | +91 % | 5,5 | −73 % |
+
+Funding (WF, X7 con deslistados): +81 % del total (long cobra +61 %, short +20 %); costos −47 %. Años: 2020 +47, 2021 +74,
+2022 +17, 2023 −8, 2024 +27, 2025 +2, 2026 (a oct) +84. Corr con la 6 = 0,01. Peor día IS −22,5 % (2026-04-04, short en
+SIRENUSDT +269 % en el día).
+
+**Veredicto por el criterio fijado antes:** (1) WF PnL > 0 sí, **WF Sharpe 0,63 < 0,7 → falla**; (2) short aporta 57 % → pasa;
+(3) costos × 2 WF +69 % → pasa. Regla del addendum: falla 1 → **cae**.
+Lecturas: con el universo real la pata long casi desaparece (precio WF +2 %; lo que queda del long es funding cobrado) y el
+resultado pasa a depender de cortos sobre memecoins que entran al top-25 por volumen (SIREN, LAB, AKE en 2026): el OOS +79 %
+viene de ahí y la mitad 2 del IS cae a +24 %. El PnL de T-9 era en buena parte sesgo de supervivencia del pool. Sobre el pool
+de 40 recortado a octubre, el OOS de T-9 (+47 %) se vuelve −8,5 %: casi todo vino de noviembre. La precisión de z (pool vs
+universo) mueve el WF SR de 1,14 a 0,93. X2 (control) se cae del todo con deslistados (WF SR 0,06).
