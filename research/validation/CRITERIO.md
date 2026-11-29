@@ -86,6 +86,48 @@ La v1 (σ = 1,44 entre variantes, N = 137) pedía ≈ 4,3.
 **Qué cambió respecto de v1.1:** se define el conjunto de ensayos (toda la empresa, datos solapados, descartados
 incluidos), el algoritmo de N efectivo deja de ser opcional y queda fijo, y el caso sin serie diaria tiene regla.
 
+### 2.2 N de la empresa: registro oficial (v2.4, 2026-11-29, T-26)
+Un solo número, que lleva @validacion. Cada ronda anota aquí cuánto suma **antes** de publicar su DSR; si dos rondas
+corren en paralelo, cada una suma sobre el último N de esta tabla más lo que la otra ya pre-registró.
+
+**Regla de conteo (desde T-11).** Base: N = 390 de T-11 (K = 26 de la ronda 4 + 342 ronda 3 + 22 familia de la 6).
+Desde ahí cada variante nueva suma 1 (1 clúster por variante), tenga o no serie diaria. No se re-agrupa la empresa entera
+en cada ronda: bajaría N, pero sería elegir el conteo después de ver resultados. Excepción única: una re-especificación de
+una variante ya contada cuya serie diaria IS tiene **ρ ≥ 0,5 medida** con ella (mismo clúster por §2.1.2) no suma; sin ρ
+medida, suma 1.
+
+| paso | suma | N |
+|---|---|---|
+| T-11 (base) | — | 390 |
+| Ronda 5 XS X1–X8 (T-9) | +32 | 422 |
+| Ronda 5 HF (H19/H20/H21) | +3 | 425 |
+| Ronda 6 HF R6a–R6e (T-16) | +5 | 430 |
+| T-19 re-corrida maker (H6, H7, H8, H9, H11 grillas + R6d) | +42 | 472 |
+| Ronda 7 R7a–R7g × L {7, 14} (T-20) | +14 | 486 |
+| **Omitidas en la cadena hasta hoy:** ronda 4 FX extremos de funding (PR #27, 8 variantes, no entraron a las 137 de T-11 ni a T-14) | +8 | 494 |
+| T-12 control de la precisión de z de X7 (pool 40, z en el universo; sin ρ medida) | +1 | 495 |
+| R7f con OI = 0 como faltante (chequeo de datos de T-20; sin ρ medida) | +1 | **496** |
+| No suman: X7 pool_fill y univ del §0 de @validacion (ρ 0,984 y 0,950 con X7, medidas) | 0 | 496 |
+
+**N oficial = 496.** La próxima idea entra con N ≥ 497. Reemplaza al 472 de §9.4 y al 444 de ronda 7.
+Varas que implica (T = 2.343, IS 2020-01-01 → 2026-05-31; `dsr.py`, `sr_required`):
+| DSR v2 | Sharpe IS anual exigido |
+|---|---|
+| ≥ 0,50 (§5.1.3, entrar a paper) | **1,20** (= máximo por azar SR₀; no depende de skew ni curtosis) |
+| ≥ 0,90 (aprobar por backtest) | 1,71 normal; 1,67–1,68 con skew 2–3,6 y curtosis 40–90 |
+Con T = 2.530 (la 6): 1,16 y 1,65. Pasar de 472 a 496 sube la vara 0,006: ningún dictamen cambia por el conteo.
+
+**σ del DSR.** Es siempre la de §2.1.3 (1/√(T−1) diario, 0,395 anual con T = 2.343), nunca el desvío entre variantes.
+Ronda 7 usó σ = 0,71 (desvío entre variantes, regla v1) y por eso publicó DSR 0,026 para R7e; con §2.1.3 y N = 496,
+R7e da **0,60** (Sharpe IS 1,29, skew 5,8, curtosis 125) y R7c 0,20, R7a 0,10, R7f y R7g 0,00. Eso no aprueba nada:
+R7e pasa el filtro §5.1.3 pero le falta §0 (reproducción propia) y el resto de §5.1 antes de pedir cupo.
+
+Reproducir:
+```
+~/.cache/opentrading_round4/venv/bin/python -c "import sys; sys.path.insert(0,'research/validation'); import dsr; print(dsr.sr_required(2343,496,p=0.5), dsr.sr_required(2343,496))"
+# DSR de ronda 7: dsr.dsr(serie_IS, 496) sobre research/round7/out/daily_R7*.csv (rama research/r7-carry-bear), columna pnl, hasta 2026-05-31
+```
+
 ## 3. Reglas de decisión
 - Falla cualquier excluyente (0, 1) → **rechazada**.
 - Pasa todo menos OOS verdadero por falta de trades → **necesita más datos** (se define cuántos días/trades faltan).
@@ -330,7 +372,7 @@ maker y sigue en 0,42% con taker.
 ### 9.4 Solo hacia adelante
 - Aplica a dictámenes y pre-registros desde 2026-11-29. Lo ya refutado sigue refutado.
 - Reabrir una idea con el costo maker pide una re-corrida pre-registrada (como `PREREG_7.md`) cuyas variantes suman al N del
-  DSR. Las 42 de T-19 ya están sumadas: **N de la empresa = 472**; la próxima idea entra con N ≥ 473.
+  DSR. Las 42 de T-19 ya están sumadas. N de la empresa: ver §2.2 (**496** desde T-26; la próxima idea entra con N ≥ 497).
 - El costo base taker se puede revisar (solo hacia adelante) cuando el paper tenga ≥ 50 llenados taker:
   base = max(medido en paper, 0,106%). Nunca se baja por lo que pasaría con un costo menor.
 
