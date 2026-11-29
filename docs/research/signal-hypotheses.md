@@ -751,3 +751,5 @@ Lectura:
 - Solo opera con BTC > SMA200: **hoy 0 ops/sem** (BTC debajo); 10/sem en días alcistas. Es el complemento de la 6, que gana con BTC bajo la SMA200 (corr. diaria −0,004).
 - Riesgos que no mide el backtest: llenado maker optimista en la pata H1m; sesgo de supervivencia del pool top-25 (favorece longs); hasta 31 posiciones abiertas
   a la vez en una cascada (un solo riesgo correlacionado). Robustez ±20% de parámetros: no se corrió en esta ronda (las grillas vecinas de H1b 12/12, H12 4/4 y H1m 2/2 fueron positivas en IS).
+- Sensibilidad ±20% de H20 (`robust_5hf.py`, `out/robust_5hf.json`; no elige variante): un parámetro a la vez, Sharpe IS 1,26-1,44 y WF cortado 0,87-1,25,
+  PnL IS > 0 en las 10. Todos juntos: ×0,8 Sharpe 1,08 (WF 0,65); ×1,2 Sharpe 1,00 (WF cortado **0,44**, < 0,5). Lo más sensible es acortar el hold (h ×0,8).
