@@ -117,3 +117,23 @@ Declarado por mí:
 - Expectativa escrita antes de correr: **refutada** o débil; con rebalanceo diario el giro es alto y el bruto por pata en perpetuos líquidos debería ser chico.
 
 N vigente tras L15: **517**. N §2.2-bis (reglas corridas): **7**; también con 18 filas del registro.
+
+## L2 · Wen, Bouri, Xu y Zhao (2022), NAJEF 62:101733 (commit antes de correr, 2026-11-29 23:47)
+Fuente: versión SSRN 4080253 (rev. 14-jun-2022), §2 ec. (1), §3.1-3.2 ec. (4)-(6), §5.1 ec. (8) y Tabla 7.
+
+Fijado por el paper:
+- Día GMT partido en 24 retornos horarios: r_i = log p_i − log p_{i−1}, p_0 = precio a las 00:00 → r_i es la hora [(i−1):00, i:00) UTC.
+- Regresión r_j = α + β·r_i (mismo día, i < j); β estimado con ventana **expansiva re-estimada cada mes** (esquema OOS §3.2).
+- Regla ec. (8): en la hora j, long si β·r_i ≥ 0 y short si β·r_i < 0; se cierra al final de la hora j. 1 trade por día y por par.
+- Pares: los que el paper declara con valor económico en §5.1 / Tabla 7 (excluye él mismo r3~r17 y r10~r11): **L2a r3→r5, L2b r3→r15, L2c r8→r22, L2d r12→r13, L2e r22→r23**. Cada uno se juzga por separado (**N += 5**); no se elige ninguno.
+
+Declarado por mí:
+- Activo **BTCUSDT perpetuo** de Binance (el paper usa Bitstamp spot). Precios: open de las velas 15m en la hora en punto.
+- β: OLS expansivo desde el primer día de datos; el β usado en el mes m se estima con todos los días anteriores al mes m. Calentamiento: sin trades antes de que haya 180 días de estimación.
+- Entrada al open de la hora j (= cierre de la hora j−1, la señal r_i ya se conoce porque i < j y, en r22→r23, i termina justo cuando empieza j), salida al open de la hora j+1. Funding real si la hora cruza 00/08/16 UTC (solo L2c termina 22:00: no cruza). Tamaño 1× nocional.
+- Costos del marco común (0,14 % RT, 0,075 % maker, ×2).
+- Robustez ±20 % (no elige): entrada 15 min tarde (3 de 4 velas de la hora j).
+- Ops/sem esperadas: 7 por par.
+- Expectativa escrita antes de correr: **refutada**. La Tabla 7 del paper da 2-9 pb brutos por día, por debajo de 14 pb RT.
+
+N vigente tras L2: **522**. N §2.2-bis (reglas corridas): **12** (L1a-c, L17, L18a-b, L15, L2a-e); también con 18 filas del registro.
