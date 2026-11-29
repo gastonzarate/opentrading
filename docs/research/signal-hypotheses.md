@@ -667,3 +667,40 @@ estrategias nuevas.
 
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
+
+## Ronda 5 — canastas cross-section diarias neutrales (T-9, 2026-11-29) · 0 edge, 3 débiles (X7 la mejor de todas las rondas)
+
+Pre-registro `research/round5_xs/PREREG.md` (commit 48ba7d7, antes de correr). Runner `research/round5_xs/run_round5.py`,
+resultados `research/round5_xs/out/results.json` + series diarias `out/daily_X*.csv`. Universo top-25 point-in-time
+(pool de 40 perps de la caché 4c), 5 long / 5 short, 10 % por pata, neutral en dólares. Costos 0,14 % RT sobre el nocional
+que cambia + funding de todas las patas. IS 2020-01 → 2026-05-31; WF 730/182 desde 2022 (prueba principal); OOS
+2026-06-01 → 2026-11-28 (una mirada). **N ronda 5 = 32; N acumulado = 287** (desvío de Sharpe entre las 32 = 0,71).
+Ops/sem = rebalanceos con al menos una pata cambiada.
+
+| id | elegida | IS PnL / Sharpe | mitades | costos×2 | WF PnL / Sharpe | ops/sem WF | OOS PnL / Sharpe | ±20 peor SR | DSR 287 / 32 | corr 6 | peor día WF | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| X1 carry funding | L7 R1 | +103 % / 0,69 | +25 / +78 | +73 % | +1 % / 0,01 | 5,25 | −28 % / −0,88 | 0,30 | 0,00 / 0,05 | 0,03 | −11,0 % | 🟡 débil (WF, OOS) |
+| X2 momentum 7 d | L7 R1 | +105 % / 0,62 | +15 / +90 | +34 % | +139 % / 0,77 | 5,91 | +47 % / 1,18 | 0,46 | 0,00 / 0,03 | −0,02 | −15,7 % | 🟡 débil (solo DSR) |
+| X3 reversión 1-3 d | L1 R2 | −128 % / −0,74 | −38 / −90 | −219 % | −92 % / −0,50 | 3,5 | 0 % | — | 0 | −0,02 | −11,4 % | ❌ refutada |
+| X4 reversión residuo BTC | L1 R2 | −139 % / −0,82 | −31 / −107 | −230 % | −96 % / −0,53 | 3,5 | −16 % | — | 0 | −0,03 | −12,7 % | ❌ refutada |
+| X5 baja volatilidad | W60 R7 | −62 % / −0,35 | −30 / −31 | −66 % | −88 % / −0,49 | 0,97 | −45 % | — | 0 | 0,09 | −31,9 % | ❌ refutada |
+| X6 cambio de funding | L14 R1 | +11 % / 0,07 | +16 / −4 | −63 % | −43 % / −0,26 | 4,54 | +10 % | flip | 0 | 0,00 | −31,6 % | ❌ refutada |
+| X7 carry + momentum | k5 R1 | +213 % / 1,30 | +80 / +133 | +157 % | +165 % / 1,06 | 6,2 | +47 % / 1,17 | 0,87 | 0,08 / 0,47 | 0,02 | −10,5 % | 🟡 débil (solo DSR) |
+| X8 reversión + amontonamiento | L3 R2 | −29 % / −0,18 | +32 / −61 | −97 % | −64 % / −0,36 | 4,21 | +29 % | flip | 0 | 0,03 | −10,9 % | ❌ refutada |
+
+Sin datos (declarado en el pre-registro): basis spot-perp y cambios relativos de OI (no hay spot ni OI histórico de 25 perps).
+
+**X7 en detalle** (score = z(−funding 7 d) + z(ret 7 d), long los 5 de mayor score, short los 5 de menor, rebalanceo diario):
+positiva todos los años (2021 +28 %, 2022 +42 %, 2023 +20 %, 2024 +41 %, 2025 +49 %, 2026 +80 %), en BTC>SMA200 (+117 %) y
+debajo (+96 %); maxDD −29 %; grilla 4/4 > 0; las 5 celdas ±20 con Sharpe 0,87-1,30; costos ×2 sigue en +157 %.
+Correlación con la 6: 0,02 (sería estrategia nueva, ~6 ops/sem). Falla **solo** DSR con N = 287 (0,08; con N = 32: 0,47).
+Reparos: (1) en IS casi todo el PnL viene de la pata long (+228 % vs +3 % short): el pool tiene sesgo de supervivencia que
+favorece a los longs; en WF y OOS la pata short sí aporta (+22 % y +17 %). (2) En X7 el lookback no es parámetro del
+runner (L = 6 y 8 dan lo mismo que 7): el ±20 % real cubrió k y R, no la ventana de 7 d. (3) Funding cobrado = +38 % del
+IS (18 % del PnL). (4) X2 (momentum puro) da casi lo mismo: buena parte de X7 es momentum 7 d.
+
+**Veredicto de la ronda.** Por el criterio pre-registrado no hay edge (DSR con N = 287 lo bloquea todo; el umbral de
+Sharpe esperado del máximo entre 287 intentos con desvío 0,71 ronda 2). X7 es la candidata más fuerte de las 5 rondas:
+pasa WF, OOS, mitades, costos ×2, ±20 y años. Recomendación: no forzarla a @validacion como edge; proponer a @lead
+una prueba confirmatoria fresca con N = 1 (universo sin sesgo de supervivencia: perps deslistados incluidos, y paper
+desde hoy) que es lo único que puede levantar el DSR.
