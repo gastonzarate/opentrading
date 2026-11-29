@@ -140,6 +140,39 @@ class Tracking(unittest.TestCase):
         self.assertTrue(all("[X7 · descartada, en observación]" in l for l in logtxt.splitlines()))
 
 
+    def test_held_return_includes_costs_like_shadow(self):
+        """Sin slippage y con comisión = 0,07 %: el día después de abrir, paper y sombra restan el mismo costo (desvío ~0)."""
+        import tempfile
+        from unittest import mock
+        import shutil
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        px = {"AUSDT": 1.0, "BUSDT": 1.0}
+        today = x.day_start_ms(int(x.dt.datetime.now(x.dt.timezone.utc).timestamp() * 1000))
+        kl = {s: {today - DAY: (1.0, 1e9), today - 2 * DAY: (1.0, 1e9)} for s in px}
+        meta = {s: {"step": 0.001} for s in px}
+
+        def fake_get(path, **kw):
+            if path.endswith("bookTicker"):
+                return {"bidPrice": px[kw["symbol"]], "askPrice": px[kw["symbol"]]}
+            if path.endswith("depth"):
+                p = px[kw["symbol"]]
+                return {"asks": [[str(p), "1e9"]], "bids": [[str(p), "1e9"]]}
+            return []
+
+        w = {"AUSDT": 0.1, "BUSDT": -0.1}
+        with mock.patch.object(x, "VAR", tmp), mock.patch.object(x, "get", fake_get), \
+                mock.patch.object(x, "TAKER_FEE", x.SIDE_COST_ASSUMED), \
+                mock.patch.object(x, "fetch_market", lambda *a, **k: (meta, kl, {}, {s: 0 for s in px})), \
+                mock.patch.object(x, "universe", lambda *a, **k: sorted(px)), \
+                mock.patch.object(x, "x7_weights", lambda *a, **k: (w, {}, sorted(px), sorted(px))):
+            x.rebalance(initial=True)
+            rec = x.rebalance()
+        self.assertAlmostEqual(rec["backtest_return_pct"], -0.014, places=6)  # 0,07 % x |dW| 0,2
+        self.assertAlmostEqual(rec["held_return_pct"], -0.014, places=4)
+        self.assertAlmostEqual(rec["deviation_pp"], 0.0, places=4)
+
+
 ALLPERPS = os.path.expanduser("~/.cache/opentrading_round5/allperps_daily.pkl")
 
 

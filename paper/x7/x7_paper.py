@@ -246,7 +246,10 @@ def rebalance(initial=False):
         fund_leg[s] = paid
     fund_tot = sum(fund_leg.values())
     eq_before = st["equity"] + mtm + fund_tot
-    held_ret = (eq_before / st["equity"] - 1) if st["pos"] else 0.0
+    # retorno del día con los costos (comisión + slippage) del rebalanceo que lo abrió, como la sombra (0,07 % x |dW|)
+    # desde 2026-11-29 (commit "held_return con costos"); antes los costos quedaban fuera de held_return_pct
+    prev_cost = st.get("prev_cost_real", 0.0)
+    held_ret = ((eq_before / (st["equity"] + prev_cost)) - 1) if (st["pos"] or prev_cost) else 0.0
 
     # retorno que el backtest habría dado en el día que se cerró (misma fórmula de run_round5.backtest)
     bt_day = None
@@ -336,7 +339,7 @@ def rebalance(initial=False):
         log(f"ALERTA pérdida del día {held_ret:.2%} peor que el peor día del walk-forward")
     st.update({"equity": eq_after, "peak": max(st["peak"], eq_after), "pos": new_pos, "last_ts": now_ms,
                "last_day": dt.datetime.fromtimestamp(today / 1000, dt.timezone.utc).date().isoformat(),
-               "prev_w": w, "prev_cost_bt": dW * SIDE_COST_ASSUMED, "killed": killed,
+               "prev_w": w, "prev_cost_bt": dW * SIDE_COST_ASSUMED, "prev_cost_real": fees + slip_cost, "killed": killed,
                "worst_day": worst, "max_leg_move": top})
     st["history"].append({k: rec[k] for k in ("run_utc", "signal_day", "equity", "held_return_pct", "backtest_return_pct", "ops", "fees", "slippage_cost", "funding_total")})
     os.makedirs(os.path.join(VAR, "daily"), exist_ok=True)
