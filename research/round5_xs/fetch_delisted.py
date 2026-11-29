@@ -8,6 +8,7 @@ import io
 import os
 import pickle
 import re
+import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
@@ -27,7 +28,14 @@ def list_prefix(prefix, delim=True):
         p = {"prefix": prefix, "marker": marker}
         if delim:
             p["delimiter"] = "/"
-        t = SES.get(S3, params=p, timeout=60).text
+        for _ in range(6):
+            try:
+                t = SES.get(S3, params=p, timeout=60).text
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(1)
+        else:
+            raise RuntimeError(prefix)
         keys += re.findall(r"<Key>([^<]+)</Key>", t)
         prefs += re.findall(r"<Prefix>([^<]+)</Prefix>", t)[1:]
         if "<IsTruncated>true</IsTruncated>" not in t:
@@ -59,6 +67,16 @@ FCOLS = ["calc_time", "funding_interval_hours", "last_funding_rate"]
 
 
 def one(sym):
+    cp = os.path.join(OUTD, "sym", sym + ".pkl")
+    if os.path.exists(cp):
+        return sym, pickle.load(open(cp, "rb"))
+    v = _one(sym)
+    os.makedirs(os.path.dirname(cp), exist_ok=True)
+    pickle.dump(v[1], open(cp, "wb"))
+    return v
+
+
+def _one(sym):
     kk, _ = list_prefix(f"data/futures/um/monthly/klines/{sym}/1d/", delim=False)
     fk, _ = list_prefix(f"data/futures/um/monthly/fundingRate/{sym}/", delim=False)
     kk = [k for k in kk if k.endswith(".zip")]
@@ -89,7 +107,7 @@ def main():
     syms = [s for s in syms if s.endswith("USDT") and "_" not in s]
     print("symbols", len(syms), flush=True)
     close, qv, fund = {}, {}, {}
-    with ThreadPoolExecutor(24) as ex:
+    with ThreadPoolExecutor(96) as ex:
         for i, (s, v) in enumerate(ex.map(one, syms)):
             if v is None:
                 continue
