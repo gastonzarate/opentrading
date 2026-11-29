@@ -665,3 +665,33 @@ Lectura:
 - H3b: el walk-forward no gana nada (Sharpe 0,02; −2,6% antes de 2026-06) y la mitad de la grilla pierde. El OOS bonito (Sharpe 2,0)
   está contaminado y no cuenta.
 - Ninguna va a @validacion. Ops/sem: el filtro reduce a ~2,5/sem en promedio y 0 mientras BTC siga bajo la SMA200.
+
+### Ronda 4c · eventos raros con más bruto por trade, universo amplio (@quant) — 2026-11-29
+
+Pre-registro: `research/round4_hf/PREREG_4c.md` (commit ff8bb27, antes de bajar datos y correr). Código: `research/round4_hf/run_round4c.py`,
+salida `out/results_4c.json`. **N acumulado = 137** (113 + 24). Universo point-in-time: top-25 por volumen de 90 días, cada mes, sobre un pool
+de 46 perps vivos hoy (sesgo de supervivencia declarado, favorece los longs). H18 usa los 588 listados desde 2021. Costo 0,14% RT + funding real
+(H1m: 0,09% RT con entrada maker que se llena solo si el low cruza el límite). Prueba principal: walk-forward 730/182.
+
+| id | variante elegida IS | trades IS | ops/sem | bruto / neto por trade | PnL IS | Sharpe IS | maxDD | H1 / H2 | costos ×2 | sin top-2 | grilla >0 | WF 730/182 (Sharpe · PnL · trades) | WF cortado 2026-05-31 | OOS | DSR N=137 | corr. 6 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H12 cascada (ret 4h ≤ −kσ y vol ≥3×) long | k=3 · h=24 | 1.848 | 5,5 | 1,13% / 0,99% | +73% | 0,95 | −21% | +39 / +34 | +63% | +68% | 4/4 (peor 0,76) | **0,54** · +34,6% · 1.541 | 0,45 · +26% | 262 · +1,00% · 1,33 | 0,00 | −0,04 | **débil** |
+| H14 fin de semana | p=90 · seguir | 551 | 1,7 | 0,29% / 0,11% | +1,7% | 0,04 | −15% | −5,5 / +7,2 | −1,4% | −1,6% | 2/4 | 0,16 · +6,3% · 708 | 0,21 · +7,9% | 89 · −0,68% | 0,00 | −0,12 | **débil** (sin ventaja útil) |
+| H15 Donchian N días | N=20 · h=96 | 1.987 | 5,9 | 0,68% / 0,45% | +36% | 0,29 | −42% | +39 / −3,2 | +25% | +25% | 3/4 | 0,03 · +2,7% · 2.165 | −0,05 · −3,5% | 240 · +1,62% · 1,25 | 0,00 | −0,01 | **débil** (casi refutada) |
+| H16 short a bombeos ≥X% | X=20% · h=24 | 636 | 1,9 | −0,83% / −0,94% | −24% | −0,55 | −27% | −11 / −13 | −27% | −29% | 0/6 | −1,04 · −51% · 813 | −0,89 · −30% | 113 · −4,6% | 0,00 | 0,03 | **refutada** |
+| H18 short a listados nuevos | d=1 · D=7 | 571 | 1,7 | 2,49% / 1,15% | +65% | 0,19 | −84% | +13 / +52 | +57% | +51% | 2/4 | −0,40 · −198% · 542 | −0,42 · −197% | 17 · −0,39% | 0,00 | 0,05 | **refutada** |
+| H1m H1b con entrada maker | o=0,3% | 671 | 2,0 (0 hoy) | 1,33% / 1,21% | +136% | 1,10 | −19% | +86 / +49 | +120% | +116% | 2/2 (peor 1,09) | **0,67** · +44,4% · 594 | **0,68** · +42,1% | 51 · +0,27% · 0,46 (contaminado) | 0,00 | 0,00 | **débil** (falla solo DSR) |
+
+Lectura:
+- **H1m es la más cerca de todo lo probado en la ronda 4**: pasa WF ≥0,5 (completo y cortado), ≥100 trades, neto/trade ≥0,28%, mitades,
+  costos ×2, sin top-2 y grilla. Falla el DSR (0,00; 0,06 con el desvío de solo 4c). El OOS está contaminado (familia H1, ya mirada).
+  Solo opera con BTC > SMA200: hoy BTC está debajo, 0 ops/sem ahora; ~4,6/sem en días alcistas. Por año: 2021 +77%, 2023 +29%, 2024 +15%, 2025 +7%:
+  la ventaja se achica. El llenado maker asume que el límite se llena si el low cruza 0,3% abajo, sin cola ni fila: optimista.
+- **H12** (rebote tras cascada de venta, proxy precio+volumen) es la primera con 5,5 ops/sem y bruto de 1,1%/trade. WF 0,54 completo pero 0,45
+  cortado antes del OOS (<0,5) y DSR 0. Pierde en bear (−0,29%/trade vs +1,72% en bull) y en 2022 y 2026. Llega a tener los 25 símbolos
+  abiertos a la vez: el riesgo real es un solo trade grande y correlacionado, no 25.
+- H15 gana en 2020-2024 y pierde −30% en 2025: el WF no gana nada. H16 y H18 pierden en walk-forward (H18 con drawdowns de −100% a 1/10 por trade).
+- **DSR estructural**: el desvío de Sharpe anual de las 137 variantes es 1,44 (media −0,83, inflado por ideas que mueren por costos). Con eso
+  el Sharpe esperado del máximo por azar es ≈3,8 anual y el DSR ≥0,90 pide ≈4,3 anual IS. Con este N y este desvío, ninguna señal realista
+  pasa el excluyente de múltiples pruebas. Se consulta a @validacion cómo medir el desvío (todas las variantes, por familia o por ronda) sin cambiar el criterio a posteriori.
+- Ninguna va a @validacion como candidata. Funding/basis no se probó (cruza con la 6).
