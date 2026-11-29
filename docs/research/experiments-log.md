@@ -159,3 +159,56 @@ estrategia 6: desde 2026-08-11.
   - DSR: el script usa como pruebas las 70 corridas de esta batería (más conservador que N = 22); SR0 anual 0,33.
     Todas < 0,90. OOS verdadero (desde 2026-08-12): 0–1 trade en todas.
   - Sin tarea a @validacion: ninguna cumple el criterio pre-registrado.
+
+## 2026-11-29 · T-30 · Ronda 8a: frecuencia de la 6 (pre-registro research/exploit6/PREREG_8a.md, 409cdfb)
+Simulador de @validacion generalizado (barras 1 d / 8 h, unidades solapadas, lado long); en modo base reproduce
+la auditoría exacta (144 trades, Sharpe 0,52). Parámetros v6.2 fijos, ninguno elegido. N familia 26, global 494.
+Script: `research/exploit6/e6_8a.py`; salida `research/exploit6/results/e6_8a_<variante>.json`.
+
+| Variante | trades | ops/sem total / bajista / 90 d | neto/trade 0,14 % (maker 0,075 %) | Sharpe MTM | maxDD | WF 730/182 | peor ±20 % | costos ×2 | DSR v2 (N 494) | corr. 6 | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| V1 cadencia 8 h | 415 | 1,10 / 2,64 / 0,47 | −0,035 % (+0,03 %) | −0,13 | −34 % | 0,02 | −0,28 | −0,67 | 0,00 | 0,47 | 🔴 refutada |
+| V3 solapamiento 3×1/3 | 258 | 0,68 / 1,67 / 0,08 | +0,37 % (+0,435 %) | 0,43 | −25 % | 0,37 | 0,27 | 0,27 | 0,02 | 0,79 | 🟡 débil |
+| V4 espejo alcista (long, cz < −0,5) | 157 | 0,42 / 0,07 / 0,93 | −0,26 % (−0,195 %) | −0,32 | −60 % | −0,19 | −0,40 | −0,48 | 0,00 | 0,00 | 🔴 refutada |
+| V2 universo ancho por par (top-20, 5×1/5) | 1747 | 5,02 / 11,1 / 2,49 | +0,20 % (+0,27 %) | 0,27 | −77 % | 0,33 | −0,06 (z_window 24) | 0,08 | 0,01 | 0,37 | 🟡 débil |
+
+- V1: la cadencia de 8 h sí da frecuencia en bajista (2,64 ops/sem), pero el edge desaparece: a 0,14 % RT el neto es
+  negativo; con maker apenas +0,03 %/trade. El z de 8 h es ruido intradía del funding; la señal de la 6 es diaria.
+- V3: es la 6 con más exposición (corr 0,79), no una señal nueva. Suma pocos trades (0,68 vs 0,38 ops/sem), WF 0,37
+  < 0,5 y DSR 0,02. Neto/trade por unidad a nocional completo; PnL de cartera = 1/3 de la suma.
+- V4: el funding común deprimido en alcista no anticipa suba de BTC en este horizonte. Muere también con maker.
+- OOS posterior al 2026-08-12 (ya mirado, no cuenta): V1 9 trades −0,7 %; V3 1 trade +0,6 %; V4 12 trades −1,1 %.
+- V2 (`research/exploit6/e6_8a_v2.py`, datos data.binance.vision con deslistados hasta 2026-10-31): la única que
+  da frecuencia de sobra (11,1 ops/sem en bajista, 5,0 en todo el período) y baja correlación con la 6 (0,37), pero
+  el edge por par es flojo: Sharpe 0,27, WF 0,33, costos ×2 0,08, DSR 0,01 y cambia de signo con z_window 24
+  (−0,06). maxDD −77 % en suma de retornos de las 5 ranuras de 1/5. Trades más frecuentes: DOGE, ETH, XRP, BNB, BTC.
+  Desvío forzado por los datos (cache solo con cierres 1 d): entrada al cierre del día de la señal y stop mirado y
+  llenado al cierre, sin mecha intradía. OOS posterior al 2026-08-12 (ya mirado): 18 trades, −0,44 %/trade.
+- Meta de la ronda (≥ 2 ops/sem en bajista y WF ≥ 0,5): ninguna de V1–V4. Ninguna pasa §5.1. T-30 se cierra sin
+  candidata y sin tarea a @validacion. Lo que se aprende: la frecuencia se consigue (V1, V2), pero el edge de la 6
+  vive en la señal diaria agregada de funding sobre BTC; al llevarla a 8 h o a cada par se diluye.
+
+## 2026-11-29 · T-35 · Ronda 9: réplicas literales de papers (pre-registro research/round4_hf/PREREG_9.md, f3d6159, rama research/r9-literature)
+- Registro de 16 papers considerados (research/literature/REGISTRY.md): 1 se corre (L1), 5 por leer (L2, L3, L4, L6, L15), 10 descartados con motivo.
+- L1a/L1b/L1c Shen, Urquhart y Wang (2022), momentum intradía de BTC: posición 21:30 → 22:00 UTC según el signo de
+  «overnight + primera media hora» y/o de la anteúltima media hora. BTCUSDT perp, 15m, IS 2020-01 → 2026-05.
+  2.342 / 2.342 / 1.186 trades (7,0 / 7,0 / 3,5 ops/sem, también en bear y últimos 90 d). Bruto +1,5 / +0,3 / +1,8 pb por trade;
+  neto con 0,14 % RT −12,5 / −13,7 / −12,2 pb; con 0,075 % maker −6,0 / −7,2 / −5,7 pb. Sharpe IS −4,7 / −5,2 / −3,6;
+  WF −6,0 / −6,4 / −4,5; DSR v2 0,00 con N = 513, con N = 16 y con N = 3. Corr con 6, X7, R7c, F1 < 0,07.
+  ±30 min de apertura y cierre: sin cambio de signo. **Veredicto: refutadas las tres.** N vigente 510 → 513.
+- L17 Bouri, Lau, Saeed, Wang y Zhao (2021), curvas de retorno intradía de BTC (FPAR, S = 182 d, solo long del mínimo al máximo
+  pronosticado, mismo día). Pre-registro 3b3c4a5. BTCUSDT perp 15m, IS 2020-01 → 2026-05. 2.108 trades (6,3 ops/sem; 5,6 bear; 7,1 últ. 90 d).
+  Bruto +12,9 pb/trade (beta larga); neto −2,8 pb con 0,14 % RT, +3,7 pb con maker. Sharpe IS −0,25, WF −0,90, maxDD −90 %, costos ×2 −355 %.
+  DSR v2 0,00 (N = 514) / 0,05 (N = 4) / 0,01 (N = 18). OOS 181 trades −30,4 %. **Refutada.** N vigente 513 → 514.
+- L18 Wu y Pinsky (2026), JRFM 19(9):692, sesiones de 12 h con la regla que el paper selecciona. Pre-registro 721532d; código run_round9c.py.
+  L18a BTC, día desde 08:00 UTC, Reversal/Reversal: 1.212 trades (3,6 ops/sem; 3,7 bear y últ. 90 d), bruto +6,1 pb, neto −4,5 pb (maker +2,1 pb),
+  Sharpe −0,20, WF 0,01, costos ×2 −224 %, DSR 0,00 / 0,04 (N = 6) / 0,01 (N = 18), OOS −20,3 %. **Refutada.**
+  L18b ETH, día desde 05:00 UTC, Long/Reversal: 1.189 trades (3,6 ops/sem; 3,4 bear y últ. 90 d), bruto +47,6 pb, neto +29,0 pb (maker +35,5 pb),
+  Sharpe 0,81, maxDD −78 %, WF 0,42, costos ×2 +199 %, DSR 0,16 (N = 516) / 0,77 (N = 6) / 0,58 (N = 18), corr con el set entre −0,27 y 0,20,
+  OOS 96 trades −19,9 %. Es beta de ETH (corr 0,88 con buy-and-hold, Sharpe B&H 0,94). **Débil**: falla WF ≥ 0,5 y DSR con N vigente;
+  no pasa §2.2-bis porque también falla WF. h ± 1 h solo robustez. N vigente 514 → 516.
+- L15 Bianchi, Babiak y Dickerson (2022), reversión diaria cross-section EW dentro del tercil de volumen bajo (doble orden 3×3, m = 30).
+  Pre-registro 1576229; código run_round9d.py. Top-100 perps por Amihud del mes anterior (data.binance.vision con deslistados), IS 2020 → 2026-05.
+  32.252 altas (96 ops/sem; 94 bear; 130 últ. 90 d), giro 1,36×/día. Bruto −0,5 pb/día; neto −9,9 pb/día (maker −5,5). Sharpe −1,92, WF −1,91,
+  maxDD −91 %, costos ×2 −456 %, DSR 0,00 con N = 517, 7 y 18. Corr con el set ≤ 0,11. OOS −17,8 %. m = 24/36 y retraso 1 d sin cambio de signo.
+  **Refutada.** N vigente 516 → 517.
