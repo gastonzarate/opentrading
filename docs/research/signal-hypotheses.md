@@ -791,3 +791,30 @@ Umbral de correlación declarado: |corr diaria| < 0,3 con X7, la 6 y H20.
 - R6d: bruto +0,21%/trade, por debajo del 0,28% que piden los costos; toda la ganancia es 2020-2021 (mitad 1 Sharpe 1,04, mitad 2 −0,21), costos ×2 −33%.
 - Aprendizaje: con 0,14% RT, el short sistemático en bear sobre los 6 pares grandes no paga; el flujo agresor tuvo ventaja en 2020-21 y se fue.
   Ninguna idea de esta ronda cumple CRITERIO v2.1 §5.1; el 4º cupo de paper queda libre. No se agregan variantes: una idea nueva va con N ≥ 431.
+
+### Ronda 7 HF · costo maker medido y re-corrida de ideas que no pagaban taker (@quant, T-19) — 2026-11-29 · 0 candidatas
+Pre-registro `research/round4_hf/PREREG_7.md` (commit b69f41b, antes de correr). Medición `maker_cost.py` → `out/maker_cost.json`; runner `run_round7.py` → `out/results_7.json`.
+
+**Costo medido** (aggTrades Binance USD-M, 6 pares × 8 días 2023-06 a 2026-05, decisión cada 5 min en ambos lados, 12.624 decisiones; VIP 0 maker 0,020% / taker 0,050%; tamaño 500-5.000 USD no come niveles):
+| política (una pata, vs mid al decidir) | llenado | costo/pata | RT |
+|---|---|---|---|
+| taker | 100% | 0,053% (medio spread 0,003%) | 0,106% |
+| post-only al mejor precio, 5 min, si no persigue taker; se llena solo si el precio atraviesa el límite (fondo de cola) | 91% | **0,036%** (llenados 0,017%, perseguidos 0,227%) | **0,071% → 0,075%** |
+| ídem, 1 min / 15 min | 81% / 95% | 0,038% / 0,034% | |
+| ídem, llenado al tocar (frente de cola, optimista) | 97% | 0,024% | 0,048% |
+| decisiones tras movimiento extremo (decil superior de \|ret 60 min\|), fondo de cola 5 min | 95% | 0,037% | 0,074% |
+- La selección adversa está dentro del número: lo que no se llena es lo que se fue en contra (movimiento medio 0,18% en 60 min) y se paga al perseguir. Si en cambio se saltea el trade, se pierden justo los que iban a favor.
+- El 0,14% del CRITERIO sobreestima también el taker: el medio spread en estos 6 pares es 0,003%, no 0,02%.
+
+**Re-corrida** (N bruto 430 + 42 = **472**; grillas completas, mejor variante por Sharpe IS, WF 730/182 re-eligiendo en la grilla, IS 2020-01 a 2026-05, OOS sin mirar):
+| id | trades IS | ops/sem | bruto/trade | neto/trade 0,075% | PnL IS | Sharpe IS | mitades | WF Sharpe | PnL IS con 0,15% | DSR N=472 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H6 | 23.720 | 70,9 | 0,025% | −0,050% | −199% | −2,24 | −/− | −3,41 | -495% | 0,00 | refutada |
+| H7 | 8.548 | 25,6 | 0,036% | −0,036% | −51% | −0,29 | +/− | −1,40 | -158% | 0,00 | refutada |
+| H8 | 1.260 | 3,8 | 0,186% | +0,110% | +23% | 0,40 | +/+ | −0,39 | +7% | 0,02 | refutada (WF < 0) |
+| H9 | 13.112 | 39,2 | 0,122% | +0,042% | +91% (DD −89%) | 0,27 | +/+ | −0,58 | -73% | 0,01 | refutada (WF < 0) |
+| H11 | 819 | 2,5 | 0,096% | +0,018% | +2% | 0,06 | +/− | −0,16 | -8% | 0,00 | refutada |
+| R6d | 3.036 | 9,1 | 0,212% | +0,139% | +70% | 0,90 | +/+ | 0,34 | +32% | 0,21 | débil (WF < 0,5; neto < 3×costo; ganancia de 2020-21) |
+- Ninguna cumple: WF ≥ 0,5 falla en todas; DSR ≤ 0,21. R6d es la mejor (Sharpe IS 0,90 con maker) pero la ganancia es de 2020-21 y el neto/trade (0,14%) no llega a 3 × costo.
+- Aprendizaje: bajar el costo de 0,14% a 0,075% RT no rescata ideas cuyo bruto es < 0,25%/trade: el problema era el bruto inestable, no solo el costo. El costo maker sí importa para las que ya tienen edge (H20: su pata A ya usa límite).
+- N acumulado de la empresa para la próxima idea: **≥ 473**.

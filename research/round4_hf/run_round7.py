@@ -26,7 +26,7 @@ COSTS = {"maker": 0.00075, "taker_meas": 0.00106, "x2": 0.0015}
 HYPS = ("H6", "H7", "H8", "H9", "H11")
 
 _spec = importlib.util.spec_from_file_location(
-    "vdsr", os.path.join(L.ROOT, "research", "validation", "dsr.py"))
+    "vdsr", os.environ.get("DSR_PY", "/Users/gaston/Documents/Code/opentrading/research/validation/dsr.py"))
 VD = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(VD)
 
@@ -90,7 +90,7 @@ def main():
     D = {"k15": raw["k15"], "funding": raw["funding"], "oi": raw["oi"],
          "h1": {s: L.resample(raw["k15"][s], "1h") for s in L.PAIRS},
          "h4": {s: L.resample(raw["k15"][s], "4h") for s in L.PAIRS}}
-    e6 = pd.read_csv(L.EXPLOIT6_CSV, index_col=0, parse_dates=True).iloc[:, 0] if os.path.exists(L.EXPLOIT6_CSV) else None
+    e6 = pd.read_csv(R4B.E6, index_col=0, parse_dates=True).iloc[:, 0]
     res = {"n_total": N_TOTAL, "costs_rt": COSTS, "by_cost": {}}
     for k, c in COSTS.items():
         res["by_cost"][k] = run_cost(D, c, e6)
