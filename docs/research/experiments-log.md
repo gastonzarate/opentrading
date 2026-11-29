@@ -66,3 +66,27 @@ cierre de la vela 1h, salida a 4 h, ½ del capital por par. Código `research/ro
 Lectura: la prima sí anticipa el perp (bruto +13 pb/trade, positivo), pero el efecto es del tamaño del costo y se apagó:
 la 1ª mitad gana y la 2ª pierde, y dos días (12-13 mar 2020) suman +75,8 %: sin ellos la 1ª mitad también es negativa. Con maker queda
 +6 pb/trade, por debajo de 3 veces el costo. No es candidata.
+
+### A2 · Prima coreana (Upbit KRW vs perp Binance × USD/KRW con 10 d de rezago) — **refutada**
+N vigente: 524 → 525. Regla del pre-registro (`4612e96`): K = close Upbit 1h / (close perp × USDKRW_{d−10}) − 1; z sobre
+168 h; z ≥ 2 long, z ≤ −2 short; decisión 15 min tras el cierre, salida a 4 h, ½ del capital por par. Código
+`research/round9b_alt/run_9b_a2.py` (datos `fetch_upbit_fx.py`), salida `out/results_9b_a2.json`.
+
+| métrica | valor |
+|---|---|
+| trades IS 2020-01 → 2026-05 | 4.102 (BTC 2.048, ETH 2.054) |
+| ops/sem total · en bajista · últimos 90 d | 12,26 · 11,78 · 11,9 |
+| bruto/trade | +0,037 % |
+| neto/trade 0,14 % RT + funding | **−0,103 %** (bajista −0,148 %) |
+| neto/trade 0,075 % maker | −0,038 % |
+| PnL IS | −210,8 % (1ª mitad −42,9 %, 2ª −167,8 %); bajista −124,7 %, alcista −86,0 % |
+| Sharpe diario MTM · maxDD | −1,07 · −91,3 % |
+| WF 730/182 (2022 → 2026-05) | Sharpe −2,03, PnL −210,0 % |
+| costos ×2 | −497,9 % |
+| robustez z 1,6/2,4 · ventana 134/202 h · salida 13/19 velas | Sharpe −2,15/−0,87 · −1,19/−1,23 · −1,72/−1,28 |
+| OOS 2026-06 → (solo reporte) | 334 trades, −15,3 %, Sharpe −1,48 |
+| corr diaria con 6 · X7 · R7c · F1 | −0,03 · −0,01 · −0,01 · −0,20 |
+| DSR v2 (N = 525) | 0,00 (SR requerido 1,82) |
+
+Lectura: el bruto es +3,7 pb/trade, una cuarta parte del costo. La prima coreana se mueve pero no anticipa el perp a 4 h;
+pierde en las dos mitades, en alcista y en bajista, y con maker. No es candidata.
