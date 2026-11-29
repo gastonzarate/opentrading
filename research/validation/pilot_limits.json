@@ -1,0 +1,28 @@
+{
+ "version": "CRITERIO v2.2 §7",
+ "registered_at": "2026-11-29",
+ "pilot_default_usd": 500,
+ "rules": {
+  "paper_weeks_min": 4,
+  "paper_weeks_max": 6,
+  "paper_min_shadow_ops": 20,
+  "paper_weeks_on_live_order_path_min": 2,
+  "paper_gap_days_max": 1,
+  "min_notional_mult": 1.5,
+  "cut_drawdown_mult": 1.5,
+  "cut_daily_loss_mult": 1.0,
+  "deviation": {"min_ops": 20, "corr_min": 0.8, "rel": 0.25, "abs_floor": 0.005, "ops_miss_max": 0.10, "ops_window_weeks": 4, "slip_bps_max": 4.0, "slip_window_fills": 20},
+  "state_unconfirmed_cycles_max": 2,
+  "futility_z": -2.326,
+  "futility_from_day": 14,
+  "pilot_cut_drawdown_mult": 1.5,
+  "weights": "inverse_vol_fixed_at_entry",
+  "week": "Mon 00:00 – Sun 23:59:59 UTC, pilot equity MtM net, > 0 USD"
+ },
+ "_how_to_fill": "Una entrada por estrategia al entrar a real. maxdd_bt, worst_day_bt y sigma_daily salen de pilot_limits.py sobre la serie diaria del backtest de E1 (con deslistados). cut_* = mult × valor del backtest, como fracción del capital asignado a la estrategia (negativo = pérdida). daily_loss_config: tope propio de la estrategia si es más estricto (gana el más estricto).",
+ "strategies": {},
+ "_example_not_eligible": {
+  "E6": {"maxdd_bt": -0.2808, "worst_day_bt": -0.0533, "daily_loss_config": -0.05, "cut_drawdown": -0.4213, "cut_daily_loss": -0.05, "source": "out/exploit6_daily_returns.csv; config.py PR #22"},
+  "X7": {"maxdd_bt": -0.2983, "worst_day_bt": -0.0878, "cut_drawdown": -0.4475, "cut_daily_loss": -0.0878, "source": "out/x7_repro_daily_univ.csv (pool, no la ficha de T-12)"}
+ }
+}
