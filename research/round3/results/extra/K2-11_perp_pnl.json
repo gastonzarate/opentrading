@@ -1,0 +1,167 @@
+{
+ "definitions": "K2-11 cierre: P&L ejecutable en el perp y controles finales (criterios del TL, mensaje 3f6f9a36).\n\nDefiniciones fijadas ANTES de correr (iguales a K2-08, revisor ronda 3):\n- Eventos: los de tests/K2-11.py (debut del perp USDT-M, anuncio 0-72 h antes, spot >= 14 d previo).\n- Trade: short TOKENUSDT perp / long BTCUSDT perp, notional 1:1. Entrada en el cierre de t+1h, salida en t+121h (5 d).\n- Retornos SIMPLES de cada pata (no log). Funding real de las dos patas en (t+1h, t+121h].\n- Costos: 0.08 % RT por pata (0.16 % total) + slippage del token 50 bp por lado (sensibilidad 100 bp) + 5 bp por lado en BTC.\n- Sharpe por tiempo (P&L diario repartido en los d\u00edas del trade, sqrt(365)); t por mes; cola izquierda (peor, p5, maxDD acumulado 1x).\n- Controles: OOS 60/40 por fecha de debut (bruto y neto); spot >= 30 d (contraste de T3); placebo emparejado por pump previo\n  (review/K2-11_preaudit.matched_bins, >= 5000 r\u00e9plicas).\n- Variantes evaluadas en este script: 1 primaria (50 bp) + sensibilidad 100 bp + subuniverso spot>=30d. Total de la hip\u00f3tesis\n  con las 4 de K2-11.py: 6 variantes declaradas (Bonferroni x6 sobre la primaria).\nSalida: results/extra/K2-11_perp_pnl.json (complementa results/K2-11.json; no reemplaza el veredicto por s\u00ed solo).\n",
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "n_candidates": 151,
+ "n_trades": 151,
+ "exclusions": {
+  "sin_klines_perp": [],
+  "perp_no_opera_a_t+1h": [],
+  "sin_funding": [],
+  "ventana_incompleta": []
+ },
+ "exclusion_counts": {
+  "sin_klines_perp": 0,
+  "perp_no_opera_a_t+1h": 0,
+  "sin_funding": 0,
+  "ventana_incompleta": 0
+ },
+ "download_errors": 0,
+ "primary_50bp": {
+  "slippage_bp_per_side_token": 50,
+  "n": 151,
+  "mean_gross": 0.02729552038467657,
+  "mean_funding": -0.015912075496688743,
+  "funding_min": -0.31357436,
+  "mean_net": -0.001216555112012167,
+  "median_net": 0.04781395685140588,
+  "win_rate": 0.6556291390728477,
+  "sum_net_1x": -0.1836998219138372,
+  "worst_trade": -1.7047963995662794,
+  "worst_token": "RARE",
+  "p5": -0.5133970882558853,
+  "max_dd_cumsum_1x": -3.773112102100453,
+  "sharpe_by_time_daily": -0.05441107711226347,
+  "t_by_month": 0.4193099785667556,
+  "n_months": 42,
+  "pct_months_positive": 0.5714285714285714,
+  "trades_per_week": 0.5875486381322957
+ },
+ "sens_100bp": {
+  "slippage_bp_per_side_token": 100,
+  "n": 151,
+  "mean_gross": 0.02729552038467657,
+  "mean_funding": -0.015912075496688743,
+  "funding_min": -0.31357436,
+  "mean_net": -0.011216555112012175,
+  "median_net": 0.03781395685140588,
+  "win_rate": 0.6490066225165563,
+  "sum_net_1x": -1.6936998219138384,
+  "worst_trade": -1.7147963995662794,
+  "worst_token": "RARE",
+  "p5": -0.5233970882558852,
+  "max_dd_cumsum_1x": -4.453112102100452,
+  "sharpe_by_time_daily": -0.4995233121321752,
+  "t_by_month": 0.00609734332059328,
+  "n_months": 42,
+  "pct_months_positive": 0.5238095238095238,
+  "trades_per_week": 0.5875486381322957
+ },
+ "oos_60_40": {
+  "split": "2023-11-14 15:00:00+00:00",
+  "is": {
+   "slippage_bp_per_side_token": 50,
+   "n": 90,
+   "mean_gross": 0.013753479552529905,
+   "mean_funding": -0.012726758999999999,
+   "funding_min": -0.3050741599999999,
+   "mean_net": -0.011573279447470096,
+   "median_net": 0.035608515487330294,
+   "win_rate": 0.6333333333333333,
+   "sum_net_1x": -1.0415951502723086,
+   "worst_trade": -0.9700016290282234,
+   "worst_token": "LOOM",
+   "p5": -0.4383189643096897,
+   "max_dd_cumsum_1x": -2.2463576165148798,
+   "sharpe_by_time_daily": -0.5804303536109854,
+   "t_by_month": 1.161034868857747,
+   "n_months": 27,
+   "pct_months_positive": 0.5925925925925926,
+   "trades_per_week": 0.6122448979591837
+  },
+  "oos": {
+   "slippage_bp_per_side_token": 50,
+   "n": 61,
+   "mean_gross": 0.04727558062882739,
+   "mean_funding": -0.020611722786885247,
+   "funding_min": -0.31357436,
+   "mean_net": 0.014063857841942145,
+   "median_net": 0.11660793449129259,
+   "win_rate": 0.6885245901639344,
+   "sum_net_1x": 0.8578953283584708,
+   "worst_trade": -1.7047963995662794,
+   "worst_token": "RARE",
+   "p5": -0.5970006720225995,
+   "max_dd_cumsum_1x": -2.3322063947823075,
+   "sharpe_by_time_daily": 0.5438773060481356,
+   "t_by_month": -0.2164089849270281,
+   "n_months": 16,
+   "pct_months_positive": 0.5,
+   "trades_per_week": 0.5545454545454546
+  }
+ },
+ "spot_ge_30d_50bp": {
+  "slippage_bp_per_side_token": 50,
+  "n": 145,
+  "mean_gross": 0.02382422150709153,
+  "mean_funding": -0.01651296275862069,
+  "funding_min": -0.31357436,
+  "mean_net": -0.005288741251529158,
+  "median_net": 0.042341982814416035,
+  "win_rate": 0.6551724137931034,
+  "sum_net_1x": -0.7668674814717279,
+  "worst_trade": -1.7047963995662794,
+  "worst_token": "RARE",
+  "p5": -0.5309661015007469,
+  "max_dd_cumsum_1x": -3.7324475233552956,
+  "sharpe_by_time_daily": -0.23169139111969292,
+  "t_by_month": -0.05824924396587393,
+  "n_months": 41,
+  "pct_months_positive": 0.5609756097560976,
+  "trades_per_week": 0.5642023346303502
+ },
+ "pump_matched_placebo": {
+  "all": {
+   "n_eventos": 87,
+   "clusters": 83,
+   "obs_%": -8.36,
+   "placebo_%": -2.87,
+   "p_bilateral": 0.0182,
+   "n_por_tramo_sin_debut": {
+    "0": 110,
+    "1": 54,
+    "2": 46,
+    "3": 29,
+    "4": 6
+   }
+  },
+  "is": {
+   "n_eventos": 41,
+   "clusters": 40,
+   "obs_%": -6.57,
+   "placebo_%": -2.34,
+   "p_bilateral": 0.1836,
+   "n_por_tramo_sin_debut": {
+    "0": 110,
+    "1": 54,
+    "2": 46,
+    "3": 29,
+    "4": 6
+   }
+  },
+  "oos": {
+   "n_eventos": 46,
+   "clusters": 43,
+   "obs_%": -10.02,
+   "placebo_%": -3.4,
+   "p_bilateral": 0.0396,
+   "n_por_tramo_sin_debut": {
+    "0": 110,
+    "1": 54,
+    "2": 46,
+    "3": 29,
+    "4": 6
+   }
+  },
+  "split": "2023-11-14 15:00:00+00:00"
+ }
+}
