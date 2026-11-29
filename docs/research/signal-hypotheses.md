@@ -983,3 +983,18 @@ Falla §5.1 por WF 0,41 < 0,5 y DSR 0,10 < 0,50 con N = 527. §2.2-bis aplica (c
 Robustez (no elige): entrada con 1 día de retraso SR 0,44; equal-weighted SR 0,35. El OOS de 2026 (−21 %) va en contra.
 Es la primera réplica de la ronda con bruto positivo y que sobrevive a costos ×2; el problema es el Sharpe (~0,7) y el drawdown, no los costos.
 Ojo con el dato: 2.502 cruces símbolo-precio descartados en total (~7 por semana) por diferir CMC/Binance más de ×2.
+
+### Ronda 9 · T-39 L3 Zaremba et al. (2021) reversión del último día, quintiles diarios (@investigacion, 2026-11-30 00:20)
+Pre-registro commit a8bcba2 (PREREG_9.md §L3) antes de correr. Regla (ec. 1 y Tabla 3): cada día, quintiles por el log-retorno de ayer;
+long el quintil perdedor, short el ganador, rebalanceo diario; L3a ponderado por market cap, L3b igual peso (el paper reporta las dos, N += 2).
+Mismo universo y market cap PIT que L6. Script `research/round4_hf/run_round9i.py`.
+
+| | altas IS | ops/sem (todo · bajista · últ. 90 d) | giro/día | bruto/día | neto/día 0,14 % · maker | Sharpe IS | WF | costos ×2 | OOS (mirado) | DSR v2 N=529 · 18 · 25 | corr 6/X7/R7c/F1/L15 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L3a VW | 130.339 | 390 · 391 · 1.086 | 1,58× | −5,5 pb | −16,2 · −11,1 pb | −1,70 | −1,96 | −640 % | −18 %, SR −1,16 | 0,00 · 0,00 · 0,00 | 0,03 / −0,14 / −0,11 / −0,29 / 0,27 | **refutada** |
+| L3b EW | 130.339 | 390 · 391 · 1.086 | 1,41× | +0,9 pb | −9,7 · −5,1 pb | −1,50 | −1,52 | −458 % | −11 %, SR −1,44 | 0,00 · 0,00 · 0,00 | 0,00 / −0,10 / −0,08 / −0,25 / 0,31 | **refutada** |
+
+Robustez (no elige): entrada 1 día tarde SR −1,14 (VW) / −1,53 (EW). En perpetuos de Binance la reversión diaria no existe con peso por
+market cap (bruto negativo: las grandes hacen momentum diario, como dice el propio paper en §5) y con igual peso da +0,9 pb contra ~14 pb de giro.
+
+**Cierre de T-39:** L6 débil (no candidata), L3a y L3b refutadas. N vigente **529**.
