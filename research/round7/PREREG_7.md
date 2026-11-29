@@ -37,3 +37,11 @@ Reglas exactas, mismo marco (top-15 con deslistados, k = 3, 10 % por pata, diari
 - **R7g**: spread = funding Binance medio L d − funding Bybit medio L d (suma diaria). Short 3 de spread más alto, long 3 de más bajo,
   operado en Binance. Símbolos sin historial en Bybit ese día quedan fuera del ranking (se reporta cuántos faltan).
 - **R7f** (OI): queda para cuando se baje metrics (archivos diarios 5 min, ≈ 140 mil descargas): sin datos en esta tanda.
+
+## Addendum 2026-11-29 18:12 (antes de bajar y correr R7f; R7a-R7e y R7g ya corridas, no se tocan)
+- **R7f**: OI diario = `sum_open_interest_value` (USDT) del último snapshot de 5 min de cada día UTC, de `metrics` diarios de
+  data.binance.vision. Señal = log(OI_t / OI_{t−L}). Short 3 de mayor crecimiento de OI (posicionamiento apalancado nuevo),
+  long 3 de menor crecimiento, mismo marco (top-15 con deslistados, 10 % por pata, diario, L ∈ {7, 14}, 0,14 % RT + funding).
+- Los metrics existen desde ~2021-12: el IS de R7f empieza ahí (más corto que el resto); WF 730/182 y OOS iguales.
+- Se bajan solo los días en que el símbolo está en el top-15 o lo estará en los 15 días siguientes (≈ 28,7 mil archivos).
+- Con R7f quedan 14 de 14 corridas pre-registradas; N acumulado 444.
