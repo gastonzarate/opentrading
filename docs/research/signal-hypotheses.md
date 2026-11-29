@@ -743,7 +743,7 @@ Universo: 923 perps USDT-M de data.binance.vision con deslistados; top-15 por qu
 DSR con la fórmula de §2.1, σ entre variantes 0,71 (ronda 5) y N bruto 444; con N = 422 el umbral ya era Sharpe IS ≈ 1,67.
 **Corrección T-26 (2026-11-29):** el DSR de arriba usaba σ 0,71 (regla v1). Con CRITERIO v2 §2.1.3 (σ nula 1/√(T−1), T = 2.343 días IS con ceros) y N oficial 496 (§2.2):
 R7a 0,10 · R7b 0,06 · R7c 0,20 · R7d 0,01 · **R7e 0,60** · R7f 0,00 · R7g 0,00. Varas: DSR ≥ 0,50 → Sharpe IS 1,20; ≥ 0,90 → 1,71.
-R7e pasa el filtro §5.1.3 (entrar a paper) y queda pendiente del §0 de @validacion; no está validada. Columna "DSR N=444" = valor viejo.
+R7e pasa el filtro §5.1.3 (DSR), pero @validacion la rechazó para paper (§0 reproduce exacto, dif. 2e-17; falla §5.1: OOS −20,7 %, 10 días = +74 de +77 % del PnL WF L14 desde 2022, WF costos×2 0,39, se cae con L7 y con top-10/25). Dictamen: memory/decisiones/dictamen-r7e-2026-11-29.md. Columna "DSR N=444" = valor viejo.
 
 | id | regla | ops/sem IS / últ. 90 d | Sharpe IS | Sharpe IS en bear | WF PnL/SR | WF costos×2 | OOS PnL/SR | DSR N=444 | corr 6 | veredicto |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -751,7 +751,7 @@ R7e pasa el filtro §5.1.3 (entrar a paper) y queda pendiente del §0 de @valida
 | R7b | R7a si spread ≥ 10 % anual | 2,23 / 2,02 | 0,66 | 0,51 | −36 % / −0,31 | −23 % | −33 % / −3,41 | 0,00 | −0,01 | refutada |
 | R7c | short 3 alts de funding alto (≥ 5 % anual) + long BTC mismo nocional | 1,67 / 2,33 | 0,87 | 2,16 | +93 % / 1,20 | +84 % / 1,08 | −4,5 % / −0,53 | 0,003 → 0,20 (v2) | 0,01 | **débil** (pasa WF, costos×2, ops, corr; falla DSR) |
 | R7d | R7a solo con BTC < SMA200 | 1,25 / 0,54 | 0,33 | 0,55 | −36 % / −0,35 | −46 % | −32 % / −3,58 | 0,00 | −0,01 | refutada |
-| R7e | premium index 1d medio L d: long 3 más negativo / short 3 más positivo (addendum ea3cdb4) | 3,82 / 3,42 | 1,29 | 1,38 | +67 % / 0,63 | +42 % / 0,39 | −21 % / −1,74 | 0,026 → **0,60** (v2, N 496) | −0,01 | **débil → candidata a paper** (pasa WF ≥ 0,5, ops y DSR v2 ≥ 0,5; costos×2 cae a 0,39; OOS −21 %) |
+| R7e | premium index 1d medio L d: long 3 más negativo / short 3 más positivo (addendum ea3cdb4) | 3,82 / 3,42 | 1,29 | 1,38 | +67 % / 0,63 | +42 % / 0,39 | −21 % / −1,74 | 0,026 → **0,60** (v2, N 496) | −0,01 | **débil, en observación (rechazada §5.1)** (pasa DSR v2 ≥ 0,5 y ops; OOS −21 %, 10 días explican el WF, costos×2 0,39, inestable a L y top-N) |
 | R7f | OI: log(OI_t/OI_{t−L}) con OI = sum_open_interest_value último snapshot 5 min del día; short 3 de mayor suba / long 3 de menor (addendum e458ae7; datos desde 2021-12) | 4,65 / 6,30 | −0,12 | 0,43 | −72 % / −0,57 | −96 % / −0,76 | −22 % / −1,84 | 0,00 | −0,01 | refutada (pierde IS, WF y OOS; costos −49 % en WF) |
 | R7g | funding Binance − Bybit medio L d: short 3 spread más alto / long 3 más bajo (addendum ea3cdb4) | 3,13 / 3,97 | −0,05 | −0,26 | −48 % / −0,41 | −25 % / −0,22 | −16 % / −1,51 | 0,00 | −0,04 | refutada (pierde en IS, WF y OOS) |
 
