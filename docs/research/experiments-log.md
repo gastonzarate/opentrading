@@ -90,3 +90,38 @@ N vigente: 524 → 525. Regla del pre-registro (`4612e96`): K = close Upbit 1h /
 
 Lectura: el bruto es +3,7 pb/trade, una cuarta parte del costo. La prima coreana se mueve pero no anticipa el perp a 4 h;
 pierde en las dos mitades, en alcista y en bajista, y con maker. No es candidata.
+
+### A3 · Flujos diarios de ETF spot de BTC (Farside) — **refutada**
+N vigente: 529 (memoria `n-vigente-dsr`, ya con L21, L3a-b, L6; A2 no estaba sumado) → 530 con A2 → **531** con A3.
+Regla del pre-registro (`39a9ea3`): flujo neto total del día t ≥ +US$100 M → long BTCUSDT; ≤ −US$100 M → short; entrada en la
+apertura de la vela 15m de las 13:30 UTC de t+1, salida 24 h después, 100 % del capital. Dato: tabla «all data» de Farside
+(739 días, 2024-01-11 → 2026-11-27; se verificó que la última columna es «Total»), bajada con el Chrome de la persona
+(desde el entorno da 403) y parseada con `research/round9b_alt/parse_farside.py`. Código `run_9b_a3.py`, salida `out/results_9b_a3.json`.
+Nota point-in-time: Farside muestra los valores corregidos de hoy; algún emisor reporta tarde y el total de t a veces se
+completa en t+1. La entrada a las 13:30 UTC de t+1 deja ese margen, pero el sesgo, si existe, favorece a la señal.
+
+| métrica | valor |
+|---|---|
+| trades IS 2024-01 → 2026-05 | 267 |
+| ops/sem en el período con dato · en bajista · últimos 90 d | 2,15 · 0,62 · 2,41 |
+| bruto/trade | +0,226 % |
+| neto/trade 0,14 % RT + funding | +0,077 % (bajista +0,111 %) |
+| neto/trade 0,075 % maker | +0,142 % |
+| PnL IS | +20,5 % (mitades del período con dato, corte 2025-03-22: **−9,5 %** / +30,0 %); bajista +11,0 %, alcista +9,5 % |
+| Sharpe diario MTM (período con dato) · maxDD | 0,34 · −30,7 % |
+| WF 730/182 | un solo segmento (2,4 años de dato): Sharpe 0,25 sobre 2022 → 2026-05 con ceros antes de 2024 |
+| costos ×2 | **−16,9 %** |
+| robustez umbral 80/120 · salida 77/115 velas | Sharpe 0,09/−0,28 · −0,08/0,03; neto/trade +3,2/−10,7 · −2,3/+1,2 pb |
+| salida a 95 velas (cierra 15 min antes y permite encadenar días; solo reporte) | 426 trades, −0,7 pb neto/trade, Sharpe −0,04 |
+| OOS 2026-06 → (solo reporte) | 57 trades, −8,7 %, Sharpe −0,84 |
+| corr diaria con 6 · X7 · R7c · F1 | −0,02 · 0,04 · 0,02 · 0,19 |
+| DSR v2 (N = 531) | 0,005 (SR requerido 2,84) |
+
+Lectura: refutada por costos ×2 < 0, y además pierde en la 1ª mitad y en OOS. El +7,7 pb del caso base depende de un
+detalle del motor: con salida a 24 h exactas la señal del día siguiente cae en la barra bloqueada y se opera un día sí y otro
+no (267 de ~430 días con señal). Con 95 velas, que opera todos los días, el neto es −0,7 pb y el umbral ±20 % cambia el signo.
+El flujo de ETF del día ya está en el precio cuando se publica. No es candidata.
+
+Nota de motor (afecta a todas las rondas por igual, no se corrige acá): en `hf_lib.trades_from_signals`, `busy_until = x − 1`
+con la condición `i <= busy_until` bloquea también la señal de la barra x − 1, así que no se puede reentrar en la barra de salida
+aunque el comentario diga que sí. Solo importa en reglas con señal periódica igual al hold (como A3).
