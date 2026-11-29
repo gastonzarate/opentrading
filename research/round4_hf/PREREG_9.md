@@ -93,3 +93,27 @@ Declarado por mí (el paper no lo fija para estos datos):
 - Expectativa escrita antes de correr: **refutada** (el paper usa 0-2 pb sin funding; holdout BTC falla).
 
 N vigente tras L18: **516**. N §2.2-bis (reglas corridas del registro): **6** (L1a-c, L17, L18a, L18b); se reporta además con 18 (filas del registro).
+
+## L15 · Bianchi, Babiak y Dickerson (2022), JBF / Riksbank WP 413 (commit antes de correr, 2026-11-29 23:36)
+Fuente: WP 413 (mayo 2022), §2.1 (datos y universo), §2.2 (ec. 1, ordenamientos, costos), §3.1 (estrategia condicional).
+
+Fijado por el paper:
+- Día 00:00 UTC. Retorno de ayer r_{i,t−1:t} (cierre a cierre); posición de t a t+1; rebalanceo diario.
+- Universo: cada mes, los **100 pares más líquidos** por la media del **ratio de Amihud** del mes anterior (|r| / volumen en USD), con **≥ 365 días** de historia; sin stablecoins, oro ni wrapped.
+- Volumen sin tendencia (ec. 1) con **m = 30**: v = log V_t − log(media de V_{t−1..t−30}), estandarizado por el desvío del log del volumen en la misma ventana.
+- Doble orden: primero 3 grupos por r_{t−1:t}; dentro de cada uno, 3 subgrupos por v_t (contemporáneo al retorno).
+- **L15**: reversión condicionada a volumen bajo, **equal-weighted**: long el subgrupo (retorno bajo, volumen bajo), short (retorno alto, volumen bajo). **N += 1**.
+- No corro: VW (sin market cap point-in-time; no se sustituye), volumen alto, m = 60 ni las decenas univariadas.
+
+Declarado por mí:
+- Datos: `~/.cache/opentrading_round5/allperps_daily.pkl` (data.binance.vision, 923 perpetuos USDT-M con deslistados, cierre 1d, volumen en USDT, funding). Precio = perpetuo de Binance, no agregado de CryptoCompare.
+- Exclusión de stablecoins/oro por símbolo base: USDC, BUSD, TUSD, FDUSD, DAI, USDP, PAXG, XAUT, y los que empiezan con «1000» se mantienen (son memecoins).
+- Pesos: long 1/n_L cada uno sobre 0,5 del nocional, short 1/n_S sobre 0,5 (dollar-neutral, bruto 1×). Si un lado queda vacío, ese día no opera.
+- Ejecución al cierre del día t (el mismo cierre que define la señal, como el paper; con datos de cierre no hay otra opción). Lo declaro como optimista y reporto además, solo como robustez, la entrada al cierre de t+1 (una vela de retraso).
+- Costos: 0,14 % RT = 0,07 % por lado × Σ|Δw| diario; maker 0,0375 % por lado; ×2. Funding diario real de cada par: long paga, short cobra.
+- «Trades» = cada alta de un par en un lado (entrada). ops/sem = altas / semanas.
+- Par deslistado: sale en su último cierre.
+- Robustez ±20 % (no elige): m = 24 y m = 36; entrada con un día de retraso.
+- Expectativa escrita antes de correr: **refutada** o débil; con rebalanceo diario el giro es alto y el bruto por pata en perpetuos líquidos debería ser chico.
+
+N vigente tras L15: **517**. N §2.2-bis (reglas corridas): **7**; también con 18 filas del registro.
