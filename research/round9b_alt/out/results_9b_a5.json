@@ -1,0 +1,350 @@
+{
+ "hyp": "A5",
+ "n_vigente": 533,
+ "n_registry": 32,
+ "data_end": "2026-11-28",
+ "events_raw": 236,
+ "tickers": 236,
+ "eligible": 34,
+ "with_klines": 32,
+ "first_trade": "2023-11-24",
+ "events": [
+  {
+   "t": "2020-11-30 09:00:01.106000",
+   "tk": "SKL",
+   "sym": "SKLUSDT",
+   "title": "Binance Will List SKALE Network (SKL)"
+  },
+  {
+   "t": "2021-06-10 06:35:40.686000",
+   "tk": "GTC",
+   "sym": "GTCUSDT",
+   "title": "Binance Will List Gitcoin (GTC)"
+  },
+  {
+   "t": "2023-11-24 06:09:47.186000",
+   "tk": "BLUR",
+   "sym": "BLURUSDT",
+   "title": "Binance Will List Blur (BLUR) with Seed Tag Applied"
+  },
+  {
+   "t": "2023-12-15 03:58:33.180000",
+   "tk": "BONK",
+   "sym": "1000BONKUSDT",
+   "title": "Binance Will List Bonk (BONK) with Seed Tag Applied"
+  },
+  {
+   "t": "2024-02-02 07:50:07.072000",
+   "tk": "PYTH",
+   "sym": "PYTHUSDT",
+   "title": "Binance Will List Pyth Network (PYTH) with Seed Tag Applied"
+  },
+  {
+   "t": "2024-03-05 10:01:37.364000",
+   "tk": "WIF",
+   "sym": "WIFUSDT",
+   "title": "Binance Will List Dogwifhat (WIF) with Seed Tag Applied"
+  },
+  {
+   "t": "2024-08-08 05:39:28.744000",
+   "tk": "TON",
+   "sym": "TONUSDT",
+   "title": "Binance Will List Toncoin (TON) with Seed Tag Applied"
+  },
+  {
+   "t": "2024-09-16 05:45:02.167000",
+   "tk": "TURBO",
+   "sym": "TURBOUSDT",
+   "title": "Binance Will List First Neiro on Ethereum (NEIRO), Turbo (TURBO), and Baby Doge Coin (1MBABYDOGE) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-01-10 08:55:27.639000",
+   "tk": "AIXBT",
+   "sym": "AIXBTUSDT",
+   "title": "Binance Will List aixbt by Virtuals (AIXBT), ChainGPT(CGPT), Cookie DAO(COOKIE) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-01-10 08:55:27.639000",
+   "tk": "CGPT",
+   "sym": "CGPTUSDT",
+   "title": "Binance Will List aixbt by Virtuals (AIXBT), ChainGPT(CGPT), Cookie DAO(COOKIE) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-01-10 08:55:27.639000",
+   "tk": "COOKIE",
+   "sym": "COOKIEUSDT",
+   "title": "Binance Will List aixbt by Virtuals (AIXBT), ChainGPT(CGPT), Cookie DAO(COOKIE) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-05-06 11:25:20.814000",
+   "tk": "KMNO",
+   "sym": "KMNOUSDT",
+   "title": "Binance Will List Maple Finance (SYRUP) and Kamino Finance (KMNO) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-09-01 01:49:05.082000",
+   "tk": "WLFI",
+   "sym": "WLFIUSDT",
+   "title": "Binance Will List  World Liberty Financial (WLFI) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-09-11 11:37:53.797000",
+   "tk": "PUMP",
+   "sym": "PUMPUSDT",
+   "title": "Binance Will List Pump.fun (PUMP) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-09-15 03:47:01.934000",
+   "tk": "AVNT",
+   "sym": "AVNTUSDT",
+   "title": "Binance Will List Avantis (AVNT) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-10-06 07:48:49.954000",
+   "tk": "ASTER",
+   "sym": "ASTERUSDT",
+   "title": "Binance Will List Aster (ASTER) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-11-13 10:00:26.501000",
+   "tk": "BANK",
+   "sym": "BANKUSDT",
+   "title": "Binance Will List Lorenzo Protocol (BANK) and Meteora (MET) with Seed Tag Applied"
+  },
+  {
+   "t": "2025-11-13 10:00:26.501000",
+   "tk": "MET",
+   "sym": "METUSDT",
+   "title": "Binance Will List Lorenzo Protocol (BANK) and Meteora (MET) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-01-07 10:39:06.580000",
+   "tk": "ZKP",
+   "sym": "ZKPUSDT",
+   "title": "Binance Will List \u5e01\u5b89\u4eba\u751f (\u5e01\u5b89\u4eba\u751f) and zkPass (ZKP) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-01-12 12:50:53.294000",
+   "tk": "FOGO",
+   "sym": "FOGOUSDT",
+   "title": "Binance Will List Fogo (FOGO) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-01-22 05:25:54.238000",
+   "tk": "SENT",
+   "sym": "SENTUSDT",
+   "title": "Binance Will List Sentient (SENT) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-02-02 04:28:43.224000",
+   "tk": "ZAMA",
+   "sym": "ZAMAUSDT",
+   "title": "Binance Will List Zama (ZAMA) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-02-12 07:28:23.176000",
+   "tk": "ESP",
+   "sym": "ESPUSDT",
+   "title": "Binance Will List Espresso (ESP) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-03-04 13:13:14.452000",
+   "tk": "ROBO",
+   "sym": "ROBOUSDT",
+   "title": "Binance Will List Fabric Protocol (ROBO) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-03-13 01:45:36.337000",
+   "tk": "KAT",
+   "sym": "KATUSDT",
+   "title": "Binance Will List Katana (KAT) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-04-21 12:00:32.132000",
+   "tk": "CHIP",
+   "sym": "CHIPUSDT",
+   "title": "Binance Will List Chip (CHIP) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-04-30 09:07:29.704000",
+   "tk": "MEGA",
+   "sym": "MEGAUSDT",
+   "title": "Binance Will List MegaETH (MEGA) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-05-14 10:00:03.676000",
+   "tk": "AIGENSYN",
+   "sym": "AIGENSYNUSDT",
+   "title": "Binance Will List Gensyn (AIGENSYN) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-05-22 07:18:35.961000",
+   "tk": "GENIUS",
+   "sym": "GENIUSUSDT",
+   "title": "Binance Will List Genius Terminal (GENIUS) and OpenGradient (OPG) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-05-22 07:18:35.961000",
+   "tk": "OPG",
+   "sym": "OPGUSDT",
+   "title": "Binance Will List Genius Terminal (GENIUS) and OpenGradient (OPG) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-07-17 07:30:01.964000",
+   "tk": "AERO",
+   "sym": "AEROUSDT",
+   "title": "Binance Will List Aerodrome (AERO) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-09-04 10:15:01.870000",
+   "tk": "MARSCOIN",
+   "sym": "MARSCOINUSDT",
+   "title": "Binance Will List MarsCoin (MARSCOIN) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-09-24 07:30:38.608000",
+   "tk": "HYPE",
+   "sym": "HYPEUSDT",
+   "title": "Binance Will List Hyperliquid (HYPE) with Seed Tag Applied"
+  },
+  {
+   "t": "2026-10-29 11:48:52.329000",
+   "tk": "PREDICT",
+   "sym": "PREDICTUSDT",
+   "title": "Binance Will List Predict (PREDICT) with Seed Tag Applied"
+  }
+ ],
+ "result": {
+  "c014": {
+   "is": {
+    "trades": 28,
+    "ops_week": 0.213,
+    "net_pct_trade": -1.0139,
+    "gross_pct_trade": -1.6488,
+    "funding_sum": 0.232105,
+    "win": 0.393,
+    "pnl_pct": -5.68,
+    "sharpe": -0.121,
+    "maxdd_pct": -24.46,
+    "h1_pnl": 0.0,
+    "h2_pnl": -5.68
+   },
+   "halves_active": {
+    "mid": "2025-02-26",
+    "h1_pnl": -6.3,
+    "h2_pnl": 0.62
+   },
+   "wf": {
+    "sharpe": -0.121,
+    "pnl_pct": -5.68,
+    "note": "regla sin par\u00e1metros estimados: WF 730/182 = misma regla en cada segmento 2022\u2192IS_END"
+   },
+   "dsr_v2_n_vigente": {
+    "T": 920,
+    "n": 533,
+    "sr_ann": -0.121,
+    "skew": 5.49,
+    "kurt": 167.0,
+    "null_max_sr_ann": 1.936,
+    "dsr": 0.001,
+    "sr_required_ann": 2.775
+   },
+   "dsr_v2_n_registry": {
+    "T": 920,
+    "n": 32,
+    "sr_ann": -0.121,
+    "skew": 5.49,
+    "kurt": 167.0,
+    "null_max_sr_ann": 1.323,
+    "dsr": 0.012,
+    "sr_required_ann": 2.088
+   },
+   "corr": {
+    "e6": 0.037,
+    "X7": -0.007,
+    "R7c": 0.043,
+    "F1": 0.042
+   },
+   "bear": {
+    "pnl_pct": 8.27,
+    "trades": 16,
+    "ops_week": 0.349,
+    "net_pct_trade": 2.5836
+   },
+   "pnl_bull_pct": -13.95,
+   "median_net_pct": -2.1431,
+   "top5_share_of_gross": -4.254,
+   "oos": {
+    "trades": 4,
+    "net_pct_trade": 8.5101,
+    "pnl_pct": 6.81,
+    "sharpe": 1.587
+   },
+   "ops_week_last90": 0.233,
+   "robust": {
+    "hold=77": {
+     "sharpe": -0.546,
+     "net_pct_trade": -3.729,
+     "trades": 28
+    },
+    "hold=115": {
+     "sharpe": -0.291,
+     "net_pct_trade": -2.5218,
+     "trades": 28
+    }
+   }
+  },
+  "maker": {
+   "is": {
+    "trades": 28,
+    "ops_week": 0.213,
+    "net_pct_trade": -0.9489,
+    "gross_pct_trade": -1.6488,
+    "funding_sum": 0.232105,
+    "win": 0.393,
+    "pnl_pct": -5.31,
+    "sharpe": -0.113,
+    "maxdd_pct": -24.36,
+    "h1_pnl": 0.0,
+    "h2_pnl": -5.31
+   },
+   "halves_active": {
+    "mid": "2025-02-26",
+    "h1_pnl": -6.18,
+    "h2_pnl": 0.87
+   }
+  },
+  "x2": {
+   "is": {
+    "trades": 28,
+    "ops_week": 0.213,
+    "net_pct_trade": -1.1539,
+    "gross_pct_trade": -1.6488,
+    "funding_sum": 0.232105,
+    "win": 0.393,
+    "pnl_pct": -6.46,
+    "sharpe": -0.137,
+    "maxdd_pct": -24.67,
+    "h1_pnl": 0.0,
+    "h2_pnl": -6.46
+   },
+   "halves_active": {
+    "mid": "2025-02-26",
+    "h1_pnl": -6.55,
+    "h2_pnl": 0.09
+   }
+  },
+  "checks": {
+   "trades>=100": false,
+   "pnl>0": false,
+   "halves>0": false,
+   "wf>=0.5": false,
+   "x2>=0": false,
+   "dsr_v2>=0.50": false,
+   "ops_last90>=2": false,
+   "corr<0.5": true
+  },
+  "candidate_5_1": false,
+  "verdict": "refutada"
+ }
+}

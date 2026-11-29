@@ -36,3 +36,146 @@ Código `research/round9b_lit/run_9b_b1.py`, salida `out/results_9b_b1.json`.
 Veredicto: **refutada** (WF ≤ 0 y costos×2 < 0). El efecto del paper (2017-2019, sin costos) no aparece en perpetuos 2020-2026:
 el bruto de 9 pb por trade no cubre 14 pb RT. Descomposición (no se juzga, no se elige): S1 sola +0,43 %/trade y Sharpe 0,42 con
 solo 0,5 ops/sem; S2 sola −0,24 %/trade. Elegir S1 después de ver esto sería selección (N += 1) y además no llega a 2 ops/sem.
+
+## Ronda 9b · datos alternativos (@quant, T-37) — 2026-11-30
+
+Pre-registro: `research/round9b_alt/PREREG_9b.md`, commits `39a9ea3` (A1-A5 a correr, D1-D9 descartadas con motivo) y
+`4612e96` (enmienda de A2 antes de correr: USD/KRW con 10 días de rezago). Rama `research/r9b-alt`.
+N vigente antes: 523. A1 suma 1 → 524.
+
+### A1 · Prima de Coinbase (BTC-USD Coinbase vs BTCUSDT/ETHUSDT perp Binance) — **refutada**
+Regla: P = close Coinbase 1h / close perp − 1; z sobre 168 h; z ≥ 2 long, z ≤ −2 short; decisión 15 min después del
+cierre de la vela 1h, salida a 4 h, ½ del capital por par. Código `research/round9b_alt/run_9b_a1.py`, salida `out/results_9b_a1.json`.
+
+| métrica | valor |
+|---|---|
+| trades IS 2020-01 → 2026-05 | 3.932 (BTC 1.926, ETH 2.006) |
+| ops/sem total · en bajista · últimos 90 d | 11,75 · 12,02 · 13,53 |
+| bruto/trade | +0,133 % |
+| neto/trade 0,14 % RT + funding | **−0,005 %** (bajista +0,031 %) |
+| neto/trade 0,075 % maker | +0,060 % |
+| PnL IS | −9,5 % (1ª mitad +65,9 %, 2ª −75,4 %); bajista +23,2 %, alcista −32,6 % |
+| Sharpe diario MTM · maxDD | −0,05 · −71,8 % |
+| WF 730/182 (2022 → 2026-05) | Sharpe −0,52, PnL −53,0 % |
+| costos ×2 | −284,7 % |
+| robustez z 1,6/2,4 · ventana 134/202 h · salida 13/19 velas | Sharpe −0,25/+0,35 · −0,27/−0,09 · −0,04/+0,07 |
+| OOS 2026-06 → (solo reporte) | 345 trades, −22,2 %, Sharpe −2,0 |
+| corr diaria con 6 · X7 · R7c · F1 | −0,00 · −0,03 · +0,04 · +0,14 |
+| DSR v2 (N = 524) | 0,001 (SR requerido 1,59) |
+
+Lectura: la prima sí anticipa el perp (bruto +13 pb/trade, positivo), pero el efecto es del tamaño del costo y se apagó:
+la 1ª mitad gana y la 2ª pierde, y dos días (12-13 mar 2020) suman +75,8 %: sin ellos la 1ª mitad también es negativa. Con maker queda
++6 pb/trade, por debajo de 3 veces el costo. No es candidata.
+
+### A2 · Prima coreana (Upbit KRW vs perp Binance × USD/KRW con 10 d de rezago) — **refutada**
+N vigente: 524 → 525. Regla del pre-registro (`4612e96`): K = close Upbit 1h / (close perp × USDKRW_{d−10}) − 1; z sobre
+168 h; z ≥ 2 long, z ≤ −2 short; decisión 15 min tras el cierre, salida a 4 h, ½ del capital por par. Código
+`research/round9b_alt/run_9b_a2.py` (datos `fetch_upbit_fx.py`), salida `out/results_9b_a2.json`.
+
+| métrica | valor |
+|---|---|
+| trades IS 2020-01 → 2026-05 | 4.102 (BTC 2.048, ETH 2.054) |
+| ops/sem total · en bajista · últimos 90 d | 12,26 · 11,78 · 11,9 |
+| bruto/trade | +0,037 % |
+| neto/trade 0,14 % RT + funding | **−0,103 %** (bajista −0,148 %) |
+| neto/trade 0,075 % maker | −0,038 % |
+| PnL IS | −210,8 % (1ª mitad −42,9 %, 2ª −167,8 %); bajista −124,7 %, alcista −86,0 % |
+| Sharpe diario MTM · maxDD | −1,07 · −91,3 % |
+| WF 730/182 (2022 → 2026-05) | Sharpe −2,03, PnL −210,0 % |
+| costos ×2 | −497,9 % |
+| robustez z 1,6/2,4 · ventana 134/202 h · salida 13/19 velas | Sharpe −2,15/−0,87 · −1,19/−1,23 · −1,72/−1,28 |
+| OOS 2026-06 → (solo reporte) | 334 trades, −15,3 %, Sharpe −1,48 |
+| corr diaria con 6 · X7 · R7c · F1 | −0,03 · −0,01 · −0,01 · −0,20 |
+| DSR v2 (N = 525) | 0,00 (SR requerido 1,82) |
+
+Lectura: el bruto es +3,7 pb/trade, una cuarta parte del costo. La prima coreana se mueve pero no anticipa el perp a 4 h;
+pierde en las dos mitades, en alcista y en bajista, y con maker. No es candidata.
+
+### A3 · Flujos diarios de ETF spot de BTC (Farside) — **refutada**
+N vigente: 529 (memoria `n-vigente-dsr`, ya con L21, L3a-b, L6; A2 no estaba sumado) → 530 con A2 → **531** con A3.
+Regla del pre-registro (`39a9ea3`): flujo neto total del día t ≥ +US$100 M → long BTCUSDT; ≤ −US$100 M → short; entrada en la
+apertura de la vela 15m de las 13:30 UTC de t+1, salida 24 h después, 100 % del capital. Dato: tabla «all data» de Farside
+(739 días, 2024-01-11 → 2026-11-27; se verificó que la última columna es «Total»), bajada con el Chrome de la persona
+(desde el entorno da 403) y parseada con `research/round9b_alt/parse_farside.py`. Código `run_9b_a3.py`, salida `out/results_9b_a3.json`.
+Nota point-in-time: Farside muestra los valores corregidos de hoy; algún emisor reporta tarde y el total de t a veces se
+completa en t+1. La entrada a las 13:30 UTC de t+1 deja ese margen, pero el sesgo, si existe, favorece a la señal.
+
+| métrica | valor |
+|---|---|
+| trades IS 2024-01 → 2026-05 | 267 |
+| ops/sem en el período con dato · en bajista · últimos 90 d | 2,15 · 0,62 · 2,41 |
+| bruto/trade | +0,226 % |
+| neto/trade 0,14 % RT + funding | +0,077 % (bajista +0,111 %) |
+| neto/trade 0,075 % maker | +0,142 % |
+| PnL IS | +20,5 % (mitades del período con dato, corte 2025-03-22: **−9,5 %** / +30,0 %); bajista +11,0 %, alcista +9,5 % |
+| Sharpe diario MTM (período con dato) · maxDD | 0,34 · −30,7 % |
+| WF 730/182 | un solo segmento (2,4 años de dato): Sharpe 0,25 sobre 2022 → 2026-05 con ceros antes de 2024 |
+| costos ×2 | **−16,9 %** |
+| robustez umbral 80/120 · salida 77/115 velas | Sharpe 0,09/−0,28 · −0,08/0,03; neto/trade +3,2/−10,7 · −2,3/+1,2 pb |
+| salida a 95 velas (cierra 15 min antes y permite encadenar días; solo reporte) | 426 trades, −0,7 pb neto/trade, Sharpe −0,04 |
+| OOS 2026-06 → (solo reporte) | 57 trades, −8,7 %, Sharpe −0,84 |
+| corr diaria con 6 · X7 · R7c · F1 | −0,02 · 0,04 · 0,02 · 0,19 |
+| DSR v2 (N = 531) | 0,005 (SR requerido 2,84) |
+
+Lectura: refutada por costos ×2 < 0, y además pierde en la 1ª mitad y en OOS. El +7,7 pb del caso base depende de un
+detalle del motor: con salida a 24 h exactas la señal del día siguiente cae en la barra bloqueada y se opera un día sí y otro
+no (267 de ~430 días con señal). Con 95 velas, que opera todos los días, el neto es −0,7 pb y el umbral ±20 % cambia el signo.
+El flujo de ETF del día ya está en el precio cuando se publica. No es candidata.
+
+Nota de motor (afecta a todas las rondas por igual, no se corrige acá): en `hf_lib.trades_from_signals`, `busy_until = x − 1`
+con la condición `i <= busy_until` bloquea también la señal de la barra x − 1, así que no se puede reentrar en la barra de salida
+aunque el comentario diga que sí. Solo importa en reglas con señal periódica igual al hold (como A3).
+
+### A4 · Listado KRW en Upbit de un token con perp USDT-M — **refutada**
+N vigente 531 → **532** con A4. Código `research/round9b_alt/fetch_listings.py` + `run_9b_listings.py A4`.
+Dato: 828 avisos de la categoría «거래» de api-manager.upbit.com (desde 2017-10), hora `first_listed_at` (KST → UTC, es la
+publicación original aunque luego se edite el título). Filtro: título con «KRW» y «추가» o «신규 거래지원»; primer aviso por
+ticker. 243 eventos, 234 tickers, **143 con perp USDT-M listado ≥1 día antes** (onboardDate de fapi exchangeInfo); el primero
+es 2021-10-15. Sesgo: exchangeInfo solo trae perps vigentes (supervivencia, juega a favor de la regla). Regla única del
+pre-registro: long en la apertura de la 1ª vela 15m ≥ aviso + 15 min, salida 96 velas después, 1/5 del capital por evento.
+
+| métrica (IS 2021-10 → 2026-05) | valor |
+|---|---|
+| trades · ops/sem total · en bajista · últimos 90 d | 116 · 0,48 · 0,37 · 0,86 |
+| bruto/trade · funding/trade (long cobra) | −3,23 % (mediana −6,9 %) · +3,41 % a favor |
+| neto/trade 0,14 % RT + funding · 0,075 % maker | +0,03 % · +0,10 % (mediana −5,7 %) |
+| Sharpe diario MTM · maxDD | 0,006 · −39,3 % |
+| mitades (corte 2024-02-07) | −20,5 % · +21,2 % |
+| WF 730/182 (regla sin parámetros: misma regla 2022 → IS_END) | Sharpe 0,15 · +17,9 % |
+| costos ×2 | −2,5 % |
+| salida 77/115 velas (±20 %, solo robustez) | Sharpe 0,00 · 0,15 |
+| bajista (BTC < SMA200) · alcista | +25,4 % (40 trades, +3,7 %/trade) · −24,7 % |
+| OOS 2026-06 → (solo reporte) | 27 trades, −3,5 %/trade, −18,7 %, Sharpe −1,8 |
+| corr diaria con 6 · X7 · R7c · F1 | −0,01 · −0,06 · 0,02 · 0,06 |
+| DSR v2 (N = 532) | 0,001 (SR requerido 1,87) |
+
+Lectura: el perp no sube después del aviso + 15 min: en 24 h cae 6,9 % en la mediana. El reflejo se agota en los primeros
+minutos y lo que sigue es reversión. El neto casi cero sale del funding muy negativo que cobran los largos (los cortos se amontonan)
+y de pocos casos de cola (HYPER +106 %, LPT +73 %). Costos ×2 < 0, primera mitad negativa y OOS −18,7 %: refutada.
+Observación no probada (no es variante nueva): el corto pagaría ese mismo funding (≈3,4 %/trade) y se comería el bruto (+3,2 %).
+
+### A5 · Listado spot en Binance de un token que ya tiene perp — **refutada**
+N vigente **533** con A5. Código `run_9b_listings.py A5`.
+Dato: 2.304 artículos del CMS de Binance, catálogo 48 («New Cryptocurrency Listing», endpoint apex), hora `releaseDate`.
+Filtro: título que empieza con «Binance Will List» y sin «Futures». 236 tickers; **solo 34 con perp previo** (primer trade
+2023-11-24): Binance casi siempre lista el perp después del spot, o el mismo día. 28 trades IS, 4 OOS.
+
+| métrica (IS 2023-11 → 2026-05) | valor |
+|---|---|
+| trades · ops/sem total · en bajista · últimos 90 d | 28 · 0,21 · 0,35 · 0,23 |
+| bruto/trade · funding/trade | −1,65 % (mediana −2,3 %) · +0,77 % a favor |
+| neto/trade 0,14 % RT + funding · 0,075 % maker | −1,01 % · −0,95 % (mediana −2,1 %) |
+| Sharpe diario MTM · maxDD | −0,12 · −24,5 % |
+| mitades (corte 2025-02-26) | −6,3 % · +0,6 % |
+| WF 730/182 | Sharpe −0,12 · −5,7 % |
+| costos ×2 | −6,5 % |
+| salida 77/115 velas | Sharpe −0,55 · −0,29 |
+| bajista · alcista | +8,3 % (16 trades) · −14,0 % |
+| OOS (solo reporte) | 4 trades, +8,5 %/trade, Sharpe 1,6 (n insignificante) |
+| corr diaria con 6 · X7 · R7c · F1 | 0,04 · −0,01 · 0,04 · 0,04 |
+| DSR v2 (N = 533) | 0,001 (SR requerido 2,78) |
+
+Lectura: además de no llegar a 100 trades ni a 1 op/sem, pierde con costos base y en WF. El listado spot ya está descontado
+por el perp en los 15 min siguientes. Refutada.
+
+Cierre A1-A5 de T-37: las 5 refutadas, 0 candidatas. N vigente **533**.
