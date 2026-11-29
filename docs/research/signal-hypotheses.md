@@ -927,6 +927,23 @@ Lectura: el bruto por trade en perpetuos 2020-2026 va de −3,4 a +1,9 pb, contr
 ### L4 · Baur et al. (2019), FRL — descartado sin regla
 Leído en SSRN 3088472: documenta volumen por hora, más volumen con la bolsa de EE. UU. abierta y efecto lunes en retornos; los autores concluyen que no hay patrón de precio explotable. No hay regla de trading que replicar (y el lunes es 1 op/sem).
 
+### L19 · Long, Zaremba, Demir, Szczygielski y Vasenin (2020), FRL — seasonality cross-section SEAS (EW), refutada
+Pre-registro commit f10a292 (antes de correr). Código `run_round9f.py`; resultados `out/results_9f.json`, serie `out/daily_9_L19.csv`.
+SEAS = media de los log-retornos de t−7, t−14, …, t−140 (ec. 1); quintiles diarios; long Q5 / short Q1, EW, dollar-neutral, rebalanceo diario al cierre.
+Universo declarado (sin market cap): 150 perpetuos USDT-M con mayor volumen medio de 30 días, SEAS completo, precio > 0,005, ≥ 20 pares (data.binance.vision con deslistados).
+**N nuevo = 1; N vigente 523 → 524** (incluye B1 de @quant). §2.2-bis: N = 14 reglas corridas (también con 21 filas del registro).
+
+| id | trades (altas) IS | ops/sem (IS · bear · últ. 90 d) | giro diario | bruto/día | neto/día 0,14 % · maker | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=524 · N=14 · N=21 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L19 | 83.130 | 249 · 227 · 305 | 1,46× | −0,052 % | −0,151 % · −0,104 % | −2,59 | −98 % | −3,21 | −593 % | 0,00 · 0,00 · 0,00 | 0,03 · 0,02 · 0,04 · −0,03 | 154 d, −4,0 %, SR −0,33 | **refutada** |
+
+16 / 24 semanas y entrada con 1 día de retraso (solo robustez): Sharpe −2,78 / −2,61 / −2,20. Mitades IS −171 % / −183 %.
+Lectura: en perpetuos de Binance 2020-2026 el efecto tiene signo contrario ya en bruto (−5,2 pb/día) y el giro de 1,46× diario cuesta ~10 pb/día más.
+El +0,31 %/día del paper (EW, 2016-2019, 151 monedas de CoinMarketCap elegidas por tamaño a dic-2019) no aparece fuera de esa muestra.
+
+### L20 · Kitron (2026), arXiv 2608.21888 — descartado
+Reversión a 15 min en 183 pares de Binance: el propio paper mide 1,3 pb brutos por trade y concluye que no cubre 5 pb de costo; con 14 pb RT cubriría < 10 %. Es una medición (AUC), sin reglas de salida.
+
 ### Pendientes de la ronda
 - L3 Zaremba et al. 2021 (IRFA, CC BY): ScienceDirect pide captcha desde el Chrome de la persona y ResearchGate no tiene el texto. Sin la sección de método no se corre.
 - L6 Liu-Tsyvinski-Wu 2022: sin market cap point-in-time, no se puede replicar el universo.
