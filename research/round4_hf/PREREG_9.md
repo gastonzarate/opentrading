@@ -156,3 +156,17 @@ Declarado por mí (valor único, antes de correr):
 - Expectativa escrita antes de correr: **refutada**. El giro diario de quintiles con SEAS ruidoso es alto (≈ 1×/día); 0,31 %/día bruto de 2016-2019 en alts chicas difícilmente sobrevive en perpetuos líquidos 2020-2026 con 14 pb por vuelta.
 
 N vigente tras L19: **524** (523 + 1). N §2.2-bis (reglas corridas): **14** (L1a-c, L17, L18a-b, L15, L2a-e, B1, L19); también con 21 filas del registro.
+
+## L21 · Cortese (2021), Ledger 6:58-80, «On the Intraday Behavior of Bitcoin» (commit antes de correr, 2026-11-30 00:15)
+Fuente: PDF open access (ledgerjournal.org, artículo 213), §4.3, Tabla 5 y Fig. 10.
+- **Señal (literal, §4.3):** al cierre de cada barra de 2 h, si el retorno de esa barra fue negativo → long; si fue positivo → short.
+  Umbral k = 0 σ (el de la Fig. 10, «a trade gets executed every two hours»). Retorno exactamente 0 → sin posición.
+- **Horizonte:** se cierra tras una barra de 2 h. Tamaño fijo 1 unidad, sin compounding (como el paper).
+- **Mercado:** BTCUSDT perpetuo Binance (el paper usa BTC/USD Bitstamp; es el único activo del paper).
+- **Lo que el paper no fija, declarado con valor único:** barras de 2 h alineadas a 00:00 UTC (00, 02, …, 22); entrada al open de la
+  barra siguiente (= close de la barra de señal); barras consecutivas con la misma señal se unen en una sola posición y pagan un solo RT
+  (misma exposición que el paper, que abre y cierra en el mismo precio).
+- **Robustez declarada (no elige):** barras desplazadas ±1 h (01, 03, …) y regla literal sin unir (un RT por barra).
+- **No se corre** el resto de la grilla de la Tabla 5 (7 timeframes × 6 umbrales).
+- Marco común: IS 2020-01-01 → 2026-05-31, OOS reportado, WF 730/182, costos 0,14 % RT + funding / 0,075 % maker / ×2.
+- DSR v2: N vigente **526** (= 525 + L21) y N §2.2-bis = **15** reglas corridas del registro (y N = 25 filas del registro, informativo).
