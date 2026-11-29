@@ -159,3 +159,23 @@ estrategia 6: desde 2026-08-11.
   - DSR: el script usa como pruebas las 70 corridas de esta batería (más conservador que N = 22); SR0 anual 0,33.
     Todas < 0,90. OOS verdadero (desde 2026-08-12): 0–1 trade en todas.
   - Sin tarea a @validacion: ninguna cumple el criterio pre-registrado.
+
+## 2026-11-29 · T-30 · Ronda 8a: frecuencia de la 6 (pre-registro research/exploit6/PREREG_8a.md, 409cdfb)
+Simulador de @validacion generalizado (barras 1 d / 8 h, unidades solapadas, lado long); en modo base reproduce
+la auditoría exacta (144 trades, Sharpe 0,52). Parámetros v6.2 fijos, ninguno elegido. N familia 26, global 494.
+Script: `research/exploit6/e6_8a.py`; salida `research/exploit6/results/e6_8a_<variante>.json`.
+
+| Variante | trades | ops/sem total / bajista / 90 d | neto/trade 0,14 % (maker 0,075 %) | Sharpe MTM | maxDD | WF 730/182 | peor ±20 % | costos ×2 | DSR v2 (N 494) | corr. 6 | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| V1 cadencia 8 h | 415 | 1,10 / 2,64 / 0,47 | −0,035 % (+0,03 %) | −0,13 | −34 % | 0,02 | −0,28 | −0,67 | 0,00 | 0,47 | 🔴 refutada |
+| V3 solapamiento 3×1/3 | 258 | 0,68 / 1,67 / 0,08 | +0,37 % (+0,435 %) | 0,43 | −25 % | 0,37 | 0,27 | 0,27 | 0,02 | 0,79 | 🟡 débil |
+| V4 espejo alcista (long, cz < −0,5) | 157 | 0,42 / 0,07 / 0,93 | −0,26 % (−0,195 %) | −0,32 | −60 % | −0,19 | −0,40 | −0,48 | 0,00 | 0,00 | 🔴 refutada |
+| V2 universo ancho por par | — | — | — | — | — | — | — | — | — | — | pendiente (run siguiente) |
+
+- V1: la cadencia de 8 h sí da frecuencia en bajista (2,64 ops/sem), pero el edge desaparece: a 0,14 % RT el neto es
+  negativo; con maker apenas +0,03 %/trade. El z de 8 h es ruido intradía del funding; la señal de la 6 es diaria.
+- V3: es la 6 con más exposición (corr 0,79), no una señal nueva. Suma pocos trades (0,68 vs 0,38 ops/sem), WF 0,37
+  < 0,5 y DSR 0,02. Neto/trade por unidad a nocional completo; PnL de cartera = 1/3 de la suma.
+- V4: el funding común deprimido en alcista no anticipa suba de BTC en este horizonte. Muere también con maker.
+- OOS posterior al 2026-08-12 (ya mirado, no cuenta): V1 9 trades −0,7 %; V3 1 trade +0,6 %; V4 12 trades −1,1 %.
+- Meta de la ronda (≥ 2 ops/sem en bajista y WF ≥ 0,5): ninguna de V1, V3, V4. Ninguna pasa §5.1.
