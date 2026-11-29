@@ -96,5 +96,49 @@ class EquivalenceWithBacktest(unittest.TestCase):
         self.assertEqual(mism, [])
 
 
+class Tracking(unittest.TestCase):
+    """Etiqueta «descartada, en observación», movimiento/PnL por pata y peor día (pedido de @lead en #t-13). Sin red."""
+
+    def test_leg_moves_and_worst_day(self):
+        import json
+        import tempfile
+        from unittest import mock
+        import shutil
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        px = {"AUSDT": 1.0, "BUSDT": 1.0}
+        today = x.day_start_ms(int(x.dt.datetime.now(x.dt.timezone.utc).timestamp() * 1000))
+        kl = {s: {today - DAY: (1.0, 1e9), today - 2 * DAY: (1.0, 1e9)} for s in px}
+        meta = {s: {"step": 0.001} for s in px}
+
+        def fake_get(path, **kw):
+            if path.endswith("bookTicker"):
+                return {"bidPrice": px[kw["symbol"]], "askPrice": px[kw["symbol"]]}
+            if path.endswith("depth"):
+                p = px[kw["symbol"]]
+                return {"asks": [[str(p), "1e9"]], "bids": [[str(p), "1e9"]]}
+            return []
+
+        w = {"AUSDT": 0.1, "BUSDT": -0.1}
+        with mock.patch.object(x, "VAR", tmp), mock.patch.object(x, "get", fake_get), \
+                mock.patch.object(x, "fetch_market", lambda *a, **k: (meta, kl, {}, {s: 0 for s in px})), \
+                mock.patch.object(x, "universe", lambda *a, **k: sorted(px)), \
+                mock.patch.object(x, "x7_weights", lambda *a, **k: (w, {}, sorted(px), sorted(px))):
+            x.rebalance(initial=True)
+            px["BUSDT"] = 1.25  # el short sube 25 %: en contra
+            rec = x.rebalance()
+            st = json.load(open(os.path.join(tmp, "state.json")))
+            logtxt = open(os.path.join(tmp, "x7.log")).read()
+        self.assertEqual(rec["status"], "X7 · descartada, en observación")
+        self.assertAlmostEqual(rec["move_by_leg_pct"]["BUSDT"], 25.0)
+        self.assertEqual(rec["max_leg_move"]["symbol"], "BUSDT")
+        self.assertEqual(rec["max_leg_move"]["side"], "short")
+        self.assertLess(rec["pnl_by_leg"]["BUSDT"], 0)
+        self.assertEqual(st["worst_day"]["ret_pct"], rec["held_return_pct"])
+        self.assertEqual(st["max_leg_move"]["symbol"], "BUSDT")
+        self.assertIn("ALERTA pata BUSDT short", logtxt)
+        self.assertTrue(all("[X7 · descartada, en observación]" in l for l in logtxt.splitlines()))
+
+
 if __name__ == "__main__":
     unittest.main()

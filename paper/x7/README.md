@@ -1,5 +1,7 @@
 # X7 en paper (simulado sobre mainnet, sin órdenes)
 
+**Estado: X7 · descartada, en observación.** Cayó en T-12 (WF Sharpe 0,63 < 0,7 con deslistadas). El paper sigue con la ficha tal cual; cede su cupo si @validacion lo pide para una candidata nueva. Cada día registra `move_by_leg_pct`, `pnl_by_leg`, `max_leg_move` y, acumulados en `state.json`, `worst_day` y `max_leg_move` (peor día del backtest: −22,5 % por un short en un memecoin; alerta si una pata se mueve >20 % en contra).
+
 Regla: ficha de T-12 (memoria `ficha-x7-carry-momentum`), parámetros de PREREG 48ba7d7 (X7 k5 R1). Sin cambios. Universo = todos los perps USDT-M TRADING; z sobre la sección del día; patas que siguen se re-dimensionan solo fuera de 8-12 %.
 `test_x7_paper.py` comprueba que `mode="runner"` da pesos idénticos a `run_round5.weights` en 65 días del histórico.
 

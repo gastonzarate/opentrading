@@ -46,12 +46,15 @@ KILL_DRAWDOWN = -0.35  # más que el maxDD del backtest (-29 %) -> se cierra tod
 HERE = os.path.dirname(os.path.abspath(__file__))
 VAR = os.environ.get("X7_VAR", os.path.join(HERE, "var"))
 DAY_MS = 86_400_000
+# T-12: X7 no pasó (WF Sharpe 0,63 < 0,7 con deslistadas). El paper sigue igual, solo se etiqueta (@lead, #t-13).
+STATUS = "X7 · descartada, en observación"
+LEG_MOVE_WATCH = 0.20  # aviso si una pata se mueve >20 % en contra en un día (peor día del backtest: -22,5 % por un short)
 
 
 # ----------------------------------------------------------------------------- utilidades
 def log(msg):
     os.makedirs(VAR, exist_ok=True)
-    line = f"{dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')} {msg}"
+    line = f"{dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')} [{STATUS}] {msg}"
     print(line, flush=True)
     with open(os.path.join(VAR, "x7.log"), "a") as f:
         f.write(line + "\n")
@@ -226,10 +229,15 @@ def rebalance(initial=False):
         if s in kl:
             bt = get("/fapi/v1/ticker/bookTicker", symbol=s)
             marks[s] = (float(bt["bidPrice"]) + float(bt["askPrice"])) / 2
-    mtm, fund_leg = 0.0, {}
+    mtm, fund_leg, move_leg, pnl_leg = 0.0, {}, {}, {}
     for s, p in st["pos"].items():
         px = marks.get(s, p["px"])
         mtm += p["qty"] * (px - p["px"])
+        move_leg[s] = px / p["px"] - 1  # movimiento del precio desde la última marca
+        pnl_leg[s] = p["qty"] * (px - p["px"])
+        against = move_leg[s] * (1 if p["qty"] > 0 else -1)
+        if against <= -LEG_MOVE_WATCH:
+            log(f"ALERTA pata {s} {'long' if p['qty'] > 0 else 'short'} se movió {move_leg[s]:+.2%} en contra (pnl {pnl_leg[s]:.2f})")
         paid = 0.0
         if st["last_ts"]:
             for e in get("/fapi/v1/fundingRate", symbol=s, startTime=st["last_ts"] + 1, endTime=now_ms, limit=100):
@@ -297,10 +305,23 @@ def rebalance(initial=False):
 
     # costo que el backtest carga por este rebalanceo: |dW| * 0,07 % (se aplica al día siguiente)
     dW = sum(abs(w.get(s, 0.0) - st["prev_w"].get(s, 0.0)) for s in set(w) | set(st["prev_w"]))
+    big = max(move_leg, key=lambda k: abs(move_leg[k]), default=None)
+    max_leg = None if big is None else {"symbol": big, "side": "long" if st["pos"][big]["qty"] > 0 else "short",
+                                        "move_pct": round(move_leg[big] * 100, 4), "pnl": round(pnl_leg[big], 4)}
+    worst = st.get("worst_day")
+    if st["pos"] and not initial and (worst is None or held_ret < worst["ret_pct"] / 100):
+        worst = {"signal_day": d_str, "ret_pct": round(held_ret * 100, 4), "max_leg": max_leg}
+    top = st.get("max_leg_move")
+    if max_leg and (top is None or abs(max_leg["move_pct"]) > abs(top["move_pct"])):
+        top = dict(max_leg, signal_day=d_str)
     rec = {
+        "status": STATUS,
         "run_utc": now.isoformat(timespec="seconds"), "signal_day": d_str, "initial": initial, "killed": killed,
         "equity_prev": round(st["equity"], 4), "mtm": round(mtm, 4), "funding_total": round(fund_tot, 4),
-        "funding_by_leg": {s: round(v, 4) for s, v in fund_leg.items()}, "held_return_pct": round(held_ret * 100, 4),
+        "funding_by_leg": {s: round(v, 4) for s, v in fund_leg.items()},
+        "move_by_leg_pct": {s: round(v * 100, 4) for s, v in move_leg.items()},
+        "pnl_by_leg": {s: round(v, 4) for s, v in pnl_leg.items()}, "max_leg_move": max_leg,
+        "worst_day_to_date": worst, "max_leg_move_to_date": top, "held_return_pct": round(held_ret * 100, 4),
         "backtest_return_pct": None if bt_day is None else round(bt_day * 100, 4),
         "deviation_pp": None if bt_day is None else round((held_ret - bt_day) * 100, 4),
         "target": w, "executed": {s: p["qty"] for s, p in new_pos.items()}, "orders": orders,
@@ -314,7 +335,8 @@ def rebalance(initial=False):
         log(f"ALERTA pérdida del día {held_ret:.2%} peor que el peor día del walk-forward")
     st.update({"equity": eq_after, "peak": max(st["peak"], eq_after), "pos": new_pos, "last_ts": now_ms,
                "last_day": dt.datetime.fromtimestamp(today / 1000, dt.timezone.utc).date().isoformat(),
-               "prev_w": w, "prev_cost_bt": dW * SIDE_COST_ASSUMED, "killed": killed})
+               "prev_w": w, "prev_cost_bt": dW * SIDE_COST_ASSUMED, "killed": killed,
+               "worst_day": worst, "max_leg_move": top})
     st["history"].append({k: rec[k] for k in ("run_utc", "signal_day", "equity", "held_return_pct", "backtest_return_pct", "ops", "fees", "slippage_cost", "funding_total")})
     os.makedirs(os.path.join(VAR, "daily"), exist_ok=True)
     json.dump(rec, open(os.path.join(VAR, "daily", f"{rec['run_utc'][:10]}{'-initial' if initial else ''}.json"), "w"), indent=1)
