@@ -207,3 +207,8 @@ Script: `research/exploit6/e6_8a.py`; salida `research/exploit6/results/e6_8a_<v
   Sharpe 0,81, maxDD −78 %, WF 0,42, costos ×2 +199 %, DSR 0,16 (N = 516) / 0,77 (N = 6) / 0,58 (N = 18), corr con el set entre −0,27 y 0,20,
   OOS 96 trades −19,9 %. Es beta de ETH (corr 0,88 con buy-and-hold, Sharpe B&H 0,94). **Débil**: falla WF ≥ 0,5 y DSR con N vigente;
   no pasa §2.2-bis porque también falla WF. h ± 1 h solo robustez. N vigente 514 → 516.
+- L15 Bianchi, Babiak y Dickerson (2022), reversión diaria cross-section EW dentro del tercil de volumen bajo (doble orden 3×3, m = 30).
+  Pre-registro 1576229; código run_round9d.py. Top-100 perps por Amihud del mes anterior (data.binance.vision con deslistados), IS 2020 → 2026-05.
+  32.252 altas (96 ops/sem; 94 bear; 130 últ. 90 d), giro 1,36×/día. Bruto −0,5 pb/día; neto −9,9 pb/día (maker −5,5). Sharpe −1,92, WF −1,91,
+  maxDD −91 %, costos ×2 −456 %, DSR 0,00 con N = 517, 7 y 18. Corr con el set ≤ 0,11. OOS −17,8 %. m = 24/36 y retraso 1 d sin cambio de signo.
+  **Refutada.** N vigente 516 → 517.
