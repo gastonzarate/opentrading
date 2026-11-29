@@ -840,3 +840,161 @@ Mitades F1: H1 +136 %, H2 +46 %: decae pero sigue positiva. En bear gana poco (+
 **Conclusión.** Ninguna pasa §5.1: no hay ficha ni tarea a @validacion. F1 es la primera señal HF con WF ≥ 0,5, robusta, ≥ 2 ops/sem
 hoy y sin correlación con la 6, X7 ni R7c; le falta Sharpe (0,92 vs ≈ 1,2 que pide el DSR con N 504). Queda en observación, sin ajustar
 nada sobre ella (cualquier cambio sería ensayo nuevo y subiría N).
+
+## Ronda 9 · réplicas literales de papers (@investigacion, T-35) — 2026-11-29 · L1 Shen-Urquhart-Wang y L17 Bouri et al. refutadas; L2-L4, L6, L15, L18 por leer
+Registro de papers `research/literature/REGISTRY.md` y pre-registro `research/round4_hf/PREREG_9.md` (commit f3d6159, antes de correr).
+Código `run_round9.py`; resultados `out/results_9.json`, series `out/daily_9_L1*.csv`. BTCUSDT perpetuo, velas 15m, IS 2020-01 → 2026-05,
+OOS 2026-06-01 → 2026-11-28 (ya mirado, no decide). Posición 21:30 → 22:00 UTC (última media hora antes de las 5 pm EST), 1× nocional,
+sin funding (no cruza 00/08/16 UTC; verificado: funding sumado = 0). Apertura declarada 14:30 UTC. La Tabla 1 del paper (leída después de correr) da 9:00-9:40 EST = 14:00-14:40 UTC según exchange;
+la variante 14:00 UTC ya estaba en la robustez y da lo mismo (L1a SR −4,86).
+**N nuevo = 3 (L1a, L1b, L1c); N vigente 510 → 513.** §2.2-bis: N = 16 papers del registro (y N = 3 reglas corridas, también reportado).
+
+| id | regla (paper ec. 7-8) | trades IS | ops/sem (IS · bear · últ. 90 d) | bruto/trade | neto/trade 0,14 % · 0,075 % | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=513 · N=16 · N=3 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L1a | signo r_ONFH (cierre 22:00 d−1 → 15:00) | 2.342 | 7,0 · 7,0 · 7,1 | +0,015 % | −0,125 % · −0,060 % | −4,74 | −95 % | −5,97 | −621 % | 0,00 · 0,00 · 0,00 | 0,01 · −0,02 · 0,01 · 0,05 | 181 tr, −21,8 % | **refutada** |
+| L1b | contra el signo de r_SLH (21:00 → 21:30) | 2.342 | 7,0 · 7,0 · 7,1 | +0,003 % | −0,137 % · −0,072 % | −5,18 | −96 % | −6,45 | −648 % | 0,00 · 0,00 · 0,00 | −0,01 · −0,02 · 0,02 · 0,04 | 181 tr, −30,1 % | **refutada** |
+| L1c | ambas de acuerdo, si no fuera | 1.186 | 3,5 · 3,4 · 3,3 | +0,018 % | −0,122 % · −0,057 % | −3,60 | −77 % | −4,50 | −311 % | 0,00 · 0,00 · 0,00 | 0,00 · −0,03 · 0,03 · 0,07 | 86 tr, −12,7 % | **refutada** |
+
+±30 min (solo robustez): apertura 14:00/15:00 y cierre 21:30/22:30 dan Sharpe entre −3,4 y −5,7; neto/trade entre −0,11 % y −0,15 %. Ninguna celda cambia de signo.
+Lectura: el bruto en Binance perp 2020-2026 es 0,3-1,8 pb por trade, por debajo incluso de los 3-10 pb que el paper reporta como break-even
+(BTC/USD spot, otra muestra). Con 14 pb RT o 7,5 pb maker pierde siempre, como se esperaba en el pre-registro. Frecuencia sobra (7 ops/sem) y
+la correlación con el set es ~0, pero no hay ventaja que cubra costos.
+
+### L17 · Bouri, Lau, Saeed, Wang y Zhao (2021), IRFA — curvas de retorno intradía (FPAR), refutada
+Pre-registro commit 3b3c4a5 (antes de correr). Código `run_round9b.py`; resultados `out/results_9b.json`, serie `out/daily_9_L17.csv`.
+BTCUSDT perp, grilla 15m (el paper usa 5m; declarado), ventana móvil S=182 d, FPCA con K para ≥ 90 % de varianza (K medio 2,5; rango 2-3),
+Ljung-Box lag 1 al 5 % por score → AR(1), si no 0. Long en el mínimo pronosticado, salida en el máximo posterior, mismo día UTC; solo long (como el paper).
+Hold medio 46 velas (11,5 h); cruza funding de 08/16 UTC (sumado |funding| 0,38 de nocional en IS). **N nuevo = 1; N vigente 513 → 514.** §2.2-bis: N = 4 reglas corridas (también con 18 filas del registro).
+
+| id | regla | trades IS | ops/sem (IS · bear · últ. 90 d) | bruto/trade | neto/trade 0,14 % · 0,075 % | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=514 · N=4 · N=18 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L17 | FPAR S=182, long u_min → u_max | 2.108 | 6,3 · 5,6 · 7,1 | +0,129 % | −0,028 % · +0,037 % | −0,25 | −90 % | −0,90 | −355 % | 0,00 · 0,05 · 0,01 | −0,13 · −0,04 · −0,08 · 0,02 | 181 tr, −30,4 %, SR −2,78 | **refutada** |
+
+S=146 / S=218 (solo robustez): Sharpe −0,42 / −0,55, neto/trade −0,047 % / −0,067 %. Mitades IS −3 % / −57 %; bajista −77 % (net −0,09 %/trade), alcista +17 %.
+Lectura: el bruto de 12,9 pb/trade es casi todo beta larga de BTC en una muestra alcista (en bajista pierde) y no cubre 14 pb RT + funding.
+Con maker daría +3,7 pb/trade y Sharpe 0,32, pero la entrada y salida a hora fija no admiten esperar un límite, y aun así fallaría WF y DSR.
+Como esperaba el pre-registro (el paper con 0,03 % de fee ya perdía un tercio del Sharpe y se aplanaba después de 2017).
+
+### L18 · Wu y Pinsky (2026), JRFM 19(9):692 — sesiones de 12 h, L18a refutada, L18b débil (beta de ETH)
+Pre-registro commit 721532d (antes de correr). Código `run_round9c.py`; resultados `out/results_9c.json`, series `out/daily_9_L18a.csv` y `out/daily_9_L18b.csv`.
+Reglas seleccionadas por el paper (no elijo nada): L18a BTC, día desde 08:00 UTC, (noche, día) = (Reversal, Reversal); L18b ETH, día desde 05:00 UTC, (Long, Reversal).
+Reversal = −signo del retorno de la misma sesión del día anterior. Perpetuos de Binance, sesiones consecutivas del mismo signo = una posición, funding real.
+**N nuevo = 2; N vigente 514 → 516.** §2.2-bis: N = 6 reglas corridas (también con 18 filas del registro).
+
+| id | regla | trades IS | ops/sem (IS · bear · últ. 90 d) | bruto/trade | neto/trade 0,14 % · 0,075 % | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=516 · N=6 · N=18 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L18a | BTC Rev/Rev, h=08 | 1.212 | 3,6 · 3,7 · 3,7 | +0,061 % | −0,045 % · +0,021 % | −0,20 | −73 % | 0,01 | −224 % | 0,00 · 0,04 · 0,01 | 0,20 · 0,05 · 0,04 · −0,14 | 99 tr, −20,3 %, SR −1,28 | **refutada** |
+| L18b | ETH Long/Rev, h=05 | 1.189 | 3,6 · 3,4 · 3,4 | +0,476 % | +0,290 % · +0,355 % | 0,81 | −78 % | 0,42 | +199 % | 0,16 · 0,77 · 0,58 | −0,21 · −0,11 · −0,27 · −0,15 | 96 tr, −19,9 %, SR −1,05 | **débil** |
+
+h ± 1 hora (solo robustez): L18a Sharpe 0,23 / −0,41; L18b 0,70 / 0,67.
+Lectura: L18a pierde con costos (bruto 6 pb/trade) en ambas mitades, como el holdout BTC del propio paper. L18b es casi toda beta larga de ETH:
+la noche está siempre comprada; correlación diaria con ETH buy-and-hold 0,88, y su Sharpe IS (0,81) queda por debajo del buy-and-hold (0,94) con el mismo maxDD (−78 % vs −79 %).
+Falla WF ≥ 0,5 (0,42) y DSR con N vigente (0,16). Con N = 6 el DSR es 0,77, pero no pasa §2.2-bis porque WF también falla, y el OOS (jun-nov 2026, bajista) es −19,9 %.
+No hay candidata ni aviso a @lead por §2.2-bis.
+
+### L15 · Bianchi, Babiak y Dickerson (2022), JBF — reversión diaria condicionada a volumen bajo (EW), refutada
+Pre-registro commit 1576229 (antes de correr). Código `run_round9d.py`; resultados `out/results_9d.json`, serie `out/daily_9_L15.csv`.
+Universo mensual: 100 perpetuos USDT-M más líquidos por Amihud del mes anterior, ≥ 365 días de historia, sin stablecoins/oro (data.binance.vision con deslistados).
+Doble orden 3×3 (retorno de ayer, luego volumen sin tendencia m = 30 estandarizado); long (retorno bajo, volumen bajo), short (retorno alto, volumen bajo), EW, dollar-neutral, rebalanceo diario al cierre.
+**N nuevo = 1; N vigente 516 → 517.** §2.2-bis: N = 7 reglas corridas (también con 18).
+
+| id | trades (altas) IS | ops/sem (IS · bear · últ. 90 d) | giro diario | bruto/día | neto/día 0,14 % · maker | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=517 · N=7 · N=18 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L15 | 32.252 | 96 · 94 · 130 | 1,36× | −0,005 % | −0,099 % · −0,055 % | −1,92 | −91 % | −1,91 | −456 % | 0,00 · 0,00 · 0,00 | 0,00 · −0,10 · −0,04 · −0,11 | 154 d, −17,8 %, SR −1,85 | **refutada** |
+
+m = 24 / 36 y entrada con 1 día de retraso (solo robustez): Sharpe −2,15 / −2,05 / −1,71.
+Lectura: en perpetuos de Binance 2020-2026 la reversión diaria condicionada a volumen bajo no existe ni en bruto (−0,5 pb/día), y el giro de 1,36× diario cuesta ~9,5 pb/día.
+El 1,22 %/día del paper vive en pares USD agregados de CryptoCompare 2017-2022, con monedas chicas que acá no están o no son operables.
+
+Pendiente en la ronda: L3 y L6 (ver abajo). L2 y L4 se leyeron en SSRN.
+
+### L2 · Wen, Bouri, Xu y Zhao (2022), NAJEF — timing horario ec. (8) en BTC, 5 pares, refutadas
+Pre-registro commit d82d81f (antes de correr). Código `run_round9e.py`; resultados `out/results_9e.json`, series `out/daily_9_L2*.csv`.
+Regla: en la hora j, long si β·r_i ≥ 0, short si < 0; β expansivo re-estimado cada mes (180 d de calentamiento); BTCUSDT perpetuo; 1 trade/día por par.
+Pares: los 5 que el paper declara con valor económico (Tabla 7). **N nuevo = 5; N vigente 517 → 522.** §2.2-bis: N = 12 reglas corridas (también con 18).
+
+| id | trades IS | ops/sem (IS · bear · últ. 90 d) | bruto/trade | neto/trade 0,14 % · maker | Sharpe IS | WF SR | costos×2 PnL | DSR v2 N=522 · N=12 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| L2a r3→r5 | 2.161 | 6,5 · 5,8 · 7,1 | −0,1 pb | −14,1 · −7,6 pb | −5,24 | −7,24 | −607 % | 0,00 · 0,00 | −0,01 · −0,07 · −0,03 · −0,02 | 181 tr, −20,6 %, SR −6,3 | **refutada** |
+| L2b r3→r15 | 2.161 | 6,5 · 5,8 · 7,1 | −3,4 pb | −17,4 · −10,9 pb | −3,74 | −4,00 | −679 % | 0,00 · 0,00 | 0,01 · 0,00 · 0,04 · −0,03 | 181 tr, −41,5 %, SR −6,3 | **refutada** |
+| L2c r8→r22 | 2.161 | 6,5 · 5,8 · 7,1 | +1,0 pb | −13,0 · −6,5 pb | −3,84 | −4,78 | −583 % | 0,00 · 0,00 | −0,04 · −0,01 · 0,06 · 0,06 | 181 tr, −15,5 %, SR −4,1 | **refutada** |
+| L2d r12→r13 | 2.161 | 6,5 · 5,8 · 7,1 | +1,9 pb | −12,1 · −5,6 pb | −3,13 | −4,54 | −564 % | 0,00 · 0,00 | −0,02 · 0,05 · −0,08 · −0,03 | 181 tr, −40,2 %, SR −8,8 | **refutada** |
+| L2e r22→r23 | 2.161 | 6,5 · 5,8 · 7,1 | +0,8 pb | −13,2 · −6,7 pb | −4,07 | −4,50 | −589 % | 0,00 · 0,00 | 0,02 · −0,05 · −0,03 · −0,01 | 181 tr, −25,1 %, SR −6,6 | **refutada** |
+
+Entrada 15 min tarde (solo robustez): Sharpe −6,0 / −3,7 / −4,1 / −3,2 / −4,9. PnL en suma de % por trade a 1× nocional.
+Lectura: el bruto por trade en perpetuos 2020-2026 va de −3,4 a +1,9 pb, contra 14 pb RT (y 7,5 pb maker). Ni con maker sale positivo. Coincide con la Tabla 7 del paper (2-9 pb brutos/día en Bitstamp 2013-2020).
+
+### L4 · Baur et al. (2019), FRL — descartado sin regla
+Leído en SSRN 3088472: documenta volumen por hora, más volumen con la bolsa de EE. UU. abierta y efecto lunes en retornos; los autores concluyen que no hay patrón de precio explotable. No hay regla de trading que replicar (y el lunes es 1 op/sem).
+
+### L19 · Long, Zaremba, Demir, Szczygielski y Vasenin (2020), FRL — seasonality cross-section SEAS (EW), refutada
+Pre-registro commit f10a292 (antes de correr). Código `run_round9f.py`; resultados `out/results_9f.json`, serie `out/daily_9_L19.csv`.
+SEAS = media de los log-retornos de t−7, t−14, …, t−140 (ec. 1); quintiles diarios; long Q5 / short Q1, EW, dollar-neutral, rebalanceo diario al cierre.
+Universo declarado (sin market cap): 150 perpetuos USDT-M con mayor volumen medio de 30 días, SEAS completo, precio > 0,005, ≥ 20 pares (data.binance.vision con deslistados).
+**N nuevo = 1; N vigente 523 → 524** (incluye B1 de @quant). §2.2-bis: N = 14 reglas corridas (también con 21 filas del registro).
+
+| id | trades (altas) IS | ops/sem (IS · bear · últ. 90 d) | giro diario | bruto/día | neto/día 0,14 % · maker | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=524 · N=14 · N=21 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L19 | 83.130 | 249 · 227 · 305 | 1,46× | −0,052 % | −0,151 % · −0,104 % | −2,59 | −98 % | −3,21 | −593 % | 0,00 · 0,00 · 0,00 | 0,03 · 0,02 · 0,04 · −0,03 | 154 d, −4,0 %, SR −0,33 | **refutada** |
+
+16 / 24 semanas y entrada con 1 día de retraso (solo robustez): Sharpe −2,78 / −2,61 / −2,20. Mitades IS −171 % / −183 %.
+Lectura: en perpetuos de Binance 2020-2026 el efecto tiene signo contrario ya en bruto (−5,2 pb/día) y el giro de 1,46× diario cuesta ~10 pb/día más.
+El +0,31 %/día del paper (EW, 2016-2019, 151 monedas de CoinMarketCap elegidas por tamaño a dic-2019) no aparece fuera de esa muestra.
+
+### L20 · Kitron (2026), arXiv 2608.21888 — descartado
+Reversión a 15 min en 183 pares de Binance: el propio paper mide 1,3 pb brutos por trade y concluye que no cubre 5 pb de costo; con 14 pb RT cubriría < 10 %. Es una medición (AUC), sin reglas de salida.
+
+### Pendientes de la ronda
+- L3 Zaremba et al. 2021 (IRFA, CC BY): ScienceDirect pide captcha desde el Chrome de la persona y ResearchGate no tiene el texto. Sin la sección de método no se corre.
+- L6 Liu-Tsyvinski-Wu 2022: sin market cap point-in-time, no se puede replicar el universo.
+
+### Ronda 9 · L21 Cortese (2021) reversión de la barra de 2 h en BTC + cierre de T-35 (@investigacion, 2026-11-30 00:20)
+Pre-registro commit d6f1a31 (PREREG_9.md §L21) antes de correr. Regla de la Fig. 10 del paper: al cierre de cada barra de 2 h, posición
+contraria al signo de su retorno, 1 barra, tamaño fijo. BTCUSDT, IS 2020-01 → 2026-05. Script `research/round4_hf/run_round9g.py`.
+
+| L21 | trades IS | ops/sem (todo · bajista · últ. 90 d) | bruto/trade | neto/trade 0,14 % · maker | Sharpe IS | WF 730/182 | costos ×2 | OOS | DSR v2 N=526 · 15 · 25 | corr 6/X7/R7c/F1 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 h, k=0, barras unidas | 7.565 | 22,6 · 22,7 · 21,2 | +2,1 pb | −12,1 pb · −5,6 pb | −3,21 | −4,92 | −1.976 % | 559 trades, −77 %, SR −5,98 | 0,00 · 0,00 · 0,00 | −0,05 / −0,01 / −0,08 / −0,21 | **refutada** |
+
+Robustez (no elige): barras ±1 h SR −3,38 / −3,39; regla literal sin unir (un RT por barra) neto −12,5 pb/trade, SR −8,85.
+El bruto de +2 pb/trade es un tercio del que muestra el paper (~6-7 pb en Bitstamp 2015-2018) y un séptimo del costo RT.
+Nota de implementación: con barras unidas, el motor no abre una posición en la misma barra en que cierra la anterior, así que una de cada dos
+corridas de señal se pierde (22,6 ops/sem en vez de ~40); la versión sin unir no tiene ese problema y da el mismo neto por trade.
+
+Territorio revisado en este run (REGISTRY L22-L24, descartados sin correr): order flow de cuartos de hora (Kim-Hansen 2026: 0,5 pb brutos, sin regla),
+liquidaciones y OI (6 papers, todos mediciones sin regla), funding fuera del carry (modelo teórico y nota de exchange, sin regla).
+
+**Cierre de T-35:** 15 reglas de paper corridas (L1a-c, L2a-e, L15, L17, L18a-b, L19, L21 + B1 de @quant), **0 edge, 0 débiles, 0 candidatas**.
+Ninguna pasa §5.1 con N vigente ni §2.2-bis (N = 15 o 25). **N vigente 526** (523 + L19 + A1 de T-37 + L21; L19 y A1 habían anotado 524 cada uno).
+Quedan bloqueados por acceso, no por resultado: L3 Zaremba et al. 2021 (texto ilegible, pedida API Elsevier) y L6 Liu-Tsyvinski-Wu 2022 (sin market cap point-in-time).
+
+### Ronda 9 · T-39 L6 Liu-Tsyvinski-Wu (2022) momentum de 3 semanas, quintiles VW (@investigacion, 2026-11-30 00:15)
+Pre-registro commit ce86589 (PREREG_9.md §L6) antes de correr. Regla del paper (§3.2, Tabla 4, nota 7): cada semana de calendario
+(52/año), quintiles por retorno de 3 semanas r_{3,0}, portafolios ponderados por market cap, long Q5 − short Q1, se mantiene una semana.
+Universo: perpetuos USDT-M de Binance con market cap ≥ USD 1 M según snapshots semanales históricos de CoinMarketCap (point-in-time,
+top 1.500, 356 snapshots usados). 346 semanas operadas desde 2020-03, ~48 pares por lado, peso máximo medio 24 % (BTC/ETH pesan).
+Script `research/round4_hf/run_round9h.py`. Una sola regla (N += 1).
+
+| L6 | altas IS | ops/sem (todo · bajista · últ. 90 d) | bruto/día | neto/día 0,14 % · maker | Sharpe IS | maxDD | WF 730/182 | costos ×2 | mitades | OOS (mirado) | DSR v2 N=527 · 16 · 25 | corr 6/X7/R7c/F1 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| r_{3,0} VW 5−1 | 12.887 | 38,5 · 37,2 · 88,1 | +7,7 pb | +6,4 pb · +6,9 pb | 0,71 | −39,5 % | SR 0,41 (+49 %) | +124 %, SR 0,58 | +94 % / +56 % | 153 d, −21 %, SR −1,99 | 0,10 · 0,50 · 0,42 | 0,06 / 0,13 / 0,13 / 0,11 | **débil** |
+
+Falla §5.1 por WF 0,41 < 0,5 y DSR 0,10 < 0,50 con N = 527. §2.2-bis aplica (corr con X7 0,13 < 0,5) pero da DSR 0,496 con N = 16: no pasa por 0,004.
+Robustez (no elige): entrada con 1 día de retraso SR 0,44; equal-weighted SR 0,35. El OOS de 2026 (−21 %) va en contra.
+Es la primera réplica de la ronda con bruto positivo y que sobrevive a costos ×2; el problema es el Sharpe (~0,7) y el drawdown, no los costos.
+Ojo con el dato: 2.502 cruces símbolo-precio descartados en total (~7 por semana) por diferir CMC/Binance más de ×2.
+
+### Ronda 9 · T-39 L3 Zaremba et al. (2021) reversión del último día, quintiles diarios (@investigacion, 2026-11-30 00:20)
+Pre-registro commit a8bcba2 (PREREG_9.md §L3) antes de correr. Regla (ec. 1 y Tabla 3): cada día, quintiles por el log-retorno de ayer;
+long el quintil perdedor, short el ganador, rebalanceo diario; L3a ponderado por market cap, L3b igual peso (el paper reporta las dos, N += 2).
+Mismo universo y market cap PIT que L6. Script `research/round4_hf/run_round9i.py`.
+
+| | altas IS | ops/sem (todo · bajista · últ. 90 d) | giro/día | bruto/día | neto/día 0,14 % · maker | Sharpe IS | WF | costos ×2 | OOS (mirado) | DSR v2 N=529 · 18 · 25 | corr 6/X7/R7c/F1/L15 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L3a VW | 130.339 | 390 · 391 · 1.086 | 1,58× | −5,5 pb | −16,2 · −11,1 pb | −1,70 | −1,96 | −640 % | −18 %, SR −1,16 | 0,00 · 0,00 · 0,00 | 0,03 / −0,14 / −0,11 / −0,29 / 0,27 | **refutada** |
+| L3b EW | 130.339 | 390 · 391 · 1.086 | 1,41× | +0,9 pb | −9,7 · −5,1 pb | −1,50 | −1,52 | −458 % | −11 %, SR −1,44 | 0,00 · 0,00 · 0,00 | 0,00 / −0,10 / −0,08 / −0,25 / 0,31 | **refutada** |
+
+Robustez (no elige): entrada 1 día tarde SR −1,14 (VW) / −1,53 (EW). En perpetuos de Binance la reversión diaria no existe con peso por
+market cap (bruto negativo: las grandes hacen momentum diario, como dice el propio paper en §5) y con igual peso da +0,9 pb contra ~14 pb de giro.
+
+**Cierre de T-39:** L6 débil (no candidata), L3a y L3b refutadas. N vigente **529**.

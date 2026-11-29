@@ -1,0 +1,603 @@
+{
+ "n_vigente": 522,
+ "n_rules_run": 12,
+ "n_registry": 18,
+ "hyp": {
+  "L2a": {
+   "c014": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.1408,
+     "gross_pct_trade": -0.0008,
+     "funding_sum": 0.0,
+     "win": 0.318,
+     "pnl_pct": -304.23,
+     "sharpe": -5.236,
+     "maxdd_pct": -95.36,
+     "h1_pnl": -143.08,
+     "h2_pnl": -161.15
+    },
+    "wf": {
+     "sharpe": -7.241,
+     "pnl_pct": -234.03,
+     "note": "regla sin par\u00e1metros: WF 730/182 = misma regla en cada segmento OOS 2022\u2192IS_END"
+    },
+    "dsr_v2_n_vigente": {
+     "T": 2161,
+     "n": 522,
+     "sr_ann": -5.47,
+     "skew": -2.32,
+     "kurt": 31.0,
+     "null_max_sr_ann": 1.26,
+     "dsr": 0.0,
+     "sr_required_ann": 1.86
+    },
+    "dsr_v2_n_rules_run": {
+     "T": 2161,
+     "n": 12,
+     "sr_ann": -5.47,
+     "skew": -2.32,
+     "kurt": 31.0,
+     "null_max_sr_ann": 0.684,
+     "dsr": 0.0,
+     "sr_required_ann": 1.258
+    },
+    "dsr_v2_n_registry": {
+     "T": 2161,
+     "n": 18,
+     "sr_ann": -5.47,
+     "skew": -2.32,
+     "kurt": 31.0,
+     "null_max_sr_ann": 0.762,
+     "dsr": 0.0,
+     "sr_required_ann": 1.339
+    },
+    "corr": {
+     "e6": -0.008,
+     "X7": -0.068,
+     "R7c": -0.032,
+     "F1": -0.016
+    },
+    "bear": {
+     "pnl_pct": -136.89,
+     "trades": 882,
+     "ops_week": 5.8,
+     "net_pct_trade": -0.1552
+    },
+    "oos": {
+     "trades": 181,
+     "pnl_pct": -20.62,
+     "sharpe": -6.275
+    },
+    "ops_week_last90": 7.08,
+    "robust": {
+     "entry+15m": {
+      "sharpe": -6.0,
+      "net_pct_trade": -0.1432
+     }
+    }
+   },
+   "maker": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.0758,
+     "gross_pct_trade": -0.0008,
+     "funding_sum": 0.0,
+     "win": 0.415,
+     "pnl_pct": -163.76,
+     "sharpe": -2.825,
+     "maxdd_pct": -81.11,
+     "h1_pnl": -78.73,
+     "h2_pnl": -85.03
+    }
+   },
+   "x2": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.2808,
+     "gross_pct_trade": -0.0008,
+     "funding_sum": 0.0,
+     "win": 0.177,
+     "pnl_pct": -606.77,
+     "sharpe": -10.347,
+     "maxdd_pct": -99.78,
+     "h1_pnl": -281.68,
+     "h2_pnl": -325.09
+    }
+   },
+   "checks": {
+    "trades>=100": true,
+    "pnl>0": false,
+    "halves>0": false,
+    "wf>=0.5": false,
+    "x2>=0": false,
+    "dsr_v2>=0.50": false,
+    "ops_last90>=2": true,
+    "corr<0.5": true
+   },
+   "candidate_5_1": false,
+   "pass_2_2_bis": false,
+   "verdict": "refutada"
+  },
+  "L2b": {
+   "c014": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.174,
+     "gross_pct_trade": -0.034,
+     "funding_sum": 0.0,
+     "win": 0.371,
+     "pnl_pct": -376.09,
+     "sharpe": -3.741,
+     "maxdd_pct": -97.86,
+     "h1_pnl": -195.49,
+     "h2_pnl": -180.6
+    },
+    "wf": {
+     "sharpe": -4.004,
+     "pnl_pct": -267.18,
+     "note": "regla sin par\u00e1metros: WF 730/182 = misma regla en cada segmento OOS 2022\u2192IS_END"
+    },
+    "dsr_v2_n_vigente": {
+     "T": 2161,
+     "n": 522,
+     "sr_ann": -3.901,
+     "skew": 0.03,
+     "kurt": 13.1,
+     "null_max_sr_ann": 1.26,
+     "dsr": 0.0,
+     "sr_required_ann": 1.793
+    },
+    "dsr_v2_n_rules_run": {
+     "T": 2161,
+     "n": 12,
+     "sr_ann": -3.901,
+     "skew": 0.03,
+     "kurt": 13.1,
+     "null_max_sr_ann": 0.684,
+     "dsr": 0.0,
+     "sr_required_ann": 1.214
+    },
+    "dsr_v2_n_registry": {
+     "T": 2161,
+     "n": 18,
+     "sr_ann": -3.901,
+     "skew": 0.03,
+     "kurt": 13.1,
+     "null_max_sr_ann": 0.762,
+     "dsr": 0.0,
+     "sr_required_ann": 1.292
+    },
+    "corr": {
+     "e6": 0.007,
+     "X7": -0.002,
+     "R7c": 0.038,
+     "F1": -0.028
+    },
+    "bear": {
+     "pnl_pct": -150.84,
+     "trades": 882,
+     "ops_week": 5.8,
+     "net_pct_trade": -0.171
+    },
+    "oos": {
+     "trades": 181,
+     "pnl_pct": -41.53,
+     "sharpe": -6.339
+    },
+    "ops_week_last90": 7.08,
+    "robust": {
+     "entry+15m": {
+      "sharpe": -3.721,
+      "net_pct_trade": -0.1576
+     }
+    }
+   },
+   "maker": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.109,
+     "gross_pct_trade": -0.034,
+     "funding_sum": 0.0,
+     "win": 0.431,
+     "pnl_pct": -235.63,
+     "sharpe": -2.346,
+     "maxdd_pct": -91.31,
+     "h1_pnl": -131.14,
+     "h2_pnl": -104.49
+    }
+   },
+   "x2": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.314,
+     "gross_pct_trade": -0.034,
+     "funding_sum": 0.0,
+     "win": 0.268,
+     "pnl_pct": -678.63,
+     "sharpe": -6.725,
+     "maxdd_pct": -99.9,
+     "h1_pnl": -334.09,
+     "h2_pnl": -344.54
+    }
+   },
+   "checks": {
+    "trades>=100": true,
+    "pnl>0": false,
+    "halves>0": false,
+    "wf>=0.5": false,
+    "x2>=0": false,
+    "dsr_v2>=0.50": false,
+    "ops_last90>=2": true,
+    "corr<0.5": true
+   },
+   "candidate_5_1": false,
+   "pass_2_2_bis": false,
+   "verdict": "refutada"
+  },
+  "L2c": {
+   "c014": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.1298,
+     "gross_pct_trade": 0.0102,
+     "funding_sum": 0.0,
+     "win": 0.329,
+     "pnl_pct": -280.54,
+     "sharpe": -3.835,
+     "maxdd_pct": -94.22,
+     "h1_pnl": -128.7,
+     "h2_pnl": -151.84
+    },
+    "wf": {
+     "sharpe": -4.779,
+     "pnl_pct": -228.65,
+     "note": "regla sin par\u00e1metros: WF 730/182 = misma regla en cada segmento OOS 2022\u2192IS_END"
+    },
+    "dsr_v2_n_vigente": {
+     "T": 2161,
+     "n": 522,
+     "sr_ann": -4.0,
+     "skew": -0.15,
+     "kurt": 12.4,
+     "null_max_sr_ann": 1.26,
+     "dsr": 0.0,
+     "sr_required_ann": 1.797
+    },
+    "dsr_v2_n_rules_run": {
+     "T": 2161,
+     "n": 12,
+     "sr_ann": -4.0,
+     "skew": -0.15,
+     "kurt": 12.4,
+     "null_max_sr_ann": 0.684,
+     "dsr": 0.0,
+     "sr_required_ann": 1.217
+    },
+    "dsr_v2_n_registry": {
+     "T": 2161,
+     "n": 18,
+     "sr_ann": -4.0,
+     "skew": -0.15,
+     "kurt": 12.4,
+     "null_max_sr_ann": 0.762,
+     "dsr": 0.0,
+     "sr_required_ann": 1.295
+    },
+    "corr": {
+     "e6": -0.042,
+     "X7": -0.011,
+     "R7c": 0.061,
+     "F1": 0.059
+    },
+    "bear": {
+     "pnl_pct": -139.43,
+     "trades": 882,
+     "ops_week": 5.8,
+     "net_pct_trade": -0.1581
+    },
+    "oos": {
+     "trades": 181,
+     "pnl_pct": -15.47,
+     "sharpe": -4.051
+    },
+    "ops_week_last90": 7.08,
+    "robust": {
+     "entry+15m": {
+      "sharpe": -4.148,
+      "net_pct_trade": -0.1266
+     }
+    }
+   },
+   "maker": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.0648,
+     "gross_pct_trade": 0.0102,
+     "funding_sum": 0.0,
+     "win": 0.408,
+     "pnl_pct": -140.07,
+     "sharpe": -1.917,
+     "maxdd_pct": -76.59,
+     "h1_pnl": -64.35,
+     "h2_pnl": -75.73
+    }
+   },
+   "x2": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.2698,
+     "gross_pct_trade": 0.0102,
+     "funding_sum": 0.0,
+     "win": 0.224,
+     "pnl_pct": -583.08,
+     "sharpe": -7.926,
+     "maxdd_pct": -99.72,
+     "h1_pnl": -267.3,
+     "h2_pnl": -315.78
+    }
+   },
+   "checks": {
+    "trades>=100": true,
+    "pnl>0": false,
+    "halves>0": false,
+    "wf>=0.5": false,
+    "x2>=0": false,
+    "dsr_v2>=0.50": false,
+    "ops_last90>=2": true,
+    "corr<0.5": true
+   },
+   "candidate_5_1": false,
+   "pass_2_2_bis": false,
+   "verdict": "refutada"
+  },
+  "L2d": {
+   "c014": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.1211,
+     "gross_pct_trade": 0.0189,
+     "funding_sum": 0.0,
+     "win": 0.368,
+     "pnl_pct": -261.61,
+     "sharpe": -3.133,
+     "maxdd_pct": -93.09,
+     "h1_pnl": -119.01,
+     "h2_pnl": -142.6
+    },
+    "wf": {
+     "sharpe": -4.535,
+     "pnl_pct": -203.31,
+     "note": "regla sin par\u00e1metros: WF 730/182 = misma regla en cada segmento OOS 2022\u2192IS_END"
+    },
+    "dsr_v2_n_vigente": {
+     "T": 2161,
+     "n": 522,
+     "sr_ann": -3.266,
+     "skew": -3.16,
+     "kurt": 48.6,
+     "null_max_sr_ann": 1.26,
+     "dsr": 0.0,
+     "sr_required_ann": 1.89
+    },
+    "dsr_v2_n_rules_run": {
+     "T": 2161,
+     "n": 12,
+     "sr_ann": -3.266,
+     "skew": -3.16,
+     "kurt": 48.6,
+     "null_max_sr_ann": 0.684,
+     "dsr": 0.0,
+     "sr_required_ann": 1.277
+    },
+    "dsr_v2_n_registry": {
+     "T": 2161,
+     "n": 18,
+     "sr_ann": -3.266,
+     "skew": -3.16,
+     "kurt": 48.6,
+     "null_max_sr_ann": 0.762,
+     "dsr": 0.0,
+     "sr_required_ann": 1.359
+    },
+    "corr": {
+     "e6": -0.017,
+     "X7": 0.052,
+     "R7c": -0.078,
+     "F1": -0.027
+    },
+    "bear": {
+     "pnl_pct": -97.34,
+     "trades": 882,
+     "ops_week": 5.8,
+     "net_pct_trade": -0.1104
+    },
+    "oos": {
+     "trades": 181,
+     "pnl_pct": -40.17,
+     "sharpe": -8.81
+    },
+    "ops_week_last90": 7.08,
+    "robust": {
+     "entry+15m": {
+      "sharpe": -3.221,
+      "net_pct_trade": -0.1179
+     }
+    }
+   },
+   "maker": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.0561,
+     "gross_pct_trade": 0.0189,
+     "funding_sum": 0.0,
+     "win": 0.452,
+     "pnl_pct": -121.15,
+     "sharpe": -1.452,
+     "maxdd_pct": -71.92,
+     "h1_pnl": -54.66,
+     "h2_pnl": -66.48
+    }
+   },
+   "x2": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.2611,
+     "gross_pct_trade": 0.0189,
+     "funding_sum": 0.0,
+     "win": 0.242,
+     "pnl_pct": -564.15,
+     "sharpe": -6.728,
+     "maxdd_pct": -99.67,
+     "h1_pnl": -257.61,
+     "h2_pnl": -306.54
+    }
+   },
+   "checks": {
+    "trades>=100": true,
+    "pnl>0": false,
+    "halves>0": false,
+    "wf>=0.5": false,
+    "x2>=0": false,
+    "dsr_v2>=0.50": false,
+    "ops_last90>=2": true,
+    "corr<0.5": true
+   },
+   "candidate_5_1": false,
+   "pass_2_2_bis": false,
+   "verdict": "refutada"
+  },
+  "L2e": {
+   "c014": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.1324,
+     "gross_pct_trade": 0.0076,
+     "funding_sum": 0.0,
+     "win": 0.354,
+     "pnl_pct": -286.01,
+     "sharpe": -4.069,
+     "maxdd_pct": -94.54,
+     "h1_pnl": -127.21,
+     "h2_pnl": -158.81
+    },
+    "wf": {
+     "sharpe": -4.503,
+     "pnl_pct": -208.19,
+     "note": "regla sin par\u00e1metros: WF 730/182 = misma regla en cada segmento OOS 2022\u2192IS_END"
+    },
+    "dsr_v2_n_vigente": {
+     "T": 2161,
+     "n": 522,
+     "sr_ann": -4.244,
+     "skew": -0.8,
+     "kurt": 12.2,
+     "null_max_sr_ann": 1.26,
+     "dsr": 0.0,
+     "sr_required_ann": 1.813
+    },
+    "dsr_v2_n_rules_run": {
+     "T": 2161,
+     "n": 12,
+     "sr_ann": -4.244,
+     "skew": -0.8,
+     "kurt": 12.2,
+     "null_max_sr_ann": 0.684,
+     "dsr": 0.0,
+     "sr_required_ann": 1.227
+    },
+    "dsr_v2_n_registry": {
+     "T": 2161,
+     "n": 18,
+     "sr_ann": -4.244,
+     "skew": -0.8,
+     "kurt": 12.2,
+     "null_max_sr_ann": 0.762,
+     "dsr": 0.0,
+     "sr_required_ann": 1.306
+    },
+    "corr": {
+     "e6": 0.02,
+     "X7": -0.046,
+     "R7c": -0.029,
+     "F1": -0.006
+    },
+    "bear": {
+     "pnl_pct": -108.49,
+     "trades": 882,
+     "ops_week": 5.8,
+     "net_pct_trade": -0.123
+    },
+    "oos": {
+     "trades": 181,
+     "pnl_pct": -25.08,
+     "sharpe": -6.646
+    },
+    "ops_week_last90": 7.08,
+    "robust": {
+     "entry+15m": {
+      "sharpe": -4.856,
+      "net_pct_trade": -0.1377
+     }
+    }
+   },
+   "maker": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.0674,
+     "gross_pct_trade": 0.0076,
+     "funding_sum": 0.0,
+     "win": 0.441,
+     "pnl_pct": -145.55,
+     "sharpe": -2.073,
+     "maxdd_pct": -78.15,
+     "h1_pnl": -62.86,
+     "h2_pnl": -82.69
+    }
+   },
+   "x2": {
+    "is": {
+     "trades": 2161,
+     "ops_week": 6.46,
+     "net_pct_trade": -0.2724,
+     "gross_pct_trade": 0.0076,
+     "funding_sum": 0.0,
+     "win": 0.236,
+     "pnl_pct": -588.55,
+     "sharpe": -8.321,
+     "maxdd_pct": -99.73,
+     "h1_pnl": -265.81,
+     "h2_pnl": -322.75
+    }
+   },
+   "checks": {
+    "trades>=100": true,
+    "pnl>0": false,
+    "halves>0": false,
+    "wf>=0.5": false,
+    "x2>=0": false,
+    "dsr_v2>=0.50": false,
+    "ops_last90>=2": true,
+    "corr<0.5": true
+   },
+   "candidate_5_1": false,
+   "pass_2_2_bis": false,
+   "verdict": "refutada"
+  }
+ },
+ "data_end": "2026-11-28"
+}

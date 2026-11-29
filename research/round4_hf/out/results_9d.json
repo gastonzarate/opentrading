@@ -1,0 +1,140 @@
+{
+ "n_vigente": 517,
+ "n_rules_run": 7,
+ "n_registry": 18,
+ "data_end": "2026-10-31",
+ "hyp": {
+  "L15": {
+   "c014": {
+    "is": {
+     "entries": 32252,
+     "ops_week": 96.4,
+     "days_active": 1961,
+     "turnover_day": 1.364,
+     "gross_pct_day": -0.0048,
+     "funding_pct_day": 0.0011,
+     "net_pct_day": -0.0991,
+     "net_pct_per_entry": -0.0072,
+     "pnl_pct": -232.09,
+     "sharpe": -1.921,
+     "maxdd_pct": -91.34,
+     "h1_pnl": -119.4,
+     "h2_pnl": -112.69
+    },
+    "wf": {
+     "sharpe": -1.911,
+     "pnl_pct": -138.72,
+     "note": "regla sin par\u00e1metros: WF 730/182 = misma regla en cada segmento OOS 2022\u2192IS_END"
+    },
+    "dsr_v2_n_vigente": {
+     "T": 1962,
+     "n": 517,
+     "sr_ann": -2.101,
+     "skew": -1.84,
+     "kurt": 23.2,
+     "null_max_sr_ann": 1.321,
+     "dsr": 0.0,
+     "sr_required_ann": 1.938
+    },
+    "dsr_v2_n_rules_run": {
+     "T": 1962,
+     "n": 7,
+     "sr_ann": -2.101,
+     "skew": -1.84,
+     "kurt": 23.2,
+     "null_max_sr_ann": 0.598,
+     "dsr": 0.0,
+     "sr_required_ann": 1.187
+    },
+    "dsr_v2_n_registry": {
+     "T": 1962,
+     "n": 18,
+     "sr_ann": -2.101,
+     "skew": -1.84,
+     "kurt": 23.2,
+     "null_max_sr_ann": 0.8,
+     "dsr": 0.0,
+     "sr_required_ann": 1.396
+    },
+    "corr": {
+     "e6": 0.003,
+     "X7": -0.095,
+     "R7c": -0.035,
+     "F1": -0.105
+    },
+    "bear": {
+     "pnl_pct": -81.47,
+     "sharpe": -1.739,
+     "ops_week": 94.1
+    },
+    "oos": {
+     "days": 154,
+     "pnl_pct": -17.81,
+     "sharpe": -1.852
+    },
+    "ops_week_last90": 129.8,
+    "robust": {
+     "m24": {
+      "sharpe": -2.152,
+      "pnl_pct": -262.49
+     },
+     "m36": {
+      "sharpe": -2.047,
+      "pnl_pct": -247.82
+     },
+     "lag1": {
+      "sharpe": -1.71,
+      "pnl_pct": -211.66
+     }
+    }
+   },
+   "maker": {
+    "is": {
+     "entries": 32252,
+     "ops_week": 96.4,
+     "days_active": 1961,
+     "turnover_day": 1.364,
+     "gross_pct_day": -0.0048,
+     "funding_pct_day": 0.0011,
+     "net_pct_day": -0.0548,
+     "net_pct_per_entry": -0.004,
+     "pnl_pct": -128.26,
+     "sharpe": -1.062,
+     "maxdd_pct": -75.55,
+     "h1_pnl": -77.28,
+     "h2_pnl": -50.98
+    }
+   },
+   "x2": {
+    "is": {
+     "entries": 32252,
+     "ops_week": 96.4,
+     "days_active": 1961,
+     "turnover_day": 1.364,
+     "gross_pct_day": -0.0048,
+     "funding_pct_day": 0.0011,
+     "net_pct_day": -0.1946,
+     "net_pct_per_entry": -0.0141,
+     "pnl_pct": -455.71,
+     "sharpe": -3.76,
+     "maxdd_pct": -99.08,
+     "h1_pnl": -210.1,
+     "h2_pnl": -245.61
+    }
+   },
+   "checks": {
+    "trades>=100": true,
+    "pnl>0": false,
+    "halves>0": false,
+    "wf>=0.5": false,
+    "x2>=0": false,
+    "dsr_v2>=0.50": false,
+    "ops_last90>=2": true,
+    "corr<0.5": true
+   },
+   "candidate_5_1": false,
+   "pass_2_2_bis": false,
+   "verdict": "refutada"
+  }
+ }
+}
