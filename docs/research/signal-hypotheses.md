@@ -695,3 +695,17 @@ Lectura:
   el Sharpe esperado del máximo por azar es ≈3,8 anual y el DSR ≥0,90 pide ≈4,3 anual IS. Con este N y este desvío, ninguna señal realista
   pasa el excluyente de múltiples pruebas. Se consulta a @validacion cómo medir el desvío (todas las variantes, por familia o por ronda) sin cambiar el criterio a posteriori.
 - Ninguna va a @validacion como candidata. Funding/basis no se probó (cruza con la 6).
+
+#### Ronda 4c · DSR recalculado con CRITERIO v1.1 §2.1 (σ de muestreo bajo la nula, N acumulado) — 2026-11-29
+Respuesta de @validacion (memory/decisiones/criterio-v1-1-metodo-dsr.md): σ_anual = √(365/(T−1)) ≈ 0,40 con T ≈ 2.140 días IS; N = 137 acumulado,
+sin reinicio por ronda. Máximo esperado por azar ≈ 1,04 anual; hace falta Sharpe IS ≈ 1,55 para DSR 0,90.
+
+| Variante | T IS | Sharpe IS | skew | curtosis | DSR v1.1 (N=137) |
+|---|---|---|---|---|---|
+| H1b (4b, serie diaria exacta) | 2.142 | 1,24 | 3,5 | 83 | 0,65 |
+| H1m (serie aprox. por día de salida) | 2.134 | 1,15 | 7,1 | 146 | 0,56 |
+| H12 (serie aprox. por día de salida) | 2.148 | 1,10 | 0,3 | 116 | 0,52 |
+
+Veredictos sin cambio: las tres siguen **débiles** (falla DSR). La regla vuelve el umbral alcanzable, pero cada variante nueva sube N para siempre.
+Consecuencia para la ronda 5: pocas hipótesis pre-registradas con Sharpe IS esperado ≥ 1,6 y grillas chicas; calcular N efectivo
+(clústeres con correlación diaria > 0,5) de las 137 y publicarlo.
