@@ -757,3 +757,16 @@ Lectura:
   a la vez en una cascada (un solo riesgo correlacionado). Robustez ±20% de parámetros: no se corrió en esta ronda (las grillas vecinas de H1b 12/12, H12 4/4 y H1m 2/2 fueron positivas en IS).
 - Sensibilidad ±20% de H20 (`robust_5hf.py`, `out/robust_5hf.json`; no elige variante): un parámetro a la vez, Sharpe IS 1,26-1,44 y WF cortado 0,87-1,25,
   PnL IS > 0 en las 10. Todos juntos: ×0,8 Sharpe 1,08 (WF 0,65); ×1,2 Sharpe 1,00 (WF cortado **0,44**, < 0,5). Lo más sensible es acortar el hold (h ×0,8).
+- Llenado maker realista en la pata A (H1m), pedido de @validacion en DSR_v2_T14 (`maker_fill_h20.py`, `out/maker_fill_h20.json`; no elige variante, N sigue en 425).
+  Sin libro histórico, la cola se aproxima exigiendo que el low 1h cruce el límite por δ, o pesando cada llenado por p = min(1, penetración/q).
+  Mediana de penetración IS 0,30% bajo el límite; 10% de los llenados la cruzan por < 0,08%.
+  | modelo | llenados A (IS) | neto/trade A | Sharpe A | Sharpe H20 IS | WF cortado | DSR N=425 |
+  |---|---|---|---|---|---|---|
+  | base (cruzar) | 671 | 1,21% | 1,10 | 1,41 | 1,20 | 0,75 |
+  | δ 0,05% | 627 | 1,25% | 1,08 | 1,39 | 1,21 | 0,74 |
+  | δ 0,10% | 595 | 1,29% | 1,06 | 1,38 | 1,20 | 0,73 |
+  | δ 0,20% | 544 | 1,29% | 0,98 | 1,32 | 1,10 | 0,66 |
+  | p, q 0,10% | 629 | 1,24% | 1,07 | 1,38 | 1,20 | 0,73 |
+  | p, q 0,20% | 598 | 1,27% | 1,05 | 1,37 | 1,18 | 0,72 |
+  Sin selección adversa visible: los llenados "justos" que la cola se come rinden menos que la media (δ ≤ 0,10%: 76 trades, +0,57% neto), así que la pérdida es por menos trades,
+  no por quedarse con los malos. Con el caso duro (δ 0,20%) H20 sigue con WF > 1 y PnL IS +99%, pero el DSR baja a 0,66. Ninguno cambia el veredicto (débil por DSR).
