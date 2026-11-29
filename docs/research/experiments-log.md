@@ -196,3 +196,14 @@ Script: `research/exploit6/e6_8a.py`; salida `research/exploit6/results/e6_8a_<v
   neto con 0,14 % RT −12,5 / −13,7 / −12,2 pb; con 0,075 % maker −6,0 / −7,2 / −5,7 pb. Sharpe IS −4,7 / −5,2 / −3,6;
   WF −6,0 / −6,4 / −4,5; DSR v2 0,00 con N = 513, con N = 16 y con N = 3. Corr con 6, X7, R7c, F1 < 0,07.
   ±30 min de apertura y cierre: sin cambio de signo. **Veredicto: refutadas las tres.** N vigente 510 → 513.
+- L17 Bouri, Lau, Saeed, Wang y Zhao (2021), curvas de retorno intradía de BTC (FPAR, S = 182 d, solo long del mínimo al máximo
+  pronosticado, mismo día). Pre-registro 3b3c4a5. BTCUSDT perp 15m, IS 2020-01 → 2026-05. 2.108 trades (6,3 ops/sem; 5,6 bear; 7,1 últ. 90 d).
+  Bruto +12,9 pb/trade (beta larga); neto −2,8 pb con 0,14 % RT, +3,7 pb con maker. Sharpe IS −0,25, WF −0,90, maxDD −90 %, costos ×2 −355 %.
+  DSR v2 0,00 (N = 514) / 0,05 (N = 4) / 0,01 (N = 18). OOS 181 trades −30,4 %. **Refutada.** N vigente 513 → 514.
+- L18 Wu y Pinsky (2026), JRFM 19(9):692, sesiones de 12 h con la regla que el paper selecciona. Pre-registro 721532d; código run_round9c.py.
+  L18a BTC, día desde 08:00 UTC, Reversal/Reversal: 1.212 trades (3,6 ops/sem; 3,7 bear y últ. 90 d), bruto +6,1 pb, neto −4,5 pb (maker +2,1 pb),
+  Sharpe −0,20, WF 0,01, costos ×2 −224 %, DSR 0,00 / 0,04 (N = 6) / 0,01 (N = 18), OOS −20,3 %. **Refutada.**
+  L18b ETH, día desde 05:00 UTC, Long/Reversal: 1.189 trades (3,6 ops/sem; 3,4 bear y últ. 90 d), bruto +47,6 pb, neto +29,0 pb (maker +35,5 pb),
+  Sharpe 0,81, maxDD −78 %, WF 0,42, costos ×2 +199 %, DSR 0,16 (N = 516) / 0,77 (N = 6) / 0,58 (N = 18), corr con el set entre −0,27 y 0,20,
+  OOS 96 trades −19,9 %. Es beta de ETH (corr 0,88 con buy-and-hold, Sharpe B&H 0,94). **Débil**: falla WF ≥ 0,5 y DSR con N vigente;
+  no pasa §2.2-bis porque también falla WF. h ± 1 h solo robustez. N vigente 514 → 516.
