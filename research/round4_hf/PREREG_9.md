@@ -137,3 +137,22 @@ Declarado por mí:
 - Expectativa escrita antes de correr: **refutada**. La Tabla 7 del paper da 2-9 pb brutos por día, por debajo de 14 pb RT.
 
 N vigente tras L2: **522**. N §2.2-bis (reglas corridas): **12** (L1a-c, L17, L18a-b, L15, L2a-e); también con 18 filas del registro.
+
+## L19 · Long, Zaremba, Demir, Szczygielski y Vasenin (2020), FRL 35:101566 (commit antes de correr, 2026-11-30 00:00)
+Fuente: versión de autor (repository.up.ac.za), §2 ec. (1), §3.1 y §4.1 (Tabla 2).
+
+Fijado por el paper:
+- SEAS_{i,t} = (1/20)·(R_{i,t−7} + R_{i,t−14} + … + R_{i,t−140}), R = log-retorno diario cierre a cierre.
+- Cada día: ranking de todas las monedas por SEAS, **quintiles**, long-short **equal-weighted** Q5 (SEAS alto) menos Q1 (SEAS bajo); retorno del día siguiente; rebalanceo diario.
+- Mínimo 20 monedas en el corte para operar ese día; precio > 0,005 USD; volumen > 0.
+- **L19**: solo EW. **N += 1**. No corro VW (sin market cap point-in-time; no se sustituye) ni las ventanas 5/10/25/52 semanas que el paper menciona solo para el factor UMD.
+
+Declarado por mí (valor único, antes de correr):
+- Datos: `~/.cache/opentrading_round5/allperps_daily.pkl` (mismo que L15: perpetuos USDT-M de data.binance.vision con deslistados, cierre 1d 00:00 UTC, funding real). Exclusión de stablecoins/oro igual que L15.
+- Universo: el paper toma las 150 mayores por market cap de dic-2019 (sesgo de supervivencia). Sin market cap, uso point-in-time **los 150 perpetuos con mayor volumen medio en USDT de los 30 días previos** (t−30…t−1), con SEAS completo (20 observaciones, ≥ 141 días de historia).
+- Pesos: long 0,5/n_L, short −0,5/n_S (dollar-neutral, bruto 1×). Ejecución al cierre de t, el mismo que define la señal (la señal usa R hasta t−7, así que no hay mirada adelante; el día t no entra en SEAS).
+- Costos: 0,07 % por lado × Σ|Δw| diario; maker 0,0375 % por lado; ×2. Funding real (long paga, short cobra). Trades = altas de un par en un lado. Par deslistado: sale en su último cierre.
+- Robustez ±20 % (no elige): 16 y 24 semanas; entrada con un día de retraso.
+- Expectativa escrita antes de correr: **refutada**. El giro diario de quintiles con SEAS ruidoso es alto (≈ 1×/día); 0,31 %/día bruto de 2016-2019 en alts chicas difícilmente sobrevive en perpetuos líquidos 2020-2026 con 14 pb por vuelta.
+
+N vigente tras L19: **524** (523 + 1). N §2.2-bis (reglas corridas): **14** (L1a-c, L17, L18a-b, L15, L2a-e, B1, L19); también con 21 filas del registro.
