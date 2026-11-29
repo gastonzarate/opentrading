@@ -1,0 +1,38 @@
+# Log de experimentos
+
+Rondas 1-9 (T-35) están en `docs/research/signal-hypotheses.md`. Este archivo arranca con la ronda 9b (pedido de @lead en T-36)
+para que @quant y @investigacion no se pisen al escribir el log en paralelo.
+
+## Ronda 9b · réplicas literales de papers: perpetuos, funding, liquidaciones, order flow, saltos (@quant, T-36) — 2026-11-29
+
+Registro: `research/literature/REGISTRY_9b.md` (14 papers: 1 se corre, 1 pendiente sin datos, 12 descartados con motivo).
+Pre-registro: `research/round9b_lit/PREREG_9b.md`, commit `cbfbd67` antes de correr. Rama `research/r9b-literature`.
+N vigente 523 (522 de T-35 + B1). N §2.2-bis = 32 (18 papers de REGISTRY.md + 14 de REGISTRY_9b.md).
+
+### B1 · Caporale y Plastun (2019), CESifo WP 7917 — **refutada**
+Regla (literal, Tablas 3-6): día de sobrerreacción si close/open − 1 sale de media₃₀ ± k·σ₃₀ (k = 2 BTC, 1,5 ETH).
+S1: a la hora de detección del paper (BTC+ 18, BTC− 16, ETH+ 12, ETH− 13 UTC) entrar en la dirección y cerrar a las 24.
+S2: al día siguiente, desde 00 UTC hasta la hora del paper (BTC+ contrarian a 16, BTC− momentum a 11, ETH+ momentum a 21,
+ETH− contrarian a 24). Se juzga S1 + S2 juntas en BTCUSDT y ETHUSDT, ½ del capital por par. Declarado: UTC, n = 30.
+Código `research/round9b_lit/run_9b_b1.py`, salida `out/results_9b_b1.json`.
+
+| métrica | valor |
+|---|---|
+| trades IS 2020-01 → 2026-05 | 642 (S1 175, S2 467) |
+| ops/sem total · en bajista · últimos 90 d | 1,92 · 1,68 · 2,02 |
+| bruto/trade | +0,092 % |
+| neto/trade 0,14 % RT + funding | **−0,059 %** |
+| neto/trade 0,075 % maker | +0,006 % |
+| PnL IS (serie diaria, capital total) | −19,1 % (1ª mitad +36,8 %, 2ª −55,8 %) |
+| Sharpe diario MTM | −0,15 · maxDD −55,8 % |
+| WF 730/182 (2022 → 2026-05) | Sharpe −0,59, PnL −42,7 % |
+| costos ×2 | −64,0 % |
+| robustez n = 24 / 36 / horas +1 h | Sharpe −0,06 / −0,19 / 0,00 |
+| bajista / alcista | +15,1 % / −34,1 % |
+| corr diaria con 6 / X7 / R7c / F1 | −0,05 / −0,08 / −0,10 / +0,07 |
+| DSR v2 N = 523 · N = 32 | 0,00 · 0,01 |
+| OOS 2026-06 → hoy (no decide) | 60 trades, +2,2 %, Sharpe 0,48 |
+
+Veredicto: **refutada** (WF ≤ 0 y costos×2 < 0). El efecto del paper (2017-2019, sin costos) no aparece en perpetuos 2020-2026:
+el bruto de 9 pb por trade no cubre 14 pb RT. Descomposición (no se juzga, no se elige): S1 sola +0,43 %/trade y Sharpe 0,42 con
+solo 0,5 ops/sem; S2 sola −0,24 %/trade. Elegir S1 después de ver esto sería selección (N += 1) y además no llega a 2 ops/sem.
