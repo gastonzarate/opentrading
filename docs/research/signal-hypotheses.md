@@ -609,16 +609,36 @@ Lista declarada ANTES de correr nada: `research/round4_hf/PREREG.md` (reglas, gr
 11 hipótesis, **N = 95 variantes**, 6 pares USDT-M, 15m-4h, 0,14% RT + funding, OOS desde 2026-06-01
 (no se mira al elegir variante), Sharpe diario, DSR con N=95. Código: `research/round4_hf/run_round4.py`.
 
-| id | hipótesis | N | veredicto |
-|---|---|---|---|
-| H1 | reversión tras extremo 1h | 18 | pendiente |
-| H2 | reversión tras extremo 4h | 9 | pendiente |
-| H3 | momentum de sesión EU→US | 6 | pendiente |
-| H4 | reversión de Asia en Europa | 6 | pendiente |
-| H5 | deriva de precio alrededor del cobro de funding | 9 | pendiente |
-| H6 | estacionalidad horaria rolling | 4 | pendiente |
-| H7 | capitulación 15m (volumen extremo + movimiento extremo) | 18 | pendiente |
-| H8 | caída de OI + caída de precio (Bybit OI 1h) | 9 | pendiente |
-| H9 | ruptura del rango de apertura UTC | 4 | pendiente |
-| H10 | reversión cross-section entre los 6 pares | 6 | pendiente |
-| H11 | lead-lag BTC → alts 1h | 6 | pendiente |
+Corrida 2026-11-29 15:44 (datos bajados 14:16 UTC). Salida: `research/round4_hf/out/results.json`.
+Variante elegida = mejor Sharpe diario IS (2020-01-01 → 2026-05-31). PnL de portafolio = suma de netos /6 (1/6 por par).
+DSR con N=95: **0,00 en las 11** (el mejor Sharpe IS es 0,40).
+
+| id | hipótesis | N | variante elegida | trades IS | ops/sem | neto/trade | PnL port. IS | Sharpe IS | maxDD | mitades H1/H2 | costos ×2 | OOS (trades · neto/trade · Sharpe) | grilla >0 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1 | reversión tras extremo 1h | 18 | k=3,5 · h=8 · long | 1.736 | 5,2 | +0,137% | +39,7% | 0,36 | −41% | +28,5 / +11,2 | −0,8% | 164 · +0,24% · 1,33 | 7/18 | **débil** |
+| H2 | reversión tras extremo 4h | 9 | k=3 · h=1 | 1.494 | 4,5 | −0,173% | −43,2% | −0,43 | −46% | −37,7 / −5,5 | −78% | 133 · −0,20% · −1,16 | 0/9 | refutada |
+| H3 | momentum de sesión EU→US | 6 | p=90 · salida 24:00 | 1.394 | 4,2 | +0,256% | +59,6% | 0,40 | −38% | +55,0 / +4,6 | +27,0% | 128 · +0,03% · 0,12 | 3/6 | **débil** |
+| H4 | reversión de Asia en Europa | 6 | p=90 · salida 16:00 | 1.428 | 4,3 | −0,245% | −58,2% | −0,52 | −63% | −84,0 / +25,8 | −92% | 132 · −0,22% · −0,89 | 0/6 | refutada |
+| H5 | deriva alrededor del cobro de funding | 9 | u=0,05% · pre | 3.043 | 9,1 | −0,095% | −48,0% | −0,63 | −53% | −43,9 / −4,2 | −119% | 0 · — · — | 0/9 | refutada |
+| H6 | estacionalidad horaria rolling | 4 | L=180 · k=1 | 23.720 | 70,9 | −0,115% | −456% | −5,12 | −99% | −193 / −263 | −1.009% | 2.092 · −0,16% · −14,6 | 0/4 | refutada |
+| H7 | capitulación 15m | 18 | v=5 · r=3 · h=16 | 8.548 | 25,6 | −0,101% | −144% | −0,80 | −82% | −23 / −121 | −343% | 747 · −0,13% · −1,69 | 0/18 | refutada |
+| H8 | caída de OI + caída de precio | 9 | x=3% · y=2,5 | 1.260 | 3,8 | +0,045% | +9,4% | 0,16 | −14% | +5,5 / +4,0 | −20% | 47 · −0,23% · −1,83 | 2/9 | **débil** |
+| H9 | ruptura del rango de apertura UTC | 4 | R=4 · salida 24:00 | 13.112 | 39,2 | −0,023% | −50,7% | −0,15 | −95% | +1,7 / −52,3 | −357% | 1.058 · −0,18% · −1,86 | 0/4 | refutada |
+| H10 | reversión cross-section 6 pares | 6 | L=1h · H=8h | 14.460 | 43,2 | −0,161% | −387% | −2,46 | −98% | −181 / −206 | −724% | 1.292 · −0,22% · −8,77 | 0/6 | refutada |
+| H11 | lead-lag BTC → alts 1h | 6 | k=3 · h=2 | 819 | 2,5 | −0,047% | −6,4% | −0,16 | −15% | +5,0 / −11,4 | −26% | 24 · +0,62% · 2,68 | 0/6 | refutada |
+
+**Resultado: 0 edge, 3 débiles, 8 refutadas, N=95.** Ninguna candidata para @validacion en esta tanda.
+
+Lectura:
+- Los costos deciden: en 10 de 11 la media bruta por trade queda bajo 0,28% (2× costo; solo H3 la supera). Las de alta frecuencia
+  (H6, H9, H10, H7) tienen bruto de 0,00-0,12% y pierden casi todo con 0,14% RT.
+- H1 (comprar tras caída de ≥3,5σ en 1h, salir a 8h) es la única con algo en todas las mitades y OOS positivo
+  (+0,24%/trade, 164 trades), pero falla Sharpe ≥1 (0,36), costos ×2 (−0,8%) y la grilla (7/18 positivas; el lado `both` pierde siempre).
+  El PnL IS viene todo de mercado alcista: BTC>SMA200 941 trades a +0,35%/trade (+55,5%); BTC<SMA200 795 a −0,12% (−15,8%).
+  Es lo opuesto a la 6 (correlación diaria −0,05). Un filtro de régimen sería una variante nueva, post hoc: si se prueba,
+  va como hipótesis nueva de la ronda 4b con N acumulado (≥96) y con el OOS ya visto declarado como contaminado.
+- H3 (seguir el movimiento de Europa si supera el p90, de 13:00 a 24:00 UTC) tiene +0,26%/trade y sobrevive costos ×2 (+27%),
+  pero la mitad 2 casi no gana (+4,6%) y el OOS es plano (+0,03%/trade). También es alcista: bull +0,38%/trade, bear +0,08%.
+- H8: +0,045%/trade, muy por debajo de 3× costo; OOS negativo.
+- Correlación diaria con la 6 (`research/validation/out/exploit6_daily_returns.csv`): H1 −0,05, H3 +0,01, H8 −0,03 (calculada aparte: el worktree no tiene `research/validation/`, así que `corr_exploit6` sale null en results.json).
+- H5 elegida (u=0,05%) no tiene trades OOS: con ese umbral no hubo señal entre 2026-06-01 y 2026-11-28.
