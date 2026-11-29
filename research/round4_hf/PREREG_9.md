@@ -69,3 +69,27 @@ Declarado por mí (el paper no lo fija para estos datos):
 - Ops/sem esperadas ≈ 6-7. Expectativa escrita antes de correr: **refutada** (el paper con 0,03 % de fee ya pierde un tercio del Sharpe; su curva se aplana después de 2017).
 
 N vigente tras L17: **514**. N §2.2-bis (reglas corridas del registro): **4** (L1a, L1b, L1c, L17); se reporta además con 18 (filas del registro) como cota conservadora.
+
+## L18 · Wu y Pinsky (2026), JRFM 19(9):692 (commit antes de correr, 2026-11-29 23:33)
+Fuente: open access MDPI, abstract, §3.2-3.3 (ec. 3, definición de sesiones), §4.1 (ec. 5-6).
+
+Fijado por el paper:
+- Día de 24 h partido en dos sesiones de 12 h. Con inicio del «día» a la hora h UTC: noche = h+12 (día t−1) → h (día t); día = h → h+12 (día t).
+- R_{t,s} = retorno simple compuesto de la sesión (close a close horario).
+- Posiciones por sesión en {−1, 0, +1}, sin apalancamiento: Long = +1; Reversal = −sign(R_{t−1,s}) usando la sesión **del mismo tipo** del día anterior (la de día no mira la noche inmediata). Si el retorno rezagado es 0 o no existe: cash.
+- Reglas seleccionadas por el paper (muestra completa 2016-2025, abstract y §5), dos reglas, **cada una se juzga por separado (N += 2)**, ninguna se elige:
+  - **L18a** BTC, h = **08:00 UTC**, (Noche, Día) = (Reversal, Reversal).
+  - **L18b** ETH, h = **05:00 UTC**, (Noche, Día) = (Long, Reversal).
+- No corro las otras 298 combinaciones ni la regla BTC que el paper elige con 2016-2020 (no se eligen ni se suman).
+
+Declarado por mí (el paper no lo fija para estos datos):
+- Activos **BTCUSDT y ETHUSDT perpetuos** de Binance (el paper usa Kraken spot USD).
+- Precios: open de la vela 15m que empieza en cada hora de sesión (= close de la anterior). Señal con el retorno de la sesión previa del mismo tipo, conocido al inicio de la sesión.
+- Sesiones consecutivas con el mismo signo se mantienen como **una sola posición** (sin pagar costos por sesión); un cambio de signo cierra y abre (costo de salida + entrada), pasar a cash cierra. Cada posición continua = 1 trade.
+- Funding real cuando la posición cruza 00/08/16 UTC. Tamaño 1× nocional.
+- Costos del marco común (0,14 % RT principal, 0,075 % maker como cota optimista, ×2).
+- Robustez ±20 % (no elige): h ± 1 hora (BTC 07 y 09 UTC; ETH 04 y 06 UTC).
+- Ops/sem esperadas: L18a ≈ 3,5-7 (cambia de signo ~la mitad de las sesiones); L18b ≈ 3,5 (la noche siempre long, se corta cuando el día es short).
+- Expectativa escrita antes de correr: **refutada** (el paper usa 0-2 pb sin funding; holdout BTC falla).
+
+N vigente tras L18: **516**. N §2.2-bis (reglas corridas del registro): **6** (L1a-c, L17, L18a, L18b); se reporta además con 18 (filas del registro).
