@@ -892,4 +892,18 @@ la noche está siempre comprada; correlación diaria con ETH buy-and-hold 0,88, 
 Falla WF ≥ 0,5 (0,42) y DSR con N vigente (0,16). Con N = 6 el DSR es 0,77, pero no pasa §2.2-bis porque WF también falla, y el OOS (jun-nov 2026, bajista) es −19,9 %.
 No hay candidata ni aviso a @lead por §2.2-bis.
 
-Pendiente en la ronda: leer y pre-registrar L2 (ResearchGate da 403; falta otra copia), L3, L4, L6 y L15.
+### L15 · Bianchi, Babiak y Dickerson (2022), JBF — reversión diaria condicionada a volumen bajo (EW), refutada
+Pre-registro commit 1576229 (antes de correr). Código `run_round9d.py`; resultados `out/results_9d.json`, serie `out/daily_9_L15.csv`.
+Universo mensual: 100 perpetuos USDT-M más líquidos por Amihud del mes anterior, ≥ 365 días de historia, sin stablecoins/oro (data.binance.vision con deslistados).
+Doble orden 3×3 (retorno de ayer, luego volumen sin tendencia m = 30 estandarizado); long (retorno bajo, volumen bajo), short (retorno alto, volumen bajo), EW, dollar-neutral, rebalanceo diario al cierre.
+**N nuevo = 1; N vigente 516 → 517.** §2.2-bis: N = 7 reglas corridas (también con 18).
+
+| id | trades (altas) IS | ops/sem (IS · bear · últ. 90 d) | giro diario | bruto/día | neto/día 0,14 % · maker | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=517 · N=7 · N=18 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L15 | 32.252 | 96 · 94 · 130 | 1,36× | −0,005 % | −0,099 % · −0,055 % | −1,92 | −91 % | −1,91 | −456 % | 0,00 · 0,00 · 0,00 | 0,00 · −0,10 · −0,04 · −0,11 | 154 d, −17,8 %, SR −1,85 | **refutada** |
+
+m = 24 / 36 y entrada con 1 día de retraso (solo robustez): Sharpe −2,15 / −2,05 / −1,71.
+Lectura: en perpetuos de Binance 2020-2026 la reversión diaria condicionada a volumen bajo no existe ni en bruto (−0,5 pb/día), y el giro de 1,36× diario cuesta ~9,5 pb/día.
+El 1,22 %/día del paper vive en pares USD agregados de CryptoCompare 2017-2022, con monedas chicas que acá no están o no son operables.
+
+Pendiente en la ronda: leer y pre-registrar L2 (ResearchGate da 403; falta otra copia), L3, L4 y L6.
