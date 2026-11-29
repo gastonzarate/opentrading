@@ -841,7 +841,7 @@ Mitades F1: H1 +136 %, H2 +46 %: decae pero sigue positiva. En bear gana poco (+
 hoy y sin correlación con la 6, X7 ni R7c; le falta Sharpe (0,92 vs ≈ 1,2 que pide el DSR con N 504). Queda en observación, sin ajustar
 nada sobre ella (cualquier cambio sería ensayo nuevo y subiría N).
 
-## Ronda 9 · réplicas literales de papers (@investigacion, T-35) — 2026-11-29 · L1 Shen-Urquhart-Wang refutada; L2-L4, L6, L15 por leer
+## Ronda 9 · réplicas literales de papers (@investigacion, T-35) — 2026-11-29 · L1 Shen-Urquhart-Wang y L17 Bouri et al. refutadas; L2-L4, L6, L15, L18 por leer
 Registro de papers `research/literature/REGISTRY.md` y pre-registro `research/round4_hf/PREREG_9.md` (commit f3d6159, antes de correr).
 Código `run_round9.py`; resultados `out/results_9.json`, series `out/daily_9_L1*.csv`. BTCUSDT perpetuo, velas 15m, IS 2020-01 → 2026-05,
 OOS 2026-06-01 → 2026-11-28 (ya mirado, no decide). Posición 21:30 → 22:00 UTC (última media hora antes de las 5 pm EST), 1× nocional,
@@ -858,4 +858,21 @@ la variante 14:00 UTC ya estaba en la robustez y da lo mismo (L1a SR −4,86).
 ±30 min (solo robustez): apertura 14:00/15:00 y cierre 21:30/22:30 dan Sharpe entre −3,4 y −5,7; neto/trade entre −0,11 % y −0,15 %. Ninguna celda cambia de signo.
 Lectura: el bruto en Binance perp 2020-2026 es 0,3-1,8 pb por trade, por debajo incluso de los 3-10 pb que el paper reporta como break-even
 (BTC/USD spot, otra muestra). Con 14 pb RT o 7,5 pb maker pierde siempre, como se esperaba en el pre-registro. Frecuencia sobra (7 ops/sem) y
-la correlación con el set es ~0, pero no hay ventaja que cubra costos. Pendiente en la ronda: leer y pre-registrar L2, L3, L4, L6, L15.
+la correlación con el set es ~0, pero no hay ventaja que cubra costos.
+
+### L17 · Bouri, Lau, Saeed, Wang y Zhao (2021), IRFA — curvas de retorno intradía (FPAR), refutada
+Pre-registro commit 3b3c4a5 (antes de correr). Código `run_round9b.py`; resultados `out/results_9b.json`, serie `out/daily_9_L17.csv`.
+BTCUSDT perp, grilla 15m (el paper usa 5m; declarado), ventana móvil S=182 d, FPCA con K para ≥ 90 % de varianza (K medio 2,5; rango 2-3),
+Ljung-Box lag 1 al 5 % por score → AR(1), si no 0. Long en el mínimo pronosticado, salida en el máximo posterior, mismo día UTC; solo long (como el paper).
+Hold medio 46 velas (11,5 h); cruza funding de 08/16 UTC (sumado |funding| 0,38 de nocional en IS). **N nuevo = 1; N vigente 513 → 514.** §2.2-bis: N = 4 reglas corridas (también con 18 filas del registro).
+
+| id | regla | trades IS | ops/sem (IS · bear · últ. 90 d) | bruto/trade | neto/trade 0,14 % · 0,075 % | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=514 · N=4 · N=18 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L17 | FPAR S=182, long u_min → u_max | 2.108 | 6,3 · 5,6 · 7,1 | +0,129 % | −0,028 % · +0,037 % | −0,25 | −90 % | −0,90 | −355 % | 0,00 · 0,05 · 0,01 | −0,13 · −0,04 · −0,08 · 0,02 | 181 tr, −30,4 %, SR −2,78 | **refutada** |
+
+S=146 / S=218 (solo robustez): Sharpe −0,42 / −0,55, neto/trade −0,047 % / −0,067 %. Mitades IS −3 % / −57 %; bajista −77 % (net −0,09 %/trade), alcista +17 %.
+Lectura: el bruto de 12,9 pb/trade es casi todo beta larga de BTC en una muestra alcista (en bajista pierde) y no cubre 14 pb RT + funding.
+Con maker daría +3,7 pb/trade y Sharpe 0,32, pero la entrada y salida a hora fija no admiten esperar un límite, y aun así fallaría WF y DSR.
+Como esperaba el pre-registro (el paper con 0,03 % de fee ya perdía un tercio del Sharpe y se aplanaba después de 2017).
+
+Pendiente en la ronda: leer y pre-registrar L2 (ResearchGate da 403; falta otra copia), L3, L4, L6, L15 y L18.
