@@ -125,3 +125,57 @@ El flujo de ETF del día ya está en el precio cuando se publica. No es candidat
 Nota de motor (afecta a todas las rondas por igual, no se corrige acá): en `hf_lib.trades_from_signals`, `busy_until = x − 1`
 con la condición `i <= busy_until` bloquea también la señal de la barra x − 1, así que no se puede reentrar en la barra de salida
 aunque el comentario diga que sí. Solo importa en reglas con señal periódica igual al hold (como A3).
+
+### A4 · Listado KRW en Upbit de un token con perp USDT-M — **refutada**
+N vigente 531 → **532** con A4. Código `research/round9b_alt/fetch_listings.py` + `run_9b_listings.py A4`.
+Dato: 828 avisos de la categoría «거래» de api-manager.upbit.com (desde 2017-10), hora `first_listed_at` (KST → UTC, es la
+publicación original aunque luego se edite el título). Filtro: título con «KRW» y «추가» o «신규 거래지원»; primer aviso por
+ticker. 243 eventos, 234 tickers, **143 con perp USDT-M listado ≥1 día antes** (onboardDate de fapi exchangeInfo); el primero
+es 2021-10-15. Sesgo: exchangeInfo solo trae perps vigentes (supervivencia, juega a favor de la regla). Regla única del
+pre-registro: long en la apertura de la 1ª vela 15m ≥ aviso + 15 min, salida 96 velas después, 1/5 del capital por evento.
+
+| métrica (IS 2021-10 → 2026-05) | valor |
+|---|---|
+| trades · ops/sem total · en bajista · últimos 90 d | 116 · 0,48 · 0,37 · 0,86 |
+| bruto/trade · funding/trade (long cobra) | −3,23 % (mediana −6,9 %) · +3,41 % a favor |
+| neto/trade 0,14 % RT + funding · 0,075 % maker | +0,03 % · +0,10 % (mediana −5,7 %) |
+| Sharpe diario MTM · maxDD | 0,006 · −39,3 % |
+| mitades (corte 2024-02-07) | −20,5 % · +21,2 % |
+| WF 730/182 (regla sin parámetros: misma regla 2022 → IS_END) | Sharpe 0,15 · +17,9 % |
+| costos ×2 | −2,5 % |
+| salida 77/115 velas (±20 %, solo robustez) | Sharpe 0,00 · 0,15 |
+| bajista (BTC < SMA200) · alcista | +25,4 % (40 trades, +3,7 %/trade) · −24,7 % |
+| OOS 2026-06 → (solo reporte) | 27 trades, −3,5 %/trade, −18,7 %, Sharpe −1,8 |
+| corr diaria con 6 · X7 · R7c · F1 | −0,01 · −0,06 · 0,02 · 0,06 |
+| DSR v2 (N = 532) | 0,001 (SR requerido 1,87) |
+
+Lectura: el perp no sube después del aviso + 15 min: en 24 h cae 6,9 % en la mediana. El reflejo se agota en los primeros
+minutos y lo que sigue es reversión. El neto casi cero sale del funding muy negativo que cobran los largos (los cortos se amontonan)
+y de pocos casos de cola (HYPER +106 %, LPT +73 %). Costos ×2 < 0, primera mitad negativa y OOS −18,7 %: refutada.
+Observación no probada (no es variante nueva): el corto pagaría ese mismo funding (≈3,4 %/trade) y se comería el bruto (+3,2 %).
+
+### A5 · Listado spot en Binance de un token que ya tiene perp — **refutada**
+N vigente **533** con A5. Código `run_9b_listings.py A5`.
+Dato: 2.304 artículos del CMS de Binance, catálogo 48 («New Cryptocurrency Listing», endpoint apex), hora `releaseDate`.
+Filtro: título que empieza con «Binance Will List» y sin «Futures». 236 tickers; **solo 34 con perp previo** (primer trade
+2023-11-24): Binance casi siempre lista el perp después del spot, o el mismo día. 28 trades IS, 4 OOS.
+
+| métrica (IS 2023-11 → 2026-05) | valor |
+|---|---|
+| trades · ops/sem total · en bajista · últimos 90 d | 28 · 0,21 · 0,35 · 0,23 |
+| bruto/trade · funding/trade | −1,65 % (mediana −2,3 %) · +0,77 % a favor |
+| neto/trade 0,14 % RT + funding · 0,075 % maker | −1,01 % · −0,95 % (mediana −2,1 %) |
+| Sharpe diario MTM · maxDD | −0,12 · −24,5 % |
+| mitades (corte 2025-02-26) | −6,3 % · +0,6 % |
+| WF 730/182 | Sharpe −0,12 · −5,7 % |
+| costos ×2 | −6,5 % |
+| salida 77/115 velas | Sharpe −0,55 · −0,29 |
+| bajista · alcista | +8,3 % (16 trades) · −14,0 % |
+| OOS (solo reporte) | 4 trades, +8,5 %/trade, Sharpe 1,6 (n insignificante) |
+| corr diaria con 6 · X7 · R7c · F1 | 0,04 · −0,01 · 0,04 · 0,04 |
+| DSR v2 (N = 533) | 0,001 (SR requerido 2,78) |
+
+Lectura: además de no llegar a 100 trades ni a 1 op/sem, pierde con costos base y en WF. El listado spot ya está descontado
+por el perp en los 15 min siguientes. Refutada.
+
+Cierre A1-A5 de T-37: las 5 refutadas, 0 candidatas. N vigente **533**.
