@@ -170,3 +170,40 @@ Fuente: PDF open access (ledgerjournal.org, artículo 213), §4.3, Tabla 5 y Fig
 - **No se corre** el resto de la grilla de la Tabla 5 (7 timeframes × 6 umbrales).
 - Marco común: IS 2020-01-01 → 2026-05-31, OOS reportado, WF 730/182, costos 0,14 % RT + funding / 0,075 % maker / ×2.
 - DSR v2: N vigente **526** (= 525 + L21) y N §2.2-bis = **15** reglas corridas del registro (y N = 25 filas del registro, informativo).
+
+## L6 · Liu, Tsyvinski y Wu (2022), JF 77(2), «Common risk factors in cryptocurrency» (T-39, commit antes de correr, 2026-11-30 00:15)
+Fuente: versión Yale (economics.yale.edu, LiuTsyvinskiWu2019), §2 (datos y semanas), Tabla 2, §3.2 y Tabla 4 (momentum), §4 (CMOM, nota 7).
+
+Fijado por el paper:
+- Semanas de calendario: cada año en 52 semanas; la 1.ª son los primeros 7 días del año; las 51 primeras tienen 7 días y la última
+  tiene los últimos 8 días (9 en año bisiesto). Retornos semanales desde cierres diarios.
+- Universo: monedas con precio, volumen y market cap; se excluyen las de **market cap < USD 1.000.000**. Variables no-retorno
+  winsorizadas al 1/99 % cada semana (aquí solo afecta al market cap usado como peso).
+- Señal **r_{3,0}** = retorno de las 3 semanas de formación (la de mayor spread 5−1 y la elegida por los autores para CMOM, nota 7).
+- Cada semana: quintiles por r_{3,0}; portafolios **value-weighted** (market cap del último día de la semana de formación);
+  **L6 = Q5 − Q1**, se mantiene la semana siguiente; rebalanceo semanal. **N += 1**. No corro r_{1,0}, r_{2,0}, r_{4,0}, CMOM 30/40/30,
+  CSMB ni las versiones EW/terciles del apéndice.
+
+Declarado por mí (valor único, antes de correr):
+- Precios: perpetuos USDT-M de Binance, `~/.cache/opentrading_round5/allperps_daily.pkl` (cierre 1d 00:00 UTC, con deslistados,
+  funding real); exclusión de stablecoins/oro igual que L15/L19. El paper usa el precio agregado de CoinMarketCap.
+- Market cap point-in-time: snapshots semanales históricos de CoinMarketCap (domingos, top 1.500, endpoint público
+  `api.coinmarketcap.com/data-api/v3/cryptocurrency/listings/historical`, 2019-06-02 → hoy, en `~/.cache/opentrading_round9/cmc/`).
+  Market cap en el último día de la semana de formación = market cap del último snapshot ≤ ese día × (cierre Binance ese día /
+  cierre Binance el día del snapshot) (oferta constante ≤ 6 días). Fuera del top 1.500 de CMC = sin market cap = fuera del universo.
+- Cruce de símbolos: base del perpetuo sin el prefijo de multiplicador (1000, 10000, 1000000, 1M) contra el símbolo de CMC; si el
+  símbolo se repite en CMC, el de mejor rank; se descarta el par en esa semana si el precio CMC y el de Binance/multiplicador
+  difieren más de ×2 (colisión de símbolo).
+- Historia mínima: precio Binance en el último día de la semana w−3 y de la semana w (r_{3,0} completo). Mínimo 20 monedas para operar.
+- Pesos: long 0,5 × mcap_i/Σmcap en Q5, short −0,5 × mcap_i/Σmcap en Q1 (dollar-neutral, bruto 1×), comprados al cierre del
+  último día de la semana de formación (el mismo cierre de la señal, como el paper) y **mantenidos sin rebalancear** dentro de la semana
+  (las posiciones derivan con el precio); MTM diario. Rebalanceo al cierre del último día de cada semana.
+- Costos: 0,07 % por lado × Σ|Δw| en cada rebalanceo (Δ contra los pesos derivados); maker 0,0375 %; ×2. Funding real diario
+  (long paga, short cobra) sobre la exposición derivada. Par deslistado: sale en su último cierre. Trades = altas de un par en un lado.
+- Robustez ±20 % (no elige): entrada con un día de retraso; equal-weighted (solo informativo, no cuenta en N).
+- Correlación con X7: si |ρ diaria| ≥ 0,5, §2.2-bis no aplica a L6 (pedido de @lead en T-39) y lo digo en el resultado.
+- Expectativa escrita antes de correr: **refutada**. El 4,1 %/semana es 2014-2018 con monedas chicas; en perpetuos líquidos con VW
+  dominado por BTC/ETH el spread debería ser mucho menor; el giro semanal de quintiles cuesta ~1,5-2× nocional por semana.
+
+N vigente tras L6: **527** (526 + 1). N §2.2-bis (reglas corridas): **16** (… L21, L6); también con 25 filas del registro.
+L3 (Zaremba et al. 2021) se pre-registra aparte cuando lea el texto completo (§3-4).
