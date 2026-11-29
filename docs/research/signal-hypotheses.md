@@ -734,12 +734,12 @@ viene de ahí y la mitad 2 del IS cae a +24 %. El PnL de T-9 era en buena parte 
 de 40 recortado a octubre, el OOS de T-9 (+47 %) se vuelve −8,5 %: casi todo vino de noviembre. La precisión de z (pool vs
 universo) mueve el WF SR de 1,14 a 0,93. X2 (control) se cae del todo con deslistados (WF SR 0,06).
 
-## Ronda 7 — carry líquido top-15 con deslistados (T-20, 2026-11-29) · 0 edge, 2 débiles (R7c, R7e), 4 refutadas, 1 pendiente de datos (R7f)
+## Ronda 7 — carry líquido top-15 con deslistados (T-20, 2026-11-29) · 0 edge, 2 débiles (R7c, R7e), 5 refutadas (14/14 corridas)
 
 Pre-registro `research/round7/PREREG_7.md` (commit cd9da2e, antes de correr). Runner `research/round7/run_round7.py`.
 Universo: 923 perps USDT-M de data.binance.vision con deslistados; top-15 por quote volume 90 d con ≥ 365 d de historia
 (78 símbolos pasan alguna vez). 0,14 % RT + funding. IS 2020-01→2026-05; WF 730/182 desde 2022; OOS 2026-06→10 (contaminado).
-2 variantes por idea (L funding 7/14 d), N nuevo 12 corridas de 14 pre-registradas (R7a-R7e, R7g) → N acumulado 444 (se declara el total pre-registrado).
+2 variantes por idea (L funding 7/14 d), N nuevo 14 de 14 corridas pre-registradas (R7a-R7g) → N acumulado 444.
 DSR con la fórmula de §2.1, σ entre variantes 0,71 (ronda 5) y N bruto 444; con N = 422 el umbral ya era Sharpe IS ≈ 1,67.
 
 | id | regla | ops/sem IS / últ. 90 d | Sharpe IS | Sharpe IS en bear | WF PnL/SR | WF costos×2 | OOS PnL/SR | DSR N=444 | corr 6 | veredicto |
@@ -749,7 +749,7 @@ DSR con la fórmula de §2.1, σ entre variantes 0,71 (ronda 5) y N bruto 444; c
 | R7c | short 3 alts de funding alto (≥ 5 % anual) + long BTC mismo nocional | 1,67 / 2,33 | 0,87 | 2,16 | +93 % / 1,20 | +84 % / 1,08 | −4,5 % / −0,53 | 0,003 | 0,01 | **débil** (pasa WF, costos×2, ops, corr; falla DSR) |
 | R7d | R7a solo con BTC < SMA200 | 1,25 / 0,54 | 0,33 | 0,55 | −36 % / −0,35 | −46 % | −32 % / −3,58 | 0,00 | −0,01 | refutada |
 | R7e | premium index 1d medio L d: long 3 más negativo / short 3 más positivo (addendum ea3cdb4) | 3,82 / 3,42 | 1,29 | 1,38 | +67 % / 0,63 | +42 % / 0,39 | −21 % / −1,74 | 0,026 | −0,01 | **débil** (pasa WF ≥ 0,5 y ops; falla DSR; costos×2 cae a 0,39) |
-| R7f | OI cross-section | — | | | | | | | | sin datos (se baja en el próximo run) |
+| R7f | OI: log(OI_t/OI_{t−L}) con OI = sum_open_interest_value último snapshot 5 min del día; short 3 de mayor suba / long 3 de menor (addendum e458ae7; datos desde 2021-12) | 4,65 / 6,30 | −0,12 | 0,43 | −72 % / −0,57 | −96 % / −0,76 | −22 % / −1,84 | 0,00 | −0,01 | refutada (pierde IS, WF y OOS; costos −49 % en WF) |
 | R7g | funding Binance − Bybit medio L d: short 3 spread más alto / long 3 más bajo (addendum ea3cdb4) | 3,13 / 3,97 | −0,05 | −0,26 | −48 % / −0,41 | −25 % / −0,22 | −16 % / −1,51 | 0,00 | −0,04 | refutada (pierde en IS, WF y OOS) |
 
 Lecturas:
@@ -758,4 +758,5 @@ Lecturas:
   (dominancia) disparado por funding alto. Sharpe 2,16 en días bear del IS, pero OOS jun→oct −4,5 %. DSR 0,003: no entra a §5.1.
 - R7e (base): en WF la pata long pierde (−4 %) y gana el short (+64 %) más funding (+31 %); costos 25 % del PnL bruto (4,9 ops/sem), con ×2 el Sharpe baja a 0,39. OOS −21 %. DSR 0,026.
 - R7g: el diferencial de funding entre exchanges no predice precio: funding cobrado +11 % en WF, pero la pata long pierde −33 % y los costos −26 %. Cobertura Bybit: 77 de 78 símbolos con historial; mínimo 13 de 15 rankeables por día en 2022 (sesgo chico). En WF con costos×2 el PnL sale menos malo (−25 %) porque el L elegido por fold cambia con los costos: ruido, no señal.
+- R7f: la pata short gana (+44 % IS, +15 % WF), pero la long pierde (−33 % WF) y los costos (6,5 ops/sem) comen −49 %. Hay 59 snapshots de OI = 0 (0,2 %, 38 en TON) que dan señal ±inf; con OI = 0 como faltante el resultado casi no cambia (IS SR −0,10, WF −0,56, OOS −1,84): chequeo de datos, no variante nueva. 74 símbolos con datos, mínimo 9 rankeables/día desde 2022.
 - El filtro ≥ 365 d no saca todas las memecoins del top-15 (en oct-2026: 1000PEPE, AKE, BANK). En R7c (WF desde 2022) las memecoins (DOGE, 1000PEPE, 1000BONK, AKE) aportan 31 % del PnL de símbolo (L7 y L14), más PIPPIN 10 % en L14: no depende solo de ellas, pero el peso es alto. FTM (deslistado) aporta +14 % en L7.
