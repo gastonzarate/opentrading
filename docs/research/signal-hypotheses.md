@@ -642,3 +642,26 @@ Lectura:
 - H8: +0,045%/trade, muy por debajo de 3× costo; OOS negativo.
 - Correlación diaria con la 6 (`research/validation/out/exploit6_daily_returns.csv`): H1 −0,05, H3 +0,01, H8 −0,03 (calculada aparte: el worktree no tiene `research/validation/`, así que `corr_exploit6` sale null en results.json).
 - H5 elegida (u=0,05%) no tiene trades OOS: con ese umbral no hubo señal entre 2026-06-01 y 2026-11-28.
+
+### Ronda 4b · filtro BTC>SMA200 sobre H1 y H3 (@quant) — 2026-11-29
+
+Pre-registro: `research/round4_hf/PREREG_4b.md` (commit cbdc4d9, antes de correr). Código: `research/round4_hf/run_round4b.py`,
+salida `out/results_4b.json`. Idea post hoc (salió del desglose por régimen de la ronda 4): **N acumulado = 113**,
+OOS desde 2026-06-01 **contaminado** (ya se miró en la ronda 4), prueba principal = **walk-forward 730/182**.
+Filtro: el día d se opera solo si el cierre de BTC del día d−1 > SMA200 diaria. Hoy (2026-11-29) BTC está **bajo** la SMA200: el filtro no opera.
+
+| id | variante elegida IS | trades IS | ops/sem (prom. · en días alcistas) | neto/trade | PnL IS | Sharpe IS | maxDD | H1 / H2 | costos ×2 | sin top-2 | grilla >0 | WF 730/182 (Sharpe · PnL · trades) | OOS contaminado | DSR N=113 | corr. 6 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H1b | k=3,5 · h=24 · long | 844 | 2,5 · 4,6 | +0,94% | +132% | 1,19 | −18% | +91,8 / +40,5 | +112,6% | +113% | 12/12 (peor Sharpe 0,42) | **0,37** · +21,2% · 740 | 66 · +0,24% · 0,54 | 0,00 | −0,01 | **débil** |
+| H3b | p=90 · salida 24:00 | 837 | 2,5 · 4,6 | +0,38% | +52% | 0,44 | −22% | +41,5 / +11,0 | +33,0% | +9,6% | 3/6 (las de 20:00 pierden) | **0,02** · +0,8% (−2,6% cortado en 2026-05-31) | 59 · +0,73% · 2,01 | 0,00 | 0,00 | **refutada** |
+
+Lectura:
+- H1b (comprar tras caída ≥3,5σ en 1h, solo con BTC sobre SMA200, salir a 24h) mejora mucho in-sample: las 12 celdas ganan,
+  sobrevive costos ×2, mitades positivas. **Falla la prueba principal**: el walk-forward da Sharpe 0,37 (<0,5). El WF elige
+  variantes que cambian (2,8/8 → 4,2/24 → 3,5/16) y el tramo 2025-06-28 pierde −14,9%. Por año: 2021 aporta +73,8% de +132%;
+  2025 −4,4%; 2022 sin trades (bear). Mitad 1 da 1,97%/trade, mitad 2 0,43%: la ventaja se achica con el tiempo.
+- DSR: 0,00 con N=113 y el desvío de Sharpe de las 113 variantes (1,49 anual, inflado por H6/H10 rotas). Con el desvío de solo
+  las 18 variantes de 4b da 0,63 (N=113) y 0,88 (N=18): tampoco llega a 0,90.
+- H3b: el walk-forward no gana nada (Sharpe 0,02; −2,6% antes de 2026-06) y la mitad de la grilla pierde. El OOS bonito (Sharpe 2,0)
+  está contaminado y no cuenta.
+- Ninguna va a @validacion. Ops/sem: el filtro reduce a ~2,5/sem en promedio y 0 mientras BTC siga bajo la SMA200.
