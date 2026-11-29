@@ -1,4 +1,4 @@
-"""Ronda 7 (T-20) · R7e (premium index) y R7g (funding Binance − Bybit). Reglas en PREREG_7.md, addendum ea3cdb4.
+"""Ronda 7 (T-20) · R7e (premium index), R7f (open interest) y R7g (funding Binance − Bybit). Reglas en PREREG_7.md, addendum ea3cdb4.
 
 Uso: ~/.cache/opentrading_round4/venv/bin/python research/round7/run_round7_ext.py R7e [R7g]
 Requiere fetch_premium.py / fetch_bybit_funding.py. Salida: research/round7/out/results_ext.json, daily_R7e.csv, daily_R7g.csv
@@ -8,6 +8,7 @@ import os
 import pickle
 import sys
 
+import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +39,8 @@ def panel(sub, M, daily_sum):
 def signal(M, hid, L, P):
     if hid == "R7e":
         return P.rolling(L, min_periods=L).mean()
+    if hid == "R7f":
+        return np.log(P / P.shift(L))
     if hid == "R7g":
         return M["F"].rolling(L, min_periods=L).mean() - P.rolling(L, min_periods=L).mean()
     raise ValueError(hid)
@@ -51,8 +54,8 @@ def main(ids):
     path = os.path.join(r7.OUT, "results_ext.json")
     res = json.load(open(path)) if os.path.exists(path) else {"n_acum": r7.N_ACUM, "ideas": {}}
     for hid in ids:
-        P = panel("premium" if hid == "R7e" else "bybit", M, daily_sum=(hid == "R7g"))
-        if hid == "R7e":
+        P = panel({"R7e": "premium", "R7f": "oi", "R7g": "bybit"}[hid], M, daily_sum=(hid == "R7g"))
+        if hid in ("R7e", "R7f"):
             P = P.where(M["C"].notna())
         cover = (M["U"] & P.notna()).sum(axis=1)[M["U"].index >= rr.START]
         W = {}
