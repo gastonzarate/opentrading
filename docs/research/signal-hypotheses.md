@@ -741,12 +741,16 @@ Pre-registro: `research/round4_hf/PREREG_5hf.md` (commit bda5abb, antes de corre
 | id | regla | trades IS | ops/sem (prom. · días alcistas) | bruto / neto por trade | PnL IS | Sharpe IS | maxDD | H1 / H2 (Sharpe) | costos ×2 | sin top-2 | WF completo · cortado (Sharpe) | OOS contaminado | DSR N=140 · N_ef=40 · N_ef=26 | corr. 6 | veredicto |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | H19 | H12 (k=3, h=24, top-25) + BTC>SMA200 | 1.177 | 3,5 · 6,4 | 1,88% / 1,72% | +81% | 1,29 | −16% | 1,72 / 1,08 | +75% | +75% | 1,07 · 0,98 | 150 · +1,72% · 1,77 | 0,67 · 0,78 · 0,82 | −0,01 | **débil** (falla DSR) |
-| H20 | 0,5 × H1m (o=0,3%) + 0,5 × H19 | 1.848 | 5,5 · 10,1 | 1,68% / 1,54% | +108% | **1,41** | −11% | 1,48 / 1,34 | +97% | +101% | **1,25 · 1,20** | 201 · +1,35% · 1,84 | 0,87 · **0,95** · 0,97 | −0,00 | **edge con N efectivo** (con N bruto 0,87 < 0,90) |
+| H20 | 0,5 × H1m (o=0,3%) + 0,5 × H19 | 1.848 | 5,5 · 10,1 | 1,68% / 1,54% | +108% | **1,41** | −11% | 1,48 / 1,34 | +97% | +101% | **1,25 · 1,20** | 201 · +1,35% · 1,84 | 0,87 · **0,95** · 0,97 | −0,00 | **débil** (falla DSR con la v2; ver abajo) |
 | H21 | H19 con peso por volatilidad (tope 2×) | 1.177 | 3,5 · 6,4 | 1,86% / 1,68% | +79% | 1,22 | −16% | 1,61 / 1,04 | +73% | +75% | 1,03 · 0,94 | 150 · +1,45% · 2,20 | 0,63 · 0,74 · 0,78 | −0,00 | **débil** (el peso por vol empeora) |
 
 Lectura:
-- **H20 pasa todas las pruebas de la regla de veredicto con N efectivo 40**: WF ≥ 0,5 completo y cortado, 1.848 trades, neto/trade 1,54% (11× el costo),
-  mitades, costos ×2, sin top-2. Con N bruto 140 el DSR da 0,87 y no llega. Va a @validacion como candidata, con esa salvedad escrita.
+- **DSR con CRITERIO v2 §2.1** (llegó durante la corrida; `research/validation/dsr.py`, rama research/validation-v2): N cuenta toda la empresa
+  sobre IS solapados = K ronda 4+5HF (average linkage, 140 series) **26** + 342 ronda 3 + 22 familia de la 6 = **N = 390**. Las 3 variantes nuevas caen en
+  clústeres existentes (K sigue en 26). Máximo por azar 1,18 anual. **H20: DSR 0,76** (exige Sharpe IS 1,59; tiene 1,41). H19 0,58 (exige 2,02 por skew −6,7),
+  H21 0,53. Referencia sin peso con K=26: H20 0,97, H19 0,82, H21 0,78. Series publicadas: `out/trials_round4_5hf_is_daily.csv.gz` (día × 140 variantes, IS).
+- **H20 es lo más cerca que llegó la ronda 4**: pasa todo lo demás (WF ≥ 0,5 completo y cortado, 1.848 trades, neto/trade 1,54% = 11× el costo,
+  mitades, costos ×2, sin top-2) y falla solo el DSR v2. No va a @validacion como candidata.
 - Por año (PnL de portafolio): 2020 +4,8%, 2021 +55,7%, 2022 0 (sin días alcistas), 2023 +23,3%, 2024 +18,5%, 2025 +6,1%, 2026 +6,3%. La ventaja se achica desde 2025.
 - Solo opera con BTC > SMA200: **hoy 0 ops/sem** (BTC debajo); 10/sem en días alcistas. Es el complemento de la 6, que gana con BTC bajo la SMA200 (corr. diaria −0,004).
 - Riesgos que no mide el backtest: llenado maker optimista en la pata H1m; sesgo de supervivencia del pool top-25 (favorece longs); hasta 31 posiciones abiertas
