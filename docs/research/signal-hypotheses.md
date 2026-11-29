@@ -770,3 +770,24 @@ Lectura:
   | p, q 0,20% | 598 | 1,27% | 1,05 | 1,37 | 1,18 | 0,72 |
   Sin selección adversa visible: los llenados "justos" que la cola se come rinden menos que la media (δ ≤ 0,10%: 76 trades, +0,57% neto), así que la pérdida es por menos trades,
   no por quedarse con los malos. Con el caso duro (δ 0,20%) H20 sigue con WF > 1 y PnL IS +99%, pero el DSR baja a 0,66. Ninguno cambia el veredicto (débil por DSR).
+
+### Ronda 6 HF · señales que disparan con BTC bajo SMA200, 5 variantes (@quant, T-16) — 2026-11-29 · 0 candidatas
+Pre-registro `research/round4_hf/PREREG_6.md` (commit 2976302, antes de correr). Runner `run_round6.py`, salida `out/results_6.json`.
+N bruto acumulado **430** (425 + 5); N efectivo de referencia de las 145 HF: 43. Máximo por azar con N=430: Sharpe 1,19 anual.
+6 pares, 1h, peso 1/6, 0,14% RT + funding real, bear = cierre BTC d−1 < SMA200 (864 días bear en IS; hoy bear).
+Umbral de correlación declarado: |corr diaria| < 0,3 con X7, la 6 y H20.
+
+| id | regla | trades IS | ops/sem (todo / últ. 90 d) | neto/trade IS | PnL IS | Sharpe IS | WF 730/182 completo (cortado) | DSR v2 N=430 | corr X7 / 6 / H20 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R6a | bear, z_1h ≥ +3,5 → short 24h | 580 | 1,79 / 1,48 | −0,26% | −25,3% | −0,26 | −0,35 (−0,25) | 0,00 | 0,03 / 0,10 / −0,01 | refutada |
+| R6b | bear, close < mín 7 d → short 24h | 576 | 1,79 / 1,48 | −0,41% | −39,1% | −0,33 | −0,17 (−0,30) | 0,00 | 0,05 / 0,08 / 0,00 | refutada |
+| R6c | bear, dOI_4h ≥ +3% y ret_4h ≤ −2% → short 12h | 780 | 2,26 / 0,62 | −0,14% | −18,2% | −0,22 | +0,09 (+0,13) | 0,00 | −0,02 / 0,07 / −0,11 | refutada (pierde IS) |
+| R6d | z del desbalance taker 4h ≥ 2,5 long / ≤ −2,5 short, sin régimen, 12h | 3.036 | 9,02 / 8,09 | +0,07% | +37,4% | 0,48 | −0,32 (−0,19) | 0,03 | −0,04 / 0,03 / 0,05 | refutada (WF < 0) |
+| R6e | (R6a + R6b + R6d)/3 | 4.192 | 12,6 / 11,0 | −0,04% | −9,0% | −0,14 | −0,39 (−0,38) | 0,00 | 0,03 / 0,11 / 0,02 | refutada |
+
+- R6a/R6b: el short en bear no tiene edge ni bruto (−0,09% y −0,23% bruto/trade IS); los años bear (2022) no salvan el total.
+  El OOS contaminado (desde 2026-06) de R6b da +0,84%/trade y los últimos 90 d +1,1%: es el régimen de hoy visto con el diario del lunes, no cuenta.
+- R6c: dispara poco hoy (0,62 ops/sem en 90 d) y pierde in-sample.
+- R6d: bruto +0,21%/trade, por debajo del 0,28% que piden los costos; toda la ganancia es 2020-2021 (mitad 1 Sharpe 1,04, mitad 2 −0,21), costos ×2 −33%.
+- Aprendizaje: con 0,14% RT, el short sistemático en bear sobre los 6 pares grandes no paga; el flujo agresor tuvo ventaja en 2020-21 y se fue.
+  Ninguna idea de esta ronda cumple CRITERIO v2.1 §5.1; el 4º cupo de paper queda libre. No se agregan variantes: una idea nueva va con N ≥ 431.
