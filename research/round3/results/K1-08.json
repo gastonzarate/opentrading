@@ -1,0 +1,379 @@
+{
+ "schema_version": 1,
+ "id": "K1-08",
+ "block": "K1",
+ "title": "GEX de dealers (gamma real de Deribit) -> compresión/expansión",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.844578 (efecto 0.0229082)"
+ ],
+ "checks": {
+  "p": 0.844578,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": false,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "ficha_45d",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": 0.0229082,
+  "hac_t_overlap": 0.214537,
+  "ic_nonoverlap": 0.0229082,
+  "p_perm": 0.844578,
+  "n_nonoverlap": 90,
+  "n_overlap": 90,
+  "n_effective": 90,
+  "is_ic": -0.136954,
+  "oos_ic": 0.306306,
+  "partial_ic_vol": -0.0140265,
+  "partial_p_vol": 0.904548,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.0229082,
+  "ic_phase_min": 0.0229082,
+  "ic_phase_max": 0.0229082,
+  "n_phases": 1,
+  "n_phases_total": 1
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": -1,
+  "primary": "3D",
+  "decision": "on_update",
+  "vol_window_bars": 168,
+  "range": [
+   "2019-04-01 01:00:00+00:00",
+   "2026-09-01 01:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 90,
+    "ic_overlap": 0.0523439,
+    "hac_t_overlap": 0.539269,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "31 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0523439,
+     "min": 0.0523439,
+     "max": 0.0523439,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0523439,
+    "p_perm": 0.627686,
+    "n_nonoverlap": 90,
+    "perm_block": 4,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.209806,
+    "n_effective": 90,
+    "phase": {
+     "mean": 0.0523439,
+     "min": 0.0523439,
+     "max": 0.0523439,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.031599,
+     "oos_ic": 0.210296,
+     "is_n": 54,
+     "oos_n": 36,
+     "oos_p_perm": 0.22039,
+     "split_at": "2023-10-01 01:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0505676,
+      0.0773994,
+      -0.00103199,
+      0.0588235,
+      0.537668
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0156998,
+     "p_perm": 0.870065,
+     "n": 90
+    },
+    "fwd_mean_by_quintile": [
+     0.0901064,
+     0.0848811,
+     0.0904304,
+     0.071206,
+     0.112876
+    ]
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 90,
+    "ic_overlap": 0.0229082,
+    "hac_t_overlap": 0.214537,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "31 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0229082,
+     "min": 0.0229082,
+     "max": 0.0229082,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0229082,
+    "p_perm": 0.844578,
+    "n_nonoverlap": 90,
+    "perm_block": 4,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.209977,
+    "n_effective": 90,
+    "phase": {
+     "mean": 0.0229082,
+     "min": 0.0229082,
+     "max": 0.0229082,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.136954,
+     "oos_ic": 0.306306,
+     "is_n": 54,
+     "oos_n": 36,
+     "oos_p_perm": 0.0914543,
+     "split_at": "2023-10-01 01:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.19711,
+      -0.145511,
+      -0.164087,
+      0.415893,
+      0.514964
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0140265,
+     "p_perm": 0.904548,
+     "n": 90
+    },
+    "fwd_mean_by_quintile": [
+     0.283547,
+     0.256514,
+     0.274591,
+     0.261911,
+     0.303757
+    ]
+   },
+   "7D": {
+    "horizon": "7D",
+    "n_overlap": 90,
+    "ic_overlap": 0.0532988,
+    "hac_t_overlap": 0.513578,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "31 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0532988,
+     "min": 0.0532988,
+     "max": 0.0532988,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0532988,
+    "p_perm": 0.633683,
+    "n_nonoverlap": 90,
+    "perm_block": 4,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.215727,
+    "n_effective": 90,
+    "phase": {
+     "mean": 0.0532988,
+     "min": 0.0532988,
+     "max": 0.0532988,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0213074,
+     "oos_ic": 0.246332,
+     "is_n": 54,
+     "oos_n": 36,
+     "oos_p_perm": 0.181409,
+     "split_at": "2023-10-01 01:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.221878,
+      0.139319,
+      -0.00722394,
+      0.337461,
+      0.498452
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0211146,
+     "p_perm": 0.847076,
+     "n": 90
+    },
+    "fwd_mean_by_quintile": [
+     0.671639,
+     0.566263,
+     0.666552,
+     0.651816,
+     0.688365
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.0229082,
+   "ic_lag1": -0.0212632,
+   "signal_autocorr": 0.0870106,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  }
+ },
+ "n": {
+  "observations_overlap": 90,
+  "observations_nonoverlap": 90,
+  "observations_effective": 90,
+  "sparse_decisions": true,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "ficha_45d",
+   "description": "dealers short calls/long puts, 1-45d; vs |ret| fwd (expected -1)",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0229082,
+    "hac_t_overlap": 0.214537,
+    "ic_nonoverlap": 0.0229082,
+    "p_perm": 0.844578,
+    "n_nonoverlap": 90,
+    "n_overlap": 90,
+    "n_effective": 90,
+    "is_ic": -0.136954,
+    "oos_ic": 0.306306,
+    "partial_ic_vol": -0.0140265,
+    "partial_p_vol": 0.904548,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0229082,
+    "ic_phase_min": 0.0229082,
+    "ic_phase_max": 0.0229082,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "ficha_7d",
+   "description": "convención ficha, vencimientos 1-7d",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0123766,
+    "hac_t_overlap": 0.116401,
+    "ic_nonoverlap": 0.0123766,
+    "p_perm": 0.909545,
+    "n_nonoverlap": 89,
+    "n_overlap": 89,
+    "n_effective": 89,
+    "is_ic": -0.0317691,
+    "oos_ic": 0.192535,
+    "partial_ic_vol": 0.0527296,
+    "partial_p_vol": 0.633683,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0123766,
+    "ic_phase_min": 0.0123766,
+    "ic_phase_max": 0.0123766,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "ficha_ret",
+   "description": "convención ficha vs retorno firmado (+1: gamma positiva favorece subida?)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.026991,
+    "hac_t_overlap": -0.279412,
+    "ic_nonoverlap": -0.026991,
+    "p_perm": 0.812094,
+    "n_nonoverlap": 90,
+    "n_overlap": 90,
+    "n_effective": 90,
+    "is_ic": 0.0110158,
+    "oos_ic": -0.0249678,
+    "partial_ic_vol": -0.0264165,
+    "partial_p_vol": 0.812094,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.026991,
+    "ic_phase_min": -0.026991,
+    "ic_phase_max": -0.026991,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.844578,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Tardis.dev dumps gratuitos Deribit options_chain (día 1 de cada mes: OI, gamma)",
+   "url": "https://datasets.tardis.dev/v1/deribit/options_chain/2024/03/01/OPTIONS.csv.gz",
+   "range": "2019-04-01..2026-09-01, 90 snapshots"
+  },
+  {
+   "name": "Binance spot klines 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1h/",
+   "range": "2019-03-01.."
+  }
+ ],
+ "date_range": {
+  "start": "2019-04-01 01:00:00+00:00",
+  "end": "2026-09-01 01:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Una foto por mes (n~90): poder bajo; el signo del GEX depende de la convención de posicionamiento de dealers (no observable), la convención inversa equivale a invertir el signo del IC. El IC solapado es irrelevante aquí: las observaciones mensuales no se solapan a 1-7 d.",
+ "script": "research/round3/tests/K1-08.py",
+ "tester": "T2",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "ac1b00a",
+ "generated_at": "2026-11-29T14:20:29+00:00"
+}

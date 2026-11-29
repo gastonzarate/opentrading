@@ -62,6 +62,20 @@ estrategia 6: desde 2026-08-11.
 - Variantes: 6 en total con las 4 de `K2-11.py` (Bonferroni × 6).
 - Resultado: pendiente.
 
-## 2026-11-29 · T-1 · K1-08 y K3-01
+## 2026-11-29 · T-1 · K3-01 y K1-08 (cadena Deribit de Tardis)
 
-- Sin datos: cuota de Tardis agotada (HTTP 429) desde la ronda 3. Se reintenta en el próximo run.
+- Datos: 90 de 91 snapshots mensuales de Tardis (día 1, 00:02 UTC) ya estaban en la caché local
+  (`tardis_deribit/options_chain`, 2019-04 → 2026-09). Falta solo 2026-10-01: la cuota anónima de
+  Tardis sigue agotada (HTTP 429, retry-after ≈ 30 días). Con OT_DATA_END=2026-10-28 esa foto es
+  la única que se pierde. No hizo falta bajar los ~370 MB.
+- Corrida: `OT_DATA_END=2026-10-28T00:00Z python research/round3/tests/K3-01.py` y `K1-08.py`
+  (diseño y variantes fijados en el docstring de cada script, sin cambios).
+- **K3-01 max-pain pin drift** (3 variantes): n = 78 eventos (2020-04 → 2026-09). IC no solapado
+  1D = +0,006 (p perm 0,96); 8h +0,059 (p 0,62); 2D +0,010 (p 0,93). IS +0,24 → OOS −0,39 (corte
+  2024-02). Regla |señal| > 0,5 %, hold 1D, costo 0,08 % RT: 56 trades, P&L +1,9 %, Sharpe 0,03,
+  maxDD −38 %. ~0,17 ops/sem. Veredicto: **❌ refutada**.
+- **K1-08 GEX de dealers → rango** (3 variantes): n = 90 (2019-04 → 2026-09). IC con |ret| 3D =
+  +0,023 (p 0,84), signo contrario al mecanismo (esperado −); 1D +0,052 (p 0,63); 7D +0,053 (p 0,63).
+  Veredicto: **❌ refutada**. Útil como dimensionador tampoco: el IC parcial controlando rv es −0,01.
+- Límite: con una foto por mes el poder es bajo (IC mínimo detectable ≈ 0,22). Un null no descarta
+  el efecto en vencimientos mensuales/trimestrales con OI diario, que no hay gratis.

@@ -662,8 +662,10 @@ estrategias nuevas.
 - **K2-11** (debut del perp, ✅ provisional de T5). Falta el P&L sobre el perp
   con funding y slippage, y la re-corrida independiente de R con los 5
   criterios del TL. Si falla el placebo emparejado, el OOS o el P&L, queda 🟡.
-- **K1-08 y K3-01**: cuota de Tardis agotada (HTTP 429). Van en un segundo pase
-  en un PR aparte, junto con las re-pruebas de K1-04/K1-05.
+- **K1-08 y K3-01** (cerradas 2026-11-29, T-1, con 90 de 91 fotos mensuales de Tardis):
+  ❌ **K3-01** refutada, IC 1D +0,006 (p 0,96, n 78), OOS −0,39, Sharpe 0,03;
+  ❌ **K1-08** refutada, IC |ret| 3D +0,023 (p 0,84, n 90), signo contrario al mecanismo.
+  Poder bajo (una foto por mes). Detalle en `docs/research/experiments-log.md`.
 
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
@@ -678,4 +680,4 @@ Detalle y tablas en `docs/research/experiments-log.md`. Costos 0,14 % ida y vuel
   no AND. 8 variantes declaradas (N acumulado de la 6 = 18): 🟡 débiles; OOS verdadero
   (desde 2026-08-11) de 1–12 trades. La canasta de 5 pares llega a 2 ops/sem con el mismo
   trigger: dimensionamiento de la 6, no estrategia nueva.
-- **K2-11**: cierre de P&L sobre el perp en curso. **K1-08 / K3-01**: ⛔ sin datos (cuota Tardis).
+- **K2-11**: cierre de P&L sobre el perp en curso. **K1-08 / K3-01**: ❌ refutadas (ver §4k).
