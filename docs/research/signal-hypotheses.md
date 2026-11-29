@@ -687,3 +687,17 @@ Detalle y tablas en `docs/research/experiments-log.md`. Costos 0,14 % ida y vuel
   (N acumulado 22): S1 sin dispersión 🟡 (WF 0,32), S2 sin disp_z 🟡 (WF 0,28), S3 sin z-scores ❌ (4 trades).
   Ninguna llega a WF ≥ 0,5; lo frágil es common_z_min/z_window, no la dispersión.
 - **K2-11**: 🟡 débil, no operable (funding y squeezes se comen el efecto). **K1-08 / K3-01**: ❌ refutadas (ver §4k).
+
+## 4m. Ronda 8a — que la 6 dispare más seguido (T-30, 2026-11-29)
+
+Pre-registro `research/exploit6/PREREG_8a.md` (N familia 26, global 494). Detalle en `docs/research/experiments-log.md`.
+Costos 0,14 % ida y vuelta + funding.
+
+- **V1 cadencia 8 h**: ❌ refutada (2,64 ops/sem en bajista, pero Sharpe −0,13, WF 0,02).
+- **V2 universo ancho por par** (top-20 por volumen point-in-time, short del par, 5×1/5): 🟡 débil. 11,1 ops/sem en
+  bajista y corr 0,37 con la 6, pero Sharpe 0,27, WF 0,33, DSR 0,01, cambia de signo con z_window 24.
+- **V3 solapamiento 3×1/3**: 🟡 débil (WF 0,37, corr 0,79: es la 6 con más exposición).
+- **V4 espejo alcista**: ❌ refutada (Sharpe −0,32).
+- Ninguna llega a la meta (≥ 2 ops/sem en bajista y WF ≥ 0,5). La frecuencia de la 6 no se amplía dentro de su
+  familia sin perder el edge; las ops/sem tienen que venir de señales nuevas.
+

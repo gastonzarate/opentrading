@@ -170,7 +170,7 @@ Script: `research/exploit6/e6_8a.py`; salida `research/exploit6/results/e6_8a_<v
 | V1 cadencia 8 h | 415 | 1,10 / 2,64 / 0,47 | −0,035 % (+0,03 %) | −0,13 | −34 % | 0,02 | −0,28 | −0,67 | 0,00 | 0,47 | 🔴 refutada |
 | V3 solapamiento 3×1/3 | 258 | 0,68 / 1,67 / 0,08 | +0,37 % (+0,435 %) | 0,43 | −25 % | 0,37 | 0,27 | 0,27 | 0,02 | 0,79 | 🟡 débil |
 | V4 espejo alcista (long, cz < −0,5) | 157 | 0,42 / 0,07 / 0,93 | −0,26 % (−0,195 %) | −0,32 | −60 % | −0,19 | −0,40 | −0,48 | 0,00 | 0,00 | 🔴 refutada |
-| V2 universo ancho por par | — | — | — | — | — | — | — | — | — | — | pendiente (run siguiente) |
+| V2 universo ancho por par (top-20, 5×1/5) | 1747 | 5,02 / 11,1 / 2,49 | +0,20 % (+0,27 %) | 0,27 | −77 % | 0,33 | −0,06 (z_window 24) | 0,08 | 0,01 | 0,37 | 🟡 débil |
 
 - V1: la cadencia de 8 h sí da frecuencia en bajista (2,64 ops/sem), pero el edge desaparece: a 0,14 % RT el neto es
   negativo; con maker apenas +0,03 %/trade. El z de 8 h es ruido intradía del funding; la señal de la 6 es diaria.
@@ -178,4 +178,12 @@ Script: `research/exploit6/e6_8a.py`; salida `research/exploit6/results/e6_8a_<v
   < 0,5 y DSR 0,02. Neto/trade por unidad a nocional completo; PnL de cartera = 1/3 de la suma.
 - V4: el funding común deprimido en alcista no anticipa suba de BTC en este horizonte. Muere también con maker.
 - OOS posterior al 2026-08-12 (ya mirado, no cuenta): V1 9 trades −0,7 %; V3 1 trade +0,6 %; V4 12 trades −1,1 %.
-- Meta de la ronda (≥ 2 ops/sem en bajista y WF ≥ 0,5): ninguna de V1, V3, V4. Ninguna pasa §5.1.
+- V2 (`research/exploit6/e6_8a_v2.py`, datos data.binance.vision con deslistados hasta 2026-10-31): la única que
+  da frecuencia de sobra (11,1 ops/sem en bajista, 5,0 en todo el período) y baja correlación con la 6 (0,37), pero
+  el edge por par es flojo: Sharpe 0,27, WF 0,33, costos ×2 0,08, DSR 0,01 y cambia de signo con z_window 24
+  (−0,06). maxDD −77 % en suma de retornos de las 5 ranuras de 1/5. Trades más frecuentes: DOGE, ETH, XRP, BNB, BTC.
+  Desvío forzado por los datos (cache solo con cierres 1 d): entrada al cierre del día de la señal y stop mirado y
+  llenado al cierre, sin mecha intradía. OOS posterior al 2026-08-12 (ya mirado): 18 trades, −0,44 %/trade.
+- Meta de la ronda (≥ 2 ops/sem en bajista y WF ≥ 0,5): ninguna de V1–V4. Ninguna pasa §5.1. T-30 se cierra sin
+  candidata y sin tarea a @validacion. Lo que se aprende: la frecuencia se consigue (V1, V2), pero el edge de la 6
+  vive en la señal diaria agregada de funding sobre BTC; al llevarla a 8 h o a cada par se diluye.
