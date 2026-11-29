@@ -967,3 +967,19 @@ liquidaciones y OI (6 papers, todos mediciones sin regla), funding fuera del car
 **Cierre de T-35:** 15 reglas de paper corridas (L1a-c, L2a-e, L15, L17, L18a-b, L19, L21 + B1 de @quant), **0 edge, 0 débiles, 0 candidatas**.
 Ninguna pasa §5.1 con N vigente ni §2.2-bis (N = 15 o 25). **N vigente 526** (523 + L19 + A1 de T-37 + L21; L19 y A1 habían anotado 524 cada uno).
 Quedan bloqueados por acceso, no por resultado: L3 Zaremba et al. 2021 (texto ilegible, pedida API Elsevier) y L6 Liu-Tsyvinski-Wu 2022 (sin market cap point-in-time).
+
+### Ronda 9 · T-39 L6 Liu-Tsyvinski-Wu (2022) momentum de 3 semanas, quintiles VW (@investigacion, 2026-11-30 00:15)
+Pre-registro commit ce86589 (PREREG_9.md §L6) antes de correr. Regla del paper (§3.2, Tabla 4, nota 7): cada semana de calendario
+(52/año), quintiles por retorno de 3 semanas r_{3,0}, portafolios ponderados por market cap, long Q5 − short Q1, se mantiene una semana.
+Universo: perpetuos USDT-M de Binance con market cap ≥ USD 1 M según snapshots semanales históricos de CoinMarketCap (point-in-time,
+top 1.500, 356 snapshots usados). 346 semanas operadas desde 2020-03, ~48 pares por lado, peso máximo medio 24 % (BTC/ETH pesan).
+Script `research/round4_hf/run_round9h.py`. Una sola regla (N += 1).
+
+| L6 | altas IS | ops/sem (todo · bajista · últ. 90 d) | bruto/día | neto/día 0,14 % · maker | Sharpe IS | maxDD | WF 730/182 | costos ×2 | mitades | OOS (mirado) | DSR v2 N=527 · 16 · 25 | corr 6/X7/R7c/F1 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| r_{3,0} VW 5−1 | 12.887 | 38,5 · 37,2 · 88,1 | +7,7 pb | +6,4 pb · +6,9 pb | 0,71 | −39,5 % | SR 0,41 (+49 %) | +124 %, SR 0,58 | +94 % / +56 % | 153 d, −21 %, SR −1,99 | 0,10 · 0,50 · 0,42 | 0,06 / 0,13 / 0,13 / 0,11 | **débil** |
+
+Falla §5.1 por WF 0,41 < 0,5 y DSR 0,10 < 0,50 con N = 527. §2.2-bis aplica (corr con X7 0,13 < 0,5) pero da DSR 0,496 con N = 16: no pasa por 0,004.
+Robustez (no elige): entrada con 1 día de retraso SR 0,44; equal-weighted SR 0,35. El OOS de 2026 (−21 %) va en contra.
+Es la primera réplica de la ronda con bruto positivo y que sobrevive a costos ×2; el problema es el Sharpe (~0,7) y el drawdown, no los costos.
+Ojo con el dato: 2.502 cruces símbolo-precio descartados en total (~7 por semana) por diferir CMC/Binance más de ×2.
