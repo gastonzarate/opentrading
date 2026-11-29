@@ -52,6 +52,13 @@ estrategia 6: desde 2026-08-11.
   (un umbral menos) y pierde Sharpe (0,90 → 0,70).
 - Diferencia con @validacion (Sharpe 0,60 en su auditoría vs 0,90 acá): a conciliar; esta
   reimplementación usa la regla OR del código y entra al cierre del día de la señal.
+- Conciliado con @validacion (2026-11-29): misma regla (OR, entrada al cierre de d; 134 trades
+  coinciden, 74,1 % vs 74,4 %). La diferencia de P&L viene de que producción (workflow.py) re-entra
+  al día siguiente de un stop si la señal sigue ON y esta sim no; la de Sharpe, de repartir el P&L
+  de cada trade en partes iguales entre sus días (aplana la volatilidad: su serie da 0,64 con este
+  método y 0,52 con mark-to-market diario). **Desde ahora el Sharpe se reporta con mark-to-market
+  diario**; los Sharpe de la tabla de arriba están inflados por ese método. Deflated Sharpe con
+  N = 18: 0,61–0,78 (< 0,90). Veredicto sin cambios.
 
 ## 2026-11-29 · T-1 · K2-11 debut del perp: P&L ejecutable (declarado, corriendo)
 
