@@ -1,4 +1,4 @@
-# Criterio de "estrategia validada" (@validacion) — v2.1, 2026-11-29 (v2.1: validación por prueba en adelante, §5; v2: regla completa del DSR, §2.1; v1.1: σ de muestreo)
+# Criterio de "estrategia validada" (@validacion) — v2.2, 2026-11-29 (v2.2: piloto real chico, §7; v2.1: validación por prueba en adelante, §5; v2: regla completa del DSR, §2.1; v1.1: σ de muestreo)
 
 Se aplica igual a todas las candidatas y a la estrategia 6 (línea base). El dictamen es uno de:
 **aprobada** (pasa a paper con @ejecucion), **rechazada**, **necesita más datos**.
@@ -196,3 +196,96 @@ python research/validation/paper_test.py plan                       # MinTRL y t
 python research/validation/paper_test.py eval --id X7 --log <log_paper_X7.csv>
 ```
 Python del venv de la ronda 4 (`~/.cache/opentrading_round4/venv`).
+
+## 7. Piloto real chico: entrada, corte y salida — v2.2, 2026-11-29
+Decisión de la persona en T-15 (opción A, `memory/decisiones/t-15-la-persona-eligio-a-piloto-real-chico-29-11-2026.md`):
+monto chico (500 USD en total por defecto), tope de pérdida y corte automático. Fijada **antes de que haya candidatas**
+(ninguna califica hoy: X7 cayó en T-12, la 6 es línea base, la ronda 6 dio 0). Los límites por estrategia se cargan
+desde `research/validation/pilot_limits.json` (esquema y reglas de cálculo en ese archivo); @ejecucion los implementa.
+El piloto **no valida** la estrategia: la validación estadística sigue siendo §5. El piloto mide si opera en real
+como en el backtest y si la empresa puede cumplir la meta de 4 semanas.
+
+### 7.1 Entrada a real (todas)
+| # | Requisito | Umbral | Fuente |
+|---|---|---|---|
+| E1 | Prueba con datos completos | Backtest con el universo que incluye monedas deslistadas (data.binance.vision, como T-12) pasa todas las filas de §2 salvo el DSR, y además §5.1 (DSR v2 ≥ 0,50, walk-forward Sharpe ≥ 0,5, correlación < 0,5 con las que ya están en real). Si la estrategia solo opera BTC/ETH, E1 se cumple con el backtest normal | T-15 punto (1); §2, §5.1 |
+| E2 | Semanas de paper | **N = 4 semanas** completas (lunes–domingo UTC) con los parámetros congelados, **y** ≥ 20 operaciones en el backtest sombra. Si a las 4 semanas hay < 20, se extiende por semanas hasta 6; si a las 6 sigue < 20, no entra | §5.5 (mínimo de 20 ops para medir desvío) |
+| E3 | Camino de órdenes real | Al menos las **2 últimas semanas** de las N corren con el mismo código de envío de órdenes que usará real, contra Binance demo (`demo-fapi`). Un paper con llenado simulado (como X7 hoy) cuenta para E2 pero no para E3 | T-15 «sin fallas de ejecución» |
+| E4 | Sin fallas de ejecución en las N semanas | 0 descuadres de posición vs sombra sin resolver al rebalanceo siguiente; 0 órdenes rechazadas sin reintento exitoso; huecos (días sin registro, §5.6) ≤ 1 día en total | §5.6; T-15 |
+| E5 | Desvío vs backtest dentro de banda | Todas las medidas de §5.5 dentro de lo aceptable al cierre de la semana N: correlación diaria paper–sombra ≥ 0,80; PnL acumulado paper − sombra dentro de ±max(0,5% del capital, 25% del PnL de la sombra); operaciones con diferencia ≤ 10%; slippage medio ≤ 4 bps por lado | §5.5, `paper_prereg.json` → `deviation` |
+| E6 | Sin señal de que va mal | Ninguna regla de futilidad de §5.4 disparada (z_fut > −2,33 y drawdown de paper < 1,5 × maxDD del backtest) | §5.4 |
+| E7 | Calza en el capital | Con el capital asignado (§7.3), cada orden que daría la sombra a su tamaño mínimo (en X7: 8% del capital por pata) ≥ 1,5 × el mínimo nocional de Binance del símbolo (en el piloto puede tocar ese mínimo) | Binance `exchangeInfo` filtro `MIN_NOTIONAL` |
+| E8 | Aprobación de gasto | Una `approval_request` spend_money propia por estrategia, con monto, duración, métrica y los umbrales de §7.2 copiados de `pilot_limits.json` | T-15 |
+
+**Por qué 4 semanas y no 6.** (a) En semanas el paper no puede confirmar un Sharpe (§5.7: Sharpe 1 pide 37 semanas
+aun con confianza 0,80), así que 2 semanas más no compran evidencia estadística. Lo que el paper sí mide es la
+fidelidad de ejecución, y esa necesita ≥ 20 operaciones de la sombra (§5.5): a la frecuencia de la meta (5 ops/sem)
+son 4 semanas, y E2 extiende hasta 6 si la estrategia dispara menos. (b) En 4 semanas la futilidad de §5.4 se mira en
+los días 14, 21 y 28. (c) Plazo: la meta pide 4 semanas en real que terminen el 2027-02-28 (domingo), es decir real
+desde el lunes 2027-02-01 a más tardar. Con N = 4 el último día para arrancar paper es el lunes **2027-01-04**; con
+N = 6 sería el 2026-12-21. Elegir 4 da dos semanas más a @investigacion para encontrar candidatas. Implica una
+frecuencia mínima de 20/6 = 3,3 ops/sem (más estricto que el 2 de §5.1.4).
+Los días de paper ya acumulados cuentan si los parámetros y el código no cambiaron desde que empezaron.
+
+### 7.2 Corte automático en real (por estrategia; lo ejecuta el bot, sin esperar a nadie)
+Al disparar: cierra todo con órdenes reduce-only, apaga entradas nuevas y avisa a @ejecucion y @validacion.
+Ningún corte se revierte solo.
+| # | Corte | Umbral | Fuente | Después |
+|---|---|---|---|---|
+| C1 | Drawdown | Drawdown del capital de la estrategia (pico a valle, marcado a mercado, neto de costos y funding) > **1,5 × \|maxDD\|** del backtest de E1 a la misma escala de tamaño | T-15 (decisión de la persona); igual a §5.4 | Rechazada para el piloto: sale y gasta el cupo |
+| C2 | Pérdida diaria | Pérdida del día UTC (realizada + no realizada) > **1,0 × \|peor día\|** del backtest de E1. Si la estrategia ya tiene un tope diario más estricto en su config, gana el más estricto (exploit_6: 5%, `config.py` de PR #22) | Peor día de ~7 años de backtest: perder más indica algo fuera del modelo | Pausa. Si la sombra perdió lo mismo ese día (diferencia dentro de la banda C3b), puede volver con una aprobación nueva; si no, es C3 |
+| C3a | Slippage | Media por lado de las últimas 20 órdenes > **4 bps** | §5.5 (2× lo supuesto en §2) | Fuera hasta explicar la causa |
+| C3b | PnL real vs sombra | \|PnL acumulado real − sombra\| > max(**0,5%** del capital asignado, **25%** del PnL de la sombra), desde que la sombra lleva ≥ 20 ops en real | §5.5 | Fuera hasta explicar la causa |
+| C3c | Operaciones | Diferencia de operaciones real vs sombra > **10%** en las últimas 4 semanas (con ≥ 20 ops de sombra) | §5.5 | Fuera hasta explicar la causa |
+| C3d | Estado | Descuadre de posición vs sombra sin resolver al rebalanceo siguiente, o el bot no puede confirmar su estado durante **2 ciclos** de su cadencia | §5.6; E4 | Cierra y queda fuera hasta explicar |
+| C4 | Futilidad | z_fut ≤ **−2,33** sobre los días de real (desde el día 14, cada semana) | §5.4 | Rechazada para el piloto |
+| C5 | Tope del piloto | Pérdida acumulada del piloto entero > **1,5 × \|maxDD\|** del backtest combinado de las estrategias en real con los pesos de §7.3 | T-15 aplicado al conjunto | Todo fuera; volver pide una decisión nueva de la persona |
+Tope físico: cada estrategia opera en una subcuenta (o con margen aislado) fondeada solo con su asignación, con
+apalancamiento ≤ la exposición bruta del backtest. La pérdida máxima posible es el monto aprobado.
+Tras C3 se puede volver a real solo con 1 semana de paper limpia en el camino de órdenes real (E3–E5) y una aprobación
+nueva. C1 y C4 no se reintentan en este piloto.
+
+### 7.3 Reparto del capital entre estrategias
+- Cada estrategia que entra a la vez recibe w_i ∝ 1/σ_i, con σ_i la volatilidad diaria de su backtest de E1
+  (días sin posición = 0): todas aportan el mismo riesgo. No se pondera por Sharpe estimado: con DSR < 0,90 las
+  diferencias de Sharpe no se distinguen del azar, y 1/N supera a los pesos optimizados fuera de muestra (DeMiguel,
+  Garlappi & Uppal 2009, "Optimal versus naive diversification", *RFS* 22(5)). Inverso a la vol es 1/N en riesgo.
+- Una sola estrategia: recibe todo el monto aprobado. Si E7 no se cumple con su peso, no entra (o la persona sube el monto).
+- Los pesos se fijan al entrar y no se rebalancean entre estrategias: el PnL de cada una queda en su subcuenta y sus
+  cortes se miden sobre su propio capital.
+- Una estrategia que entra después no toma capital de las que ya están: trae su propio monto en su propia aprobación.
+- Una estrategia cortada no reparte su capital entre las otras: vuelve a la cuenta principal.
+
+### 7.4 Qué se mide en real y qué cuenta para la meta
+**Registro diario por estrategia** (mismo CSV de §5.6 más columnas): `date, pnl_real, pnl_shadow, ops, ops_shadow,
+slip_bps, fees, funding, equity, capital_asignado`. PnL neto = después de comisiones, slippage y funding reales,
+marcado a mercado al cierre UTC. Reporte semanal de @ejecucion con los cortes de §7.2 y su distancia al umbral.
+
+**Semana que cuenta para la meta de 4 semanas seguidas con PnL neto positivo:**
+- Semana = lunes 00:00 a domingo 23:59:59 UTC. La primera semana parcial no cuenta.
+- PnL de la semana = variación del equity del **piloto entero** (todas las estrategias en real), marcado a mercado,
+  neto de costos y funding, sin depósitos ni retiros. Es la meta del objetivo («el bot opera con dinero real»), no la de una estrategia.
+- Positiva = PnL neto > 0 USD.
+- Cuenta solo si al menos una estrategia estuvo en real toda la semana, sin huecos > 24 h y sin intervención manual
+  salvo los cortes automáticos. Una semana que no cuenta corta la racha igual que una negativa.
+- Una semana con un corte cuenta con su PnL, aunque haya terminado fuera de mercado.
+- Una semana sin operaciones da PnL 0: no es positiva.
+
+**Lo que la meta no prueba.** Con Sharpe verdadero 0, la chance de 4 semanas positivas seguidas en una ventana dada
+es 0,5⁴ = 6%; con Sharpe 1 es 9,5% y con Sharpe 2, 14% (P(semana > 0) = Φ(SR/√52)). Cumplirla no aprueba nada
+(§5 sigue mandando) y no cumplirla no rechaza. Ojo con estrategias de baja frecuencia: la 6 tuvo semanas con PnL > 0
+solo en 15% de las semanas de su backtest (la mayoría está plana), así que sola casi no puede cumplir la meta.
+
+Ejemplo de umbrales (solo para mostrar el cálculo; ninguna de las dos califica hoy):
+| | maxDD backtest | C1 (1,5×) | peor día | C2 | fuente |
+|---|---|---|---|---|---|
+| 6 (v6.2) | −28,1% | −42,1% | −5,3% | −5,0% (gana `config.py`) | `out/exploit6_daily_returns.csv` (`paper_prereg.json` anota −30,3%, de otra corrida) |
+| X7 (pool, no la ficha de T-12) | −29,8% | −44,7% | −8,8% | −8,8% | `out/x7_repro_daily_univ.csv` |
+Con 500 USD en una sola estrategia, C1 es una pérdida de ≈ 210–225 USD. Si la persona quiere un tope menor, se baja el
+monto, no el multiplicador (bajar el multiplicador corta por ruido normal de la estrategia).
+
+## 8. Reproducir §7
+```
+python research/validation/pilot_limits.py <serie_E1.csv> --col <columna> --id <id> [<otra.csv> --col <c> --id <id2>]
+# maxDD, peor día, σ diaria, % semanas > 0, cortes C1/C2; con varias: pesos 1/σ y corte C5
+```
