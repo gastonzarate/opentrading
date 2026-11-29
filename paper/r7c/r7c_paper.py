@@ -5,7 +5,10 @@ Regla: research/round7/run_round7.py build("R7c") (commit e982c9b, PREREG_7 cd9d
 - Día d (velas diarias UTC cerradas): funding diario medio de L días. Candidatos = universo sin BTC con funding anualizado
   (media * 365) >= 5 %. Short los 3 de funding más alto (o los que haya), 10 % del equity cada uno; long BTC por la suma.
   Sin candidatos -> plano.
-- L = LOOKBACK: PENDIENTE de la ficha congelada de T-25 (r7c-ficha-paper). No arranca hasta que esté (ver FICHA_OK).
+- L = 14 (ficha congelada r7c-ficha-paper, T-25).
+- Capital de referencia fijo (START_EQUITY): cada pata = 10 % de ese capital al abrir; la deriva NO se rebalancea; si el
+  set de shorts no cambia no se toca nada; BTC se ajusta por (w_nuevo - w_viejo) x capital. PnL diario como fracción del
+  capital de referencia, sumado (columna `pnl` de r7c_paper_daily.csv).
 - Rebalanceo diario 00:05 UTC, después del cobro de funding de 00:00.
 
 Simulado: no manda órdenes. Fills caminando el libro real de mainnet (taker) + comisión 0,05 %; PnL con mid de mainnet;
@@ -24,10 +27,11 @@ import urllib.request
 BASE = "https://fapi.binance.com"
 K = 3
 LEG = 0.10
-LOOKBACK = None  # PENDIENTE ficha T-25 (results.json chosen_L = 14; se fija solo con la ficha)
+LOOKBACK = 14  # ficha r7c-ficha-paper (T-25): L elegida por Sharpe IS (0,871 vs 0,758)
 FUND_MIN_ANN = 0.05
 BTC = "BTCUSDT"
-FICHA_OK = False  # se pone True al copiar la ficha de T-25
+FICHA_OK = True  # memory/datos/r7c-ficha-paper.md, 2026-11-29 17:18 UTC
+TIE_TOL = 1e-12  # ficha: empates de funding con tolerancia 1e-12, gana el símbolo alfabéticamente posterior
 TOP_N = 15
 HIST_DAYS = 365
 VOL_DAYS = 90
@@ -127,7 +131,7 @@ def r7c_weights(kl, fund, first_ms, d_ms, L=None):
           and F[s] * 365 >= FUND_MIN_ANN]
     w = {}
     if ok and BTC in kl:
-        top = sorted(ok, key=lambda s: F[s])[-K:]  # estable, como argsort(kind="stable")[-K:]
+        top = sorted(ok, key=lambda s: round(F[s] / TIE_TOL))[-K:]  # estable: en empate gana el alfabéticamente posterior
         for s in top:
             w[s] = -LEG
         w[BTC] = LEG * len(top)
@@ -158,7 +162,7 @@ def fetch_market(now_ms, held=()):
     today = day_start_ms(now_ms)
     kl, fund, first = {}, {}, {}
     for s in sorted(meta):
-        rows = get("/fapi/v1/klines", symbol=s, interval="1d", limit=KLINE_LIMIT)  # peso 5 (100-499)
+        rows = get("/fapi/v1/klines", symbol=s, interval="1d", limit=KLINE_LIMIT)  # peso 2 (100-499)
         kl[s] = {int(r[0]): (float(r[4]), float(r[7])) for r in rows if int(r[0]) < today}  # solo días cerrados
         first[s] = int(meta[s]["onboard"]) if meta[s]["onboard"] else min(kl[s]) if kl[s] else now_ms
         time.sleep(0.03)
@@ -224,7 +228,8 @@ def rebalance(initial=False):
         fund_leg[s] = paid
     fund_tot = sum(fund_leg.values())
     eq_before = st["equity"] + mtm + fund_tot
-    held_ret = (eq_before / st["equity"] - 1) if st["pos"] else 0.0
+    # PnL del día en fracción del capital de referencia, con los costos del rebalanceo que lo abrió (como el backtest)
+    held_ret = (eq_before - st["equity"] - st.get("prev_cost_real", 0.0)) / START_EQUITY if (st["pos"] or st.get("prev_cost_real")) else 0.0
 
     # retorno que el backtest habría dado en el día que se cerró (misma fórmula de run_round5.backtest, sombra)
     bt_day = None
@@ -237,7 +242,7 @@ def rebalance(initial=False):
     # 2) objetivo
     w, S, U, ok = r7c_weights(kl, fund, first, d_ms)
     killed = st["killed"] or os.path.exists(os.path.join(VAR, "KILL"))
-    dd = eq_before / max(st["peak"], eq_before) - 1
+    dd = (eq_before - max(st["peak"], eq_before)) / START_EQUITY  # sobre el capital de referencia (PnL sumado)
     if dd <= KILL_DRAWDOWN and not killed:
         killed = True
         log(f"KILL drawdown {dd:.2%} <= {KILL_DRAWDOWN:.0%}: se cierra todo y R7c queda apagada")
@@ -246,15 +251,18 @@ def rebalance(initial=False):
     log(f"SEÑAL L={LOOKBACK} universo={len(U)} candidatos(f>=5%)={len(ok)} long={[s for s in w if w[s] > 0]} short={[s for s in w if w[s] < 0]}")
     log("FUNDING_ANUAL " + json.dumps({s: round(v * 365, 4) for s, v in sorted(S.items(), key=lambda x: x[1])}))
 
-    # 3) órdenes simuladas (incluye re-dimensionar patas que siguen al 10 % del equity actual)
+    # 3) órdenes simuladas (capital de referencia fijo; la deriva no se rebalancea)
     orders, fees, slip_cost, traded_notional = [], 0.0, 0.0, 0.0
     new_pos, drift = {}, 0.0
     for s in sorted(set(w) | set(st["pos"])):
         mid = marks[s]
-        tgt = round_step(w.get(s, 0.0) * eq_before / mid, meta[s]["step"])
         cur = st["pos"].get(s, {}).get("qty", 0.0)
-        if cur and tgt and cur * tgt > 0 and 0.8 <= abs(cur) * mid / (abs(w[s]) * eq_before) <= 1.2:
-            tgt = cur  # misma banda que X7 (±20 % del objetivo); PENDIENTE confirmar en la ficha de T-25
+        w_old, w_new = st["prev_w"].get(s, 0.0), w.get(s, 0.0)
+        if cur and w_new and cur * w_new > 0:
+            # la pata sigue: sin cambio de peso no se toca; con cambio (BTC al cambiar n) se ajusta solo la diferencia
+            tgt = cur if abs(w_new - w_old) < 1e-12 else round_step(cur + (w_new - w_old) * START_EQUITY / mid, meta[s]["step"])
+        else:
+            tgt = round_step(w_new * START_EQUITY / mid, meta[s]["step"])
         dq = tgt - cur
         if abs(dq) * mid < 5:  # menos de 5 USDT: no vale la orden
             if tgt:
@@ -314,7 +322,8 @@ def rebalance(initial=False):
         log(f"ALERTA pérdida del día {held_ret:.2%} peor que el peor día del walk-forward")
     st.update({"equity": eq_after, "peak": max(st["peak"], eq_after), "pos": new_pos, "last_ts": now_ms,
                "last_day": dt.datetime.fromtimestamp(today / 1000, dt.timezone.utc).date().isoformat(),
-               "prev_w": w, "prev_cost_bt": dW * SIDE_COST_ASSUMED, "killed": killed,
+               "prev_w": w, "prev_cost_bt": dW * SIDE_COST_ASSUMED, "prev_cost_real": 0.0 if initial else fees + slip_cost,
+               "killed": killed,
                "worst_day": worst, "max_leg_move": top})
     st["history"].append({k: rec[k] for k in ("run_utc", "signal_day", "equity", "held_return_pct", "backtest_return_pct", "ops", "fees", "slippage_cost", "funding_total")})
     os.makedirs(os.path.join(VAR, "daily"), exist_ok=True)
