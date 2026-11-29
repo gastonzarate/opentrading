@@ -1,4 +1,4 @@
-# Criterio de "estrategia validada" (@validacion) — v2.2, 2026-11-29 (v2.2: piloto real chico, §7; v2.1: validación por prueba en adelante, §5; v2: regla completa del DSR, §2.1; v1.1: σ de muestreo)
+# Criterio de "estrategia validada" (@validacion) — v2.3, 2026-11-29 (v2.3: costo por operación y costo maker, §9; v2.2: piloto real chico, §7; v2.1: validación por prueba en adelante, §5; v2: regla completa del DSR, §2.1; v1.1: σ de muestreo)
 
 Se aplica igual a todas las candidatas y a la estrategia 6 (línea base). El dictamen es uno de:
 **aprobada** (pasa a paper con @ejecucion), **rechazada**, **necesita más datos**.
@@ -19,11 +19,11 @@ Se aplica igual a todas las candidatas y a la estrategia 6 (línea base). El dic
 ## 2. Umbrales para aprobar (todos)
 | Prueba | Umbral |
 |---|---|
-| Costos realistas (taker 0,05%×2 + slippage 0,02%×2 = **0,14% ida y vuelta**) + funding | PnL neto > 0 en ciclo completo |
+| Costos realistas (taker 0,05%×2 + slippage 0,02%×2 = **0,14% ida y vuelta**) + funding; costo maker solo con §9 | PnL neto > 0 en ciclo completo |
 | Fuera de muestra verdadero (datos posteriores a la fecha en que se fijaron los parámetros) | PnL neto > 0 y Sharpe ≥ 0,5 si hay ≥ 30 trades; si hay menos, como máximo "necesita más datos" |
 | Mitades H1/H2 | PnL neto > 0 en las dos |
 | Walk-forward (re-elige parámetros en 730 d, opera 182 d, encadenado) | Sharpe ≥ 0,5 y PnL > 0 |
-| Costos ×2 (0,28% RT) | PnL neto ≥ 0 |
+| Costos ×2 (0,28% RT; con costo maker de §9, 2 × el costo usado) | PnL neto ≥ 0 |
 | Sensibilidad ±20% en cada parámetro (uno a la vez) y grilla de umbrales 3×3 | ninguna celda cambia de signo; Sharpe de la peor ≥ 50% del central |
 | Dependencia de pocos trades | ≥ 100 trades en la muestra total; PnL sin los 2 mejores trades > 0 |
 | Múltiples pruebas | Deflated Sharpe (Bailey–López de Prado) ≥ 0,90, calculado como dice §2.1 con `dsr.py` |
@@ -288,4 +288,55 @@ monto, no el multiplicador (bajar el multiplicador corta por ruido normal de la 
 ```
 python research/validation/pilot_limits.py <serie_E1.csv> --col <columna> --id <id> [<otra.csv> --col <c> --id <id2>]
 # maxDD, peor día, σ diaria, % semanas > 0, cortes C1/C2; con varias: pesos 1/σ y corte C5
+```
+
+## 9. Costo por operación: taker y maker — v2.3, 2026-11-29 (T-21)
+Fuente: medición de T-19 (@quant, `research/round4_hf/maker_cost.py`, rama research/round4-hf, commits b69f41b/57e3fe7):
+aggTrades de BTC, ETH, SOL, BNB, XRP, DOGE, 8 días fijados antes (2023-06 a 2026-05, antes del OOS), 12.624 decisiones,
+VIP 0, 500–5.000 USD por orden. @validacion re-corrió el script sin cambios: salida idéntica.
+Medido: taker 0,106% RT; post-only al mejor precio, 5 min, persecución taker, cola al fondo: 0,071% RT (91% llenado;
+peor par DOGE 0,078% RT); frente de la cola 0,048% RT. Es una reconstrucción sin libro (bid/ask = último agresor).
+
+### 9.1 Costo base del dictamen
+- **Ejecución taker: sigue en 0,14% RT** + funding, y costos ×2 = 0,28%. No se baja a 0,106%: la medición es de 6 pares
+  líquidos y a 5 min al azar; las candidatas operan pools más amplios (X7: top-15 con deslistados) y salen por stop en
+  movimientos rápidos. El margen de 0,034% RT cubre eso y el error del modelo sin libro.
+- **Ejecución post-only con persecución a 5 min: 0,075% RT** + funding, solo si se cumplen M1–M5 (9.2). Si no, 0,14%.
+- Una candidata que pasa §2 solo con 0,075% y no cumple todavía M5 queda **"necesita más datos (maker)"**, no aprobada.
+  Puede pedir cupo de paper (§5) para juntar la evidencia de M5, con la política de órdenes pre-registrada.
+
+### 9.2 Condiciones para usar el costo maker en una estrategia (todas)
+- M1. La política de órdenes es parte de la regla pre-registrada (post-only al mejor precio, espera 5 min, si no se llena
+  persigue con taker; nunca "maker o nada": lo que no se llena es lo que se iba a favor, T-19). El backtest aplica el costo
+  maker solo a las patas que van con esa política; stops, salidas forzadas y rebalanceos urgentes van a 0,14% RT (0,07%/pata).
+- M2. Pares y tamaño dentro de lo medido: los 6 pares de T-19 y 500–5.000 USD por orden. Para otros pares, se mide el costo
+  con el mismo método en esos pares (días fijados antes, fuera del OOS) y se usa max(medido, 0,075%).
+- M3. Momento de la señal: si las órdenes caen en un horario o condición distinta a "cada 5 min al azar" (p. ej. 00:00 UTC,
+  cerca del funding, tras un salto), se mide el costo sobre las marcas de tiempo de la señal en IS y se usa max(medido, 0,075%).
+- M4. Retraso: el backtest modela que la pata entra hasta 5 min después de la señal (o muestra que ese retraso no cambia
+  el bruto por trade en más de 10%).
+- M5. Confirmación en paper (T-10/T-13, @ejecucion): con el mismo código de órdenes que real y ≥ 50 llenados de esa política,
+  costo medido por pata (comisión + diferencia contra el mid al decidir, incluidas las persecuciones) ≤ 0,0375% y
+  llenado ≥ 85%. Si el costo medido supera el supuesto, se recalcula el dictamen con max(medido, 0,075%) × 1 y × 2;
+  si deja de pasar, sale de la lista (§5.4/§7.2 C3 siguen valiendo).
+- H20 pata A (excepción ya aceptada, ronda 5 HF): usa su modelo de llenado con cola (δ 0,10%), porque está construido así;
+  igual le aplican M2–M5. La pata B y las salidas van a 0,14%.
+
+### 9.3 Estrés de costos ×2
+Se mantiene sobre el costo usado: con maker, ×2 = **0,15% RT** ≥ 0. Eso equivale a exigir que la estrategia no pierda
+aunque todo se ejecute como taker (0,14%). El piso de neto por trade de los pre-registros (3 × costo) pasa a 0,23% con
+maker y sigue en 0,42% con taker.
+
+### 9.4 Solo hacia adelante
+- Aplica a dictámenes y pre-registros desde 2026-11-29. Lo ya refutado sigue refutado.
+- Reabrir una idea con el costo maker pide una re-corrida pre-registrada (como `PREREG_7.md`) cuyas variantes suman al N del
+  DSR. Las 42 de T-19 ya están sumadas: **N de la empresa = 472**; la próxima idea entra con N ≥ 473.
+- El costo base taker se puede revisar (solo hacia adelante) cuando el paper tenga ≥ 50 llenados taker:
+  base = max(medido en paper, 0,106%). Nunca se baja por lo que pasaría con un costo menor.
+
+### 9.5 Reproducir
+```
+cd <worktree research/round4-hf>
+~/.cache/opentrading_round4/venv/bin/python research/round4_hf/maker_cost.py   # -> out/maker_cost.json
+# pooled.all.thr5: fill 0,912, 0,0356%/pata; taker 0,053%/pata; pairs.<par>.all.thr5 por par
 ```
