@@ -845,8 +845,8 @@ nada sobre ella (cualquier cambio sería ensayo nuevo y subiría N).
 Registro de papers `research/literature/REGISTRY.md` y pre-registro `research/round4_hf/PREREG_9.md` (commit f3d6159, antes de correr).
 Código `run_round9.py`; resultados `out/results_9.json`, series `out/daily_9_L1*.csv`. BTCUSDT perpetuo, velas 15m, IS 2020-01 → 2026-05,
 OOS 2026-06-01 → 2026-11-28 (ya mirado, no decide). Posición 21:30 → 22:00 UTC (última media hora antes de las 5 pm EST), 1× nocional,
-sin funding (no cruza 00/08/16 UTC; verificado: funding sumado = 0). Apertura declarada 14:30 UTC (Tabla 1 del paper aún no leída;
-la robustez ±30 min de la apertura no cambia nada).
+sin funding (no cruza 00/08/16 UTC; verificado: funding sumado = 0). Apertura declarada 14:30 UTC. La Tabla 1 del paper (leída después de correr) da 9:00-9:40 EST = 14:00-14:40 UTC según exchange;
+la variante 14:00 UTC ya estaba en la robustez y da lo mismo (L1a SR −4,86).
 **N nuevo = 3 (L1a, L1b, L1c); N vigente 510 → 513.** §2.2-bis: N = 16 papers del registro (y N = 3 reglas corridas, también reportado).
 
 | id | regla (paper ec. 7-8) | trades IS | ops/sem (IS · bear · últ. 90 d) | bruto/trade | neto/trade 0,14 % · 0,075 % | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=513 · N=16 · N=3 | corr 6 · X7 · R7c · F1 | OOS | veredicto |

@@ -41,3 +41,9 @@ Declarado por mí (el paper no lo fija para Binance):
 - Ops/sem esperadas: L1a y L1b 7/sem; L1c ≈ la mitad.
 - Expectativa escrita antes de correr: la Tabla 8 del paper da break-even sin apalancamiento de 3, 7 y 10 pb por trade,
   debajo de 14 pb RT; espero **refutada** con costos.
+
+### Nota L1 posterior a la corrida (2026-11-29 23:20, sin cambio de reglas)
+Tabla 1 del paper leída después de correr (debí leerla antes): horas de apertura en EST = Bitfinex 9:05, Bitstamp 9:00, CEX.IO 9:00,
+Coinbase 9:40, Kraken 9:15 (14:00-14:40 UTC). La apertura declarada (14:30 UTC) cae dentro del rango; la variante de robustez 14:00 UTC
+(= Bitstamp/CEX.IO) ya estaba corrida: L1a Sharpe −4,86, neto −0,128 %/trade; L1c −3,37. L1b no usa la apertura. El veredicto no cambia.
+No se agregan reglas ni N.
