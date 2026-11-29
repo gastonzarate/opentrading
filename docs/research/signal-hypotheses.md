@@ -840,3 +840,22 @@ Mitades F1: H1 +136 %, H2 +46 %: decae pero sigue positiva. En bear gana poco (+
 **Conclusión.** Ninguna pasa §5.1: no hay ficha ni tarea a @validacion. F1 es la primera señal HF con WF ≥ 0,5, robusta, ≥ 2 ops/sem
 hoy y sin correlación con la 6, X7 ni R7c; le falta Sharpe (0,92 vs ≈ 1,2 que pide el DSR con N 504). Queda en observación, sin ajustar
 nada sobre ella (cualquier cambio sería ensayo nuevo y subiría N).
+
+## Ronda 9 · réplicas literales de papers (@investigacion, T-35) — 2026-11-29 · L1 Shen-Urquhart-Wang refutada; L2-L4, L6, L15 por leer
+Registro de papers `research/literature/REGISTRY.md` y pre-registro `research/round4_hf/PREREG_9.md` (commit f3d6159, antes de correr).
+Código `run_round9.py`; resultados `out/results_9.json`, series `out/daily_9_L1*.csv`. BTCUSDT perpetuo, velas 15m, IS 2020-01 → 2026-05,
+OOS 2026-06-01 → 2026-11-28 (ya mirado, no decide). Posición 21:30 → 22:00 UTC (última media hora antes de las 5 pm EST), 1× nocional,
+sin funding (no cruza 00/08/16 UTC; verificado: funding sumado = 0). Apertura declarada 14:30 UTC (Tabla 1 del paper aún no leída;
+la robustez ±30 min de la apertura no cambia nada).
+**N nuevo = 3 (L1a, L1b, L1c); N vigente 510 → 513.** §2.2-bis: N = 16 papers del registro (y N = 3 reglas corridas, también reportado).
+
+| id | regla (paper ec. 7-8) | trades IS | ops/sem (IS · bear · últ. 90 d) | bruto/trade | neto/trade 0,14 % · 0,075 % | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 N=513 · N=16 · N=3 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L1a | signo r_ONFH (cierre 22:00 d−1 → 15:00) | 2.342 | 7,0 · 7,0 · 7,1 | +0,015 % | −0,125 % · −0,060 % | −4,74 | −95 % | −5,97 | −621 % | 0,00 · 0,00 · 0,00 | 0,01 · −0,02 · 0,01 · 0,05 | 181 tr, −21,8 % | **refutada** |
+| L1b | contra el signo de r_SLH (21:00 → 21:30) | 2.342 | 7,0 · 7,0 · 7,1 | +0,003 % | −0,137 % · −0,072 % | −5,18 | −96 % | −6,45 | −648 % | 0,00 · 0,00 · 0,00 | −0,01 · −0,02 · 0,02 · 0,04 | 181 tr, −30,1 % | **refutada** |
+| L1c | ambas de acuerdo, si no fuera | 1.186 | 3,5 · 3,4 · 3,3 | +0,018 % | −0,122 % · −0,057 % | −3,60 | −77 % | −4,50 | −311 % | 0,00 · 0,00 · 0,00 | 0,00 · −0,03 · 0,03 · 0,07 | 86 tr, −12,7 % | **refutada** |
+
+±30 min (solo robustez): apertura 14:00/15:00 y cierre 21:30/22:30 dan Sharpe entre −3,4 y −5,7; neto/trade entre −0,11 % y −0,15 %. Ninguna celda cambia de signo.
+Lectura: el bruto en Binance perp 2020-2026 es 0,3-1,8 pb por trade, por debajo incluso de los 3-10 pb que el paper reporta como break-even
+(BTC/USD spot, otra muestra). Con 14 pb RT o 7,5 pb maker pierde siempre, como se esperaba en el pre-registro. Frecuencia sobra (7 ops/sem) y
+la correlación con el set es ~0, pero no hay ventaja que cubra costos. Pendiente en la ronda: leer y pre-registrar L2, L3, L4, L6, L15.
