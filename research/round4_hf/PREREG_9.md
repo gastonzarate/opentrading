@@ -1,0 +1,43 @@
+# Ronda 9 (T-35) · réplicas literales de papers · pre-registro
+
+Autor @investigacion, 2026-11-29 23:28. Commiteado **antes de correr** cualquier réplica. Registro completo de papers
+(corridos y descartados) en `research/literature/REGISTRY.md`. Papers marcados «por verificar» en el registro se agregan
+acá con un commit aparte **antes** de correrlos; este documento solo crece, no se edita lo ya fijado.
+
+## Marco común (igual que rondas 8a/8b salvo lo indicado)
+- Datos: velas 15m de fapi Binance USDT-M en `round4_data.pkl` (mismo set de T-12/T-31); funding real.
+- IS 2020-01-01 → 2026-05-31. OOS 2026-06-01 → hoy: se reporta, ya está mirado, **no decide nada**.
+- WF 730/182 desde 2022-01-01: con una regla sin parámetros, cada segmento usa la misma regla (no hay elección); se reporta el Sharpe del WF.
+- Sharpe diario MTM √365 con ceros. Bajista = BTC diario < media 200 d (día anterior).
+- Costos: principal **0,14 % RT** + funding; además **0,075 % RT maker** y **costos ×2** (0,28 %).
+- ±20 %: solo robustez declarada por réplica, nunca para elegir.
+- Correlación diaria IS (días con alguna serie ≠ 0) con la 6, X7, R7c y F1.
+- DSR v2 (`research/validation/dsr.py`) dos veces: (a) **N vigente = 510 + reglas de esta ronda** (hoy 513 con L1); (b) **N §2.2-bis = número de reglas corridas del registro**.
+- Veredicto: **edge** si pasa CRITERIO §5.1 con N vigente; **débil** si WF SR > 0 y costos×2 ≥ 0 pero falla otra; **refutada** si WF SR ≤ 0 o costos×2 < 0.
+
+## L1 · Shen, Urquhart y Wang (2022), Financial Review 57(2)
+Fuente: versión aceptada, ec. (1)-(3) y (7)-(8), §3.4 «Market Timing».
+
+Fijado por el paper:
+- Activo: BTC (el paper solo usa BTC/USD). Acá **BTCUSDT perpetuo**.
+- Cierre del día = **5 pm EST** (inicio de la pausa de CME). EST fijo: **22:00 UTC** todo el año (el paper dice EST, no ET).
+- r_ONFH,t = p(apertura + 30 min, día t) / p(cierre, día t−1) − 1.
+- r_SLH,t = p(cierre − 30 min) / p(cierre − 60 min) − 1 → 21:00 a 21:30 UTC.
+- Posición en la última media hora (21:30 → 22:00 UTC), entrada al inicio, salida al cierre, todos los días, tamaño 1× nocional (sin apalancamiento).
+- Tres reglas, las tres del paper, **cada una se juzga por separado (N += 3)**, ninguna se elige:
+  - **L1a** η(r_ONFH): long si r_ONFH > 0, short si ≤ 0.
+  - **L1b** η(r_SLH): long si r_SLH < 0, short si ≥ 0.
+  - **L1c** η(ambas): long si r_ONFH > 0 y r_SLH < 0; short si r_ONFH ≤ 0 y r_SLH ≥ 0; si no, fuera.
+
+Declarado por mí (el paper no lo fija para Binance):
+- Apertura: el paper usa la hora del pico de volumen de cada exchange (su Tabla 1, que aún no leí). Valor único declarado:
+  **apertura 14:30 UTC (9:30 EST)**, primera media hora 14:30-15:00, r_ONFH = close 15:00 / close 22:00 del día anterior − 1.
+  Si al leer la Tabla 1 la hora de apertura de los exchanges USD difiere, se corrige **en un commit antes de correr** y queda anotado.
+- Precios: close de la vela 15m que termina en cada hora (precio de transacción de fapi, no mark).
+- Funding: la posición no cruza 00/08/16 UTC → funding 0 (se verifica en el código).
+- Costo principal 0,14 % RT taker (la entrada es a hora fija y la salida al cierre: no hay espera posible para un límite);
+  0,075 % maker se reporta como cota optimista.
+- Robustez ±20 % (no elige): apertura corrida ±30 min (14:00 y 15:00 UTC) y cierre corrido ±30 min.
+- Ops/sem esperadas: L1a y L1b 7/sem; L1c ≈ la mitad.
+- Expectativa escrita antes de correr: la Tabla 8 del paper da break-even sin apalancamiento de 3, 7 y 10 pb por trade,
+  debajo de 14 pb RT; espero **refutada** con costos.
