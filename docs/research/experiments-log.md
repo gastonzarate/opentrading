@@ -86,3 +86,29 @@ estrategia 6: desde 2026-08-11.
   Veredicto: **❌ refutada**. Útil como dimensionador tampoco: el IC parcial controlando rv es −0,01.
 - Límite: con una foto por mes el poder es bajo (IC mínimo detectable ≈ 0,22). Un null no descarta
   el efecto en vencimientos mensuales/trimestrales con OI diario, que no hay gratis.
+
+---
+
+## 2026-11-29 · T-8 · Estrategia 6: OR vs AND y versiones simplificadas (PRE-REGISTRO, escrito antes de correr)
+
+- Dictamen OR vs AND (de fuentes, antes de medir): la regla de diseño es
+  `cz > 0,5 Y (disp_z < −0,25 O diff(disp) < 0)`. Está así en la spec
+  `docs/superpowers/specs/2026-07-14-exploit-workflows-and-6-forward-test-design.md` §3 y en el plan
+  `docs/superpowers/plans/2026-07-14-exploit-6-forward-test.md` (línea 13, "do NOT re-tune"), y así está en
+  `signal.py:93`. El "AND" de §4i v7 es la conjunción common ∧ dispersión, no un AND dentro de la dispersión.
+  Mi nota de T-2 ("el libro dice AND") fue una mala lectura: el código coincide con lo documentado.
+- Simulador: el de @validacion (`research/validation/exploit6_audit.py`: entrada/salida en la apertura de d+1,
+  stop 4 % con gap, funding diario, 0,14 % ida y vuelta, Sharpe MTM diario). Batería igual a CRITERIO.md:
+  ciclo completo, costos ×2, walk-forward 730/182 (re-elige sma × stop en la ventana previa), ±20 % de cada
+  parámetro que quede, Deflated Sharpe.
+- Medición de la regla (3 corridas): R-OR (código), R-dz (solo disp_z < −0,25, el V0and de T-2),
+  R-AND estricto (disp_z < −0,25 Y diff(disp) < 0).
+- Versiones simplificadas declaradas (3):
+  - S1 sin dispersión: cz(30) > 0,5 + gate + stop + hold. Saca disp_z_max y diff(disp).
+  - S2 sin disp_z: cz(30) > 0,5 Y diff(disp) < 0. Saca disp_z_max.
+  - S3 sin z-scores: funding común diario (media de las 8 h) > 0,01 % (tasa neutra de Binance) Y diff(disp) < 0.
+    Saca z_window, common_z_min y disp_z_max (los parámetros que fallaron sensibilidad).
+  Gate BTC < SMA100, stop 4 %, hold 3 d iguales a v6.2 en todas.
+- N acumulado de la 6: 18 previas + 1 (R-AND estricto; R-OR y R-dz ya contadas) + 3 = **22**.
+  El DSR usa N = 22 y la dispersión de Sharpe de todas las corridas de esta batería.
+- Criterio de éxito (de T-8): walk-forward Sharpe ≥ 0,5 sin bajar ops/sem respecto de v6.2 → tarea a @validacion.
