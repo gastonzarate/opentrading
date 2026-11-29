@@ -1,0 +1,341 @@
+{
+ "schema_version": 1,
+ "id": "K2-05",
+ "block": "K2",
+ "title": "GitHub Release-Cadence Pre-Mainnet (tags)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.144855 (efecto 0.0280238)"
+ ],
+ "checks": {
+  "p": 0.144855,
+  "p_adj_bonferroni": 0.57942,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "all_14D",
+  "kind": "continuous",
+  "horizon": "14D",
+  "ic_overlap": 0.0280238,
+  "hac_t_overlap": null,
+  "ic_nonoverlap": 0.0280238,
+  "p_perm": 0.144855,
+  "n_nonoverlap": 2961,
+  "n_overlap": 2961,
+  "n_effective": null,
+  "is_ic": -0.00233179,
+  "oos_ic": 0.0620306,
+  "partial_ic_vol": 0.0250395,
+  "partial_p_vol": 0.173653,
+  "lookahead_suspicious": null,
+  "phase_ok": true,
+  "ic_phase_mean": null,
+  "ic_phase_min": null,
+  "ic_phase_max": null,
+  "n_phases": null,
+  "n_phases_total": null,
+  "pnl_total": 0.786708,
+  "sharpe": 0.239988,
+  "max_dd": -1.18738,
+  "ann_return": 0.0954635,
+  "n_trades": 1194,
+  "pnl_coverage": null,
+  "pnl_window": [
+   null,
+   null
+  ],
+  "sharpe_bull": 0.749333,
+  "sharpe_bear": -0.372706
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": 1,
+  "primary": "14D",
+  "decision": "panel/14d",
+  "range": [
+   "2018-07-22 00:00:00+00:00",
+   "2026-10-04 00:00:00+00:00"
+  ],
+  "n_tokens": 17,
+  "lookahead_probe": null,
+  "horizons": {
+   "14D": {
+    "ic_overlap": 0.0280238,
+    "hac_t_overlap": null,
+    "ic_nonoverlap": 0.0280238,
+    "p_perm": 0.144855,
+    "n_overlap": 2961,
+    "n_nonoverlap": 2961,
+    "n_dates": 215,
+    "oos": {
+     "is_ic": -0.00233179,
+     "oos_ic": 0.0620306,
+     "oos_from": "2023-07-02 00:00:00+00:00"
+    },
+    "partial": {
+     "ic": 0.0250395,
+     "p_perm": 0.173653,
+     "controls": [
+      "rv30d"
+     ]
+    },
+    "ic_by_token": {
+     "ADA": 0.0604691,
+     "ALGO": 0.0283785,
+     "ARB": -0.0875432,
+     "ATOM": -0.0175974,
+     "AVAX": 0.112064,
+     "BNB": 0.0164986,
+     "DOGE": -0.0533479,
+     "ETC": 0.0799277,
+     "ETH": 0.144546,
+     "FIL": 0.0302513,
+     "LINK": 0.0156906,
+     "LTC": 0.0501218,
+     "MATIC": 0.000160001,
+     "NEAR": 0.075041,
+     "TRX": 0.0455114,
+     "XLM": -0.00908605,
+     "XRP": -0.0206278
+    }
+   }
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "n_trades": 1194,
+   "total": 0.786708,
+   "sharpe": 0.239988,
+   "ann_return": 0.0954635,
+   "max_dd": -1.18738,
+   "win_rate": 0.511628,
+   "by_regime": {
+    "BULL": {
+     "bars": 115,
+     "sharpe": 0.749333
+    },
+    "BEAR": {
+     "bars": 100,
+     "sharpe": -0.372706
+    }
+   },
+   "note": "long z>0.7/short z<-0.7 por fecha, hold=14D, igual peso, signo 1"
+  }
+ },
+ "n": {
+  "observations_overlap": 2961,
+  "observations_nonoverlap": 2961,
+  "observations_effective": null,
+  "sparse_decisions": null,
+  "trades": 1194
+ },
+ "variants_tested": [
+  {
+   "name": "all_14D",
+   "description": "z de tasa de tags 14d vs 365d, fwd 14D",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "14D",
+    "ic_overlap": 0.0280238,
+    "hac_t_overlap": null,
+    "ic_nonoverlap": 0.0280238,
+    "p_perm": 0.144855,
+    "n_nonoverlap": 2961,
+    "n_overlap": 2961,
+    "n_effective": null,
+    "is_ic": -0.00233179,
+    "oos_ic": 0.0620306,
+    "partial_ic_vol": 0.0250395,
+    "partial_p_vol": 0.173653,
+    "lookahead_suspicious": null,
+    "phase_ok": true,
+    "ic_phase_mean": null,
+    "ic_phase_min": null,
+    "ic_phase_max": null,
+    "n_phases": null,
+    "n_phases_total": null,
+    "pnl_total": 0.786708,
+    "sharpe": 0.239988,
+    "max_dd": -1.18738,
+    "ann_return": 0.0954635,
+    "n_trades": 1194,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": 0.749333,
+    "sharpe_bear": -0.372706
+   }
+  },
+  {
+   "name": "all_7D",
+   "description": "fwd 7D",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "7D",
+    "ic_overlap": 0.014123,
+    "hac_t_overlap": null,
+    "ic_nonoverlap": 0.014123,
+    "p_perm": 0.302697,
+    "n_nonoverlap": 5944,
+    "n_overlap": 5944,
+    "n_effective": null,
+    "is_ic": -0.0154746,
+    "oos_ic": 0.0458411,
+    "partial_ic_vol": 0.0124656,
+    "partial_p_vol": 0.345309,
+    "lookahead_suspicious": null,
+    "phase_ok": true,
+    "ic_phase_mean": null,
+    "ic_phase_min": null,
+    "ic_phase_max": null,
+    "n_phases": null,
+    "n_phases_total": null,
+    "pnl_total": 0.225289,
+    "sharpe": 0.0731244,
+    "max_dd": -1.25181,
+    "ann_return": 0.0272744,
+    "n_trades": 2403,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": 0.492701,
+    "sharpe_bear": -0.399922
+   }
+  },
+  {
+   "name": "all_30D",
+   "description": "fwd 30D",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "30D",
+    "ic_overlap": 0.0618794,
+    "hac_t_overlap": null,
+    "ic_nonoverlap": 0.0618794,
+    "p_perm": 0.023976,
+    "n_nonoverlap": 1374,
+    "n_overlap": 1374,
+    "n_effective": null,
+    "is_ic": 0.0708803,
+    "oos_ic": 0.0520677,
+    "partial_ic_vol": 0.0598941,
+    "partial_p_vol": 0.0359281,
+    "lookahead_suspicious": null,
+    "phase_ok": true,
+    "ic_phase_mean": null,
+    "ic_phase_min": null,
+    "ic_phase_max": null,
+    "n_phases": null,
+    "n_phases_total": null,
+    "pnl_total": 0.852765,
+    "sharpe": 0.347732,
+    "max_dd": -0.393267,
+    "ann_return": 0.103824,
+    "n_trades": 578,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": 0.326011,
+    "sharpe_bear": 0.384321
+   }
+  },
+  {
+   "name": "finals_14D",
+   "description": "solo tags finales, fwd 14D",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "14D",
+    "ic_overlap": 0.0201783,
+    "hac_t_overlap": null,
+    "ic_nonoverlap": 0.0201783,
+    "p_perm": 0.27972,
+    "n_nonoverlap": 2957,
+    "n_overlap": 2957,
+    "n_effective": null,
+    "is_ic": 0.0150598,
+    "oos_ic": 0.0267082,
+    "partial_ic_vol": 0.0171302,
+    "partial_p_vol": 0.371257,
+    "lookahead_suspicious": null,
+    "phase_ok": true,
+    "ic_phase_mean": null,
+    "ic_phase_min": null,
+    "ic_phase_max": null,
+    "n_phases": null,
+    "n_phases_total": null,
+    "pnl_total": -0.737027,
+    "sharpe": -0.259899,
+    "max_dd": -1.4913,
+    "ann_return": -0.0894349,
+    "n_trades": 1225,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": 0.150977,
+    "sharpe_bear": -0.740442
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.144855,
+  "p_adj": 0.57942
+ },
+ "data_sources": [
+  {
+   "name": "GitHub ethereum/go-ethereum (tags, clon treeless)",
+   "url": "https://github.com/ethereum/go-ethereum",
+   "range": "histórico completo"
+  },
+  {
+   "name": "GitHub anza-xyz/agave (tags, clon treeless)",
+   "url": "https://github.com/anza-xyz/agave",
+   "range": "histórico completo"
+  },
+  {
+   "name": "GitHub ava-labs/avalanchego (tags, clon treeless)",
+   "url": "https://github.com/ava-labs/avalanchego",
+   "range": "histórico completo"
+  },
+  {
+   "name": "resto de repos oficiales (ver sources.GIT_REPOS)",
+   "url": "https://github.com/",
+   "range": "idem"
+  },
+  {
+   "name": "Binance spot 1d {TOKEN}USDT",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
+   "range": "2018-..hoy"
+  }
+ ],
+ "date_range": {
+  "start": "2018-07-22 00:00:00+00:00",
+  "end": "2026-10-04 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Los tags son una versión grosera de 'cadencia de releases pre-mainnet': mezclan parches de seguridad, rc y mainnet; no se identifican upgrades de mainnet individuales. 'ETH' usa go-ethereum (una sola implementación). SOL excluida: agave solo conserva tags desde 2024-03. GH Archive (BigQuery) para commits a ramas de release no se ejecutó: el panel de tags ya no es significativo/robusto y el costo de BigQuery (TB) excede lo razonable para un efecto sin señal. Ver ic_by_token. all_30D tuvo p=0.024 nominal (IC 0.062, OOS 0.052) pero es 1 de 4 variantes (p_adj=0.096): exploratorio, no EDGE.",
+ "script": "research/round3/tests/K2-05.py",
+ "tester": "T5",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:13:39+00:00"
+}

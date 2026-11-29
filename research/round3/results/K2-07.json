@@ -1,0 +1,250 @@
+{
+ "schema_version": 1,
+ "id": "K2-07",
+ "block": "K2",
+ "title": "Snapshot Vote-Turnout Surprise",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.247351 (efecto 0.0261568)"
+ ],
+ "checks": {
+  "p": 0.247351,
+  "p_adj_bonferroni": 0.742053,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "z_vs_abs_car3",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": 0.0261568,
+  "hac_t_overlap": 1.12732,
+  "ic_nonoverlap": 0.0261568,
+  "p_perm": 0.247351,
+  "n_nonoverlap": 2188,
+  "n_overlap": 2188,
+  "n_effective": 2188,
+  "is_ic": -0.0125904,
+  "oos_ic": 0.0687079,
+  "partial_ic_vol": 0.0214725,
+  "partial_p_vol": 0.343331,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.0261568,
+  "ic_phase_min": 0.0261568,
+  "ic_phase_max": 0.0261568,
+  "n_phases": 1,
+  "n_phases_total": 1
+ },
+ "metrics": {
+  "kind": "continuous",
+  "expected_sign": 1,
+  "primary": "3D",
+  "decision": "per-event",
+  "horizons": {
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 2188,
+    "ic_overlap": 0.0261568,
+    "hac_t_overlap": 1.12732,
+    "overlap_bars_per_horizon": 1000,
+    "decision_spacing": "0 days 00:04:19.200000",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0261568,
+     "min": 0.0261568,
+     "max": 0.0261568,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0261568,
+    "p_perm": 0.247351,
+    "n_nonoverlap": 2188,
+    "perm_block": 13,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.0449677,
+    "n_effective": 2188,
+    "phase": {
+     "mean": 0.0261568,
+     "min": 0.0261568,
+     "max": 0.0261568,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0125904,
+     "oos_ic": 0.0687079,
+     "is_n": 1312,
+     "oos_n": 876,
+     "oos_p_perm": 0.0467906,
+     "split_at": "2010-10-11 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.00722516,
+      0.0340196,
+      0.00792893,
+      0.0541874,
+      0.087306
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0214725,
+     "p_perm": 0.343331,
+     "n": 2188
+    },
+    "fwd_mean_by_quintile": [
+     0.0507004,
+     0.0546802,
+     0.0555213,
+     0.0550206,
+     0.0529343
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.0261568,
+   "ic_lag1": -0.013044,
+   "signal_autocorr": 0.145496,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "range": [
+   "2020-09-12 00:00:00+00:00",
+   "2026-10-17 00:00:00+00:00"
+  ],
+  "note": "abs3"
+ },
+ "n": {
+  "observations_overlap": 2188,
+  "observations_nonoverlap": 2188,
+  "observations_effective": 2188,
+  "sparse_decisions": false,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "z_vs_abs_car3",
+   "description": "IC(z turnout, |CAR 3d|) (+1)",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0261568,
+    "hac_t_overlap": 1.12732,
+    "ic_nonoverlap": 0.0261568,
+    "p_perm": 0.247351,
+    "n_nonoverlap": 2188,
+    "n_overlap": 2188,
+    "n_effective": 2188,
+    "is_ic": -0.0125904,
+    "oos_ic": 0.0687079,
+    "partial_ic_vol": 0.0214725,
+    "partial_p_vol": 0.343331,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0261568,
+    "ic_phase_min": 0.0261568,
+    "ic_phase_max": 0.0261568,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "z_vs_car3_signed",
+   "description": "IC(z, CAR 3d) (+1)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0164798,
+    "hac_t_overlap": 0.808714,
+    "ic_nonoverlap": 0.0164798,
+    "p_perm": 0.489902,
+    "n_nonoverlap": 2188,
+    "n_overlap": 2188,
+    "n_effective": 2188,
+    "is_ic": 0.0492178,
+    "oos_ic": -0.022599,
+    "partial_ic_vol": 0.0168612,
+    "partial_p_vol": 0.470106,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0164798,
+    "ic_phase_min": 0.0164798,
+    "ic_phase_max": 0.0164798,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "z_vs_abs_car7",
+   "description": "IC(z, |CAR 7d|) (+1)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.00388293,
+    "hac_t_overlap": 0.181452,
+    "ic_nonoverlap": 0.00388293,
+    "p_perm": 0.876225,
+    "n_nonoverlap": 2188,
+    "n_overlap": 2188,
+    "n_effective": 2188,
+    "is_ic": -0.0253232,
+    "oos_ic": 0.053253,
+    "partial_ic_vol": 4.91031e-06,
+    "partial_p_vol": 0.9996,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.00388293,
+    "ic_phase_min": 0.00388293,
+    "ic_phase_max": 0.00388293,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.247351,
+  "p_adj": 0.742053
+ },
+ "data_sources": [
+  {
+   "name": "Snapshot GraphQL (hub.snapshot.org)",
+   "url": "https://hub.snapshot.org/graphql",
+   "range": "18 espacios, 2188 propuestas"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-18..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2020-09-12 00:00:00+00:00",
+  "end": "2026-10-17 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "2188 propuestas no solapadas en 18 espacios (omitidos: [('aave.eth', 'pocos datos'), ('lido-snap.eth', 'pocos datos'), ('ssv.eth', 'pocos datos'), ('safe.eth', 'HTTP 400 en https://api.binanc'), ('makerdao.eth', 'pocos datos'), ('hop.eth', 'HTTP 400 en https://api.binanc'), ('yam.eth', 'HTTP 400 en https://api.binanc')]). Variante z>1.5 vs resto: |CAR 3d| medio 0.0569 vs 0.0533, diferencia 0.0036, p perm=0.176 (n alto=266). Magnitud, no dirección (la dirección de la propuesta no es clasificable). Sesgo de supervivencia: tokens con par spot en Binance hoy. Tiempos artificiales equiespaciados para el IC.",
+ "script": "research/round3/tests/K2-07.py",
+ "tester": "T3 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:13:44+00:00"
+}

@@ -1,0 +1,399 @@
+{
+ "schema_version": 1,
+ "id": "K1-25",
+ "block": "K1",
+ "title": "Convexidad de liquidación: leverage agregado en Hyperliquid [PROXY top-N, sin universo completo de wallets]",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "solo aparece en ventanas solapadas (HAC t=-2.10725); no solapado p=0.161919"
+ ],
+ "checks": {
+  "p": 0.161919,
+  "p_adj_bonferroni": 0.485757,
+  "n_variants": 3,
+  "sign_matches_mechanism": false,
+  "oos_ok": false,
+  "vol_ok": false,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "BTC_lev_abs",
+  "kind": "continuous",
+  "horizon": "1D",
+  "ic_overlap": -0.156585,
+  "hac_t_overlap": -2.10725,
+  "ic_nonoverlap": -0.148822,
+  "p_perm": 0.161919,
+  "n_nonoverlap": 134,
+  "n_overlap": 3198,
+  "n_effective": 134,
+  "is_ic": -0.238537,
+  "oos_ic": -0.00545073,
+  "partial_ic_vol": 0.0131799,
+  "partial_p_vol": 0.881059,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": -0.162192,
+  "ic_phase_min": -0.202156,
+  "ic_phase_max": -0.13543,
+  "n_phases": 24,
+  "n_phases_total": 24
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": 1,
+  "primary": "1D",
+  "decision": "each_bar",
+  "vol_window_bars": 168,
+  "range": [
+   "2026-06-15 19:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "4h": {
+    "horizon": "4h",
+    "n_overlap": 3218,
+    "ic_overlap": -0.127731,
+    "hac_t_overlap": -3.8112,
+    "overlap_bars_per_horizon": 4,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.12812,
+     "min": -0.140025,
+     "max": -0.119973,
+     "k": 4
+    },
+    "ic_nonoverlap": -0.121794,
+    "p_perm": 0.0414793,
+    "n_nonoverlap": 805,
+    "perm_block": 9,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.116733,
+    "n_effective": 805,
+    "phase": {
+     "mean": -0.12812,
+     "min": -0.140025,
+     "max": -0.119973,
+     "n": 4,
+     "n_total": 4
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.182328,
+     "oos_ic": -0.0113557,
+     "is_n": 483,
+     "oos_n": 322,
+     "oos_p_perm": 0.886057,
+     "split_at": "2026-09-04 07:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0962273,
+      0.00584599,
+      -0.363518,
+      0.153692,
+      -0.106398
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.000458687,
+     "p_perm": 0.993003,
+     "n": 805
+    },
+    "fwd_mean_by_quintile": [
+     0.0121566,
+     0.0102298,
+     0.00877594,
+     0.00807246,
+     0.00994378
+    ]
+   },
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 3198,
+    "ic_overlap": -0.156585,
+    "hac_t_overlap": -2.10725,
+    "overlap_bars_per_horizon": 24,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.162192,
+     "min": -0.202156,
+     "max": -0.13543,
+     "k": 24
+    },
+    "ic_nonoverlap": -0.148822,
+    "p_perm": 0.161919,
+    "n_nonoverlap": 134,
+    "perm_block": 5,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.201321,
+    "n_effective": 134,
+    "phase": {
+     "mean": -0.162192,
+     "min": -0.202156,
+     "max": -0.13543,
+     "n": 24,
+     "n_total": 24
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.238537,
+     "oos_ic": -0.00545073,
+     "is_n": 80,
+     "oos_n": 54,
+     "oos_p_perm": 0.965017,
+     "split_at": "2026-09-03 19:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.166667,
+      -0.134921,
+      -0.319292,
+      0.332112,
+      -0.0994872
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0131799,
+     "p_perm": 0.881059,
+     "n": 134
+    },
+    "fwd_mean_by_quintile": [
+     0.0710151,
+     0.0622672,
+     0.0509754,
+     0.0516509,
+     0.0590735
+    ]
+   },
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 3174,
+    "ic_overlap": -0.202995,
+    "hac_t_overlap": -2.0943,
+    "overlap_bars_per_horizon": 48,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.199714,
+     "min": -0.262666,
+     "max": -0.137294,
+     "k": 48
+    },
+    "ic_nonoverlap": -0.218852,
+    "p_perm": 0.162919,
+    "n_nonoverlap": 67,
+    "perm_block": 4,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.298318,
+    "n_effective": 67,
+    "phase": {
+     "mean": -0.199714,
+     "min": -0.262666,
+     "max": -0.137294,
+     "n": 48,
+     "n_total": 48
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.255535,
+     "oos_ic": -0.147741,
+     "is_n": 40,
+     "oos_n": 27,
+     "oos_p_perm": 0.318841,
+     "split_at": "2026-09-03 19:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.182418,
+      -0.0637363,
+      -0.208791,
+      -0.0549451,
+      0.010989
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0234927,
+     "p_perm": 0.856572,
+     "n": 67
+    },
+    "fwd_mean_by_quintile": [
+     0.136999,
+     0.129809,
+     0.101579,
+     0.103449,
+     0.117334
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.156585,
+   "ic_lag1": -0.154959,
+   "signal_autocorr": 0.990517,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  }
+ },
+ "n": {
+  "observations_overlap": 3198,
+  "observations_nonoverlap": 134,
+  "observations_effective": 134,
+  "sparse_decisions": false,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "BTC_lev_abs",
+   "description": "leverage proxy (BTC+ETH gross/equity) percentil vs |ret| BTC fwd 1D (+1)",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.156585,
+    "hac_t_overlap": -2.10725,
+    "ic_nonoverlap": -0.148822,
+    "p_perm": 0.161919,
+    "n_nonoverlap": 134,
+    "n_overlap": 3198,
+    "n_effective": 134,
+    "is_ic": -0.238537,
+    "oos_ic": -0.00545073,
+    "partial_ic_vol": 0.0131799,
+    "partial_p_vol": 0.881059,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.162192,
+    "ic_phase_min": -0.202156,
+    "ic_phase_max": -0.13543,
+    "n_phases": 24,
+    "n_phases_total": 24
+   }
+  },
+  {
+   "name": "BTC_skew_ret",
+   "description": "net/gross BTC vs retorno BTC (-1), short si >0.5",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.0345438,
+    "hac_t_overlap": -0.49757,
+    "ic_nonoverlap": -0.0697739,
+    "p_perm": 0.413793,
+    "n_nonoverlap": 148,
+    "n_overlap": 3533,
+    "n_effective": 148,
+    "is_ic": -0.138054,
+    "oos_ic": 0.100502,
+    "partial_ic_vol": -0.0786506,
+    "partial_p_vol": 0.33983,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": -0.0345998,
+    "ic_phase_min": -0.0697739,
+    "ic_phase_max": 0.0143787,
+    "n_phases": 24,
+    "n_phases_total": 24,
+    "pnl_total": 0.029868,
+    "sharpe": 0.33154,
+    "max_dd": -0.127583,
+    "ann_return": 0.0736079,
+    "n_trades": 9,
+    "pnl_coverage": 0.288343,
+    "pnl_window": [
+     "2026-06-01 20:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -1.10214,
+    "sharpe_bear": 1.10804
+   }
+  },
+  {
+   "name": "ETH_lev_abs",
+   "description": "leverage proxy vs |ret| ETH fwd 1D (+1)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.178635,
+    "hac_t_overlap": -2.45042,
+    "ic_nonoverlap": -0.165241,
+    "p_perm": 0.133433,
+    "n_nonoverlap": 134,
+    "n_overlap": 3198,
+    "n_effective": 134,
+    "is_ic": -0.213924,
+    "oos_ic": -0.0953307,
+    "partial_ic_vol": -0.0402383,
+    "partial_p_vol": 0.683658,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.180086,
+    "ic_phase_min": -0.202324,
+    "ic_phase_max": -0.154465,
+    "n_phases": 24,
+    "n_phases_total": 24
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.161919,
+  "p_adj": 0.485757
+ },
+ "data_sources": [
+  {
+   "name": "Hyperliquid leaderboard (stats-data), snapshot único",
+   "url": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
+   "range": "snapshot 2026-10-28 (descargado 2026-10-28T16:34:33.841169+00:00)",
+   "snapshot_date": "2026-10-28",
+   "fetched_at": "2026-10-28T16:34:33.841169+00:00",
+   "notes": "snapshot único del leaderboard: sesgo de supervivencia (universo elegido por estado actual)"
+  },
+  {
+   "name": "Hyperliquid info API userFillsByTime",
+   "url": "https://api.hyperliquid.xyz/info",
+   "range": "100 wallets, panel desde 2026-06-01 20:00 hasta 2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M klines 1h",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/klines/",
+   "range": "2025-06.."
+  }
+ ],
+ "date_range": {
+  "start": "2026-06-15 19:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "PROXY top-N (sin universo completo de wallets): 100 wallets por estado actual, ventana ~149 días. El margen histórico no es observable: leverage = nocional bruto/equity actual (denominador constante). Sólo BTC y ETH. Un null no refuta la hipótesis con margen real.",
+ "script": "research/round3/tests/K1-25.py",
+ "tester": "T2",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:14:18+00:00"
+}

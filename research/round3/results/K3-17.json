@@ -1,0 +1,504 @@
+{
+ "schema_version": 1,
+ "id": "K3-17",
+ "block": "K3",
+ "title": "ETF Premium/Discount to NAV (NAV reconstruido)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.321936 (efecto 0.0309842)"
+ ],
+ "checks": {
+  "p": 0.321936,
+  "p_adj_bonferroni": 0.965808,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "premium_avg",
+  "kind": "continuous",
+  "horizon": "1D",
+  "ic_overlap": 0.0309842,
+  "hac_t_overlap": 0.958066,
+  "ic_nonoverlap": 0.0309842,
+  "p_perm": 0.321936,
+  "n_nonoverlap": 977,
+  "n_overlap": 977,
+  "n_effective": 977,
+  "is_ic": 0.00819112,
+  "oos_ic": 0.0693847,
+  "partial_ic_vol": 0.0315535,
+  "partial_p_vol": 0.309938,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.0309842,
+  "ic_phase_min": 0.0309842,
+  "ic_phase_max": 0.0309842,
+  "n_phases": 1,
+  "n_phases_total": 1,
+  "pnl_total": 0.38091,
+  "sharpe": 0.448459,
+  "max_dd": -0.412938,
+  "ann_return": 0.142257,
+  "n_trades": 121,
+  "pnl_coverage": 0.291158,
+  "pnl_window": [
+   "2024-02-24 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.0514738,
+  "sharpe_bear": 0.989544
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": 1,
+  "primary": "1D",
+  "decision": "each_bar",
+  "vol_window_bars": 30,
+  "range": [
+   "2024-02-24 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 977,
+    "ic_overlap": 0.0309842,
+    "hac_t_overlap": 0.958066,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0309842,
+     "min": 0.0309842,
+     "max": 0.0309842,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0309842,
+    "p_perm": 0.321936,
+    "n_nonoverlap": 977,
+    "perm_block": 10,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.0601457,
+    "n_effective": 977,
+    "phase": {
+     "mean": 0.0309842,
+     "min": 0.0309842,
+     "max": 0.0309842,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.00819112,
+     "oos_ic": 0.0693847,
+     "is_n": 586,
+     "oos_n": 391,
+     "oos_p_perm": 0.176565,
+     "split_at": "2025-10-02 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0423828,
+      -0.0128448,
+      -0.0083547,
+      0.0152592,
+      0.119262
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0315535,
+     "p_perm": 0.309938,
+     "n": 977
+    },
+    "fwd_mean_by_quintile": [
+     -0.000763665,
+     0.000128611,
+     0.000723449,
+     -0.00133149,
+     0.00362094
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "etf_ret",
+      "btc_ret_session"
+     ],
+     "ic": 0.0608767,
+     "p_perm": 0.0563887,
+     "n": 977
+    }
+   },
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 976,
+    "ic_overlap": 0.0493645,
+    "hac_t_overlap": 1.27095,
+    "overlap_bars_per_horizon": 2,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0504316,
+     "min": 0.0421355,
+     "max": 0.0587276,
+     "k": 2
+    },
+    "ic_nonoverlap": 0.0587276,
+    "p_perm": 0.167566,
+    "n_nonoverlap": 488,
+    "perm_block": 8,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.0840067,
+    "n_effective": 488,
+    "phase": {
+     "mean": 0.0504316,
+     "min": 0.0421355,
+     "max": 0.0587276,
+     "n": 2,
+     "n_total": 2
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0291427,
+     "oos_ic": 0.106197,
+     "is_n": 292,
+     "oos_n": 196,
+     "oos_p_perm": 0.130174,
+     "split_at": "2025-09-30 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.137681,
+      -0.0688914,
+      0.0371588,
+      0.00844906,
+      0.179285
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0533207,
+     "p_perm": 0.215757,
+     "n": 488
+    },
+    "fwd_mean_by_quintile": [
+     -0.0018943,
+     0.00054924,
+     -0.00233601,
+     -0.00230253,
+     0.0106301
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "etf_ret",
+      "btc_ret_session"
+     ],
+     "ic": 0.0819964,
+     "p_perm": 0.0603879,
+     "n": 488
+    }
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 975,
+    "ic_overlap": 0.0656851,
+    "hac_t_overlap": 1.5106,
+    "overlap_bars_per_horizon": 3,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.067584,
+     "min": 0.0320623,
+     "max": 0.101909,
+     "k": 3
+    },
+    "ic_nonoverlap": 0.0320623,
+    "p_perm": 0.553689,
+    "n_nonoverlap": 325,
+    "perm_block": 7,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.105961,
+    "n_effective": 325,
+    "phase": {
+     "mean": 0.067584,
+     "min": 0.0320623,
+     "max": 0.101909,
+     "n": 3,
+     "n_total": 3
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.016999,
+     "oos_ic": 0.127857,
+     "is_n": 195,
+     "oos_n": 130,
+     "oos_p_perm": 0.146971,
+     "split_at": "2025-10-01 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0343972,
+      -0.0303981,
+      -0.128497,
+      0.0666747,
+      0.167554
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0282428,
+     "p_perm": 0.609478,
+     "n": 325
+    },
+    "fwd_mean_by_quintile": [
+     0.00279866,
+     -0.00272994,
+     -0.00273925,
+     -0.00297095,
+     0.0126746
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "etf_ret",
+      "btc_ret_session"
+     ],
+     "ic": 0.0767426,
+     "p_perm": 0.166567,
+     "n": 325
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.0309842,
+   "ic_lag1": 0.0232262,
+   "signal_autocorr": 0.645362,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 2931
+   },
+   "bars": 978,
+   "periods_per_year": 365.25,
+   "period": [
+    "2024-02-24 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.368098,
+   "n_trades": 121,
+   "win_rate": 0.421488,
+   "avg_trade": 0.00314801,
+   "gross_total": 0.460298,
+   "cost_total": 0.0968,
+   "funding_total": 0.0174118,
+   "total": 0.38091,
+   "ann_return": 0.142257,
+   "ann_vol": 0.317213,
+   "sharpe": 0.448459,
+   "max_dd": -0.412938,
+   "by_regime": {
+    "BULL": {
+     "total": 0.0252113,
+     "ann_return": 0.0159591,
+     "ann_vol": 0.310043,
+     "sharpe": 0.0514738,
+     "max_dd": -0.40498,
+     "bars": 577,
+     "n_trades": 79,
+     "win_rate": 0.417722
+    },
+    "BEAR": {
+     "total": 0.355698,
+     "ann_return": 0.323987,
+     "ann_vol": 0.32741,
+     "sharpe": 0.989544,
+     "max_dd": -0.353148,
+     "bars": 401,
+     "n_trades": 42,
+     "win_rate": 0.428571
+    }
+   },
+   "window_start": "2024-02-24 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.291158,
+   "hold": "1D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 977,
+  "observations_nonoverlap": 977,
+  "observations_effective": 977,
+  "sparse_decisions": true,
+  "trades": 121
+ },
+ "variants_tested": [
+  {
+   "name": "premium_avg",
+   "description": "premium promedio IBIT/FBTC (NAV reconstruido)",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": 0.0309842,
+    "hac_t_overlap": 0.958066,
+    "ic_nonoverlap": 0.0309842,
+    "p_perm": 0.321936,
+    "n_nonoverlap": 977,
+    "n_overlap": 977,
+    "n_effective": 977,
+    "is_ic": 0.00819112,
+    "oos_ic": 0.0693847,
+    "partial_ic_vol": 0.0315535,
+    "partial_p_vol": 0.309938,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0309842,
+    "ic_phase_min": 0.0309842,
+    "ic_phase_max": 0.0309842,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": 0.38091,
+    "sharpe": 0.448459,
+    "max_dd": -0.412938,
+    "ann_return": 0.142257,
+    "n_trades": 121,
+    "pnl_coverage": 0.291158,
+    "pnl_window": [
+     "2024-02-24 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.0514738,
+    "sharpe_bear": 0.989544
+   }
+  },
+  {
+   "name": "premium_ibit",
+   "description": "solo IBIT",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": 0.0346766,
+    "hac_t_overlap": 1.06131,
+    "ic_nonoverlap": 0.0346766,
+    "p_perm": 0.264747,
+    "n_nonoverlap": 977,
+    "n_overlap": 977,
+    "n_effective": 977,
+    "is_ic": 0.0180132,
+    "oos_ic": 0.0621122,
+    "partial_ic_vol": 0.0349612,
+    "partial_p_vol": 0.265347,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0346766,
+    "ic_phase_min": 0.0346766,
+    "ic_phase_max": 0.0346766,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "z60_premium",
+   "description": "z60 del premium promedio",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": 0.0306776,
+    "hac_t_overlap": 0.910166,
+    "ic_nonoverlap": 0.0306776,
+    "p_perm": 0.346931,
+    "n_nonoverlap": 893,
+    "n_overlap": 893,
+    "n_effective": 893,
+    "is_ic": 0.00895239,
+    "oos_ic": 0.0559093,
+    "partial_ic_vol": 0.0308782,
+    "partial_p_vol": 0.346531,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0306776,
+    "ic_phase_min": 0.0306776,
+    "ic_phase_max": 0.0306776,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.321936,
+  "p_adj": 0.965808
+ },
+ "data_sources": [
+  {
+   "name": "Yahoo Finance chart IBIT",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/IBIT",
+   "range": "2024-01-11..2026-10-28"
+  },
+  {
+   "name": "Yahoo Finance chart FBTC",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/FBTC",
+   "range": "2024-01-11..2026-10-28"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-18..2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M fundingRate BTCUSDT",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
+   "range": "2019-09-10..2026-10-28"
+  },
+  {
+   "name": "iShares IBIT NAV (intentado)",
+   "url": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf",
+   "range": "SPA sin CSV de NAV histórico"
+  }
+ ],
+ "date_range": {
+  "start": "2024-02-24 00:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "NAV RECONSTRUIDO (ver docstring); el veredicto aplica al premium reconstruido. n≈680 sesiones.",
+ "script": "research/round3/tests/K3-17.py",
+ "tester": "T3",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:21+00:00"
+}

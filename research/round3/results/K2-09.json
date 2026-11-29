@@ -1,0 +1,438 @@
+{
+ "schema_version": 1,
+ "id": "K2-09",
+ "block": "K2",
+ "title": "Exchange Cold-to-Hot Reshuffle Timing [PROXY heurístico cold/hot]",
+ "verdict": "REFUTADA",
+ "verdict_auto": "DÉBIL-REAL",
+ "verdict_reasons": [
+  "p=0.003998 con signo del mecanismo, pero: P&L neto no positivo (total=None, Sharpe=None)"
+ ],
+ "checks": {
+  "p": 0.003998,
+  "p_adj_bonferroni": 0.015992,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": "El diseño fijado exigía que el IC sobreviva al control por vol realizada Y por movimiento absoluto pasado de 7d. partial_all_controls: IC 0.031 (p=0.72) vs IC bruto 0.26: la señal es clustering de vol (actividad de exchanges ~ régimen de vol), no información adicional. El auto-veredicto solo miró el control por rv (0.156, p=0.04). Redundante con la persistencia de la vol (parcial HAR 0,078, p=0,055; heterogéneo entre fases, fase 2 0,14), según review/K2-09_check.py (df26f9f) de R: control HAR (|r| pasado 1D/7D/30D) sobre el diario completo; fases 0.025/0.065/0.142; correlación de la señal con el |r| de 7d ≈ 0.4. Mismo criterio que K1-21 (❌ por parcial no significativo).",
+ "research_only": false,
+ "primary": {
+  "variant": "c2h_eth_btc",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": 0.319567,
+  "hac_t_overlap": 8.12037,
+  "ic_nonoverlap": 0.259566,
+  "p_perm": 0.003998,
+  "n_nonoverlap": 348,
+  "n_overlap": 25033,
+  "n_effective": 348,
+  "is_ic": 0.263415,
+  "oos_ic": 0.26349,
+  "partial_ic_vol": 0.155618,
+  "partial_p_vol": 0.0394803,
+  "lookahead_suspicious": true,
+  "phase_ok": true,
+  "ic_phase_mean": 0.319845,
+  "ic_phase_min": 0.232933,
+  "ic_phase_max": 0.371591,
+  "n_phases": 72,
+  "n_phases_total": 72
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": 1,
+  "primary": "3D",
+  "decision": "each_bar",
+  "vol_window_bars": 168,
+  "range": [
+   "2023-04-15 00:00:00+00:00",
+   "2026-02-21 00:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 25033,
+    "ic_overlap": 0.263479,
+    "hac_t_overlap": 10.0633,
+    "overlap_bars_per_horizon": 24,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.264084,
+     "min": 0.234381,
+     "max": 0.279208,
+     "k": 24
+    },
+    "ic_nonoverlap": 0.272155,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 1044,
+    "perm_block": 10,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.10019,
+    "n_effective": 1044,
+    "phase": {
+     "mean": 0.264084,
+     "min": 0.234381,
+     "max": 0.279208,
+     "n": 24,
+     "n_total": 24
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.320385,
+     "oos_ic": 0.222028,
+     "is_n": 626,
+     "oos_n": 418,
+     "oos_p_perm": 0.00249875,
+     "split_at": "2024-12-31 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.233369,
+      0.21347,
+      0.0578553,
+      0.106994,
+      0.223167
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.174614,
+     "p_perm": 0.00049975,
+     "n": 1044
+    },
+    "fwd_mean_by_quintile": [
+     0.0582375,
+     0.0628003,
+     0.0915584,
+     0.0873169,
+     0.0799659
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "past_absret_7d"
+     ],
+     "ic": 0.0764544,
+     "p_perm": 0.01999,
+     "n": 1044
+    }
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 25033,
+    "ic_overlap": 0.319567,
+    "hac_t_overlap": 8.12037,
+    "overlap_bars_per_horizon": 72,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.319845,
+     "min": 0.232933,
+     "max": 0.371591,
+     "k": 72
+    },
+    "ic_nonoverlap": 0.259566,
+    "p_perm": 0.003998,
+    "n_nonoverlap": 348,
+    "perm_block": 7,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.17098,
+    "n_effective": 348,
+    "phase": {
+     "mean": 0.319845,
+     "min": 0.232933,
+     "max": 0.371591,
+     "n": 72,
+     "n_total": 72
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.263415,
+     "oos_ic": 0.26349,
+     "is_n": 208,
+     "oos_n": 140,
+     "oos_p_perm": 0.0294853,
+     "split_at": "2024-12-29 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.129666,
+      0.265396,
+      0.0831128,
+      0.193251,
+      0.207714
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.155618,
+     "p_perm": 0.0394803,
+     "n": 348
+    },
+    "fwd_mean_by_quintile": [
+     0.179803,
+     0.209407,
+     0.261176,
+     0.265765,
+     0.223539
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "past_absret_7d"
+     ],
+     "ic": 0.0305626,
+     "p_perm": 0.716642,
+     "n": 348
+    }
+   },
+   "7D": {
+    "horizon": "7D",
+    "n_overlap": 25033,
+    "ic_overlap": 0.411871,
+    "hac_t_overlap": 7.35986,
+    "overlap_bars_per_horizon": 168,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.416314,
+     "min": 0.310616,
+     "max": 0.585068,
+     "k": 168
+    },
+    "ic_nonoverlap": 0.378396,
+    "p_perm": 0.001999,
+    "n_nonoverlap": 150,
+    "perm_block": 5,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.230735,
+    "n_effective": 150,
+    "phase": {
+     "mean": 0.416314,
+     "min": 0.310616,
+     "max": 0.585068,
+     "n": 168,
+     "n_total": 168
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.402571,
+     "oos_ic": 0.367599,
+     "is_n": 90,
+     "oos_n": 60,
+     "oos_p_perm": 0.0254873,
+     "split_at": "2025-01-04 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.287653,
+      0.375302,
+      0.189564,
+      0.134153,
+      0.45014
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.269808,
+     "p_perm": 0.0029985,
+     "n": 150
+    },
+    "fwd_mean_by_quintile": [
+     0.409171,
+     0.484077,
+     0.613822,
+     0.626315,
+     0.529266
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "past_absret_7d"
+     ],
+     "ic": 0.155944,
+     "p_perm": 0.055972,
+     "n": 150
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.319567,
+   "ic_lag1": 0.318743,
+   "signal_autocorr": 0.986057,
+   "decay": false,
+   "implausible": true,
+   "suspicious": true
+  }
+ },
+ "n": {
+  "observations_overlap": 25033,
+  "observations_nonoverlap": 348,
+  "observations_effective": 348,
+  "sparse_decisions": false,
+  "trades": null
+ },
+ "variants_tested": [
+  {
+   "name": "c2h_eth_btc",
+   "description": "ln(1+ETH cold->hot) z90 vs |ret| BTC fwd 3D, control vol pasada 7d",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.319567,
+    "hac_t_overlap": 8.12037,
+    "ic_nonoverlap": 0.259566,
+    "p_perm": 0.003998,
+    "n_nonoverlap": 348,
+    "n_overlap": 25033,
+    "n_effective": 348,
+    "is_ic": 0.263415,
+    "oos_ic": 0.26349,
+    "partial_ic_vol": 0.155618,
+    "partial_p_vol": 0.0394803,
+    "lookahead_suspicious": true,
+    "phase_ok": true,
+    "ic_phase_mean": 0.319845,
+    "ic_phase_min": 0.232933,
+    "ic_phase_max": 0.371591,
+    "n_phases": 72,
+    "n_phases_total": 72
+   }
+  },
+  {
+   "name": "internal_total",
+   "description": "volumen interno total (cualquier dirección) vs |ret| BTC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.020852,
+    "hac_t_overlap": -0.686307,
+    "ic_nonoverlap": 0.0228241,
+    "p_perm": 0.697151,
+    "n_nonoverlap": 435,
+    "n_overlap": 31273,
+    "n_effective": 435,
+    "is_ic": 0.0452272,
+    "oos_ic": -0.0214505,
+    "partial_ic_vol": 0.00600358,
+    "partial_p_vol": 0.909545,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": -0.0198378,
+    "ic_phase_min": -0.0755457,
+    "ic_phase_max": 0.0231992,
+    "n_phases": 72,
+    "n_phases_total": 72
+   }
+  },
+  {
+   "name": "c2h_big_n",
+   "description": "nº de transferencias cold->hot >=100 ETH vs |ret| BTC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.307452,
+    "hac_t_overlap": 6.01355,
+    "ic_nonoverlap": 0.315143,
+    "p_perm": 0.003998,
+    "n_nonoverlap": 182,
+    "n_overlap": 12986,
+    "n_effective": 182,
+    "is_ic": 0.338087,
+    "oos_ic": 0.286005,
+    "partial_ic_vol": 0.234086,
+    "partial_p_vol": 0.003998,
+    "lookahead_suspicious": true,
+    "phase_ok": true,
+    "ic_phase_mean": 0.329236,
+    "ic_phase_min": 0.26535,
+    "ic_phase_max": 0.380773,
+    "n_phases": 72,
+    "n_phases_total": 72
+   }
+  },
+  {
+   "name": "c2h_eth_eth",
+   "description": "mismo que primaria vs |ret| ETH",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.181962,
+    "hac_t_overlap": 4.02622,
+    "ic_nonoverlap": 0.114246,
+    "p_perm": 0.210895,
+    "n_nonoverlap": 348,
+    "n_overlap": 25033,
+    "n_effective": 348,
+    "is_ic": 0.326523,
+    "oos_ic": 0.0784358,
+    "partial_ic_vol": 0.0766368,
+    "partial_p_vol": 0.329835,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.181737,
+    "ic_phase_min": 0.112912,
+    "ic_phase_max": 0.230078,
+    "n_phases": 72,
+    "n_phases_total": 72
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.003998,
+  "p_adj": 0.015992
+ },
+ "data_sources": [
+  {
+   "name": "BigQuery crypto_ethereum.transactions (agregado por día/origen/destino)",
+   "url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=crypto_ethereum",
+   "range": "2023-01-01..2026-10-28, 237 GB, 86308 filas agregadas"
+  },
+  {
+   "name": "dawsbot/eth-labels (exchanges)",
+   "url": "https://raw.githubusercontent.com/dawsbot/eth-labels/v1/data/csv/accounts.csv",
+   "range": "345 direcciones"
+  },
+  {
+   "name": "Binance spot BTCUSDT/ETHUSDT 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/",
+   "range": "2022-10.."
+  }
+ ],
+ "date_range": {
+  "start": "2023-04-15 00:00:00+00:00",
+  "end": "2026-02-21 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "PROXY heurístico cold/hot (etiquetas dawsbot sin Binance; solo ETH nativo directo). Sesgo de universo: etiquetas actuales, no point-in-time. Eventos cold->hot: 673 tx en 178 días de 1397. Clasificación por actividad saliente a EXT (90 d previos), sin etiqueta oficial. Sin internal transfers ni tokens (stablecoins) que son gran parte de los movimientos reales de exchanges.",
+ "script": "research/round3/tests/K2-09.py",
+ "tester": "T2 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:40:59+00:00"
+}

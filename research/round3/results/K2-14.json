@@ -1,0 +1,64 @@
+{
+ "schema_version": 1,
+ "id": "K2-14",
+ "block": "K2",
+ "title": "CoinMarketCal Event-Density Clustering",
+ "verdict": "DATA-GATED",
+ "verdict_auto": "DATA-GATED",
+ "verdict_reasons": [
+  "sin datos tras agotar fuentes"
+ ],
+ "metrics": {},
+ "n": {},
+ "variants_tested": [],
+ "n_variants": 0,
+ "data_sources": [
+  {
+   "name": "CoinMarketCal API (developers.coinmarketcal.com/v1/events)",
+   "url": "https://developers.coinmarketcal.com/v1/events",
+   "range": null,
+   "notes": "ConnectionError sin key (host no resuelve a la API pública); la página /en/api dice 'Start free' = registro de cuenta"
+  },
+  {
+   "name": "CoinMarketCal sitio web (calendario)",
+   "url": "https://coinmarketcal.com/en/",
+   "range": null,
+   "notes": "200 pero solo 'upcoming events'; el parámetro form[date_range] no devuelve eventos pasados sin sesión/key"
+  },
+  {
+   "name": "Wayback Machine de coinmarketcal.com",
+   "url": "https://web.archive.org/cdx/search/cdx?url=coinmarketcal.com",
+   "range": null,
+   "notes": "snapshots esporádicos del home, sin historial estructurado de eventos por token ni su fecha de alta (necesaria como available_at)"
+  }
+ ],
+ "attempts": [
+  {
+   "source": "CoinMarketCal API (developers.coinmarketcal.com/v1/events)",
+   "url": "https://developers.coinmarketcal.com/v1/events",
+   "result": "ConnectionError sin key (host no resuelve a la API pública); la página /en/api dice 'Start free' = registro de cuenta",
+   "price": "plan gratuito con key (requiere crear cuenta; no la creé)"
+  },
+  {
+   "source": "CoinMarketCal sitio web (calendario)",
+   "url": "https://coinmarketcal.com/en/",
+   "result": "200 pero solo 'upcoming events'; el parámetro form[date_range] no devuelve eventos pasados sin sesión/key",
+   "price": "n/d"
+  },
+  {
+   "source": "Wayback Machine de coinmarketcal.com",
+   "url": "https://web.archive.org/cdx/search/cdx?url=coinmarketcal.com",
+   "result": "snapshots esporádicos del home, sin historial estructurado de eventos por token ni su fecha de alta (necesaria como available_at)",
+   "price": "gratis"
+  }
+ ],
+ "date_range": {
+  "start": null,
+  "end": null
+ },
+ "notes": "Desbloqueo: la persona crea la cuenta gratuita y entrega la key por variable de entorno COINMARKETCAL_API_KEY; el histórico además debe traer la fecha de ALTA del evento (si no, hay look-ahead).",
+ "tester": "T3 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:14:12+00:00"
+}

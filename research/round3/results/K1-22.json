@@ -1,0 +1,404 @@
+{
+ "schema_version": 1,
+ "id": "K1-22",
+ "block": "K1",
+ "title": "Lead-lag de OI: el OI de BTC lidera la rotación a alts",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.246377 (efecto -0.0266283)"
+ ],
+ "checks": {
+  "p": 0.246377,
+  "p_adj_bonferroni": 0.739131,
+  "n_variants": 3,
+  "sign_matches_mechanism": false,
+  "oos_ok": false,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "dOI_BTC->alts/BTC",
+  "kind": "continuous",
+  "horizon": "1D",
+  "ic_overlap": -0.0148823,
+  "hac_t_overlap": -0.899967,
+  "ic_nonoverlap": -0.0266283,
+  "p_perm": 0.246377,
+  "n_nonoverlap": 1791,
+  "n_overlap": 42961,
+  "n_effective": 1791,
+  "is_ic": -0.0590442,
+  "oos_ic": 0.0216329,
+  "partial_ic_vol": -0.0280413,
+  "partial_p_vol": 0.246877,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": -0.0147053,
+  "ic_phase_min": -0.0367705,
+  "ic_phase_max": 0.00529505,
+  "n_phases": 24,
+  "n_phases_total": 24,
+  "pnl_total": -5.12013,
+  "sharpe": -5.87519,
+  "max_dd": -5.13056,
+  "ann_return": -1.04416,
+  "n_trades": 647,
+  "pnl_coverage": 1.0,
+  "pnl_window": [
+   "2021-12-02 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -4.67062,
+  "sharpe_bear": -6.6795
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": 1,
+  "primary": "1D",
+  "decision": "each_bar",
+  "vol_window_bars": 720,
+  "range": [
+   "2021-12-02 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 42961,
+    "ic_overlap": -0.0148823,
+    "hac_t_overlap": -0.899967,
+    "overlap_bars_per_horizon": 24,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0147053,
+     "min": -0.0367705,
+     "max": 0.00529505,
+     "k": 24
+    },
+    "ic_nonoverlap": -0.0266283,
+    "p_perm": 0.246377,
+    "n_nonoverlap": 1791,
+    "perm_block": 12,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0444461,
+    "n_effective": 1791,
+    "phase": {
+     "mean": -0.0147053,
+     "min": -0.0367705,
+     "max": 0.00529505,
+     "n": 24,
+     "n_total": 24
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 0.916667,
+    "oos": {
+     "is_ic": -0.0590442,
+     "oos_ic": 0.0216329,
+     "is_n": 1074,
+     "oos_n": 717,
+     "oos_p_perm": 0.556222,
+     "split_at": "2024-11-10 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0648509,
+      -0.0753686,
+      -0.0406314,
+      0.0201925,
+      0.0297065
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0280413,
+     "p_perm": 0.246877,
+     "n": 1776
+    },
+    "fwd_mean_by_quintile": [
+     9.14172e-05,
+     -0.00125759,
+     -0.00104849,
+     -0.000991391,
+     -0.000292028
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "ret_btc"
+     ],
+     "ic": -0.00861967,
+     "p_perm": 0.730135,
+     "n": 1776
+    }
+   },
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 42937,
+    "ic_overlap": 0.0151999,
+    "hac_t_overlap": 0.757599,
+    "overlap_bars_per_horizon": 48,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.015711,
+     "min": -0.0271976,
+     "max": 0.0710395,
+     "k": 48
+    },
+    "ic_nonoverlap": -0.0222437,
+    "p_perm": 0.49975,
+    "n_nonoverlap": 895,
+    "perm_block": 10,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0639448,
+    "n_effective": 895,
+    "phase": {
+     "mean": 0.015711,
+     "min": -0.0271976,
+     "max": 0.0710395,
+     "n": 48,
+     "n_total": 48
+    },
+    "phase_ok": false,
+    "phase_same_sign_share": 0.375,
+    "oos": {
+     "is_ic": -0.0361588,
+     "oos_ic": 0.00180061,
+     "is_n": 537,
+     "oos_n": 358,
+     "oos_p_perm": 0.975512,
+     "split_at": "2024-11-10 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0208588,
+      -0.0720086,
+      -0.00331425,
+      -0.00994962,
+      0.0203526
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0234862,
+     "p_perm": 0.483258,
+     "n": 887
+    },
+    "fwd_mean_by_quintile": [
+     0.00133317,
+     -0.00300623,
+     -0.000265728,
+     -0.00404679,
+     -0.000999938
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "ret_btc"
+     ],
+     "ic": 0.0189251,
+     "p_perm": 0.549725,
+     "n": 888
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.0148823,
+   "ic_lag1": -0.0134976,
+   "signal_autocorr": 0.956458,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0072,
+   "funding": null,
+   "bars": 42985,
+   "periods_per_year": 8766.0,
+   "period": [
+    "2021-12-02 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.170455,
+   "n_trades": 647,
+   "win_rate": 0.132921,
+   "avg_trade": -0.00791364,
+   "gross_total": -0.461727,
+   "cost_total": 4.6584,
+   "funding_total": 0.0,
+   "total": -5.12013,
+   "ann_return": -1.04416,
+   "ann_vol": 0.177723,
+   "sharpe": -5.87519,
+   "max_dd": -5.13056,
+   "by_regime": {
+    "BULL": {
+     "total": -1.19907,
+     "ann_return": -0.962552,
+     "ann_vol": 0.206086,
+     "sharpe": -4.67062,
+     "max_dd": -1.20092,
+     "bars": 10920,
+     "n_trades": 155,
+     "win_rate": 0.122581
+    },
+    "BEAR": {
+     "total": -3.47968,
+     "ann_return": -1.11777,
+     "ann_vol": 0.167344,
+     "sharpe": -6.6795,
+     "max_dd": -3.50622,
+     "bars": 27289,
+     "n_trades": 431,
+     "win_rate": 0.12761
+    }
+   },
+   "window_start": "2021-12-02 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 1.0,
+   "hold": "1D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 42961,
+  "observations_nonoverlap": 1791,
+  "observations_effective": 1791,
+  "sparse_decisions": false,
+  "trades": 647
+ },
+ "variants_tested": [
+  {
+   "name": "dOI_BTC->alts/BTC",
+   "description": "z30d de dlog OI BTC 24h -> retorno relativo canasta alts / BTC (rotacion), 1D; control: ret BTC 24h",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.0148823,
+    "hac_t_overlap": -0.899967,
+    "ic_nonoverlap": -0.0266283,
+    "p_perm": 0.246377,
+    "n_nonoverlap": 1791,
+    "n_overlap": 42961,
+    "n_effective": 1791,
+    "is_ic": -0.0590442,
+    "oos_ic": 0.0216329,
+    "partial_ic_vol": -0.0280413,
+    "partial_p_vol": 0.246877,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0147053,
+    "ic_phase_min": -0.0367705,
+    "ic_phase_max": 0.00529505,
+    "n_phases": 24,
+    "n_phases_total": 24,
+    "pnl_total": -5.12013,
+    "sharpe": -5.87519,
+    "max_dd": -5.13056,
+    "ann_return": -1.04416,
+    "n_trades": 647,
+    "pnl_coverage": 1.0,
+    "pnl_window": [
+     "2021-12-02 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -4.67062,
+    "sharpe_bear": -6.6795
+   }
+  },
+  {
+   "name": "dOI_BTC->alts raw",
+   "description": "mismo z -> canasta alts (con beta), control ret BTC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.0127078,
+    "hac_t_overlap": -0.754009,
+    "ic_nonoverlap": -0.0113145,
+    "p_perm": 0.605697,
+    "n_nonoverlap": 1791,
+    "n_overlap": 42961,
+    "n_effective": 1791,
+    "is_ic": -0.030987,
+    "oos_ic": 0.0196921,
+    "partial_ic_vol": -0.0116232,
+    "partial_p_vol": 0.641179,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0126553,
+    "ic_phase_min": -0.0304967,
+    "ic_phase_max": 0.00238373,
+    "n_phases": 24,
+    "n_phases_total": 24
+   }
+  },
+  {
+   "name": "dOI_BTC->dOI_alts",
+   "description": "lead-lag puro: z dOI BTC -> crecimiento futuro del OI de las alts (indice)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": 0.0780003,
+    "hac_t_overlap": 1.18898,
+    "ic_nonoverlap": 0.143095,
+    "p_perm": 0.190405,
+    "n_nonoverlap": 96,
+    "n_overlap": 2305,
+    "n_effective": 96,
+    "is_ic": 0.215602,
+    "oos_ic": 0.0834883,
+    "partial_ic_vol": 0.0595276,
+    "partial_p_vol": 0.616192,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0789353,
+    "ic_phase_min": -0.0496473,
+    "ic_phase_max": 0.190328,
+    "n_phases": 24,
+    "n_phases_total": 24
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.246377,
+  "p_adj": 0.739131
+ },
+ "data_sources": [
+  {
+   "name": "Binance UM daily metrics (OI value) BTC + 8 alts + klines 1h",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/daily/metrics/",
+   "range": "2021-12-02..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2021-12-02 00:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Costo de la primaria (alts/BTC): 9 patas x 0.08% = 0.72% RT (regla del TL). Sesgo de supervivencia: la canasta de 8 alts se eligio con informacion de hoy. Alts: ETH, SOL, BNB, XRP, DOGE, ADA, LINK, AVAX (equiponderadas). Primaria declarada: z30d del cambio 24h de OI de BTC vs retorno relativo alts/BTC a 1D (aisla rotacion del beta). La variante 3 testea el lead-lag de posicionamiento en si (OI->OI). 3 variantes.",
+ "script": "research/round3/tests/K1-22.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:36:55+00:00"
+}

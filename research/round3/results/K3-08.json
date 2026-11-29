@@ -1,0 +1,496 @@
+{
+ "schema_version": 1,
+ "id": "K3-08",
+ "block": "K3",
+ "title": "CME Micro vs Standard OI Ratio",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.80164 (efecto -0.0145783)"
+ ],
+ "checks": {
+  "p": 0.80164,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": false,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "z52_ratio",
+  "kind": "continuous",
+  "horizon": "5D",
+  "ic_overlap": -0.0108948,
+  "hac_t_overlap": -0.178729,
+  "ic_nonoverlap": -0.0145783,
+  "p_perm": 0.80164,
+  "n_nonoverlap": 238,
+  "n_overlap": 260,
+  "n_effective": 260,
+  "is_ic": -0.0675055,
+  "oos_ic": 0.106728,
+  "partial_ic_vol": -0.0153205,
+  "partial_p_vol": 0.791042,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": -0.0145783,
+  "ic_phase_min": -0.0145783,
+  "ic_phase_max": -0.0145783,
+  "n_phases": 1,
+  "n_phases_total": 1,
+  "pnl_total": -0.388637,
+  "sharpe": -0.302155,
+  "max_dd": -0.682305,
+  "ann_return": -0.0777806,
+  "n_trades": 87,
+  "pnl_coverage": 0.543316,
+  "pnl_window": [
+   "2021-10-30 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -0.183404,
+  "sharpe_bear": -0.432291
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": -1,
+  "primary": "5D",
+  "decision": "on_update",
+  "vol_window_bars": 30,
+  "range": [
+   "2021-10-30 00:00:00+00:00",
+   "2026-10-24 00:00:00+00:00"
+  ],
+  "horizons": {
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 261,
+    "ic_overlap": 0.0235413,
+    "hac_t_overlap": 0.414033,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0211518,
+     "min": 0.0211518,
+     "max": 0.0211518,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0211518,
+    "p_perm": 0.728854,
+    "n_nonoverlap": 258,
+    "perm_block": 6,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.117605,
+    "n_effective": 261,
+    "phase": {
+     "mean": 0.0211518,
+     "min": 0.0211518,
+     "max": 0.0211518,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0307499,
+     "oos_ic": 0.0559906,
+     "is_n": 154,
+     "oos_n": 104,
+     "oos_p_perm": 0.561688,
+     "split_at": "2024-10-12 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0369675,
+      -0.13088,
+      -0.010928,
+      0.18552,
+      -0.02
+     ],
+     "same_sign_share": 0.2
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0178903,
+     "p_perm": 0.777844,
+     "n": 258
+    },
+    "fwd_mean_by_quintile": [
+     -0.00390237,
+     0.00395692,
+     0.00059386,
+     0.0075796,
+     0.00292408
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "btc_ret20"
+     ],
+     "ic": 0.0177943,
+     "p_perm": 0.789442,
+     "n": 258
+    }
+   },
+   "5D": {
+    "horizon": "5D",
+    "n_overlap": 260,
+    "ic_overlap": -0.0108948,
+    "hac_t_overlap": -0.178729,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0145783,
+     "min": -0.0145783,
+     "max": -0.0145783,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0145783,
+    "p_perm": 0.80164,
+    "n_nonoverlap": 238,
+    "perm_block": 6,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.114959,
+    "n_effective": 260,
+    "phase": {
+     "mean": -0.0145783,
+     "min": -0.0145783,
+     "max": -0.0145783,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0675055,
+     "oos_ic": 0.106728,
+     "is_n": 142,
+     "oos_n": 96,
+     "oos_p_perm": 0.287942,
+     "split_at": "2024-09-21 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.104212,
+      -0.0976987,
+      -0.127225,
+      0.122919,
+      0.141304
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0153205,
+     "p_perm": 0.791042,
+     "n": 238
+    },
+    "fwd_mean_by_quintile": [
+     0.00473661,
+     0.00986632,
+     -0.00114021,
+     -0.00152378,
+     0.0100915
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "btc_ret20"
+     ],
+     "ic": -0.0151336,
+     "p_perm": 0.803839,
+     "n": 238
+    }
+   },
+   "10D": {
+    "horizon": "10D",
+    "n_overlap": 260,
+    "ic_overlap": -0.003861,
+    "hac_t_overlap": -0.0558964,
+    "overlap_bars_per_horizon": 2,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0581116,
+     "min": 0.0482782,
+     "max": 0.067945,
+     "k": 2
+    },
+    "ic_nonoverlap": 0.067945,
+    "p_perm": 0.453109,
+    "n_nonoverlap": 129,
+    "perm_block": 5,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.174997,
+    "n_effective": 129,
+    "phase": {
+     "mean": 0.0581116,
+     "min": 0.0482782,
+     "max": 0.067945,
+     "n": 2,
+     "n_total": 2
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.109469,
+     "oos_ic": -0.103987,
+     "is_n": 77,
+     "oos_n": 52,
+     "oos_p_perm": 0.526095,
+     "split_at": "2024-10-12 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.115897,
+      0.13094,
+      0.00239316,
+      -0.0981197,
+      0.00769231
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0659467,
+     "p_perm": 0.480104,
+     "n": 129
+    },
+    "fwd_mean_by_quintile": [
+     -0.0100048,
+     0.00821835,
+     0.0163361,
+     0.0156772,
+     0.013133
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "btc_ret20"
+     ],
+     "ic": 0.0699018,
+     "p_perm": 0.447311,
+     "n": 129
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.0108948,
+   "ic_lag1": -0.0152575,
+   "signal_autocorr": 0.69931,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 5472
+   },
+   "bars": 1825,
+   "periods_per_year": 365.25,
+   "period": [
+    "2021-10-30 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.238356,
+   "n_trades": 87,
+   "win_rate": 0.517241,
+   "avg_trade": -0.00446709,
+   "gross_total": -0.320441,
+   "cost_total": 0.0696,
+   "funding_total": 0.00140434,
+   "total": -0.388637,
+   "ann_return": -0.0777806,
+   "ann_vol": 0.257419,
+   "sharpe": -0.302155,
+   "max_dd": -0.682305,
+   "by_regime": {
+    "BULL": {
+     "total": -0.123292,
+     "ann_return": -0.0459984,
+     "ann_vol": 0.250803,
+     "sharpe": -0.183404,
+     "max_dd": -0.540936,
+     "bars": 979,
+     "n_trades": 49,
+     "win_rate": 0.530612
+    },
+    "BEAR": {
+     "total": -0.265345,
+     "ann_return": -0.114559,
+     "ann_vol": 0.265005,
+     "sharpe": -0.432291,
+     "max_dd": -0.655449,
+     "bars": 846,
+     "n_trades": 38,
+     "win_rate": 0.5
+    }
+   },
+   "window_start": "2021-10-30 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.543316,
+   "hold": "5D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 260,
+  "observations_nonoverlap": 238,
+  "observations_effective": 260,
+  "sparse_decisions": true,
+  "trades": 87
+ },
+ "variants_tested": [
+  {
+   "name": "z52_ratio",
+   "description": "z52 de OI micro/estándar; extremo retail -> fade",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "5D",
+    "ic_overlap": -0.0108948,
+    "hac_t_overlap": -0.178729,
+    "ic_nonoverlap": -0.0145783,
+    "p_perm": 0.80164,
+    "n_nonoverlap": 238,
+    "n_overlap": 260,
+    "n_effective": 260,
+    "is_ic": -0.0675055,
+    "oos_ic": 0.106728,
+    "partial_ic_vol": -0.0153205,
+    "partial_p_vol": 0.791042,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0145783,
+    "ic_phase_min": -0.0145783,
+    "ic_phase_max": -0.0145783,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": -0.388637,
+    "sharpe": -0.302155,
+    "max_dd": -0.682305,
+    "ann_return": -0.0777806,
+    "n_trades": 87,
+    "pnl_coverage": 0.543316,
+    "pnl_window": [
+     "2021-10-30 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.183404,
+    "sharpe_bear": -0.432291
+   }
+  },
+  {
+   "name": "ratio_level",
+   "description": "ratio en nivel",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "5D",
+    "ic_overlap": -0.0445448,
+    "hac_t_overlap": -0.740284,
+    "ic_nonoverlap": -0.0398767,
+    "p_perm": 0.467506,
+    "n_nonoverlap": 262,
+    "n_overlap": 285,
+    "n_effective": 285,
+    "is_ic": -0.0453891,
+    "oos_ic": 0.00771304,
+    "partial_ic_vol": -0.0439518,
+    "partial_p_vol": 0.414117,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0398767,
+    "ic_phase_min": -0.0398767,
+    "ic_phase_max": -0.0398767,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "d4w_ratio",
+   "description": "cambio 4 semanas del ratio",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "5D",
+    "ic_overlap": 0.00564257,
+    "hac_t_overlap": 0.0901921,
+    "ic_nonoverlap": 0.00421248,
+    "p_perm": 0.942012,
+    "n_nonoverlap": 258,
+    "n_overlap": 281,
+    "n_effective": 281,
+    "is_ic": 0.0635583,
+    "oos_ic": -0.0828123,
+    "partial_ic_vol": 0.00379787,
+    "partial_p_vol": 0.94801,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.00421248,
+    "ic_phase_min": 0.00421248,
+    "ic_phase_max": 0.00421248,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.80164,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "CFTC TFF 133742 Micro Bitcoin + 133741 Bitcoin (OI semanal)",
+   "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json?cftc_contract_market_code=133742",
+   "range": "2021-05-04..2026-10-20 (286 reportes)"
+  },
+  {
+   "name": "CME Volume & OI (diario) — intentado",
+   "url": "https://www.cmegroup.com/market-data/volume-open-interest.html",
+   "range": "403/timeout"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-18..2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M fundingRate BTCUSDT",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
+   "range": "2019-09-10..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2021-10-30 00:00:00+00:00",
+  "end": "2026-10-24 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "OI semanal COT (no diario). n=286 semanas desde may-2021 (lanzamiento de MBT).",
+ "script": "research/round3/tests/K3-08.py",
+ "tester": "T3",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:56+00:00"
+}

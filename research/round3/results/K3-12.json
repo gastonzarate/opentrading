@@ -1,0 +1,761 @@
+{
+ "schema_version": 1,
+ "id": "K3-12",
+ "block": "K3",
+ "title": "FOMC Pre-Announcement Drift (BTC)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.156969 (efecto 0.0064741)"
+ ],
+ "checks": {
+  "p": 0.156969,
+  "p_adj_bonferroni": 0.627876,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": false,
+  "vol_ok": true,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "pre24h",
+  "kind": "event",
+  "window": [
+   "-24h",
+   "0h"
+  ],
+  "n_events": 72,
+  "n_raw": 72,
+  "n_unique": 72,
+  "mean_car": 0.0064741,
+  "n_without_placebo": 0,
+  "placebo_mean": 0.000732139,
+  "p_placebo": 0.156969,
+  "hit_rate": 0.597222,
+  "is_mean": 0.0104811,
+  "oos_mean": 0.000532661,
+  "oos_p": 0.893021,
+  "volnorm_mean": 0.304893,
+  "volnorm_p": 0.0463907,
+  "pnl_total": 0.430165,
+  "sharpe": 0.514827,
+  "max_dd": -0.15215,
+  "ann_return": 0.0479152,
+  "n_trades": 72,
+  "pnl_coverage": 0.977797,
+  "pnl_window": [
+   "2017-09-19 18:00:00+00:00",
+   "2026-09-16 19:00:00+00:00"
+  ],
+  "sharpe_bull": 0.27435,
+  "sharpe_bear": 0.912336
+ },
+ "metrics": {
+  "window": [
+   "-24h",
+   "0h"
+  ],
+  "n_events": 72,
+  "n_raw": 72,
+  "n_unique": 72,
+  "n_dup_instant": 0,
+  "n_dup_bar": 0,
+  "n_duplicates_dropped": 0,
+  "n_candidates": 73478,
+  "match": [
+   "regime",
+   "hour"
+  ],
+  "expected_sign": 1,
+  "mean": 0.0064741,
+  "n_tested": 72,
+  "n_without_placebo": 0,
+  "n_events_no_placebo": 0,
+  "strata_without_candidates": [],
+  "mean_tested": 0.0064741,
+  "placebo_mean": 0.000732139,
+  "placebo_sd": 0.00404776,
+  "p_placebo": 0.156969,
+  "p_one_sided": 0.0777844,
+  "median": 0.00579999,
+  "hit_rate": 0.597222,
+  "t_vs_pool": 1.50475,
+  "sign_test_p": 0.124918,
+  "vol_normalized": {
+   "mean": 0.304893,
+   "n_tested": 72,
+   "n_without_placebo": 0,
+   "n_events_no_placebo": 0,
+   "strata_without_candidates": [],
+   "mean_tested": 0.304893,
+   "placebo_mean": 0.0278891,
+   "placebo_sd": 0.137502,
+   "p_placebo": 0.0463907,
+   "p_one_sided": 0.025195,
+   "n": 72
+  },
+  "oos": {
+   "is": {
+    "n": 43,
+    "from": "2017-09-20 18:00:00+00:00",
+    "mean": 0.0104811,
+    "n_tested": 43,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.0104811,
+    "placebo_mean": 0.000504716,
+    "placebo_sd": 0.00608133,
+    "p_placebo": 0.0995801,
+    "p_one_sided": 0.045191
+   },
+   "oos": {
+    "n": 29,
+    "from": "2023-03-22 18:00:00+00:00",
+    "mean": 0.000532661,
+    "n_tested": 29,
+    "n_without_placebo": 0,
+    "n_events_no_placebo": 0,
+    "strata_without_candidates": [],
+    "mean_tested": 0.000532661,
+    "placebo_mean": 0.0010791,
+    "placebo_sd": 0.00414722,
+    "p_placebo": 0.893021,
+    "p_one_sided": 0.55169
+   }
+  },
+  "by_year": {
+   "2017": -0.00625947,
+   "2018": 0.00114204,
+   "2019": 0.00659681,
+   "2020": 0.0460544,
+   "2021": -0.00512695,
+   "2022": 0.0162533,
+   "2023": 0.00599816,
+   "2024": -0.00198044,
+   "2025": 0.00125359,
+   "2026": -0.00509326
+  },
+  "events": [
+   {
+    "anchor": "2017-09-20 18:00:00+00:00",
+    "ret": 0.0121681,
+    "regime": null
+   },
+   {
+    "anchor": "2017-11-01 18:00:00+00:00",
+    "ret": 0.0401532,
+    "regime": null
+   },
+   {
+    "anchor": "2017-12-13 19:00:00+00:00",
+    "ret": -0.0710996,
+    "regime": null
+   },
+   {
+    "anchor": "2018-01-31 19:00:00+00:00",
+    "ret": -0.0019555,
+    "regime": null
+   },
+   {
+    "anchor": "2018-03-21 18:00:00+00:00",
+    "ret": -0.00426387,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-05-02 18:00:00+00:00",
+    "ret": 0.0158909,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-06-13 18:00:00+00:00",
+    "ret": -0.060796,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-08-01 18:00:00+00:00",
+    "ret": -0.0246144,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-09-26 18:00:00+00:00",
+    "ret": 0.0230967,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-11-08 19:00:00+00:00",
+    "ret": -0.0128571,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2018-12-19 19:00:00+00:00",
+    "ret": 0.0746357,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-01-30 19:00:00+00:00",
+    "ret": 0.0163563,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-03-20 18:00:00+00:00",
+    "ret": -0.000799822,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2019-05-01 18:00:00+00:00",
+    "ret": 0.0196548,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-06-19 18:00:00+00:00",
+    "ret": 0.00950478,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-07-31 18:00:00+00:00",
+    "ret": 0.041759,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-09-18 18:00:00+00:00",
+    "ret": -0.00619743,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-10-30 18:00:00+00:00",
+    "ret": -0.02226,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2019-12-11 19:00:00+00:00",
+    "ret": -0.00524319,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-01-29 19:00:00+00:00",
+    "ret": 0.0406883,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-04-29 18:00:00+00:00",
+    "ret": 0.119559,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2020-06-10 18:00:00+00:00",
+    "ret": 0.00720752,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-07-29 18:00:00+00:00",
+    "ret": 0.0210082,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-09-16 18:00:00+00:00",
+    "ret": 0.0225293,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-11-05 19:00:00+00:00",
+    "ret": 0.0587394,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2020-12-16 19:00:00+00:00",
+    "ret": 0.0526493,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-01-27 19:00:00+00:00",
+    "ret": -0.0812504,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-03-17 18:00:00+00:00",
+    "ret": 0.00527635,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-04-28 18:00:00+00:00",
+    "ret": -0.000672656,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-06-16 18:00:00+00:00",
+    "ret": -0.0383777,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2021-07-28 18:00:00+00:00",
+    "ret": 0.0305881,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2021-09-22 18:00:00+00:00",
+    "ret": 0.0338984,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2021-11-03 18:00:00+00:00",
+    "ret": -0.0155288,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2021-12-15 19:00:00+00:00",
+    "ret": 0.0250511,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-01-26 19:00:00+00:00",
+    "ret": 0.0170317,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-03-16 18:00:00+00:00",
+    "ret": 0.0283626,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-05-04 18:00:00+00:00",
+    "ret": 0.0242307,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-06-15 18:00:00+00:00",
+    "ret": -0.0572527,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-07-27 18:00:00+00:00",
+    "ret": 0.0329692,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-09-21 18:00:00+00:00",
+    "ret": 0.0570159,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-11-02 18:00:00+00:00",
+    "ret": -0.000154612,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2022-12-14 19:00:00+00:00",
+    "ret": 0.0278236,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-02-01 19:00:00+00:00",
+    "ret": -0.00383624,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-03-22 18:00:00+00:00",
+    "ret": 0.0186768,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-05-03 18:00:00+00:00",
+    "ret": -0.000238627,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-06-14 18:00:00+00:00",
+    "ret": 0.0079138,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-07-26 18:00:00+00:00",
+    "ret": -0.000242207,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-09-20 18:00:00+00:00",
+    "ret": 0.00225441,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2023-11-01 18:00:00+00:00",
+    "ret": 0.00375229,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2023-12-13 19:00:00+00:00",
+    "ret": 0.0197051,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-01-31 19:00:00+00:00",
+    "ret": 0.00326294,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-03-20 18:00:00+00:00",
+    "ret": -0.011792,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-05-01 18:00:00+00:00",
+    "ret": -0.0499989,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-06-12 18:00:00+00:00",
+    "ret": 0.0443652,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-07-31 18:00:00+00:00",
+    "ret": 0.0123421,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-09-18 18:00:00+00:00",
+    "ret": -0.0156298,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2024-11-07 19:00:00+00:00",
+    "ret": 0.0180995,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2024-12-18 19:00:00+00:00",
+    "ret": -0.0164925,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-01-29 19:00:00+00:00",
+    "ret": 0.00632364,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-03-19 18:00:00+00:00",
+    "ret": 0.0333683,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2025-05-07 18:00:00+00:00",
+    "ret": 0.0185666,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-06-18 18:00:00+00:00",
+    "ret": 0.00497556,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-07-30 18:00:00+00:00",
+    "ret": 0.000241196,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-09-17 18:00:00+00:00",
+    "ret": -0.00825177,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-10-29 18:00:00+00:00",
+    "ret": -0.0299926,
+    "regime": 1.0
+   },
+   {
+    "anchor": "2025-12-10 19:00:00+00:00",
+    "ret": -0.0152022,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-01-28 19:00:00+00:00",
+    "ret": 0.0141844,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-03-18 18:00:00+00:00",
+    "ret": -0.0400897,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-04-29 18:00:00+00:00",
+    "ret": -4.3184e-05,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-06-17 18:00:00+00:00",
+    "ret": 0.00189714,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-07-29 18:00:00+00:00",
+    "ret": 0.00912744,
+    "regime": -1.0
+   },
+   {
+    "anchor": "2026-09-16 18:00:00+00:00",
+    "ret": -0.0156356,
+    "regime": 1.0
+   }
+  ],
+  "kind": "event",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7691
+   },
+   "bars": 78698,
+   "periods_per_year": 8766.0,
+   "period": [
+    "2017-09-19 18:00:00+00:00",
+    "2026-09-16 19:00:00+00:00"
+   ],
+   "exposure": 0.0219574,
+   "n_trades": 72,
+   "win_rate": 0.597222,
+   "avg_trade": 0.00597451,
+   "gross_total": 0.505122,
+   "cost_total": 0.0576,
+   "funding_total": -0.0173572,
+   "total": 0.430165,
+   "ann_return": 0.0479152,
+   "ann_vol": 0.0930704,
+   "sharpe": 0.514827,
+   "max_dd": -0.15215,
+   "by_regime": {
+    "BULL": {
+     "total": 0.0935622,
+     "ann_return": 0.0210802,
+     "ann_vol": 0.0768369,
+     "sharpe": 0.27435,
+     "max_dd": -0.149977,
+     "bars": 38907,
+     "n_trades": 35,
+     "win_rate": 0.571429
+    },
+    "BEAR": {
+     "total": 0.353017,
+     "ann_return": 0.0863578,
+     "ann_vol": 0.0946557,
+     "sharpe": 0.912336,
+     "max_dd": -0.103963,
+     "bars": 35834,
+     "n_trades": 33,
+     "win_rate": 0.606061
+    }
+   },
+   "window_start": "2017-09-19 18:00:00+00:00",
+   "window_end": "2026-09-16 19:00:00+00:00",
+   "coverage": 0.977797
+  },
+  "range": [
+   "2017-09-20 18:00:00+00:00",
+   "2026-09-16 18:00:00+00:00"
+  ]
+ },
+ "n": {
+  "events": 72,
+  "events_raw": 72,
+  "events_unique": 72,
+  "placebo_candidates": 73478,
+  "trades": 72,
+  "events_without_placebo": 0,
+  "events_dup_instant": 0,
+  "events_dup_bar": 0
+ },
+ "variants_tested": [
+  {
+   "name": "pre24h",
+   "description": "[-24h,0h], placebo régimen+hora",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-24h",
+     "0h"
+    ],
+    "n_events": 72,
+    "n_raw": 72,
+    "n_unique": 72,
+    "mean_car": 0.0064741,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.000732139,
+    "p_placebo": 0.156969,
+    "hit_rate": 0.597222,
+    "is_mean": 0.0104811,
+    "oos_mean": 0.000532661,
+    "oos_p": 0.893021,
+    "volnorm_mean": 0.304893,
+    "volnorm_p": 0.0463907,
+    "pnl_total": 0.430165,
+    "sharpe": 0.514827,
+    "max_dd": -0.15215,
+    "ann_return": 0.0479152,
+    "n_trades": 72,
+    "pnl_coverage": 0.977797,
+    "pnl_window": [
+     "2017-09-19 18:00:00+00:00",
+     "2026-09-16 19:00:00+00:00"
+    ],
+    "sharpe_bull": 0.27435,
+    "sharpe_bear": 0.912336
+   }
+  },
+  {
+   "name": "pre48h",
+   "description": "[-48h,0h], placebo régimen+hora",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-48h",
+     "0h"
+    ],
+    "n_events": 72,
+    "n_raw": 72,
+    "n_unique": 72,
+    "mean_car": 0.00382341,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.00128862,
+    "p_placebo": 0.65147,
+    "hit_rate": 0.597222,
+    "is_mean": 0.00652256,
+    "oos_mean": -0.000178785,
+    "oos_p": 0.659868,
+    "volnorm_mean": 0.186701,
+    "volnorm_p": 0.287143,
+    "pnl_total": 0.263358,
+    "sharpe": 0.219545,
+    "max_dd": -0.340454,
+    "ann_return": 0.0293259,
+    "n_trades": 72,
+    "pnl_coverage": 0.978095,
+    "pnl_window": [
+     "2017-09-18 18:00:00+00:00",
+     "2026-09-16 19:00:00+00:00"
+    ],
+    "sharpe_bull": 0.125957,
+    "sharpe_bear": 0.514224
+   }
+  },
+  {
+   "name": "pre12h",
+   "description": "[-12h,0h], placebo régimen+hora",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-12h",
+     "0h"
+    ],
+    "n_events": 72,
+    "n_raw": 72,
+    "n_unique": 72,
+    "mean_car": 0.00530955,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.000547324,
+    "p_placebo": 0.116177,
+    "hit_rate": 0.611111,
+    "is_mean": 0.00701935,
+    "oos_mean": 0.00277433,
+    "oos_p": 0.492102,
+    "volnorm_mean": 0.335735,
+    "volnorm_p": 0.0253949,
+    "pnl_total": 0.333288,
+    "sharpe": 0.556041,
+    "max_dd": -0.153756,
+    "ann_return": 0.0371299,
+    "n_trades": 72,
+    "pnl_coverage": 0.977648,
+    "pnl_window": [
+     "2017-09-20 06:00:00+00:00",
+     "2026-09-16 19:00:00+00:00"
+    ],
+    "sharpe_bull": 0.620209,
+    "sharpe_bear": 0.578907
+   }
+  },
+  {
+   "name": "pre24h_weekday",
+   "description": "[-24h,0h], placebo régimen+hora+día de semana",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "-24h",
+     "0h"
+    ],
+    "n_events": 72,
+    "n_raw": 72,
+    "n_unique": 72,
+    "mean_car": 0.0064741,
+    "n_without_placebo": 0,
+    "placebo_mean": 0.00175437,
+    "p_placebo": 0.275545,
+    "hit_rate": 0.597222,
+    "is_mean": 0.0104811,
+    "oos_mean": 0.000532661,
+    "oos_p": 0.485303,
+    "volnorm_mean": 0.304893,
+    "volnorm_p": 0.0871826,
+    "pnl_total": 0.430165,
+    "sharpe": 0.514827,
+    "max_dd": -0.15215,
+    "ann_return": 0.0479152,
+    "n_trades": 72,
+    "pnl_coverage": 0.977797,
+    "pnl_window": [
+     "2017-09-19 18:00:00+00:00",
+     "2026-09-16 19:00:00+00:00"
+    ],
+    "sharpe_bull": 0.27435,
+    "sharpe_bear": 0.912336
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.156969,
+  "p_adj": 0.627876
+ },
+ "data_sources": [
+  {
+   "name": "Calendario FOMC (Fed)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "range": "2017-09-20..2026-09-16 (72 reuniones programadas)"
+  },
+  {
+   "name": "Calendario FOMC histórico (Fed)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm",
+   "range": "2017-2020"
+  },
+  {
+   "name": "Binance spot BTCUSDT 1h",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1h/",
+   "range": "2017-08-17..2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M fundingRate BTCUSDT",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
+   "range": "2019-09-10..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2017-09-20 18:00:00+00:00",
+  "end": "2026-09-16 18:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Event-study con 1 obs por reunión (no solapado por construcción). Statement 14:00 ET. Primaria: CAR +0.0065 vs placebo +0.0007 (p bilateral 0.157, unilateral 0.078); IS +0.0105 -> OOS (desde 2023-03-22) +0.0005. La CAR normalizada por vol da p=0.046, pero no compensa el null crudo ni el OOS nulo. Media por año: {'2017': -0.0063, '2018': 0.0011, '2019': 0.0066, '2020': 0.0461, '2021': -0.0051, '2022': 0.0163, '2023': 0.006, '2024': -0.002, '2025': 0.0013, '2026': -0.0051} (concentrado en 2020 y 2022). P&L long solo en la ventana; funding perp desde 2019-09, antes solo costo de 0.08 % RT.",
+ "script": "research/round3/tests/K3-12.py",
+ "tester": "H",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:05+00:00"
+}

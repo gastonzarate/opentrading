@@ -1,0 +1,423 @@
+{
+ "schema_version": 1,
+ "id": "K3-07",
+ "block": "K3",
+ "title": "CFTC COT Leveraged-Funds Net Position (BTC CME)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.196761 (efecto -0.0750294)"
+ ],
+ "checks": {
+  "p": 0.196761,
+  "p_adj_bonferroni": 0.590283,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": false,
+  "vol_ok": true,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "z52_net_oi",
+  "kind": "continuous",
+  "horizon": "7D",
+  "ic_overlap": -0.058875,
+  "hac_t_overlap": -1.2119,
+  "ic_nonoverlap": -0.0750294,
+  "p_perm": 0.196761,
+  "n_nonoverlap": 380,
+  "n_overlap": 420,
+  "n_effective": 420,
+  "is_ic": -0.117643,
+  "oos_ic": 0.00561103,
+  "partial_ic_vol": -0.0696318,
+  "partial_p_vol": 0.224955,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": -0.0750294,
+  "ic_phase_min": -0.0750294,
+  "ic_phase_max": -0.0750294,
+  "n_phases": 1,
+  "n_phases_total": 1,
+  "pnl_total": 0.748046,
+  "sharpe": 0.218538,
+  "max_dd": -0.772113,
+  "ann_return": 0.0927755,
+  "n_trades": 43,
+  "pnl_coverage": 0.876749,
+  "pnl_window": [
+   "2018-10-06 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.400419,
+  "sharpe_bear": 0.0482056
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": -1,
+  "primary": "7D",
+  "decision": "on_update",
+  "vol_window_bars": 30,
+  "range": [
+   "2018-10-06 00:00:00+00:00",
+   "2026-10-24 00:00:00+00:00"
+  ],
+  "horizons": {
+   "7D": {
+    "horizon": "7D",
+    "n_overlap": 420,
+    "ic_overlap": -0.058875,
+    "hac_t_overlap": -1.2119,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0750294,
+     "min": -0.0750294,
+     "max": -0.0750294,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0750294,
+    "p_perm": 0.196761,
+    "n_nonoverlap": 380,
+    "perm_block": 7,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.11333,
+    "n_effective": 420,
+    "phase": {
+     "mean": -0.0750294,
+     "min": -0.0750294,
+     "max": -0.0750294,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.117643,
+     "oos_ic": 0.00561103,
+     "is_n": 228,
+     "oos_n": 152,
+     "oos_p_perm": 0.953009,
+     "split_at": "2023-07-15 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0574983,
+      -0.242707,
+      0.0356254,
+      0.127382,
+      0.104689
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0696318,
+     "p_perm": 0.224955,
+     "n": 380
+    },
+    "fwd_mean_by_quintile": [
+     0.0164484,
+     0.013993,
+     -0.000386372,
+     0.00268403,
+     0.00507504
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "funding_7d"
+     ],
+     "ic": -0.0528379,
+     "p_perm": 0.380324,
+     "n": 339
+    }
+   },
+   "14D": {
+    "horizon": "14D",
+    "n_overlap": 419,
+    "ic_overlap": -0.0211331,
+    "hac_t_overlap": -0.349789,
+    "overlap_bars_per_horizon": 2,
+    "decision_spacing": "7 days 00:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0509532,
+     "min": -0.0572382,
+     "max": -0.0446682,
+     "k": 2
+    },
+    "ic_nonoverlap": -0.0572382,
+    "p_perm": 0.481104,
+    "n_nonoverlap": 198,
+    "perm_block": 6,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.155311,
+    "n_effective": 198,
+    "phase": {
+     "mean": -0.0509532,
+     "min": -0.0572382,
+     "max": -0.0446682,
+     "n": 2,
+     "n_total": 2
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0951541,
+     "oos_ic": 0.0364744,
+     "is_n": 118,
+     "oos_n": 80,
+     "oos_p_perm": 0.796041,
+     "split_at": "2023-07-15 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0121951,
+      -0.259099,
+      0.063227,
+      0.181781,
+      0.155061
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0533058,
+     "p_perm": 0.522096,
+     "n": 198
+    },
+    "fwd_mean_by_quintile": [
+     0.0506383,
+     0.0134843,
+     -0.00646654,
+     0.0242723,
+     -0.00633453
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "funding_7d"
+     ],
+     "ic": -0.0106061,
+     "p_perm": 0.907219,
+     "n": 176
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.058875,
+   "ic_lag1": -0.0543538,
+   "signal_autocorr": 0.878573,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7815
+   },
+   "bars": 2945,
+   "periods_per_year": 365.25,
+   "period": [
+    "2018-10-06 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.467912,
+   "n_trades": 43,
+   "win_rate": 0.534884,
+   "avg_trade": 0.0173964,
+   "gross_total": 1.048,
+   "cost_total": 0.0344,
+   "funding_total": -0.26555,
+   "total": 0.748046,
+   "ann_return": 0.0927755,
+   "ann_vol": 0.424529,
+   "sharpe": 0.218538,
+   "max_dd": -0.772113,
+   "by_regime": {
+    "BULL": {
+     "total": 0.664768,
+     "ann_return": 0.146622,
+     "ann_vol": 0.366172,
+     "sharpe": 0.400419,
+     "max_dd": -0.682636,
+     "bars": 1656,
+     "n_trades": 20,
+     "win_rate": 0.65
+    },
+    "BEAR": {
+     "total": 0.0832784,
+     "ann_return": 0.0235977,
+     "ann_vol": 0.489522,
+     "sharpe": 0.0482056,
+     "max_dd": -0.710394,
+     "bars": 1289,
+     "n_trades": 23,
+     "win_rate": 0.434783
+    }
+   },
+   "window_start": "2018-10-06 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.876749,
+   "hold": "10D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 420,
+  "observations_nonoverlap": 380,
+  "observations_effective": 420,
+  "sparse_decisions": true,
+  "trades": 43
+ },
+ "variants_tested": [
+  {
+   "name": "z52_net_oi",
+   "description": "z-score 52 sem del neto lev funds/OI; contrarian; regla |z|>1",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "7D",
+    "ic_overlap": -0.058875,
+    "hac_t_overlap": -1.2119,
+    "ic_nonoverlap": -0.0750294,
+    "p_perm": 0.196761,
+    "n_nonoverlap": 380,
+    "n_overlap": 420,
+    "n_effective": 420,
+    "is_ic": -0.117643,
+    "oos_ic": 0.00561103,
+    "partial_ic_vol": -0.0696318,
+    "partial_p_vol": 0.224955,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0750294,
+    "ic_phase_min": -0.0750294,
+    "ic_phase_max": -0.0750294,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": 0.748046,
+    "sharpe": 0.218538,
+    "max_dd": -0.772113,
+    "ann_return": 0.0927755,
+    "n_trades": 43,
+    "pnl_coverage": 0.876749,
+    "pnl_window": [
+     "2018-10-06 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.400419,
+    "sharpe_bear": 0.0482056
+   }
+  },
+  {
+   "name": "level_net_oi",
+   "description": "neto lev funds/OI sin normalizar (nivel)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "7D",
+    "ic_overlap": 0.037078,
+    "hac_t_overlap": 0.752991,
+    "ic_nonoverlap": 0.0386749,
+    "p_perm": 0.493501,
+    "n_nonoverlap": 404,
+    "n_overlap": 445,
+    "n_effective": 445,
+    "is_ic": 0.0154032,
+    "oos_ic": 0.00458253,
+    "partial_ic_vol": 0.0323314,
+    "partial_p_vol": 0.567287,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0386749,
+    "ic_phase_min": 0.0386749,
+    "ic_phase_max": 0.0386749,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "delta_net_oi",
+   "description": "cambio semanal del neto lev funds/OI (flujo)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "7D",
+    "ic_overlap": 0.0106811,
+    "hac_t_overlap": 0.23309,
+    "ic_nonoverlap": -0.0192895,
+    "p_perm": 0.70026,
+    "n_nonoverlap": 403,
+    "n_overlap": 444,
+    "n_effective": 444,
+    "is_ic": -0.0128665,
+    "oos_ic": -0.034937,
+    "partial_ic_vol": -0.0201435,
+    "partial_p_vol": 0.687463,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0192895,
+    "ic_phase_min": -0.0192895,
+    "ic_phase_max": -0.0192895,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.196761,
+  "p_adj": 0.590283
+ },
+ "data_sources": [
+  {
+   "name": "CFTC TFF futures-only, BITCOIN - CME (133741)",
+   "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json?cftc_contract_market_code=133741",
+   "range": "2018-04-10..2026-10-20 (446 reportes)"
+  },
+  {
+   "name": "Calendario de publicación COT + cierres de gobierno",
+   "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalSpecialAnnouncements/index.htm",
+   "range": "2018-2026"
+  },
+  {
+   "name": "Binance spot BTCUSDT 1d",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1d/",
+   "range": "2017-08-18..2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M fundingRate BTCUSDT",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
+   "range": "2019-09-10..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2018-10-06 00:00:00+00:00",
+  "end": "2026-10-24 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Señal fechada por publicación (vie 15:30 ET; feriados mié-vie -> lunes; overrides 2018-19 y 2025). Decisión en la vela diaria siguiente. P&L sobre spot con funding perp solo desde 2019-09. Contexto: los leveraged funds en CME están estructuralmente netos cortos (basis trade vs ETFs; short/OI último=0.49), por eso el nivel crudo mezcla carry y posicionamiento; el z52 lo normaliza por régimen. Controles: vol realizada 30d y funding Binance 7d (partial_all_controls).",
+ "script": "research/round3/tests/K3-07.py",
+ "tester": "H",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:54+00:00"
+}

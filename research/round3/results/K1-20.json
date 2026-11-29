@@ -1,0 +1,493 @@
+{
+ "schema_version": 1,
+ "id": "K1-20",
+ "block": "K1",
+ "title": "Persistencia del signo de funding (rachas) como contrarian",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.331334 (efecto -0.0333267)"
+ ],
+ "checks": {
+  "p": 0.331334,
+  "p_adj_bonferroni": 0.994002,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": false,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "BTCUSDT-racha-signada",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": -0.0300931,
+  "hac_t_overlap": -1.03974,
+  "ic_nonoverlap": -0.0333267,
+  "p_perm": 0.331334,
+  "n_nonoverlap": 868,
+  "n_overlap": 2602,
+  "n_effective": 868,
+  "is_ic": -0.0573176,
+  "oos_ic": -0.000680162,
+  "partial_ic_vol": -0.0316319,
+  "partial_p_vol": 0.348826,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": -0.0298494,
+  "ic_phase_min": -0.0333267,
+  "ic_phase_max": -0.0271274,
+  "n_phases": 3,
+  "n_phases_total": 3,
+  "pnl_total": -0.125337,
+  "sharpe": -0.042708,
+  "max_dd": -1.48789,
+  "ann_return": -0.0175736,
+  "n_trades": 45,
+  "pnl_coverage": 0.999233,
+  "pnl_window": [
+   "2019-09-11 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -0.549099,
+  "sharpe_bear": 0.151482
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": -1,
+  "primary": "3D",
+  "decision": "each_bar",
+  "vol_window_bars": 30,
+  "range": [
+   "2019-09-11 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 2604,
+    "ic_overlap": -0.0125335,
+    "hac_t_overlap": -0.64214,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0125335,
+     "min": -0.0125335,
+     "max": -0.0125335,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0125335,
+    "p_perm": 0.482259,
+    "n_nonoverlap": 2604,
+    "perm_block": 14,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0351921,
+    "n_effective": 2604,
+    "phase": {
+     "mean": -0.0125335,
+     "min": -0.0125335,
+     "max": -0.0125335,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0375791,
+     "oos_ic": 0.0255236,
+     "is_n": 1562,
+     "oos_n": 1042,
+     "oos_p_perm": 0.373813,
+     "split_at": "2023-12-21 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0161398,
+      -0.053734,
+      -0.0638673,
+      0.0226362,
+      0.00629155
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0117936,
+     "p_perm": 0.529235,
+     "n": 2591
+    },
+    "fwd_mean_by_quintile": [
+     0.00399361,
+     0.00034471,
+     -0.000680196,
+     0.0013231,
+     -0.000990029
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "lvl"
+     ],
+     "ic": -0.0159843,
+     "p_perm": 0.384808,
+     "n": 2591
+    }
+   },
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 2602,
+    "ic_overlap": -0.0300931,
+    "hac_t_overlap": -1.03974,
+    "overlap_bars_per_horizon": 3,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0298494,
+     "min": -0.0333267,
+     "max": -0.0271274,
+     "k": 3
+    },
+    "ic_nonoverlap": -0.0333267,
+    "p_perm": 0.331334,
+    "n_nonoverlap": 868,
+    "perm_block": 10,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0667209,
+    "n_effective": 868,
+    "phase": {
+     "mean": -0.0298494,
+     "min": -0.0333267,
+     "max": -0.0271274,
+     "n": 3,
+     "n_total": 3
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0573176,
+     "oos_ic": -0.000680162,
+     "is_n": 520,
+     "oos_n": 348,
+     "oos_p_perm": 0.987006,
+     "split_at": "2023-12-19 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0811249,
+      -0.0543125,
+      -0.0782076,
+      0.0139161,
+      -0.0687356
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0316319,
+     "p_perm": 0.348826,
+     "n": 863
+    },
+    "fwd_mean_by_quintile": [
+     0.00782187,
+     0.00187661,
+     -0.00202729,
+     0.00586868,
+     -0.00154081
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "lvl"
+     ],
+     "ic": -0.0488124,
+     "p_perm": 0.173413,
+     "n": 863
+    }
+   },
+   "7D": {
+    "horizon": "7D",
+    "n_overlap": 2598,
+    "ic_overlap": -0.0468227,
+    "hac_t_overlap": -1.12763,
+    "overlap_bars_per_horizon": 7,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0468107,
+     "min": -0.0633726,
+     "max": -0.0189853,
+     "k": 7
+    },
+    "ic_nonoverlap": -0.0189853,
+    "p_perm": 0.721639,
+    "n_nonoverlap": 372,
+    "perm_block": 7,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.108975,
+    "n_effective": 372,
+    "phase": {
+     "mean": -0.0468107,
+     "min": -0.0633726,
+     "max": -0.0189853,
+     "n": 7,
+     "n_total": 7
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.0777521,
+     "oos_ic": 0.0621661,
+     "is_n": 223,
+     "oos_n": 149,
+     "oos_p_perm": 0.458271,
+     "split_at": "2023-12-20 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.130925,
+      -0.123925,
+      0.0560891,
+      0.0948246,
+      -0.0504094
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0176725,
+     "p_perm": 0.734133,
+     "n": 370
+    },
+    "fwd_mean_by_quintile": [
+     0.0108168,
+     0.00374114,
+     -0.00143675,
+     0.0180569,
+     -0.00317207
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "lvl"
+     ],
+     "ic": -0.0881297,
+     "p_perm": 0.114943,
+     "n": 370
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.0300931,
+   "ic_lag1": -0.0190431,
+   "signal_autocorr": 0.904381,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7812
+   },
+   "bars": 2605,
+   "periods_per_year": 365.25,
+   "period": [
+    "2019-09-11 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.39501,
+   "n_trades": 45,
+   "win_rate": 0.577778,
+   "avg_trade": -0.00278526,
+   "gross_total": -0.728706,
+   "cost_total": 0.036,
+   "funding_total": 0.639369,
+   "total": -0.125337,
+   "ann_return": -0.0175736,
+   "ann_vol": 0.411483,
+   "sharpe": -0.042708,
+   "max_dd": -1.48789,
+   "by_regime": {
+    "BULL": {
+     "total": -1.01035,
+     "ann_return": -0.258244,
+     "ann_vol": 0.470305,
+     "sharpe": -0.549099,
+     "max_dd": -1.48789,
+     "bars": 1429,
+     "n_trades": 29,
+     "win_rate": 0.517241
+    },
+    "BEAR": {
+     "total": 0.0793437,
+     "ann_return": 0.0296019,
+     "ann_vol": 0.195416,
+     "sharpe": 0.151482,
+     "max_dd": -0.372312,
+     "bars": 979,
+     "n_trades": 12,
+     "win_rate": 0.583333
+    }
+   },
+   "window_start": "2019-09-11 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.999233,
+   "hold": "3D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 2602,
+  "observations_nonoverlap": 868,
+  "observations_effective": 868,
+  "sparse_decisions": false,
+  "trades": 45
+ },
+ "variants_tested": [
+  {
+   "name": "BTCUSDT-racha-signada",
+   "description": "racha signada (n fundings consecutivos), control: nivel funding 21",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.0300931,
+    "hac_t_overlap": -1.03974,
+    "ic_nonoverlap": -0.0333267,
+    "p_perm": 0.331334,
+    "n_nonoverlap": 868,
+    "n_overlap": 2602,
+    "n_effective": 868,
+    "is_ic": -0.0573176,
+    "oos_ic": -0.000680162,
+    "partial_ic_vol": -0.0316319,
+    "partial_p_vol": 0.348826,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0298494,
+    "ic_phase_min": -0.0333267,
+    "ic_phase_max": -0.0271274,
+    "n_phases": 3,
+    "n_phases_total": 3,
+    "pnl_total": -0.125337,
+    "sharpe": -0.042708,
+    "max_dd": -1.48789,
+    "ann_return": -0.0175736,
+    "n_trades": 45,
+    "pnl_coverage": 0.999233,
+    "pnl_window": [
+     "2019-09-11 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.549099,
+    "sharpe_bear": 0.151482
+   }
+  },
+  {
+   "name": "BTCUSDT-magnitud-racha",
+   "description": "|racha| sin signo (agotamiento sin direccion)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.0117335,
+    "hac_t_overlap": -0.407356,
+    "ic_nonoverlap": -0.0103062,
+    "p_perm": 0.758621,
+    "n_nonoverlap": 868,
+    "n_overlap": 2602,
+    "n_effective": 868,
+    "is_ic": -0.0252203,
+    "oos_ic": 0.00789189,
+    "partial_ic_vol": -0.00828284,
+    "partial_p_vol": 0.801099,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0114442,
+    "ic_phase_min": -0.0191025,
+    "ic_phase_max": -0.00492402,
+    "n_phases": 3,
+    "n_phases_total": 3
+   }
+  },
+  {
+   "name": "ETHUSDT-racha-signada",
+   "description": "racha signada (n fundings consecutivos), control: nivel funding 21",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": 0.0315791,
+    "hac_t_overlap": 1.05459,
+    "ic_nonoverlap": 0.0172466,
+    "p_perm": 0.636182,
+    "n_nonoverlap": 842,
+    "n_overlap": 2524,
+    "n_effective": 842,
+    "is_ic": 0.0339947,
+    "oos_ic": -0.0186169,
+    "partial_ic_vol": 0.0170069,
+    "partial_p_vol": 0.656672,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0322818,
+    "ic_phase_min": 0.0172466,
+    "ic_phase_max": 0.0510376,
+    "n_phases": 3,
+    "n_phases_total": 3,
+    "pnl_total": -3.43589,
+    "sharpe": -0.873115,
+    "max_dd": -4.07777,
+    "ann_return": -0.49662,
+    "n_trades": 29,
+    "pnl_coverage": 1.0,
+    "pnl_window": [
+     "2019-11-28 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -1.37175,
+    "sharpe_bear": -0.0288267
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.331334,
+  "p_adj": 0.994002
+ },
+ "data_sources": [
+  {
+   "name": "Binance BTCUSDT klines 1d + fundingRate",
+   "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/",
+   "range": "2019-09-09..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2019-09-11 00:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Primaria declarada a priori: BTCUSDT, racha signada, horizonte 3D, regla |racha|>=30 fundings (10d), contrarian. 3 variantes totales (ETH y |racha| como robustez).",
+ "script": "research/round3/tests/K1-20.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:36:45+00:00"
+}

@@ -1,0 +1,493 @@
+{
+ "schema_version": 1,
+ "id": "K2-25",
+ "block": "K2",
+ "title": "Flujo pre-settlement de funding (reloj de corte) en los 30 min previos",
+ "verdict": "DÉBIL-REAL",
+ "verdict_auto": "DÉBIL-REAL",
+ "verdict_reasons": [
+  "p=0.00149925 con signo del mecanismo, pero: P&L neto no positivo (total=-4.35474, Sharpe=-3.74751)"
+ ],
+ "checks": {
+  "p": 0.00149925,
+  "p_adj_bonferroni": 0.005997,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "presion-30min-pre-settlement",
+  "kind": "continuous",
+  "horizon": "30min",
+  "ic_overlap": 0.0308494,
+  "hac_t_overlap": 3.22535,
+  "ic_nonoverlap": 0.0376969,
+  "p_perm": 0.00149925,
+  "n_nonoverlap": 7476,
+  "n_overlap": 14951,
+  "n_effective": 14951,
+  "is_ic": 0.0366461,
+  "oos_ic": 0.0397127,
+  "partial_ic_vol": 0.0379581,
+  "partial_p_vol": 0.0009995,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.0377226,
+  "ic_phase_min": 0.0376969,
+  "ic_phase_max": 0.0377483,
+  "n_phases": 2,
+  "n_phases_total": 2,
+  "pnl_total": -4.35474,
+  "sharpe": -3.74751,
+  "max_dd": -4.36087,
+  "ann_return": -0.63835,
+  "n_trades": 7476,
+  "pnl_coverage": 0.999876,
+  "pnl_window": [
+   "2020-01-01 07:30:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -4.12188,
+  "sharpe_bear": -3.95224
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": 1,
+  "primary": "30min",
+  "decision": "each_bar",
+  "vol_window_bars": 8640,
+  "range": [
+   "2020-01-01 07:30:00+00:00",
+   "2026-10-27 23:35:00+00:00"
+  ],
+  "horizons": {
+   "15min": {
+    "horizon": "15min",
+    "n_overlap": 14952,
+    "ic_overlap": 0.0260318,
+    "hac_t_overlap": 2.63704,
+    "overlap_bars_per_horizon": 3,
+    "decision_spacing": "0 days 00:05:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0223959,
+     "min": 0.0223194,
+     "max": 0.0224724,
+     "k": 2
+    },
+    "ic_nonoverlap": 0.0223194,
+    "p_perm": 0.0529735,
+    "n_nonoverlap": 7476,
+    "perm_block": 20,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0226564,
+    "n_effective": 7476,
+    "phase": {
+     "mean": 0.0223959,
+     "min": 0.0223194,
+     "max": 0.0224724,
+     "n": 2,
+     "n_total": 2
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0229991,
+     "oos_ic": 0.0199663,
+     "is_n": 4485,
+     "oos_n": 2991,
+     "oos_p_perm": 0.267366,
+     "split_at": "2024-02-04 07:30:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.00301757,
+      0.0388758,
+      0.033432,
+      0.0357527,
+      0.00808807
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.023825,
+     "p_perm": 0.0404798,
+     "n": 7431
+    },
+    "fwd_mean_by_quintile": [
+     6.00209e-06,
+     -0.000192987,
+     -0.000106136,
+     -1.04931e-06,
+     5.39373e-05
+    ]
+   },
+   "30min": {
+    "horizon": "30min",
+    "n_overlap": 14951,
+    "ic_overlap": 0.0308494,
+    "hac_t_overlap": 3.22535,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "0 days 04:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0377226,
+     "min": 0.0376969,
+     "max": 0.0377483,
+     "k": 2
+    },
+    "ic_nonoverlap": 0.0376969,
+    "p_perm": 0.00149925,
+    "n_nonoverlap": 7476,
+    "perm_block": 20,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0225051,
+    "n_effective": 14951,
+    "phase": {
+     "mean": 0.0377226,
+     "min": 0.0376969,
+     "max": 0.0377483,
+     "n": 2,
+     "n_total": 2
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0366461,
+     "oos_ic": 0.0397127,
+     "is_n": 4485,
+     "oos_n": 2991,
+     "oos_p_perm": 0.029985,
+     "split_at": "2024-02-04 07:30:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.024138,
+      0.0469052,
+      0.0438123,
+      0.0586219,
+      0.0209197
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0379581,
+     "p_perm": 0.0009995,
+     "n": 7431
+    },
+    "fwd_mean_by_quintile": [
+     -4.45876e-05,
+     -0.000243511,
+     -0.000245931,
+     -5.10943e-05,
+     0.000201961
+    ]
+   },
+   "1h": {
+    "horizon": "1h",
+    "n_overlap": 14950,
+    "ic_overlap": 0.0178728,
+    "hac_t_overlap": 1.66621,
+    "overlap_bars_per_horizon": 12,
+    "decision_spacing": "0 days 00:05:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0187068,
+     "min": 0.0186716,
+     "max": 0.018742,
+     "k": 2
+    },
+    "ic_nonoverlap": 0.0186716,
+    "p_perm": 0.103948,
+    "n_nonoverlap": 7475,
+    "perm_block": 20,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.022373,
+    "n_effective": 7475,
+    "phase": {
+     "mean": 0.0187068,
+     "min": 0.0186716,
+     "max": 0.018742,
+     "n": 2,
+     "n_total": 2
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.00587281,
+     "oos_ic": 0.0384864,
+     "is_n": 4485,
+     "oos_n": 2990,
+     "oos_p_perm": 0.0384808,
+     "split_at": "2024-02-04 07:30:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0422344,
+      0.0445086,
+      0.0157144,
+      0.0549784,
+      0.0237651
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0189158,
+     "p_perm": 0.0849575,
+     "n": 7430
+    },
+    "fwd_mean_by_quintile": [
+     0.000274441,
+     -0.000290419,
+     -2.60053e-05,
+     -1.46395e-05,
+     0.000288993
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.0308494,
+   "ic_lag1": 0.0252189,
+   "signal_autocorr": 0.725098,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7476
+   },
+   "bars": 717607,
+   "periods_per_year": 105192.0,
+   "period": [
+    "2020-01-01 07:30:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.0729257,
+   "n_trades": 7476,
+   "win_rate": 0.383628,
+   "avg_trade": -0.000582497,
+   "gross_total": 0.779675,
+   "cost_total": 5.9808,
+   "funding_total": 0.84638,
+   "total": -4.35474,
+   "ann_return": -0.63835,
+   "ann_vol": 0.17034,
+   "sharpe": -3.74751,
+   "max_dd": -4.36087,
+   "by_regime": {
+    "BULL": {
+     "total": -2.44599,
+     "ann_return": -0.662757,
+     "ann_vol": 0.16079,
+     "sharpe": -4.12188,
+     "max_dd": -2.44758,
+     "bars": 388225,
+     "n_trades": 4044,
+     "win_rate": 0.388971
+    },
+    "BEAR": {
+     "total": -1.62157,
+     "ann_return": -0.627412,
+     "ann_vol": 0.158748,
+     "sharpe": -3.95224,
+     "max_dd": -1.71201,
+     "bars": 271872,
+     "n_trades": 2832,
+     "win_rate": 0.375706
+    }
+   },
+   "window_start": "2020-01-01 07:30:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.999876,
+   "hold": "30min",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 14951,
+  "observations_nonoverlap": 7476,
+  "observations_effective": 14951,
+  "sparse_decisions": true,
+  "trades": 7476
+ },
+ "variants_tested": [
+  {
+   "name": "presion-30min-pre-settlement",
+   "description": "signo de presion (-sign del ultimo funding) en settlement-30m; retorno fwd 30m hasta el corte",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "30min",
+    "ic_overlap": 0.0308494,
+    "hac_t_overlap": 3.22535,
+    "ic_nonoverlap": 0.0376969,
+    "p_perm": 0.00149925,
+    "n_nonoverlap": 7476,
+    "n_overlap": 14951,
+    "n_effective": 14951,
+    "is_ic": 0.0366461,
+    "oos_ic": 0.0397127,
+    "partial_ic_vol": 0.0379581,
+    "partial_p_vol": 0.0009995,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0377226,
+    "ic_phase_min": 0.0376969,
+    "ic_phase_max": 0.0377483,
+    "n_phases": 2,
+    "n_phases_total": 2,
+    "pnl_total": -4.35474,
+    "sharpe": -3.74751,
+    "max_dd": -4.36087,
+    "ann_return": -0.63835,
+    "n_trades": 7476,
+    "pnl_coverage": 0.999876,
+    "pnl_window": [
+     "2020-01-01 07:30:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -4.12188,
+    "sharpe_bear": -3.95224
+   }
+  },
+  {
+   "name": "presion*magnitud",
+   "description": "presion ponderada por |funding previo|",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "30min",
+    "ic_overlap": 0.0269385,
+    "hac_t_overlap": 2.67457,
+    "ic_nonoverlap": 0.0382495,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 7476,
+    "n_overlap": 14951,
+    "n_effective": 14951,
+    "is_ic": 0.0334697,
+    "oos_ic": 0.0516683,
+    "partial_ic_vol": 0.0382922,
+    "partial_p_vol": 0.00049975,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0382679,
+    "ic_phase_min": 0.0382495,
+    "ic_phase_max": 0.0382863,
+    "n_phases": 2,
+    "n_phases_total": 2
+   }
+  },
+  {
+   "name": "placebo-4h-antes",
+   "description": "misma señal 4h antes del corte (sin marca)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "30min",
+    "ic_overlap": 0.0163968,
+    "hac_t_overlap": 1.54584,
+    "ic_nonoverlap": 0.0246981,
+    "p_perm": 0.0294853,
+    "n_nonoverlap": 7476,
+    "n_overlap": 14952,
+    "n_effective": 7476,
+    "is_ic": 0.011818,
+    "oos_ic": 0.0471408,
+    "partial_ic_vol": 0.0255267,
+    "partial_p_vol": 0.0274863,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0246744,
+    "ic_phase_min": 0.0246506,
+    "ic_phase_max": 0.0246981,
+    "n_phases": 2,
+    "n_phases_total": 2,
+    "pnl_total": -5.92614,
+    "sharpe": -5.15327,
+    "max_dd": -5.92647,
+    "ann_return": -0.868694,
+    "n_trades": 7476,
+    "pnl_coverage": 0.999879,
+    "pnl_window": [
+     "2020-01-01 03:30:00+00:00",
+     "2026-10-27 20:10:00+00:00"
+    ],
+    "sharpe_bull": -4.96778,
+    "sharpe_bear": -5.69205
+   }
+  },
+  {
+   "name": "presion-contraria",
+   "description": "signo opuesto (reversion pre-corte), por transparencia",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "30min",
+    "ic_overlap": 0.0308494,
+    "hac_t_overlap": 3.22535,
+    "ic_nonoverlap": 0.0376969,
+    "p_perm": 0.00149925,
+    "n_nonoverlap": 7476,
+    "n_overlap": 14951,
+    "n_effective": 14951,
+    "is_ic": 0.0366461,
+    "oos_ic": 0.0397127,
+    "partial_ic_vol": 0.0379581,
+    "partial_p_vol": 0.0009995,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0377226,
+    "ic_phase_min": 0.0376969,
+    "ic_phase_max": 0.0377483,
+    "n_phases": 2,
+    "n_phases_total": 2
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.00149925,
+  "p_adj": 0.005997
+ },
+ "data_sources": [
+  {
+   "name": "Binance UM klines 5m + fundingRate",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/klines/BTCUSDT/5m/",
+   "range": "2020-01-01..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2020-01-01 07:30:00+00:00",
+  "end": "2026-10-27 23:35:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Solo reloj de Binance (00/08/16 UTC, FAQ de funding); no se comparo skew entre venues (el 'clock skew' entre venues no es testeable gratis: Bybit y OKX usan los mismos 00/08/16 UTC para BTC). Barras de 5m: no es sub-minuto, no se marca research-only. Primaria declarada: presion 30m pre-corte, horizonte 30m. 4 variantes. Lectura: IC +0.038 (p=0.001, IS 0.037 / OOS 0.040, sobrevive vol). El efecto es especifico del reloj de corte: la re-corrida independiente de R con placebo de las otras 45 medias horas del dia da +0.002 (n=112168) contra +0.038 en el slot pre-corte (diferencia p=0.002 por permutacion de etiquetas; review/T1_rerun.py, commit a866ef0). El placebo de 4h antes (+0.025) cae en otro borde de sesion y subestima la diferencia. Trade neto -6.4 bp (bruto +1.7 bp contra 8 bp de costo; Sharpe -3.7 en mi P&L): DÉBIL-REAL como feature; candidata a señal de timing de ejecucion (cuando entrar/salir para pagar menos slippage), no a trade aislado.",
+ "script": "research/round3/tests/K2-25.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:41:49+00:00"
+}

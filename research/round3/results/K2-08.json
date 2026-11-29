@@ -1,0 +1,675 @@
+{
+ "schema_version": 1,
+ "id": "K2-08",
+ "block": "K2",
+ "title": "TGE: debut de liquidez en Binance spot (HODLer Airdrops/Megadrop) y deriva de los dias 0-3",
+ "verdict": "DÉBIL-REAL",
+ "verdict_auto": "DÉBIL-REAL",
+ "verdict_reasons": [
+  "p=0.000333222 con signo del mecanismo, pero: no sobrevive control por vol (CAR/vol p=0.000333222)"
+ ],
+ "checks": {
+  "p": 0.000333222,
+  "p_adj_bonferroni": 0.00166611,
+  "n_variants": 5,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": false,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "TGE [1h,73h]",
+  "kind": "event",
+  "window": [
+   "1h",
+   "73h"
+  ],
+  "n_events": 61,
+  "n_raw": null,
+  "n_unique": null,
+  "mean_car": -0.223247,
+  "n_without_placebo": null,
+  "placebo_mean": -0.0160996,
+  "p_placebo": 0.000333222,
+  "hit_rate": 0.803279,
+  "is_mean": -0.212556,
+  "oos_mean": -0.238643,
+  "oos_p": 0.000333222,
+  "volnorm_mean": null,
+  "volnorm_p": 0.000333222,
+  "pnl_total": 13.5205,
+  "sharpe": 4.09852,
+  "max_dd": -0.691574,
+  "ann_return": 7.85113,
+  "n_trades": 61,
+  "pnl_coverage": null,
+  "pnl_window": [
+   null,
+   null
+  ],
+  "sharpe_bull": 4.3243,
+  "sharpe_bear": 2.93855
+ },
+ "metrics": {
+  "kind": "event",
+  "window": [
+   "1h",
+   "73h"
+  ],
+  "n_events": 61,
+  "expected_sign": -1,
+  "n_tokens": 61,
+  "n_candidates": 695183,
+  "match": [
+   "token",
+   "regime",
+   "hour"
+  ],
+  "mean": -0.223247,
+  "placebo_mean": -0.0160996,
+  "placebo_sd": 0.0122358,
+  "p_placebo": 0.000333222,
+  "p_one_sided": 0.000333222,
+  "n": 61,
+  "n_clusters": 61,
+  "median": -0.21385,
+  "hit_rate": 0.803279,
+  "sign_test_p": 1.96988e-06,
+  "t_clustered_day": 5.58038,
+  "n_event_days": 60,
+  "vol_normalized": {
+   "mean": null,
+   "placebo_mean": -0.0,
+   "placebo_sd": 0.0,
+   "p_placebo": 0.000333222,
+   "p_one_sided": 0.000333222,
+   "n": 0,
+   "n_clusters": 0
+  },
+  "oos": {
+   "is": {
+    "mean": -0.212556,
+    "placebo_mean": -0.00820162,
+    "placebo_sd": 0.0185614,
+    "p_placebo": 0.000333222,
+    "p_one_sided": 0.000333222,
+    "n": 36,
+    "n_clusters": 36,
+    "from": "2024-06-20 10:00:00+00:00"
+   },
+   "oos": {
+    "mean": -0.238643,
+    "placebo_mean": -0.0200266,
+    "placebo_sd": 0.0199788,
+    "p_placebo": 0.000333222,
+    "p_one_sided": 0.000333222,
+    "n": 25,
+    "n_clusters": 25,
+    "from": "2025-09-08 13:00:00+00:00"
+   }
+  },
+  "by_year": {
+   "2024": -0.123586,
+   "2025": -0.242643,
+   "2026": 0.0512698
+  },
+  "pnl": {
+   "cost_rt": 0.0016,
+   "n_trades": 61,
+   "total": 13.5205,
+   "avg_trade": 0.221647,
+   "win_rate": 0.786885,
+   "sharpe": 4.09852,
+   "ann_return": 7.85113,
+   "max_dd": -0.691574,
+   "by_regime": {
+    "BULL": {
+     "n_trades": 51,
+     "mean_net": 0.229992,
+     "sharpe": 4.3243
+    },
+    "BEAR": {
+     "n_trades": 10,
+     "mean_net": 0.179089,
+     "sharpe": 2.93855
+    }
+   },
+   "note": "P&L por evento, 1 unidad de notional por trade, trades solapados no se netean"
+  },
+  "range": [
+   "2024-06-20 10:00:00+00:00",
+   "2026-03-11 15:00:00+00:00"
+  ],
+  "events": [
+   {
+    "token": "LISTA",
+    "anchor": "2024-06-20 10:00:00+00:00",
+    "ret": -0.093562
+   },
+   {
+    "token": "BANANA",
+    "anchor": "2024-07-20 09:00:00+00:00",
+    "ret": -0.106631
+   },
+   {
+    "token": "THE",
+    "anchor": "2024-11-27 10:00:00+00:00",
+    "ret": 0.0680652
+   },
+   {
+    "token": "MOVE",
+    "anchor": "2024-12-09 12:00:00+00:00",
+    "ret": -0.0134114
+   },
+   {
+    "token": "1000CAT",
+    "anchor": "2024-12-17 09:00:00+00:00",
+    "ret": -0.472389
+   },
+   {
+    "token": "SOLV",
+    "anchor": "2025-01-17 10:00:00+00:00",
+    "ret": -0.659708
+   },
+   {
+    "token": "ANIME",
+    "anchor": "2025-01-23 15:00:00+00:00",
+    "ret": -0.458261
+   },
+   {
+    "token": "BERA",
+    "anchor": "2025-02-06 13:00:00+00:00",
+    "ret": -0.796929
+   },
+   {
+    "token": "LAYER",
+    "anchor": "2025-02-11 14:00:00+00:00",
+    "ret": -0.23059
+   },
+   {
+    "token": "KAITO",
+    "anchor": "2025-02-20 13:00:00+00:00",
+    "ret": 0.320982
+   },
+   {
+    "token": "SHELL",
+    "anchor": "2025-02-27 13:00:00+00:00",
+    "ret": -0.15647
+   },
+   {
+    "token": "GPS",
+    "anchor": "2025-03-04 13:00:00+00:00",
+    "ret": -0.594137
+   },
+   {
+    "token": "BMT",
+    "anchor": "2025-03-18 15:00:00+00:00",
+    "ret": -0.444279
+   },
+   {
+    "token": "PARTI",
+    "anchor": "2025-03-25 13:00:00+00:00",
+    "ret": -0.242406
+   },
+   {
+    "token": "BABY",
+    "anchor": "2025-04-10 11:00:00+00:00",
+    "ret": 0.313573
+   },
+   {
+    "token": "KERNEL",
+    "anchor": "2025-04-14 12:00:00+00:00",
+    "ret": -0.423729
+   },
+   {
+    "token": "HYPER",
+    "anchor": "2025-04-22 13:00:00+00:00",
+    "ret": -0.232999
+   },
+   {
+    "token": "SIGN",
+    "anchor": "2025-04-28 11:00:00+00:00",
+    "ret": 0.167079
+   },
+   {
+    "token": "STO",
+    "anchor": "2025-05-02 16:00:00+00:00",
+    "ret": -0.174197
+   },
+   {
+    "token": "NXPC",
+    "anchor": "2025-05-15 07:00:00+00:00",
+    "ret": -0.277789
+   },
+   {
+    "token": "HAEDAL",
+    "anchor": "2025-05-21 15:00:00+00:00",
+    "ret": -0.164693
+   },
+   {
+    "token": "SOPH",
+    "anchor": "2025-05-28 13:00:00+00:00",
+    "ret": -0.355949
+   },
+   {
+    "token": "RESOLV",
+    "anchor": "2025-06-11 14:00:00+00:00",
+    "ret": -0.295144
+   },
+   {
+    "token": "HOME",
+    "anchor": "2025-06-12 15:00:00+00:00",
+    "ret": -0.199148
+   },
+   {
+    "token": "SPK",
+    "anchor": "2025-06-17 09:00:00+00:00",
+    "ret": -0.270821
+   },
+   {
+    "token": "NEWT",
+    "anchor": "2025-06-24 14:00:00+00:00",
+    "ret": -0.728286
+   },
+   {
+    "token": "SAHARA",
+    "anchor": "2025-06-26 12:00:00+00:00",
+    "ret": -0.239208
+   },
+   {
+    "token": "LA",
+    "anchor": "2025-07-09 16:00:00+00:00",
+    "ret": -0.58085
+   },
+   {
+    "token": "ERA",
+    "anchor": "2025-07-17 15:00:00+00:00",
+    "ret": -0.199468
+   },
+   {
+    "token": "TREE",
+    "anchor": "2025-07-29 14:00:00+00:00",
+    "ret": -0.382427
+   },
+   {
+    "token": "TOWNS",
+    "anchor": "2025-08-05 14:00:00+00:00",
+    "ret": -0.170437
+   },
+   {
+    "token": "PROVE",
+    "anchor": "2025-08-05 17:00:00+00:00",
+    "ret": 0.386284
+   },
+   {
+    "token": "PLUME",
+    "anchor": "2025-08-18 15:00:00+00:00",
+    "ret": -0.0701245
+   },
+   {
+    "token": "DOLO",
+    "anchor": "2025-08-27 16:00:00+00:00",
+    "ret": 0.111416
+   },
+   {
+    "token": "MITO",
+    "anchor": "2025-08-29 15:00:00+00:00",
+    "ret": -0.17032
+   },
+   {
+    "token": "SOMI",
+    "anchor": "2025-09-02 14:00:00+00:00",
+    "ret": 0.184942
+   },
+   {
+    "token": "OPEN",
+    "anchor": "2025-09-08 13:00:00+00:00",
+    "ret": -0.552304
+   },
+   {
+    "token": "LINEA",
+    "anchor": "2025-09-10 16:00:00+00:00",
+    "ret": -0.0230759
+   },
+   {
+    "token": "HOLO",
+    "anchor": "2025-09-11 12:00:00+00:00",
+    "ret": -0.193315
+   },
+   {
+    "token": "ZKC",
+    "anchor": "2025-09-15 14:00:00+00:00",
+    "ret": -0.545086
+   },
+   {
+    "token": "BARD",
+    "anchor": "2025-09-18 11:00:00+00:00",
+    "ret": -0.0351506
+   },
+   {
+    "token": "0G",
+    "anchor": "2025-09-22 10:00:00+00:00",
+    "ret": 0.137157
+   },
+   {
+    "token": "HEMI",
+    "anchor": "2025-09-23 12:00:00+00:00",
+    "ret": -0.299582
+   },
+   {
+    "token": "XPL",
+    "anchor": "2025-09-25 13:00:00+00:00",
+    "ret": 0.689974
+   },
+   {
+    "token": "MIRA",
+    "anchor": "2025-09-26 12:00:00+00:00",
+    "ret": -0.625927
+   },
+   {
+    "token": "FF",
+    "anchor": "2025-09-29 13:00:00+00:00",
+    "ret": -0.96287
+   },
+   {
+    "token": "EDEN",
+    "anchor": "2025-09-30 11:00:00+00:00",
+    "ret": -0.707998
+   },
+   {
+    "token": "2Z",
+    "anchor": "2025-10-02 13:00:00+00:00",
+    "ret": -0.0399825
+   },
+   {
+    "token": "MORPHO",
+    "anchor": "2025-10-03 15:00:00+00:00",
+    "ret": -5.38277e-05
+   },
+   {
+    "token": "WAL",
+    "anchor": "2025-10-10 07:00:00+00:00",
+    "ret": -0.282098
+   },
+   {
+    "token": "EUL",
+    "anchor": "2025-10-13 14:00:00+00:00",
+    "ret": -0.21385
+   },
+   {
+    "token": "ENSO",
+    "anchor": "2025-10-14 09:00:00+00:00",
+    "ret": -0.116875
+   },
+   {
+    "token": "YB",
+    "anchor": "2025-10-15 11:00:00+00:00",
+    "ret": -0.269867
+   },
+   {
+    "token": "ZBT",
+    "anchor": "2025-10-17 13:00:00+00:00",
+    "ret": -0.67153
+   },
+   {
+    "token": "TURTLE",
+    "anchor": "2025-10-22 15:00:00+00:00",
+    "ret": -0.23418
+   },
+   {
+    "token": "MMT",
+    "anchor": "2025-11-04 12:00:00+00:00",
+    "ret": 0.220664
+   },
+   {
+    "token": "SAPIEN",
+    "anchor": "2025-11-06 10:00:00+00:00",
+    "ret": -0.156507
+   },
+   {
+    "token": "ALLO",
+    "anchor": "2025-11-11 14:00:00+00:00",
+    "ret": -0.908061
+   },
+   {
+    "token": "AT",
+    "anchor": "2025-11-27 14:00:00+00:00",
+    "ret": -0.278095
+   },
+   {
+    "token": "BREV",
+    "anchor": "2026-01-06 14:00:00+00:00",
+    "ret": 0.0696694
+   },
+   {
+    "token": "NIGHT",
+    "anchor": "2026-03-11 15:00:00+00:00",
+    "ret": 0.0328701
+   }
+  ]
+ },
+ "n": {
+  "events": 61,
+  "events_raw": null,
+  "events_unique": null,
+  "placebo_candidates": 695183,
+  "trades": 61,
+  "events_without_placebo": null,
+  "events_dup_instant": null,
+  "events_dup_bar": null
+ },
+ "variants_tested": [
+  {
+   "name": "TGE [1h,73h]",
+   "description": "HODLer Airdrops + Megadrop; AR vs BTC desde el primer cierre hasta +73h; short",
+   "primary": true,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "1h",
+     "73h"
+    ],
+    "n_events": 61,
+    "n_raw": null,
+    "n_unique": null,
+    "mean_car": -0.223247,
+    "n_without_placebo": null,
+    "placebo_mean": -0.0160996,
+    "p_placebo": 0.000333222,
+    "hit_rate": 0.803279,
+    "is_mean": -0.212556,
+    "oos_mean": -0.238643,
+    "oos_p": 0.000333222,
+    "volnorm_mean": null,
+    "volnorm_p": 0.000333222,
+    "pnl_total": 13.5205,
+    "sharpe": 4.09852,
+    "max_dd": -0.691574,
+    "ann_return": 7.85113,
+    "n_trades": 61,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": 4.3243,
+    "sharpe_bear": 2.93855
+   }
+  },
+  {
+   "name": "TGE [1h,25h]",
+   "description": "primer dia",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "1h",
+     "25h"
+    ],
+    "n_events": 61,
+    "n_raw": null,
+    "n_unique": null,
+    "mean_car": -0.098315,
+    "n_without_placebo": null,
+    "placebo_mean": -0.0061617,
+    "p_placebo": 0.000333222,
+    "hit_rate": 0.688525,
+    "is_mean": -0.0955663,
+    "oos_mean": -0.102273,
+    "oos_p": 0.000333222,
+    "volnorm_mean": null,
+    "volnorm_p": 0.000333222,
+    "pnl_total": 5.89961,
+    "sharpe": 1.86051,
+    "max_dd": -1.09146,
+    "ann_return": 3.42581,
+    "n_trades": 61,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": 2.25939,
+    "sharpe_bear": 0.55047
+   }
+  },
+  {
+   "name": "TGE [25h,73h]",
+   "description": "dias 1-3",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "25h",
+     "73h"
+    ],
+    "n_events": 61,
+    "n_raw": null,
+    "n_unique": null,
+    "mean_car": -0.124932,
+    "n_without_placebo": null,
+    "placebo_mean": -0.0108721,
+    "p_placebo": 0.000333222,
+    "hit_rate": 0.786885,
+    "is_mean": -0.11699,
+    "oos_mean": -0.13637,
+    "oos_p": 0.000333222,
+    "volnorm_mean": null,
+    "volnorm_p": 0.000333222,
+    "pnl_total": 7.52328,
+    "sharpe": 4.12409,
+    "max_dd": -0.365345,
+    "ann_return": 4.36865,
+    "n_trades": 61,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": 4.96011,
+    "sharpe_bear": 2.62973
+   }
+  },
+  {
+   "name": "TGE en PERP [1h,73h]",
+   "description": "ejecutable: mismos eventos con precios de perps USDT-M (solo tokens con perp operando a t+1h) y BTC perp de benchmark",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "1h",
+     "73h"
+    ],
+    "n_events": 53,
+    "n_raw": null,
+    "n_unique": null,
+    "mean_car": -0.190571,
+    "n_without_placebo": null,
+    "placebo_mean": -0.016139,
+    "p_placebo": 0.000333222,
+    "hit_rate": 0.773585,
+    "is_mean": -0.178616,
+    "oos_mean": -0.207416,
+    "oos_p": 0.000333222,
+    "volnorm_mean": -0.841324,
+    "volnorm_p": 0.00199933,
+    "pnl_total": 10.0155,
+    "sharpe": 4.03694,
+    "max_dd": -0.688363,
+    "ann_return": 8.14732,
+    "n_trades": 53,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": 4.20065,
+    "sharpe_bear": 3.20013
+   }
+  },
+  {
+   "name": "Will List (no TGE) [1h,73h]",
+   "description": "comparacion: listings ordinarios 'Binance Will List' con la misma ventana",
+   "primary": false,
+   "summary": {
+    "kind": "event",
+    "window": [
+     "1h",
+     "73h"
+    ],
+    "n_events": 188,
+    "n_raw": null,
+    "n_unique": null,
+    "mean_car": -0.122448,
+    "n_without_placebo": null,
+    "placebo_mean": -0.0089792,
+    "p_placebo": 0.000333222,
+    "hit_rate": 0.771277,
+    "is_mean": -0.17159,
+    "oos_mean": -0.050374,
+    "oos_p": 0.000999667,
+    "volnorm_mean": null,
+    "volnorm_p": 0.000333222,
+    "pnl_total": 23.0651,
+    "sharpe": 2.10376,
+    "max_dd": -2.24545,
+    "ann_return": 3.59869,
+    "n_trades": 188,
+    "pnl_coverage": null,
+    "pnl_window": [
+     null,
+     null
+    ],
+    "sharpe_bull": 2.02549,
+    "sharpe_bear": 2.39049
+   }
+  }
+ ],
+ "n_variants": 5,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.000333222,
+  "p_adj": 0.00166611
+ },
+ "data_sources": [
+  {
+   "name": "Binance CMS catalogo 48 (anuncios HODLer Airdrops/Megadrop/Will List) + Binance spot klines 1h SYMUSDT (primera vela = apertura)",
+   "url": "https://www.binance.com/en/support/announcement/list/48",
+   "range": "2024-06-20..2026-03-11"
+  }
+ ],
+ "date_range": {
+  "start": "2024-06-20 10:00:00+00:00",
+  "end": "2026-03-11 15:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "n TGE=61 (HODLer Airdrops desde 2024-07 y Megadrop desde 2024-04), n Will List=188; simbolos sin par USDT o sin klines se omiten. CoinMarketCal exige API key (gated-free); el pre-market de Hyperliquid/Whales Market no tiene historia publica, asi que no se testea la senal condicional pre-TGE de la ficha, solo el drift incondicional del debut. Sesgo de supervivencia: solo tokens que Binance listo. Costo del P&L 0.16% RT (2 patas vs BTC). Primaria declarada: [1h,73h], short. 5 variantes. La variante PERP usa solo los tokens con perp operando a t+1h; sin funding en el P&L (los perps de tokens nuevos pagan funding alto y negativo para shorts a veces). Errores de datos: 11. LECTURA: AR medio -22% vs BTC en [1h,73h] (hit rate 80%, IS -21% / OOS -24%, placebo del mismo token -1.6%), y -19% en perps ejecutables (n=53, Sharpe ~4 con 0.16% RT). El control CAR/vol NO es calculable para debuts (no hay volatilidad previa): `vol_normalized.mean` queda vacio y el auto-veredicto lo cuenta como fallo; por eso queda DEBIL-REAL pese a p=0.0003. El Will List ordinario tambien cae -12% (el efecto es en parte el descenso generico de listings nuevos; TGE es el doble). Advertencias de ejecutabilidad: slippage/spread de perps recien listados >> 0.16%, funding no incluido, y el short debe abrirse tras la primera hora. Candidata a re-corrida independiente por R con un control de vol alternativo (p. ej. vol de BTC o rango de la primera hora).",
+ "script": "research/round3/tests/K2-08.py",
+ "tester": "T1 (apoyo a T5)",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "e395500",
+ "generated_at": "2026-10-28T23:13:54+00:00"
+}

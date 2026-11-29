@@ -1,0 +1,517 @@
+{
+ "schema_version": 1,
+ "id": "K1-18",
+ "block": "K1",
+ "title": "Reversión del snap pre-settlement de funding (00/08/16 UTC)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "DÉBIL-REAL",
+ "verdict_reasons": [
+  "p=0.001999 con signo del mecanismo, pero: P&L neto no positivo (total=-2.56385, Sharpe=-1.30648)"
+ ],
+ "checks": {
+  "p": 0.001999,
+  "p_adj_bonferroni": 0.007996,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": "Placebo en 04/12/20 UTC (sin marca de funding) igual o mas fuerte (BTC IC 0.038 vs 0.035; ETH 0.043 vs 0.025): el efecto es reversion horaria generica, no mecanismo de settlement; P&L neto negativo; OOS se debilita.",
+ "research_only": false,
+ "primary": {
+  "variant": "BTCUSDT-settlement-reversal",
+  "kind": "continuous",
+  "horizon": "4h",
+  "ic_overlap": 0.0347311,
+  "hac_t_overlap": 2.87091,
+  "ic_nonoverlap": 0.0347311,
+  "p_perm": 0.001999,
+  "n_nonoverlap": 7814,
+  "n_overlap": 7814,
+  "n_effective": 7814,
+  "is_ic": 0.0459165,
+  "oos_ic": 0.0138406,
+  "partial_ic_vol": 0.0345434,
+  "partial_p_vol": 0.0029985,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.0347311,
+  "ic_phase_min": 0.0347311,
+  "ic_phase_max": 0.0347311,
+  "n_phases": 1,
+  "n_phases_total": 1,
+  "pnl_total": -2.56385,
+  "sharpe": -1.30648,
+  "max_dd": -2.72307,
+  "ann_return": -0.359521,
+  "n_trades": 3346,
+  "pnl_coverage": 0.999392,
+  "pnl_window": [
+   "2019-09-10 08:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -0.258845,
+  "sharpe_bear": -2.83848
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": 1,
+  "primary": "4h",
+  "decision": "each_bar",
+  "vol_window_bars": 720,
+  "range": [
+   "2019-09-10 08:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "1h": {
+    "horizon": "1h",
+    "n_overlap": 7814,
+    "ic_overlap": 0.0687735,
+    "hac_t_overlap": 5.74751,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "0 days 08:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0687735,
+     "min": 0.0687735,
+     "max": 0.0687735,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0687735,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 7814,
+    "perm_block": 20,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0225457,
+    "n_effective": 7814,
+    "phase": {
+     "mean": 0.0687735,
+     "min": 0.0687735,
+     "max": 0.0687735,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0793406,
+     "oos_ic": 0.0469253,
+     "is_n": 4688,
+     "oos_n": 3126,
+     "oos_p_perm": 0.0164918,
+     "split_at": "2023-12-21 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.108382,
+      0.0535347,
+      0.0779677,
+      0.0598653,
+      0.0329957
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0680985,
+     "p_perm": 0.00049975,
+     "n": 7773
+    },
+    "fwd_mean_by_quintile": [
+     8.08069e-05,
+     8.88837e-05,
+     -9.3634e-05,
+     8.9819e-05,
+     0.00031718
+    ]
+   },
+   "2h": {
+    "horizon": "2h",
+    "n_overlap": 7814,
+    "ic_overlap": 0.0596253,
+    "hac_t_overlap": 4.968,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "0 days 08:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0596253,
+     "min": 0.0596253,
+     "max": 0.0596253,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0596253,
+    "p_perm": 0.00049975,
+    "n_nonoverlap": 7814,
+    "perm_block": 20,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0221116,
+    "n_effective": 7814,
+    "phase": {
+     "mean": 0.0596253,
+     "min": 0.0596253,
+     "max": 0.0596253,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0677932,
+     "oos_ic": 0.0441219,
+     "is_n": 4688,
+     "oos_n": 3126,
+     "oos_p_perm": 0.0144928,
+     "split_at": "2023-12-21 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.112881,
+      0.0319943,
+      0.06655,
+      0.0601419,
+      0.0201619
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0586896,
+     "p_perm": 0.00049975,
+     "n": 7773
+    },
+    "fwd_mean_by_quintile": [
+     0.000150323,
+     -0.000148072,
+     -2.58256e-05,
+     7.72324e-05,
+     0.000305666
+    ]
+   },
+   "4h": {
+    "horizon": "4h",
+    "n_overlap": 7814,
+    "ic_overlap": 0.0347311,
+    "hac_t_overlap": 2.87091,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "0 days 08:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0347311,
+     "min": 0.0347311,
+     "max": 0.0347311,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0347311,
+    "p_perm": 0.001999,
+    "n_nonoverlap": 7814,
+    "perm_block": 20,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0218397,
+    "n_effective": 7814,
+    "phase": {
+     "mean": 0.0347311,
+     "min": 0.0347311,
+     "max": 0.0347311,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0459165,
+     "oos_ic": 0.0138406,
+     "is_n": 4688,
+     "oos_n": 3126,
+     "oos_p_perm": 0.429785,
+     "split_at": "2023-12-21 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0662765,
+      0.0417418,
+      0.0364751,
+      0.0183187,
+      0.00306787
+     ],
+     "same_sign_share": 1.0
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0345434,
+     "p_perm": 0.0029985,
+     "n": 7773
+    },
+    "fwd_mean_by_quintile": [
+     -4.27261e-05,
+     5.84826e-05,
+     9.84253e-05,
+     -0.000129985,
+     2.66163e-05
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.0347311,
+   "ic_lag1": -0.0113119,
+   "signal_autocorr": 0.116762,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7814
+   },
+   "bars": 62513,
+   "periods_per_year": 8766.0,
+   "period": [
+    "2019-09-10 08:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.214051,
+   "n_trades": 3346,
+   "win_rate": 0.48416,
+   "avg_trade": -0.000766244,
+   "gross_total": 0.112947,
+   "cost_total": 2.6768,
+   "funding_total": 0.0,
+   "total": -2.56385,
+   "ann_return": -0.359521,
+   "ann_vol": 0.275182,
+   "sharpe": -1.30648,
+   "max_dd": -2.72307,
+   "by_regime": {
+    "BULL": {
+     "total": -0.282673,
+     "ann_return": -0.0722993,
+     "ann_vol": 0.279316,
+     "sharpe": -0.258845,
+     "max_dd": -0.8566,
+     "bars": 34273,
+     "n_trades": 2025,
+     "win_rate": 0.497778
+    },
+    "BEAR": {
+     "total": -1.91037,
+     "ann_return": -0.712729,
+     "ann_vol": 0.251095,
+     "sharpe": -2.83848,
+     "max_dd": -2.13739,
+     "bars": 23496,
+     "n_trades": 1063,
+     "win_rate": 0.458137
+    }
+   },
+   "window_start": "2019-09-10 08:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.999392,
+   "hold": "4h",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 7814,
+  "observations_nonoverlap": 7814,
+  "observations_effective": 7814,
+  "sparse_decisions": true,
+  "trades": 3346
+ },
+ "variants_tested": [
+  {
+   "name": "BTCUSDT-settlement-reversal",
+   "description": "BTCUSDT: -ret[-1h,0] cuando va a favor de la presion de pagadores; 00/08/16 UTC",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "4h",
+    "ic_overlap": 0.0347311,
+    "hac_t_overlap": 2.87091,
+    "ic_nonoverlap": 0.0347311,
+    "p_perm": 0.001999,
+    "n_nonoverlap": 7814,
+    "n_overlap": 7814,
+    "n_effective": 7814,
+    "is_ic": 0.0459165,
+    "oos_ic": 0.0138406,
+    "partial_ic_vol": 0.0345434,
+    "partial_p_vol": 0.0029985,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0347311,
+    "ic_phase_min": 0.0347311,
+    "ic_phase_max": 0.0347311,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": -2.56385,
+    "sharpe": -1.30648,
+    "max_dd": -2.72307,
+    "ann_return": -0.359521,
+    "n_trades": 3346,
+    "pnl_coverage": 0.999392,
+    "pnl_window": [
+     "2019-09-10 08:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.258845,
+    "sharpe_bear": -2.83848
+   }
+  },
+  {
+   "name": "BTCUSDT-placebo-04-12-20",
+   "description": "BTCUSDT: misma logica en 04/12/20 UTC (sin marca de funding): placebo",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "4h",
+    "ic_overlap": 0.0382069,
+    "hac_t_overlap": 3.26586,
+    "ic_nonoverlap": 0.0382069,
+    "p_perm": 0.00149925,
+    "n_nonoverlap": 7814,
+    "n_overlap": 7814,
+    "n_effective": 7814,
+    "is_ic": 0.0425295,
+    "oos_ic": 0.0291048,
+    "partial_ic_vol": 0.0371829,
+    "partial_p_vol": 0.00149925,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0382069,
+    "ic_phase_min": 0.0382069,
+    "ic_phase_max": 0.0382069,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": -1.16961,
+    "sharpe": -0.595169,
+    "max_dd": -1.34579,
+    "ann_return": -0.164021,
+    "n_trades": 3295,
+    "pnl_coverage": 0.999329,
+    "pnl_window": [
+     "2019-09-10 12:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.084424,
+    "sharpe_bear": -0.745016
+   }
+  },
+  {
+   "name": "ETHUSDT-settlement-reversal",
+   "description": "ETHUSDT: -ret[-1h,0] cuando va a favor de la presion de pagadores; 00/08/16 UTC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "4h",
+    "ic_overlap": 0.0254548,
+    "hac_t_overlap": 2.07867,
+    "ic_nonoverlap": 0.0254548,
+    "p_perm": 0.0249875,
+    "n_nonoverlap": 7579,
+    "n_overlap": 7579,
+    "n_effective": 7579,
+    "is_ic": 0.0408772,
+    "oos_ic": -0.000628545,
+    "partial_ic_vol": 0.0253452,
+    "partial_p_vol": 0.027986,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0254548,
+    "ic_phase_min": 0.0254548,
+    "ic_phase_max": 0.0254548,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": -2.11466,
+    "sharpe": -0.823943,
+    "max_dd": -3.02839,
+    "ann_return": -0.305726,
+    "n_trades": 3235,
+    "pnl_coverage": 0.999868,
+    "pnl_window": [
+     "2019-11-27 16:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.398746,
+    "sharpe_bear": -2.17668
+   }
+  },
+  {
+   "name": "ETHUSDT-placebo-04-12-20",
+   "description": "ETHUSDT: misma logica en 04/12/20 UTC (sin marca de funding): placebo",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "4h",
+    "ic_overlap": 0.0428408,
+    "hac_t_overlap": 3.59172,
+    "ic_nonoverlap": 0.0428408,
+    "p_perm": 0.0009995,
+    "n_nonoverlap": 7580,
+    "n_overlap": 7580,
+    "n_effective": 7580,
+    "is_ic": 0.0569285,
+    "oos_ic": 0.0151868,
+    "partial_ic_vol": 0.0415954,
+    "partial_p_vol": 0.0009995,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0428408,
+    "ic_phase_min": 0.0428408,
+    "ic_phase_max": 0.0428408,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": -0.882383,
+    "sharpe": -0.354203,
+    "max_dd": -2.0617,
+    "ann_return": -0.127562,
+    "n_trades": 3192,
+    "pnl_coverage": 0.999934,
+    "pnl_window": [
+     "2019-11-27 12:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.448169,
+    "sharpe_bear": -1.23905
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.001999,
+  "p_adj": 0.007996
+ },
+ "data_sources": [
+  {
+   "name": "Binance BTCUSDT klines 1h + fundingRate",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/klines/BTCUSDT/1h/",
+   "range": "2019-09-08..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2019-09-10 08:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Primaria declarada: BTCUSDT, señal -ret[-1h,0] alineada con presion de pagadores del ultimo funding liquidado, horizonte 4h, 00/08/16 UTC. Placebo 04/12/20 UTC y ETH como variantes (4 en total; el placebo no es candidato a primaria). Funding usado = ultimo liquidado antes de t (causal).",
+ "script": "research/round3/tests/K1-18.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:36:36+00:00"
+}

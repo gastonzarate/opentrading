@@ -1,0 +1,610 @@
+{
+ "schema_version": 1,
+ "id": "K1-02",
+ "block": "K1",
+ "title": "Dispersión de funding entre venues del mismo activo (fragmentación)",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.174413 (efecto -0.0384969)"
+ ],
+ "checks": {
+  "p": 0.174413,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 6,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": true,
+  "phase_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "BTC-disp-signada-z30",
+  "kind": "continuous",
+  "horizon": "1D",
+  "ic_overlap": 0.00141793,
+  "hac_t_overlap": 0.0826009,
+  "ic_nonoverlap": -0.0384969,
+  "p_perm": 0.174413,
+  "n_nonoverlap": 1208,
+  "n_overlap": 28969,
+  "n_effective": 1208,
+  "is_ic": -0.0180823,
+  "oos_ic": -0.0616276,
+  "partial_ic_vol": -0.0383196,
+  "partial_p_vol": 0.176912,
+  "lookahead_suspicious": false,
+  "phase_ok": false,
+  "ic_phase_mean": 0.00158704,
+  "ic_phase_min": -0.046478,
+  "ic_phase_max": 0.0533362,
+  "n_phases": 24,
+  "n_phases_total": 24,
+  "pnl_total": 0.119816,
+  "sharpe": 0.230005,
+  "max_dd": -0.234918,
+  "ann_return": 0.0362262,
+  "n_trades": 245,
+  "pnl_coverage": 0.46351,
+  "pnl_window": [
+   "2023-07-08 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.138886,
+  "sharpe_bear": 0.421544
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": -1,
+  "primary": "1D",
+  "decision": "each_bar",
+  "vol_window_bars": 720,
+  "range": [
+   "2023-07-08 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "8h": {
+    "horizon": "8h",
+    "n_overlap": 28985,
+    "ic_overlap": -0.00833432,
+    "hac_t_overlap": -0.671641,
+    "overlap_bars_per_horizon": 8,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.00830247,
+     "min": -0.0149322,
+     "max": 0.000656715,
+     "k": 8
+    },
+    "ic_nonoverlap": -0.011834,
+    "p_perm": 0.490755,
+    "n_nonoverlap": 3624,
+    "perm_block": 15,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0330543,
+    "n_effective": 3624,
+    "phase": {
+     "mean": -0.00830247,
+     "min": -0.0149322,
+     "max": 0.000656715,
+     "n": 8,
+     "n_total": 8
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 0.875,
+    "oos": {
+     "is_ic": -0.00290395,
+     "oos_ic": -0.0279834,
+     "is_n": 2174,
+     "oos_n": 1450,
+     "oos_p_perm": 0.288356,
+     "split_at": "2025-07-01 16:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0336442,
+      -0.0336708,
+      -0.0087108,
+      -0.0278708,
+      -0.0247804
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0116226,
+     "p_perm": 0.449775,
+     "n": 3624
+    },
+    "fwd_mean_by_quintile": [
+     0.000865722,
+     -0.000380566,
+     0.000237433,
+     0.000619111,
+     1.13946e-05
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "lvl"
+     ],
+     "ic": -0.0117699,
+     "p_perm": 0.438281,
+     "n": 3624
+    }
+   },
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 28969,
+    "ic_overlap": 0.00141793,
+    "hac_t_overlap": 0.0826009,
+    "overlap_bars_per_horizon": 24,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.00158704,
+     "min": -0.046478,
+     "max": 0.0533362,
+     "k": 24
+    },
+    "ic_nonoverlap": -0.0384969,
+    "p_perm": 0.174413,
+    "n_nonoverlap": 1208,
+    "perm_block": 11,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0557923,
+    "n_effective": 1208,
+    "phase": {
+     "mean": 0.00158704,
+     "min": -0.046478,
+     "max": 0.0533362,
+     "n": 24,
+     "n_total": 24
+    },
+    "phase_ok": false,
+    "phase_same_sign_share": 0.583333,
+    "oos": {
+     "is_ic": -0.0180823,
+     "oos_ic": -0.0616276,
+     "is_n": 724,
+     "oos_n": 484,
+     "oos_p_perm": 0.174913,
+     "split_at": "2025-07-01 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.015962,
+      -0.0929522,
+      0.00636949,
+      -0.126766,
+      0.0111219
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0383196,
+     "p_perm": 0.176912,
+     "n": 1208
+    },
+    "fwd_mean_by_quintile": [
+     0.00306354,
+     0.00062703,
+     -0.000586781,
+     0.00115248,
+     -0.000196203
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "lvl"
+     ],
+     "ic": -0.0390139,
+     "p_perm": 0.169915,
+     "n": 1208
+    }
+   },
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 28945,
+    "ic_overlap": -0.00193699,
+    "hac_t_overlap": -0.0900054,
+    "overlap_bars_per_horizon": 48,
+    "decision_spacing": "0 days 01:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0025869,
+     "min": -0.0443846,
+     "max": 0.0659424,
+     "k": 48
+    },
+    "ic_nonoverlap": 0.00826659,
+    "p_perm": 0.837581,
+    "n_nonoverlap": 604,
+    "perm_block": 8,
+    "n_perm": 2000,
+    "null_abs_ic_p95": 0.0822194,
+    "n_effective": 604,
+    "phase": {
+     "mean": -0.0025869,
+     "min": -0.0443846,
+     "max": 0.0659424,
+     "n": 48,
+     "n_total": 48
+    },
+    "phase_ok": false,
+    "phase_same_sign_share": 0.375,
+    "oos": {
+     "is_ic": 0.029369,
+     "oos_ic": -0.0175911,
+     "is_n": 362,
+     "oos_n": 242,
+     "oos_p_perm": 0.798101,
+     "split_at": "2025-07-01 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      0.0891004,
+      -0.0516122,
+      0.0731473,
+      -0.033112,
+      -0.0009584
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.00914882,
+     "p_perm": 0.825587,
+     "n": 604
+    },
+    "fwd_mean_by_quintile": [
+     0.00217658,
+     0.000242236,
+     0.00341926,
+     -0.000112835,
+     0.00240844
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "lvl"
+     ],
+     "ic": 0.0103316,
+     "p_perm": 0.801599,
+     "n": 604
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.00141793,
+   "ic_lag1": 0.00268474,
+   "signal_autocorr": 0.922106,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 3624
+   },
+   "bars": 28993,
+   "periods_per_year": 8766.0,
+   "period": [
+    "2023-07-08 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.0951954,
+   "n_trades": 245,
+   "win_rate": 0.502041,
+   "avg_trade": 0.000489045,
+   "gross_total": 0.296248,
+   "cost_total": 0.196,
+   "funding_total": 0.0195684,
+   "total": 0.119816,
+   "ann_return": 0.0362262,
+   "ann_vol": 0.157502,
+   "sharpe": 0.230005,
+   "max_dd": -0.234918,
+   "by_regime": {
+    "BULL": {
+     "total": 0.048379,
+     "ann_return": 0.0236223,
+     "ann_vol": 0.170084,
+     "sharpe": 0.138886,
+     "max_dd": -0.274816,
+     "bars": 17953,
+     "n_trades": 143,
+     "win_rate": 0.51049
+    },
+    "BEAR": {
+     "total": 0.071437,
+     "ann_return": 0.0567225,
+     "ann_vol": 0.134559,
+     "sharpe": 0.421544,
+     "max_dd": -0.16774,
+     "bars": 11040,
+     "n_trades": 102,
+     "win_rate": 0.490196
+    }
+   },
+   "window_start": "2023-07-08 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.46351,
+   "hold": "1D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 28969,
+  "observations_nonoverlap": 1208,
+  "observations_effective": 1208,
+  "sparse_decisions": false,
+  "trades": 245
+ },
+ "variants_tested": [
+  {
+   "name": "BTC-disp-signada-z30",
+   "description": "BTC: z30d de std(funding) entre Binance/Bybit/HL x signo del nivel medio; control nivel",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": 0.00141793,
+    "hac_t_overlap": 0.0826009,
+    "ic_nonoverlap": -0.0384969,
+    "p_perm": 0.174413,
+    "n_nonoverlap": 1208,
+    "n_overlap": 28969,
+    "n_effective": 1208,
+    "is_ic": -0.0180823,
+    "oos_ic": -0.0616276,
+    "partial_ic_vol": -0.0383196,
+    "partial_p_vol": 0.176912,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": 0.00158704,
+    "ic_phase_min": -0.046478,
+    "ic_phase_max": 0.0533362,
+    "n_phases": 24,
+    "n_phases_total": 24,
+    "pnl_total": 0.119816,
+    "sharpe": 0.230005,
+    "max_dd": -0.234918,
+    "ann_return": 0.0362262,
+    "n_trades": 245,
+    "pnl_coverage": 0.46351,
+    "pnl_window": [
+     "2023-07-08 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.138886,
+    "sharpe_bear": 0.421544
+   }
+  },
+  {
+   "name": "BTC-4-venues-con-OKX",
+   "description": "BTC: Binance/Bybit/OKX(historical-data)/Hyperliquid, desde 2023-05 hasta fin del ultimo mes cerrado de OKX",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.00805278,
+    "hac_t_overlap": -0.472575,
+    "ic_nonoverlap": -0.0348793,
+    "p_perm": 0.213893,
+    "n_nonoverlap": 1208,
+    "n_overlap": 28969,
+    "n_effective": 1208,
+    "is_ic": -0.0281051,
+    "oos_ic": -0.0378407,
+    "partial_ic_vol": -0.0346811,
+    "partial_p_vol": 0.221389,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": -0.00776819,
+    "ic_phase_min": -0.0435831,
+    "ic_phase_max": 0.0205989,
+    "n_phases": 24,
+    "n_phases_total": 24,
+    "pnl_total": -0.15388,
+    "sharpe": -0.31371,
+    "max_dd": -0.313858,
+    "ann_return": -0.0465255,
+    "n_trades": 236,
+    "pnl_coverage": 0.46351,
+    "pnl_window": [
+     "2023-07-08 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.0146031,
+    "sharpe_bear": -0.979337
+   }
+  },
+  {
+   "name": "BTC-3-venues-Binance-Bybit-OKX-2022",
+   "description": "BTC: Binance/Bybit/OKX desde 2022-03 (sin HL)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.000798005,
+    "hac_t_overlap": -0.0583092,
+    "ic_nonoverlap": 0.0114108,
+    "p_perm": 0.63968,
+    "n_nonoverlap": 1672,
+    "n_overlap": 40121,
+    "n_effective": 1672,
+    "is_ic": 0.0136155,
+    "oos_ic": 0.00457393,
+    "partial_ic_vol": 0.0111179,
+    "partial_p_vol": 0.663168,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": -0.000970748,
+    "ic_phase_min": -0.0175276,
+    "ic_phase_max": 0.0197259,
+    "n_phases": 24,
+    "n_phases_total": 24,
+    "pnl_total": -0.62974,
+    "sharpe": -0.776949,
+    "max_dd": -0.85074,
+    "ann_return": -0.137509,
+    "n_trades": 413,
+    "pnl_coverage": 0.641796,
+    "pnl_window": [
+     "2022-03-30 08:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.40646,
+    "sharpe_bear": -1.17343
+   }
+  },
+  {
+   "name": "BTC-disp-sin-signo",
+   "description": "z30d de dispersion sin signo (contrarian si nivel>0 no se usa)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.00593528,
+    "hac_t_overlap": -0.337048,
+    "ic_nonoverlap": -0.068517,
+    "p_perm": 0.015992,
+    "n_nonoverlap": 1208,
+    "n_overlap": 28969,
+    "n_effective": 1208,
+    "is_ic": -0.0107411,
+    "oos_ic": -0.153482,
+    "partial_ic_vol": -0.0683809,
+    "partial_p_vol": 0.0164918,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": -0.00550688,
+    "ic_phase_min": -0.0757558,
+    "ic_phase_max": 0.0473372,
+    "n_phases": 24,
+    "n_phases_total": 24
+   }
+  },
+  {
+   "name": "ETH-disp-signada-z30",
+   "description": "ETH: z30d de std(funding) entre Binance/Bybit/HL x signo del nivel medio; control nivel",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": -0.00167015,
+    "hac_t_overlap": -0.095519,
+    "ic_nonoverlap": 0.0358446,
+    "p_perm": 0.192904,
+    "n_nonoverlap": 1208,
+    "n_overlap": 28969,
+    "n_effective": 1208,
+    "is_ic": 0.0203289,
+    "oos_ic": 0.053504,
+    "partial_ic_vol": 0.0365517,
+    "partial_p_vol": 0.206897,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": -0.00153176,
+    "ic_phase_min": -0.0268354,
+    "ic_phase_max": 0.0366304,
+    "n_phases": 24,
+    "n_phases_total": 24,
+    "pnl_total": -0.678129,
+    "sharpe": -0.928997,
+    "max_dd": -0.891618,
+    "ann_return": -0.205032,
+    "n_trades": 259,
+    "pnl_coverage": 0.478109,
+    "pnl_window": [
+     "2023-07-08 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -1.96577,
+    "sharpe_bear": 0.00795833
+   }
+  },
+  {
+   "name": "SOL-disp-signada-z30",
+   "description": "SOL: z30d de std(funding) entre Binance/Bybit/HL x signo del nivel medio; control nivel",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "1D",
+    "ic_overlap": 0.00723549,
+    "hac_t_overlap": 0.396961,
+    "ic_nonoverlap": -0.00511777,
+    "p_perm": 0.868566,
+    "n_nonoverlap": 1208,
+    "n_overlap": 28969,
+    "n_effective": 1208,
+    "is_ic": 0.00196223,
+    "oos_ic": -0.0202199,
+    "partial_ic_vol": -0.00513536,
+    "partial_p_vol": 0.855072,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": 0.00779535,
+    "ic_phase_min": -0.0367154,
+    "ic_phase_max": 0.0671971,
+    "n_phases": 24,
+    "n_phases_total": 24,
+    "pnl_total": -0.851246,
+    "sharpe": -0.86655,
+    "max_dd": -0.974438,
+    "ann_return": -0.257373,
+    "n_trades": 248,
+    "pnl_coverage": 0.541794,
+    "pnl_window": [
+     "2023-07-08 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -1.096,
+    "sharpe_bear": -0.503186
+   }
+  }
+ ],
+ "n_variants": 6,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.174413,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "BTC: Binance fundingRate + Bybit v5 funding/history + Hyperliquid fundingHistory",
+   "url": "https://api.hyperliquid.xyz/info",
+   "range": "2023-06-08..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2023-07-08 00:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Venues: Binance, Bybit, Hyperliquid (hourly sumado a 8h). OKX: la API funding-rate-history solo devuelve ~100 dias (verificado), pero OKX publica funding mensual desde 2022-03 en su pagina de datos historicos (API market-data-history module=3, archivos static.okx.com/cdn/okex/traderecords/swaprates/monthly/...zip): se agrego como variantes de BTC (4 venues desde 2023-05 y 3 venues desde 2022-03; el ultimo mes en curso de OKX no esta publicado). dYdX sin fuente verificada. Muestra desde 2023-05 (limite de HL). Primaria declarada: BTC, z30d de std signada por nivel, 1D, regla |z|>1.5 contrarian. 6 variantes (ETH/SOL robustez + las 2 con OKX; la primaria sigue siendo la declarada).",
+ "script": "research/round3/tests/K1-02.py",
+ "tester": "T1",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:35:15+00:00"
+}

@@ -1,0 +1,445 @@
+{
+ "schema_version": 1,
+ "id": "K4-03",
+ "block": "K4",
+ "title": "Utilization-Spike Borrow-Rate Shock",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.943685 (efecto -0.00258266)"
+ ],
+ "checks": {
+  "p": 0.943685,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 4,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": false
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "usdc_dist_kink",
+  "kind": "continuous",
+  "horizon": "2D",
+  "ic_overlap": -0.000800935,
+  "hac_t_overlap": -0.024091,
+  "ic_nonoverlap": -0.00258266,
+  "p_perm": 0.943685,
+  "n_nonoverlap": 670,
+  "n_overlap": 1339,
+  "n_effective": 670,
+  "is_ic": 0.0422712,
+  "oos_ic": -0.0315851,
+  "partial_ic_vol": -0.00822777,
+  "partial_p_vol": 0.833389,
+  "lookahead_suspicious": false,
+  "phase_ok": false,
+  "ic_phase_mean": -0.000148751,
+  "ic_phase_min": -0.00258266,
+  "ic_phase_max": 0.00228516,
+  "n_phases": 2,
+  "n_phases_total": 2,
+  "pnl_total": -0.159554,
+  "sharpe": -0.16966,
+  "max_dd": -0.604261,
+  "ann_return": -0.0434578,
+  "n_trades": 34,
+  "pnl_coverage": 0.399226,
+  "pnl_window": [
+   "2023-02-26 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "sharpe_bull": -0.23457,
+  "sharpe_bear": -0.114126
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": -1,
+  "primary": "2D",
+  "decision": "each_bar",
+  "vol_window_bars": 30,
+  "range": [
+   "2023-02-26 00:00:00+00:00",
+   "2026-10-28 00:00:00+00:00"
+  ],
+  "horizons": {
+   "1D": {
+    "horizon": "1D",
+    "n_overlap": 1340,
+    "ic_overlap": -0.00601977,
+    "hac_t_overlap": -0.227963,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.00601977,
+     "min": -0.00601977,
+     "max": -0.00601977,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.00601977,
+    "p_perm": 0.81906,
+    "n_nonoverlap": 1340,
+    "perm_block": 11,
+    "n_perm": 3000,
+    "null_abs_ic_p95": 0.0532611,
+    "n_effective": 1340,
+    "phase": {
+     "mean": -0.00601977,
+     "min": -0.00601977,
+     "max": -0.00601977,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.00123623,
+     "oos_ic": 0.00520568,
+     "is_n": 804,
+     "oos_n": 536,
+     "oos_p_perm": 0.922692,
+     "split_at": "2025-05-10 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0402657,
+      -0.0298838,
+      0.052203,
+      -0.0328619,
+      0.0489449
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.013316,
+     "p_perm": 0.608131,
+     "n": 1340
+    },
+    "fwd_mean_by_quintile": [
+     -0.000737733,
+     0.00162061,
+     -0.000268975,
+     0.000252535,
+     0.000581173
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "eth_funding_7d"
+     ],
+     "ic": -0.0107222,
+     "p_perm": 0.682772,
+     "n": 1340
+    }
+   },
+   "2D": {
+    "horizon": "2D",
+    "n_overlap": 1339,
+    "ic_overlap": -0.000800935,
+    "hac_t_overlap": -0.024091,
+    "overlap_bars_per_horizon": 2,
+    "decision_spacing": "1 days 00:00:00",
+    "sparse_decisions": false,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.000148751,
+     "min": -0.00258266,
+     "max": 0.00228516,
+     "k": 2
+    },
+    "ic_nonoverlap": -0.00258266,
+    "p_perm": 0.943685,
+    "n_nonoverlap": 670,
+    "perm_block": 9,
+    "n_perm": 3000,
+    "null_abs_ic_p95": 0.0737593,
+    "n_effective": 670,
+    "phase": {
+     "mean": -0.000148751,
+     "min": -0.00258266,
+     "max": 0.00228516,
+     "n": 2,
+     "n_total": 2
+    },
+    "phase_ok": false,
+    "phase_same_sign_share": 0.5,
+    "oos": {
+     "is_ic": 0.0422712,
+     "oos_ic": -0.0315851,
+     "is_n": 402,
+     "oos_n": 268,
+     "oos_p_perm": 0.606798,
+     "split_at": "2025-05-10 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -2.24442e-05,
+      -0.0212546,
+      0.112717,
+      -0.0340079,
+      0.00737914
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.00822777,
+     "p_perm": 0.833389,
+     "n": 670
+    },
+    "fwd_mean_by_quintile": [
+     -0.00200836,
+     0.00521947,
+     -0.00111392,
+     -0.000200921,
+     0.000998939
+    ],
+    "partial_all_controls": {
+     "controls": [
+      "rv",
+      "eth_funding_7d"
+     ],
+     "ic": -0.00669041,
+     "p_perm": 0.864379,
+     "n": 670
+    }
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.000800935,
+   "ic_lag1": -0.00394179,
+   "signal_autocorr": 0.964886,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-11-27 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 4020
+   },
+   "bars": 1341,
+   "periods_per_year": 365.25,
+   "period": [
+    "2023-02-26 00:00:00+00:00",
+    "2026-10-28 00:00:00+00:00"
+   ],
+   "exposure": 0.208799,
+   "n_trades": 34,
+   "win_rate": 0.529412,
+   "avg_trade": -0.00469275,
+   "gross_total": -0.189283,
+   "cost_total": 0.0272,
+   "funding_total": 0.0569297,
+   "total": -0.159554,
+   "ann_return": -0.0434578,
+   "ann_vol": 0.256147,
+   "sharpe": -0.16966,
+   "max_dd": -0.604261,
+   "by_regime": {
+    "BULL": {
+     "total": -0.103697,
+     "ann_return": -0.051813,
+     "ann_vol": 0.220884,
+     "sharpe": -0.23457,
+     "max_dd": -0.420661,
+     "bars": 731,
+     "n_trades": 21,
+     "win_rate": 0.571429
+    },
+    "BEAR": {
+     "total": -0.0558567,
+     "ann_return": -0.0334453,
+     "ann_vol": 0.293056,
+     "sharpe": -0.114126,
+     "max_dd": -0.387222,
+     "bars": 610,
+     "n_trades": 13,
+     "win_rate": 0.461538
+    }
+   },
+   "window_start": "2023-02-26 00:00:00+00:00",
+   "window_end": "2026-10-28 00:00:00+00:00",
+   "coverage": 0.399226,
+   "hold": "2D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 1339,
+  "observations_nonoverlap": 670,
+  "observations_effective": 670,
+  "sparse_decisions": false,
+  "trades": 34
+ },
+ "variants_tested": [
+  {
+   "name": "usdc_dist_kink",
+   "description": "util USDC - 0.92; >0 short ETH hold 2D",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": -0.000800935,
+    "hac_t_overlap": -0.024091,
+    "ic_nonoverlap": -0.00258266,
+    "p_perm": 0.943685,
+    "n_nonoverlap": 670,
+    "n_overlap": 1339,
+    "n_effective": 670,
+    "is_ic": 0.0422712,
+    "oos_ic": -0.0315851,
+    "partial_ic_vol": -0.00822777,
+    "partial_p_vol": 0.833389,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": -0.000148751,
+    "ic_phase_min": -0.00258266,
+    "ic_phase_max": 0.00228516,
+    "n_phases": 2,
+    "n_phases_total": 2,
+    "pnl_total": -0.159554,
+    "sharpe": -0.16966,
+    "max_dd": -0.604261,
+    "ann_return": -0.0434578,
+    "n_trades": 34,
+    "pnl_coverage": 0.399226,
+    "pnl_window": [
+     "2023-02-26 00:00:00+00:00",
+     "2026-10-28 00:00:00+00:00"
+    ],
+    "sharpe_bull": -0.23457,
+    "sharpe_bear": -0.114126
+   }
+  },
+  {
+   "name": "usdt_dist_kink",
+   "description": "util USDT - 0.92",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": 0.018381,
+    "hac_t_overlap": 0.549363,
+    "ic_nonoverlap": 0.0125502,
+    "p_perm": 0.749417,
+    "n_nonoverlap": 655,
+    "n_overlap": 1309,
+    "n_effective": 655,
+    "is_ic": 0.0493514,
+    "oos_ic": -0.0451166,
+    "partial_ic_vol": 0.0111492,
+    "partial_p_vol": 0.784072,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0186375,
+    "ic_phase_min": 0.0125502,
+    "ic_phase_max": 0.0247249,
+    "n_phases": 2,
+    "n_phases_total": 2
+   }
+  },
+  {
+   "name": "usdc_rate_z30",
+   "description": "z30d del log tasa variable USDC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": 0.022197,
+    "hac_t_overlap": 0.658444,
+    "ic_nonoverlap": 0.00937472,
+    "p_perm": 0.803399,
+    "n_nonoverlap": 655,
+    "n_overlap": 1310,
+    "n_effective": 655,
+    "is_ic": 0.035208,
+    "oos_ic": -0.00715117,
+    "partial_ic_vol": 0.00436634,
+    "partial_p_vol": 0.906031,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.0217306,
+    "ic_phase_min": 0.00937472,
+    "ic_phase_max": 0.0340865,
+    "n_phases": 2,
+    "n_phases_total": 2
+   }
+  },
+  {
+   "name": "usdc_dutil_24h",
+   "description": "cambio 24h de utilización USDC",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2D",
+    "ic_overlap": 0.0148733,
+    "hac_t_overlap": 0.550487,
+    "ic_nonoverlap": -0.00209266,
+    "p_perm": 0.957014,
+    "n_nonoverlap": 669,
+    "n_overlap": 1338,
+    "n_effective": 669,
+    "is_ic": 0.00712491,
+    "oos_ic": -0.0158605,
+    "partial_ic_vol": -0.00259999,
+    "partial_p_vol": 0.948351,
+    "lookahead_suspicious": false,
+    "phase_ok": false,
+    "ic_phase_mean": 0.0144085,
+    "ic_phase_min": -0.00209266,
+    "ic_phase_max": 0.0309098,
+    "n_phases": 2,
+    "n_phases_total": 2
+   }
+  }
+ ],
+ "n_variants": 4,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.943685,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Aave V3 PoolDataProvider.getReserveData (eth_call histórico, RPC público mevblocker)",
+   "url": "https://etherscan.io/address/0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e",
+   "range": "2023-02-25..2026-10-28 (cada 4h)"
+  },
+  {
+   "name": "Binance spot ETHUSDT 1d",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/ETHUSDT/1d/",
+   "range": "2017-08-18..2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M fundingRate ETHUSDT",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/ETHUSDT/",
+   "range": "2019-11.."
+  }
+ ],
+ "date_range": {
+  "start": "2023-02-26 00:00:00+00:00",
+  "end": "2026-10-28 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "Kink fijo 0.92 (el óptimo de USDC cambió poco en el período; no se modeló la curva histórica exacta).",
+ "script": "research/round3/tests/K4-03.py",
+ "tester": "T4",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:43:07+00:00"
+}

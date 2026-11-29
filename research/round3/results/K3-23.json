@@ -1,0 +1,400 @@
+{
+ "schema_version": 1,
+ "id": "K3-23",
+ "block": "K3",
+ "title": "Quarter-End Rebalancing Flow",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.512098 (efecto -0.105792)"
+ ],
+ "checks": {
+  "p": 0.512098,
+  "p_adj_bonferroni": 1.0,
+  "n_variants": 3,
+  "sign_matches_mechanism": true,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": true,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "rel_perf_vs_spy_QE",
+  "kind": "continuous",
+  "horizon": "3D",
+  "ic_overlap": -0.105792,
+  "hac_t_overlap": -0.538956,
+  "ic_nonoverlap": -0.105792,
+  "p_perm": 0.512098,
+  "n_nonoverlap": 36,
+  "n_overlap": 36,
+  "n_effective": 36,
+  "is_ic": -0.124675,
+  "oos_ic": -0.207143,
+  "partial_ic_vol": -0.0899752,
+  "partial_p_vol": 0.583683,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": -0.105792,
+  "ic_phase_min": -0.105792,
+  "ic_phase_max": -0.105792,
+  "n_phases": 1,
+  "n_phases_total": 1,
+  "pnl_total": 0.316786,
+  "sharpe": 0.303936,
+  "max_dd": -0.243944,
+  "ann_return": 0.0361582,
+  "n_trades": 36,
+  "pnl_coverage": 0.952664,
+  "pnl_window": [
+   "2017-12-28 00:00:00+00:00",
+   "2026-10-01 00:00:00+00:00"
+  ],
+  "sharpe_bull": 0.00744149,
+  "sharpe_bear": 0.236356
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": -1,
+  "primary": "3D",
+  "decision": "on_update",
+  "vol_window_bars": 30,
+  "range": [
+   "2017-12-28 00:00:00+00:00",
+   "2026-09-27 00:00:00+00:00"
+  ],
+  "horizons": {
+   "3D": {
+    "horizon": "3D",
+    "n_overlap": 36,
+    "ic_overlap": -0.105792,
+    "hac_t_overlap": -0.538956,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "91 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.105792,
+     "min": -0.105792,
+     "max": -0.105792,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.105792,
+    "p_perm": 0.512098,
+    "n_nonoverlap": 36,
+    "perm_block": 3,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.313012,
+    "n_effective": 36,
+    "phase": {
+     "mean": -0.105792,
+     "min": -0.105792,
+     "max": -0.105792,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": -0.124675,
+     "oos_ic": -0.207143,
+     "is_n": 21,
+     "oos_n": 15,
+     "oos_p_perm": 0.471906,
+     "split_at": "2023-03-28 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.357143,
+      0.107143,
+      0.428571,
+      -0.678571,
+      -0.214286
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0899752,
+     "p_perm": 0.583683,
+     "n": 36
+    },
+    "fwd_mean_by_quintile": [
+     9.50926e-05,
+     0.0157486,
+     -0.0110163,
+     -0.00451605,
+     -0.0233051
+    ]
+   },
+   "5D": {
+    "horizon": "5D",
+    "n_overlap": 36,
+    "ic_overlap": -0.0259974,
+    "hac_t_overlap": -0.145437,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "91 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": -0.0259974,
+     "min": -0.0259974,
+     "max": -0.0259974,
+     "k": 1
+    },
+    "ic_nonoverlap": -0.0259974,
+    "p_perm": 0.875825,
+    "n_nonoverlap": 36,
+    "perm_block": 3,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.312227,
+    "n_effective": 36,
+    "phase": {
+     "mean": -0.0259974,
+     "min": -0.0259974,
+     "max": -0.0259974,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0,
+     "oos_ic": -0.121429,
+     "is_n": 21,
+     "oos_n": 15,
+     "oos_p_perm": 0.679664,
+     "split_at": "2023-03-28 00:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.571429,
+      0.678571,
+      0.678571,
+      -0.5,
+      -0.357143
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": -0.0147621,
+     "p_perm": 0.921016,
+     "n": 36
+    },
+    "fwd_mean_by_quintile": [
+     -0.0115521,
+     0.0378804,
+     -0.0178395,
+     0.0209542,
+     -0.0179159
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": -0.105792,
+   "ic_lag1": -0.0857143,
+   "signal_autocorr": -0.0854342,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 7734
+   },
+   "bars": 3200,
+   "periods_per_year": 365.25,
+   "period": [
+    "2017-12-28 00:00:00+00:00",
+    "2026-10-01 00:00:00+00:00"
+   ],
+   "exposure": 0.03375,
+   "n_trades": 36,
+   "win_rate": 0.555556,
+   "avg_trade": 0.00879962,
+   "gross_total": 0.332119,
+   "cost_total": 0.0288,
+   "funding_total": 0.0134671,
+   "total": 0.316786,
+   "ann_return": 0.0361582,
+   "ann_vol": 0.118966,
+   "sharpe": 0.303936,
+   "max_dd": -0.243944,
+   "by_regime": {
+    "BULL": {
+     "total": 0.00335781,
+     "ann_return": 0.000748743,
+     "ann_vol": 0.100617,
+     "sharpe": 0.00744149,
+     "max_dd": -0.210642,
+     "bars": 1638,
+     "n_trades": 17,
+     "win_rate": 0.470588
+    },
+    "BEAR": {
+     "total": 0.110604,
+     "ann_return": 0.0270222,
+     "ann_vol": 0.114329,
+     "sharpe": 0.236356,
+     "max_dd": -0.179367,
+     "bars": 1495,
+     "n_trades": 18,
+     "win_rate": 0.611111
+    }
+   },
+   "window_start": "2017-12-28 00:00:00+00:00",
+   "window_end": "2026-10-01 00:00:00+00:00",
+   "coverage": 0.952664,
+   "hold": "3D",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  }
+ },
+ "n": {
+  "observations_overlap": 36,
+  "observations_nonoverlap": 36,
+  "observations_effective": 36,
+  "sparse_decisions": true,
+  "trades": 36
+ },
+ "variants_tested": [
+  {
+   "name": "rel_perf_vs_spy_QE",
+   "description": "ret BTC − ret SPY QTD a QE−3d; contrarian",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.105792,
+    "hac_t_overlap": -0.538956,
+    "ic_nonoverlap": -0.105792,
+    "p_perm": 0.512098,
+    "n_nonoverlap": 36,
+    "n_overlap": 36,
+    "n_effective": 36,
+    "is_ic": -0.124675,
+    "oos_ic": -0.207143,
+    "partial_ic_vol": -0.0899752,
+    "partial_p_vol": 0.583683,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.105792,
+    "ic_phase_min": -0.105792,
+    "ic_phase_max": -0.105792,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": 0.316786,
+    "sharpe": 0.303936,
+    "max_dd": -0.243944,
+    "ann_return": 0.0361582,
+    "n_trades": 36,
+    "pnl_coverage": 0.952664,
+    "pnl_window": [
+     "2017-12-28 00:00:00+00:00",
+     "2026-10-01 00:00:00+00:00"
+    ],
+    "sharpe_bull": 0.00744149,
+    "sharpe_bear": 0.236356
+   }
+  },
+  {
+   "name": "btc_qtd_QE",
+   "description": "ret BTC QTD solo",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.0967825,
+    "hac_t_overlap": -0.506355,
+    "ic_nonoverlap": -0.0967825,
+    "p_perm": 0.545091,
+    "n_nonoverlap": 36,
+    "n_overlap": 36,
+    "n_effective": 36,
+    "is_ic": -0.124675,
+    "oos_ic": -0.2,
+    "partial_ic_vol": -0.0966771,
+    "partial_p_vol": 0.546691,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0967825,
+    "ic_phase_min": -0.0967825,
+    "ic_phase_max": -0.0967825,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "rel_perf_vs_spy_ME",
+   "description": "mismo a fin de mes (n≈108)",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "3D",
+    "ic_overlap": -0.0143916,
+    "hac_t_overlap": -0.143059,
+    "ic_nonoverlap": -0.0143916,
+    "p_perm": 0.882024,
+    "n_nonoverlap": 109,
+    "n_overlap": 109,
+    "n_effective": 109,
+    "is_ic": -0.0515734,
+    "oos_ic": 0.0232558,
+    "partial_ic_vol": -0.0112719,
+    "partial_p_vol": 0.907818,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0143916,
+    "ic_phase_min": -0.0143916,
+    "ic_phase_max": -0.0143916,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.512098,
+  "p_adj": 1.0
+ },
+ "data_sources": [
+  {
+   "name": "Yahoo Finance chart SPY",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY",
+   "range": "2017-01-03..2026-10-28"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-18..2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M fundingRate BTCUSDT",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
+   "range": "2019-09-10..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2017-12-28 00:00:00+00:00",
+  "end": "2026-09-27 00:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "n trimestres=36 (underpowered). Fin de trimestre calendario (no último día hábil). Ventana QE−3d..QE.",
+ "script": "research/round3/tests/K3-23.py",
+ "tester": "T3",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:29+00:00"
+}

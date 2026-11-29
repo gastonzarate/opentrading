@@ -1,0 +1,475 @@
+{
+ "schema_version": 1,
+ "id": "K3-10",
+ "block": "K3",
+ "title": "CME Holiday Closure Vol-Bunching / Reopen Reconciliation",
+ "verdict": "REFUTADA",
+ "verdict_auto": "REFUTADA",
+ "verdict_reasons": [
+  "null: p=0.306339 (efecto 0.138776)"
+ ],
+ "checks": {
+  "p": 0.306339,
+  "p_adj_bonferroni": 0.919017,
+  "n_variants": 3,
+  "sign_matches_mechanism": false,
+  "oos_ok": true,
+  "vol_ok": true,
+  "pnl_ok": false,
+  "phase_ok": true
+ },
+ "override_reason": null,
+ "research_only": false,
+ "primary": {
+  "variant": "holiday_gaps_2H",
+  "kind": "continuous",
+  "horizon": "2H",
+  "ic_overlap": 0.138776,
+  "hac_t_overlap": 0.89118,
+  "ic_nonoverlap": 0.138776,
+  "p_perm": 0.306339,
+  "n_nonoverlap": 49,
+  "n_overlap": 49,
+  "n_effective": 49,
+  "is_ic": 0.138916,
+  "oos_ic": 0.129323,
+  "partial_ic_vol": 0.150232,
+  "partial_p_vol": 0.290142,
+  "lookahead_suspicious": false,
+  "phase_ok": true,
+  "ic_phase_mean": 0.138776,
+  "ic_phase_min": 0.138776,
+  "ic_phase_max": 0.138776,
+  "n_phases": 1,
+  "n_phases_total": 1,
+  "pnl_total": -0.220519,
+  "sharpe": -0.704407,
+  "max_dd": -0.26069,
+  "ann_return": -0.0275445,
+  "n_trades": 49,
+  "pnl_coverage": 0.871964,
+  "pnl_window": [
+   "2017-12-25 23:00:00+00:00",
+   "2026-01-02 02:00:00+00:00"
+  ],
+  "sharpe_bull": -0.982292,
+  "sharpe_bear": -0.19654
+ },
+ "metrics": {
+  "kind": "continuous",
+  "data_end": "2026-10-28 00:00:00+00:00",
+  "expected_sign": -1,
+  "primary": "2H",
+  "decision": "on_update",
+  "vol_window_bars": 30,
+  "range": [
+   "2017-12-25 23:00:00+00:00",
+   "2026-01-01 23:00:00+00:00"
+  ],
+  "horizons": {
+   "1H": {
+    "horizon": "1H",
+    "n_overlap": 49,
+    "ic_overlap": 0.0493878,
+    "hac_t_overlap": 0.345768,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "36 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.0493878,
+     "min": 0.0493878,
+     "max": 0.0493878,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.0493878,
+    "p_perm": 0.708858,
+    "n_nonoverlap": 49,
+    "perm_block": 4,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.26726,
+    "n_effective": 49,
+    "phase": {
+     "mean": 0.0493878,
+     "min": 0.0493878,
+     "max": 0.0493878,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.0167488,
+     "oos_ic": 0.132331,
+     "is_n": 29,
+     "oos_n": 20,
+     "oos_p_perm": 0.5023,
+     "split_at": "2021-01-03 23:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.151515,
+      -0.29697,
+      -0.212121,
+      0.2,
+      0.25
+     ],
+     "same_sign_share": 0.4
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.0501503,
+     "p_perm": 0.713857,
+     "n": 49
+    },
+    "fwd_mean_by_quintile": [
+     -0.00267355,
+     0.000686905,
+     -0.00103555,
+     -0.000380351,
+     0.00487177
+    ]
+   },
+   "2H": {
+    "horizon": "2H",
+    "n_overlap": 49,
+    "ic_overlap": 0.138776,
+    "hac_t_overlap": 0.89118,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "36 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.138776,
+     "min": 0.138776,
+     "max": 0.138776,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.138776,
+    "p_perm": 0.306339,
+    "n_nonoverlap": 49,
+    "perm_block": 4,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.26951,
+    "n_effective": 49,
+    "phase": {
+     "mean": 0.138776,
+     "min": 0.138776,
+     "max": 0.138776,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.138916,
+     "oos_ic": 0.129323,
+     "is_n": 29,
+     "oos_n": 20,
+     "oos_p_perm": 0.466107,
+     "split_at": "2021-01-03 23:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.175758,
+      0.0666667,
+      0.139394,
+      0.00606061,
+      0.483333
+     ],
+     "same_sign_share": 0.8
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.150232,
+     "p_perm": 0.290142,
+     "n": 49
+    },
+    "fwd_mean_by_quintile": [
+     -0.00428961,
+     -0.00328689,
+     -0.000635723,
+     -0.00047381,
+     0.011815
+    ]
+   },
+   "4H": {
+    "horizon": "4H",
+    "n_overlap": 49,
+    "ic_overlap": 0.186429,
+    "hac_t_overlap": 1.2126,
+    "overlap_bars_per_horizon": 1,
+    "decision_spacing": "36 days 00:00:00",
+    "sparse_decisions": true,
+    "ic_nonoverlap_offsets": {
+     "mean": 0.186429,
+     "min": 0.186429,
+     "max": 0.186429,
+     "k": 1
+    },
+    "ic_nonoverlap": 0.186429,
+    "p_perm": 0.173965,
+    "n_nonoverlap": 49,
+    "perm_block": 4,
+    "n_perm": 5000,
+    "null_abs_ic_p95": 0.270311,
+    "n_effective": 49,
+    "phase": {
+     "mean": 0.186429,
+     "min": 0.186429,
+     "max": 0.186429,
+     "n": 1,
+     "n_total": 1
+    },
+    "phase_ok": true,
+    "phase_same_sign_share": 1.0,
+    "oos": {
+     "is_ic": 0.073399,
+     "oos_ic": 0.4,
+     "is_n": 29,
+     "oos_n": 20,
+     "oos_p_perm": 0.0377924,
+     "split_at": "2021-01-03 23:00:00+00:00"
+    },
+    "walk_forward": {
+     "fold_ic": [
+      -0.0787879,
+      -0.0787879,
+      0.260606,
+      0.127273,
+      0.683333
+     ],
+     "same_sign_share": 0.6
+    },
+    "partial": {
+     "controls": [
+      "rv"
+     ],
+     "ic": 0.203882,
+     "p_perm": 0.14837,
+     "n": 49
+    },
+    "fwd_mean_by_quintile": [
+     -0.0086195,
+     -0.00540299,
+     0.00097339,
+     -0.00121184,
+     0.0127154
+    ]
+   }
+  },
+  "lookahead_probe": {
+   "ic_lag0": 0.138776,
+   "ic_lag1": 0.0227964,
+   "signal_autocorr": -0.00130265,
+   "decay": false,
+   "implausible": false,
+   "suspicious": false
+  },
+  "pnl": {
+   "cost_rt": 0.0008,
+   "funding": {
+    "from": "2019-09-10 08:00:00+00:00",
+    "to": "2026-10-28 00:00:00+00:00",
+    "events": 6918
+   },
+   "bars": 70180,
+   "periods_per_year": 8766.0,
+   "period": [
+    "2017-12-25 23:00:00+00:00",
+    "2026-01-02 02:00:00+00:00"
+   ],
+   "exposure": 0.00139641,
+   "n_trades": 49,
+   "win_rate": 0.428571,
+   "avg_trade": -0.00450039,
+   "gross_total": -0.183315,
+   "cost_total": 0.0392,
+   "funding_total": 0.00199573,
+   "total": -0.220519,
+   "ann_return": -0.0275445,
+   "ann_vol": 0.0391031,
+   "sharpe": -0.704407,
+   "max_dd": -0.26069,
+   "by_regime": {
+    "BULL": {
+     "total": -0.159618,
+     "ann_return": -0.0365913,
+     "ann_vol": 0.0372509,
+     "sharpe": -0.982292,
+     "max_dd": -0.165238,
+     "bars": 38239,
+     "n_trades": 23,
+     "win_rate": 0.347826
+    },
+    "BEAR": {
+     "total": -0.0218609,
+     "ann_return": -0.00632097,
+     "ann_vol": 0.0321612,
+     "sharpe": -0.19654,
+     "max_dd": -0.0839384,
+     "bars": 30317,
+     "n_trades": 22,
+     "win_rate": 0.5
+    }
+   },
+   "window_start": "2017-12-25 23:00:00+00:00",
+   "window_end": "2026-01-02 02:00:00+00:00",
+   "coverage": 0.871964,
+   "hold": "2H",
+   "stale_guard": {
+    "applied": false
+   },
+   "max_age_default": null
+  },
+  "placebo_weekends": {
+   "ic_holiday": 0.138776,
+   "null_mean": 0.137826,
+   "null_sd": 0.144592,
+   "p_two_sided": 0.994006
+  }
+ },
+ "n": {
+  "observations_overlap": 49,
+  "observations_nonoverlap": 49,
+  "observations_effective": 49,
+  "sparse_decisions": true,
+  "trades": 49
+ },
+ "variants_tested": [
+  {
+   "name": "holiday_gaps_2H",
+   "description": "ret durante el hueco de feriado CME -> fwd 2H (reversión)",
+   "primary": true,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2H",
+    "ic_overlap": 0.138776,
+    "hac_t_overlap": 0.89118,
+    "ic_nonoverlap": 0.138776,
+    "p_perm": 0.306339,
+    "n_nonoverlap": 49,
+    "n_overlap": 49,
+    "n_effective": 49,
+    "is_ic": 0.138916,
+    "oos_ic": 0.129323,
+    "partial_ic_vol": 0.150232,
+    "partial_p_vol": 0.290142,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.138776,
+    "ic_phase_min": 0.138776,
+    "ic_phase_max": 0.138776,
+    "n_phases": 1,
+    "n_phases_total": 1,
+    "pnl_total": -0.220519,
+    "sharpe": -0.704407,
+    "max_dd": -0.26069,
+    "ann_return": -0.0275445,
+    "n_trades": 49,
+    "pnl_coverage": 0.871964,
+    "pnl_window": [
+     "2017-12-25 23:00:00+00:00",
+     "2026-01-02 02:00:00+00:00"
+    ],
+    "sharpe_bull": -0.982292,
+    "sharpe_bear": -0.19654
+   }
+  },
+  {
+   "name": "full_closures_2H",
+   "description": "solo cierres completos",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "2H",
+    "ic_overlap": -0.0025974,
+    "hac_t_overlap": -0.0107544,
+    "ic_nonoverlap": -0.0025974,
+    "p_perm": 0.994001,
+    "n_nonoverlap": 21,
+    "n_overlap": 21,
+    "n_effective": 21,
+    "is_ic": -0.195804,
+    "oos_ic": 0.433333,
+    "partial_ic_vol": 0.0477352,
+    "partial_p_vol": 0.853829,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": -0.0025974,
+    "ic_phase_min": -0.0025974,
+    "ic_phase_max": -0.0025974,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  },
+  {
+   "name": "holiday_gaps_4H",
+   "description": "idem horizonte primario 4H",
+   "primary": false,
+   "summary": {
+    "kind": "continuous",
+    "horizon": "4H",
+    "ic_overlap": 0.186429,
+    "hac_t_overlap": 1.2126,
+    "ic_nonoverlap": 0.186429,
+    "p_perm": 0.173965,
+    "n_nonoverlap": 49,
+    "n_overlap": 49,
+    "n_effective": 49,
+    "is_ic": 0.073399,
+    "oos_ic": 0.4,
+    "partial_ic_vol": 0.203882,
+    "partial_p_vol": 0.14837,
+    "lookahead_suspicious": false,
+    "phase_ok": true,
+    "ic_phase_mean": 0.186429,
+    "ic_phase_min": 0.186429,
+    "ic_phase_max": 0.186429,
+    "n_phases": 1,
+    "n_phases_total": 1
+   }
+  }
+ ],
+ "n_variants": 3,
+ "multiple_comparisons": {
+  "method": "bonferroni",
+  "p_raw": 0.306339,
+  "p_adj": 0.919017
+ },
+ "data_sources": [
+  {
+   "name": "pandas_market_calendars 'CME Globex Crypto' (calendario público de la bolsa)",
+   "url": "https://pandas-market-calendars.readthedocs.io/en/latest/calendars.html",
+   "range": "2017-12..2026-10"
+  },
+  {
+   "name": "CME holiday calendar (oficial) — intentado",
+   "url": "https://www.cmegroup.com/tools-information/holiday-calendar.html",
+   "range": "timeout/403"
+  },
+  {
+   "name": "Binance spot BTCUSDT klines",
+   "url": "https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/",
+   "range": "2017-08-17..2026-10-28"
+  },
+  {
+   "name": "Binance USDT-M fundingRate BTCUSDT",
+   "url": "https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/",
+   "range": "2019-09-10..2026-10-28"
+  }
+ ],
+ "date_range": {
+  "start": "2017-12-25 23:00:00+00:00",
+  "end": "2026-01-01 23:00:00+00:00"
+ },
+ "data_end": "2026-10-28 00:00:00+00:00",
+ "notes": "49 huecos de feriado (21 cierres completos; Good Friday cerrado solo en 2018-20 y 2022 (cierre temprano 10:15 CT en 2021 y 2023-26; esos 5 huecos viernes->domingo caen en el filtro de fin de semana y quedan fuera); Columbus/Veterans abiertos; CME cripto 24/7 desde 2026-05-29). Placebo fines de semana normales (n=449): IC feriado=0.139, null=0.138±0.145, p=0.994. Power limitado. v1 usaba feriados federales US (reemplazado).",
+ "script": "research/round3/tests/K3-10.py",
+ "tester": "T3",
+ "harness_version": "r3-h-1.0",
+ "git_commit": "a12df95",
+ "generated_at": "2026-10-28T22:42:01+00:00"
+}
