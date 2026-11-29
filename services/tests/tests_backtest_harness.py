@@ -1,8 +1,13 @@
 """
 Tests for the offline backtest harness (pure, no network).
 """
+from dataclasses import replace
+from functools import partial
+
 import pandas as pd
 
+from apps.genflows.trading_futures.strategy_config import STRATEGY, classify_regime
+from services import backtest_harness
 from services.backtest_harness import BacktestParams, RegimeBacktester
 
 
@@ -36,7 +41,11 @@ def test_range_regime_mean_reversion():
     assert bt.entry_signal(_row(adx=15, rsi_7=75)) == "SHORT"
 
 
-def test_undefined_regime_no_trade():
+def test_undefined_regime_no_trade(monkeypatch):
+    # LEARNING MODE sets both ADX thresholds to 22, so there is no UNDEFINED band
+    # in the live config. Check the no-trade rule with the prod thresholds (25 / 20).
+    prod = replace(STRATEGY, adx_trend_threshold=25.0, adx_range_threshold=20.0)
+    monkeypatch.setattr(backtest_harness, "classify_regime", partial(classify_regime, config=prod))
     bt = _bt()
     assert bt.entry_signal(_row(adx=22, close=110, ema_9=100, ema_21=95, macd=1, macd_signal=0.5)) is None
 

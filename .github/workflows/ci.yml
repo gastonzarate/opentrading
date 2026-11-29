@@ -12,11 +12,32 @@ on:
 # runners are geo-blocked by Binance (HTTP 451 "restricted location"), so those
 # tests must run from an allowed IP. Run them on a schedule from a machine in an
 # allowed region via scripts/run_demo_integration.sh (see that file).
+# Same for live/e2e_testnet.py (real testnet): only the offline live/ tests
+# (SimBroker, no network) run here.
 
 jobs:
   unit-tests:
     name: Unit tests (mocked)
     runs-on: ubuntu-latest
+    services:
+      # Django model tests (pytest-django) need a real Postgres; it creates and
+      # drops its own test_app_db.
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres_user
+          POSTGRES_PASSWORD: postgres_password
+          POSTGRES_DB: app_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres_user -d app_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DJANGO_SECRET_KEY: ci-dummy-secret-key-not-used-for-anything
+      DATABASE_URL: psql://postgres_user:postgres_password@localhost:5432/app_db
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,6 +47,8 @@ jobs:
           cache-dependency-path: requirements/dev.txt
       - run: pip install -r requirements/dev.txt
       # Demo integration tests auto-skip here (RUN_DEMO_INTEGRATION unset).
-      - run: python -m pytest -q
-        env:
-          DJANGO_SECRET_KEY: ci-dummy-secret-key-not-used-for-anything
+      - name: pytest (Django apps + services)
+        run: python -m pytest -q
+      # live/ tests are stdlib unittest and don't match pytest's tests*.py pattern.
+      - name: live/ offline tests (executor + pilot cuts)
+        run: python -m unittest live.test_live live.test_pilot_cuts -v
