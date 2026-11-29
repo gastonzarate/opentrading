@@ -1,0 +1,814 @@
+{
+ "fees": {
+  "maker": 0.0002,
+  "taker": 0.0005
+ },
+ "pairs": {
+  "BTCUSDT": {
+   "all": {
+    "n_decisions": 2104,
+    "half_spread_pct": 0.0004,
+    "taker_oneway_pct": 0.0504,
+    "thr1": {
+     "fill_rate": 0.784,
+     "oneway_cost_pct": 0.0361,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.096,
+     "adverse_sel_60m_pct": 0.0152,
+     "missed_move_60m_pct": 0.0565
+    },
+    "thr5": {
+     "fill_rate": 0.899,
+     "oneway_cost_pct": 0.0338,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.1607,
+     "adverse_sel_60m_pct": 0.0132,
+     "missed_move_60m_pct": 0.1211
+    },
+    "thr15": {
+     "fill_rate": 0.946,
+     "oneway_cost_pct": 0.0323,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.2529,
+     "adverse_sel_60m_pct": 0.0118,
+     "missed_move_60m_pct": 0.2121
+    },
+    "tch1": {
+     "fill_rate": 0.957,
+     "oneway_cost_pct": 0.0232,
+     "cost_if_filled_pct": 0.0197,
+     "cost_if_chased_pct": 0.1029,
+     "adverse_sel_60m_pct": 0.0046,
+     "missed_move_60m_pct": 0.1098
+    },
+    "tch5": {
+     "fill_rate": 0.982,
+     "oneway_cost_pct": 0.0224,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.1711,
+     "adverse_sel_60m_pct": 0.0034,
+     "missed_move_60m_pct": 0.2005
+    },
+    "tch15": {
+     "fill_rate": 0.99,
+     "oneway_cost_pct": 0.0222,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.2684,
+     "adverse_sel_60m_pct": 0.002,
+     "missed_move_60m_pct": 0.2239
+    }
+   },
+   "extreme": {
+    "n_decisions": 211,
+    "half_spread_pct": 0.0004,
+    "taker_oneway_pct": 0.0504,
+    "thr1": {
+     "fill_rate": 0.898,
+     "oneway_cost_pct": 0.0333,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.1541,
+     "adverse_sel_60m_pct": 0.0143,
+     "missed_move_60m_pct": 0.1297
+    },
+    "thr5": {
+     "fill_rate": 0.941,
+     "oneway_cost_pct": 0.0361,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.2983,
+     "adverse_sel_60m_pct": 0.0157,
+     "missed_move_60m_pct": 0.2558
+    },
+    "thr15": {
+     "fill_rate": 0.962,
+     "oneway_cost_pct": 0.0356,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.4417,
+     "adverse_sel_60m_pct": 0.0159,
+     "missed_move_60m_pct": 0.414
+    },
+    "tch1": {
+     "fill_rate": 0.983,
+     "oneway_cost_pct": 0.0223,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.1844,
+     "adverse_sel_60m_pct": 0.0026,
+     "missed_move_60m_pct": 0.1762
+    },
+    "tch5": {
+     "fill_rate": 0.993,
+     "oneway_cost_pct": 0.0227,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.4619,
+     "adverse_sel_60m_pct": 0.0026,
+     "missed_move_60m_pct": 0.418
+    },
+    "tch15": {
+     "fill_rate": 0.993,
+     "oneway_cost_pct": 0.0234,
+     "cost_if_filled_pct": 0.0196,
+     "cost_if_chased_pct": 0.5519,
+     "adverse_sel_60m_pct": 0.0026,
+     "missed_move_60m_pct": 0.418
+    }
+   }
+  },
+  "ETHUSDT": {
+   "all": {
+    "n_decisions": 2104,
+    "half_spread_pct": 0.0007,
+    "taker_oneway_pct": 0.0507,
+    "thr1": {
+     "fill_rate": 0.838,
+     "oneway_cost_pct": 0.0351,
+     "cost_if_filled_pct": 0.0193,
+     "cost_if_chased_pct": 0.1169,
+     "adverse_sel_60m_pct": 0.0206,
+     "missed_move_60m_pct": 0.1102
+    },
+    "thr5": {
+     "fill_rate": 0.924,
+     "oneway_cost_pct": 0.0331,
+     "cost_if_filled_pct": 0.0193,
+     "cost_if_chased_pct": 0.1994,
+     "adverse_sel_60m_pct": 0.0128,
+     "missed_move_60m_pct": 0.1629
+    },
+    "thr15": {
+     "fill_rate": 0.958,
+     "oneway_cost_pct": 0.0324,
+     "cost_if_filled_pct": 0.0194,
+     "cost_if_chased_pct": 0.3324,
+     "adverse_sel_60m_pct": 0.0115,
+     "missed_move_60m_pct": 0.2791
+    },
+    "tch1": {
+     "fill_rate": 0.955,
+     "oneway_cost_pct": 0.0248,
+     "cost_if_filled_pct": 0.0194,
+     "cost_if_chased_pct": 0.1378,
+     "adverse_sel_60m_pct": 0.008,
+     "missed_move_60m_pct": 0.1815
+    },
+    "tch5": {
+     "fill_rate": 0.98,
+     "oneway_cost_pct": 0.0233,
+     "cost_if_filled_pct": 0.0194,
+     "cost_if_chased_pct": 0.2153,
+     "adverse_sel_60m_pct": 0.0033,
+     "missed_move_60m_pct": 0.1924
+    },
+    "tch15": {
+     "fill_rate": 0.989,
+     "oneway_cost_pct": 0.0234,
+     "cost_if_filled_pct": 0.0194,
+     "cost_if_chased_pct": 0.3783,
+     "adverse_sel_60m_pct": 0.0034,
+     "missed_move_60m_pct": 0.3551
+    }
+   },
+   "extreme": {
+    "n_decisions": 211,
+    "half_spread_pct": 0.0007,
+    "taker_oneway_pct": 0.0507,
+    "thr1": {
+     "fill_rate": 0.912,
+     "oneway_cost_pct": 0.0353,
+     "cost_if_filled_pct": 0.0192,
+     "cost_if_chased_pct": 0.2025,
+     "adverse_sel_60m_pct": 0.0269,
+     "missed_move_60m_pct": 0.2875
+    },
+    "thr5": {
+     "fill_rate": 0.962,
+     "oneway_cost_pct": 0.036,
+     "cost_if_filled_pct": 0.0192,
+     "cost_if_chased_pct": 0.4608,
+     "adverse_sel_60m_pct": 0.0263,
+     "missed_move_60m_pct": 0.6864
+    },
+    "thr15": {
+     "fill_rate": 0.979,
+     "oneway_cost_pct": 0.0337,
+     "cost_if_filled_pct": 0.0192,
+     "cost_if_chased_pct": 0.6961,
+     "adverse_sel_60m_pct": 0.0242,
+     "missed_move_60m_pct": 1.1471
+    },
+    "tch1": {
+     "fill_rate": 0.957,
+     "oneway_cost_pct": 0.0259,
+     "cost_if_filled_pct": 0.0193,
+     "cost_if_chased_pct": 0.1759,
+     "adverse_sel_60m_pct": 0.0126,
+     "missed_move_60m_pct": 0.3004
+    },
+    "tch5": {
+     "fill_rate": 0.986,
+     "oneway_cost_pct": 0.025,
+     "cost_if_filled_pct": 0.0193,
+     "cost_if_chased_pct": 0.4218,
+     "adverse_sel_60m_pct": 0.0092,
+     "missed_move_60m_pct": 0.6872
+    },
+    "tch15": {
+     "fill_rate": 0.988,
+     "oneway_cost_pct": 0.0243,
+     "cost_if_filled_pct": 0.0193,
+     "cost_if_chased_pct": 0.4458,
+     "adverse_sel_60m_pct": 0.0082,
+     "missed_move_60m_pct": 0.7459
+    }
+   }
+  },
+  "SOLUSDT": {
+   "all": {
+    "n_decisions": 2104,
+    "half_spread_pct": 0.0042,
+    "taker_oneway_pct": 0.0542,
+    "thr1": {
+     "fill_rate": 0.849,
+     "oneway_cost_pct": 0.0376,
+     "cost_if_filled_pct": 0.0159,
+     "cost_if_chased_pct": 0.159,
+     "adverse_sel_60m_pct": 0.019,
+     "missed_move_60m_pct": 0.1295
+    },
+    "thr5": {
+     "fill_rate": 0.934,
+     "oneway_cost_pct": 0.0349,
+     "cost_if_filled_pct": 0.0158,
+     "cost_if_chased_pct": 0.3074,
+     "adverse_sel_60m_pct": 0.0155,
+     "missed_move_60m_pct": 0.2811
+    },
+    "thr15": {
+     "fill_rate": 0.966,
+     "oneway_cost_pct": 0.0337,
+     "cost_if_filled_pct": 0.0158,
+     "cost_if_chased_pct": 0.5366,
+     "adverse_sel_60m_pct": 0.0134,
+     "missed_move_60m_pct": 0.4941
+    },
+    "tch1": {
+     "fill_rate": 0.939,
+     "oneway_cost_pct": 0.0264,
+     "cost_if_filled_pct": 0.0158,
+     "cost_if_chased_pct": 0.1893,
+     "adverse_sel_60m_pct": 0.006,
+     "missed_move_60m_pct": 0.1567
+    },
+    "tch5": {
+     "fill_rate": 0.974,
+     "oneway_cost_pct": 0.0252,
+     "cost_if_filled_pct": 0.0158,
+     "cost_if_chased_pct": 0.3802,
+     "adverse_sel_60m_pct": 0.005,
+     "missed_move_60m_pct": 0.3469
+    },
+    "tch15": {
+     "fill_rate": 0.986,
+     "oneway_cost_pct": 0.0255,
+     "cost_if_filled_pct": 0.0158,
+     "cost_if_chased_pct": 0.7245,
+     "adverse_sel_60m_pct": 0.0054,
+     "missed_move_60m_pct": 0.6885
+    }
+   },
+   "extreme": {
+    "n_decisions": 211,
+    "half_spread_pct": 0.0041,
+    "taker_oneway_pct": 0.0541,
+    "thr1": {
+     "fill_rate": 0.931,
+     "oneway_cost_pct": 0.0338,
+     "cost_if_filled_pct": 0.016,
+     "cost_if_chased_pct": 0.2751,
+     "adverse_sel_60m_pct": 0.0211,
+     "missed_move_60m_pct": 0.3402
+    },
+    "thr5": {
+     "fill_rate": 0.976,
+     "oneway_cost_pct": 0.0317,
+     "cost_if_filled_pct": 0.016,
+     "cost_if_chased_pct": 0.681,
+     "adverse_sel_60m_pct": 0.0198,
+     "missed_move_60m_pct": 0.9832
+    },
+    "thr15": {
+     "fill_rate": 0.981,
+     "oneway_cost_pct": 0.0324,
+     "cost_if_filled_pct": 0.016,
+     "cost_if_chased_pct": 0.8843,
+     "adverse_sel_60m_pct": 0.0191,
+     "missed_move_60m_pct": 1.1995
+    },
+    "tch1": {
+     "fill_rate": 0.964,
+     "oneway_cost_pct": 0.0261,
+     "cost_if_filled_pct": 0.016,
+     "cost_if_chased_pct": 0.3002,
+     "adverse_sel_60m_pct": 0.0093,
+     "missed_move_60m_pct": 0.3613
+    },
+    "tch5": {
+     "fill_rate": 0.993,
+     "oneway_cost_pct": 0.0232,
+     "cost_if_filled_pct": 0.0159,
+     "cost_if_chased_pct": 1.0394,
+     "adverse_sel_60m_pct": 0.0069,
+     "missed_move_60m_pct": 1.5314
+    },
+    "tch15": {
+     "fill_rate": 0.993,
+     "oneway_cost_pct": 0.0241,
+     "cost_if_filled_pct": 0.0159,
+     "cost_if_chased_pct": 1.1627,
+     "adverse_sel_60m_pct": 0.0069,
+     "missed_move_60m_pct": 1.5314
+    }
+   }
+  },
+  "BNBUSDT": {
+   "all": {
+    "n_decisions": 2104,
+    "half_spread_pct": 0.0024,
+    "taker_oneway_pct": 0.0524,
+    "thr1": {
+     "fill_rate": 0.822,
+     "oneway_cost_pct": 0.0359,
+     "cost_if_filled_pct": 0.0177,
+     "cost_if_chased_pct": 0.1196,
+     "adverse_sel_60m_pct": 0.0177,
+     "missed_move_60m_pct": 0.0923
+    },
+    "thr5": {
+     "fill_rate": 0.917,
+     "oneway_cost_pct": 0.0342,
+     "cost_if_filled_pct": 0.0177,
+     "cost_if_chased_pct": 0.2167,
+     "adverse_sel_60m_pct": 0.0157,
+     "missed_move_60m_pct": 0.1989
+    },
+    "thr15": {
+     "fill_rate": 0.954,
+     "oneway_cost_pct": 0.0334,
+     "cost_if_filled_pct": 0.0177,
+     "cost_if_chased_pct": 0.3608,
+     "adverse_sel_60m_pct": 0.0145,
+     "missed_move_60m_pct": 0.3509
+    },
+    "tch1": {
+     "fill_rate": 0.917,
+     "oneway_cost_pct": 0.0276,
+     "cost_if_filled_pct": 0.0178,
+     "cost_if_chased_pct": 0.1362,
+     "adverse_sel_60m_pct": 0.0085,
+     "missed_move_60m_pct": 0.1187
+    },
+    "tch5": {
+     "fill_rate": 0.962,
+     "oneway_cost_pct": 0.0271,
+     "cost_if_filled_pct": 0.0177,
+     "cost_if_chased_pct": 0.2621,
+     "adverse_sel_60m_pct": 0.0075,
+     "missed_move_60m_pct": 0.2437
+    },
+    "tch15": {
+     "fill_rate": 0.979,
+     "oneway_cost_pct": 0.0258,
+     "cost_if_filled_pct": 0.0177,
+     "cost_if_chased_pct": 0.3942,
+     "adverse_sel_60m_pct": 0.006,
+     "missed_move_60m_pct": 0.3787
+    }
+   },
+   "extreme": {
+    "n_decisions": 211,
+    "half_spread_pct": 0.0033,
+    "taker_oneway_pct": 0.0533,
+    "thr1": {
+     "fill_rate": 0.87,
+     "oneway_cost_pct": 0.0393,
+     "cost_if_filled_pct": 0.0167,
+     "cost_if_chased_pct": 0.1899,
+     "adverse_sel_60m_pct": 0.0682,
+     "missed_move_60m_pct": 0.4766
+    },
+    "thr5": {
+     "fill_rate": 0.931,
+     "oneway_cost_pct": 0.0429,
+     "cost_if_filled_pct": 0.0167,
+     "cost_if_chased_pct": 0.3976,
+     "adverse_sel_60m_pct": 0.0473,
+     "missed_move_60m_pct": 0.6857
+    },
+    "thr15": {
+     "fill_rate": 0.957,
+     "oneway_cost_pct": 0.0394,
+     "cost_if_filled_pct": 0.0168,
+     "cost_if_chased_pct": 0.5483,
+     "adverse_sel_60m_pct": 0.0356,
+     "missed_move_60m_pct": 0.8724
+    },
+    "tch1": {
+     "fill_rate": 0.912,
+     "oneway_cost_pct": 0.0333,
+     "cost_if_filled_pct": 0.0168,
+     "cost_if_chased_pct": 0.2049,
+     "adverse_sel_60m_pct": 0.0482,
+     "missed_move_60m_pct": 0.5351
+    },
+    "tch5": {
+     "fill_rate": 0.95,
+     "oneway_cost_pct": 0.0384,
+     "cost_if_filled_pct": 0.0168,
+     "cost_if_chased_pct": 0.4507,
+     "adverse_sel_60m_pct": 0.0374,
+     "missed_move_60m_pct": 0.7751
+    },
+    "tch15": {
+     "fill_rate": 0.972,
+     "oneway_cost_pct": 0.0345,
+     "cost_if_filled_pct": 0.0168,
+     "cost_if_chased_pct": 0.6387,
+     "adverse_sel_60m_pct": 0.0277,
+     "missed_move_60m_pct": 1.0564
+    }
+   }
+  },
+  "XRPUSDT": {
+   "all": {
+    "n_decisions": 2104,
+    "half_spread_pct": 0.0057,
+    "taker_oneway_pct": 0.0557,
+    "thr1": {
+     "fill_rate": 0.775,
+     "oneway_cost_pct": 0.0408,
+     "cost_if_filled_pct": 0.0146,
+     "cost_if_chased_pct": 0.1314,
+     "adverse_sel_60m_pct": 0.0198,
+     "missed_move_60m_pct": 0.0869
+    },
+    "thr5": {
+     "fill_rate": 0.889,
+     "oneway_cost_pct": 0.0385,
+     "cost_if_filled_pct": 0.0144,
+     "cost_if_chased_pct": 0.232,
+     "adverse_sel_60m_pct": 0.0147,
+     "missed_move_60m_pct": 0.1626
+    },
+    "thr15": {
+     "fill_rate": 0.937,
+     "oneway_cost_pct": 0.0372,
+     "cost_if_filled_pct": 0.0143,
+     "cost_if_chased_pct": 0.3786,
+     "adverse_sel_60m_pct": 0.0157,
+     "missed_move_60m_pct": 0.3197
+    },
+    "tch1": {
+     "fill_rate": 0.953,
+     "oneway_cost_pct": 0.0216,
+     "cost_if_filled_pct": 0.0143,
+     "cost_if_chased_pct": 0.1674,
+     "adverse_sel_60m_pct": -0.0002,
+     "missed_move_60m_pct": 0.1112
+    },
+    "tch5": {
+     "fill_rate": 0.978,
+     "oneway_cost_pct": 0.0203,
+     "cost_if_filled_pct": 0.0143,
+     "cost_if_chased_pct": 0.2835,
+     "adverse_sel_60m_pct": 0.0008,
+     "missed_move_60m_pct": 0.2872
+    },
+    "tch15": {
+     "fill_rate": 0.986,
+     "oneway_cost_pct": 0.02,
+     "cost_if_filled_pct": 0.0143,
+     "cost_if_chased_pct": 0.4223,
+     "adverse_sel_60m_pct": -0.0005,
+     "missed_move_60m_pct": 0.3665
+    }
+   },
+   "extreme": {
+    "n_decisions": 211,
+    "half_spread_pct": 0.0063,
+    "taker_oneway_pct": 0.0563,
+    "thr1": {
+     "fill_rate": 0.882,
+     "oneway_cost_pct": 0.0376,
+     "cost_if_filled_pct": 0.0139,
+     "cost_if_chased_pct": 0.2135,
+     "adverse_sel_60m_pct": 0.0105,
+     "missed_move_60m_pct": 0.1236
+    },
+    "thr5": {
+     "fill_rate": 0.955,
+     "oneway_cost_pct": 0.0334,
+     "cost_if_filled_pct": 0.0138,
+     "cost_if_chased_pct": 0.4498,
+     "adverse_sel_60m_pct": 0.0111,
+     "missed_move_60m_pct": 0.367
+    },
+    "thr15": {
+     "fill_rate": 0.974,
+     "oneway_cost_pct": 0.0397,
+     "cost_if_filled_pct": 0.0138,
+     "cost_if_chased_pct": 1.0085,
+     "adverse_sel_60m_pct": 0.0098,
+     "missed_move_60m_pct": 0.6011
+    },
+    "tch1": {
+     "fill_rate": 0.967,
+     "oneway_cost_pct": 0.0209,
+     "cost_if_filled_pct": 0.0137,
+     "cost_if_chased_pct": 0.2302,
+     "adverse_sel_60m_pct": -0.0134,
+     "missed_move_60m_pct": -0.2067
+    },
+    "tch5": {
+     "fill_rate": 0.995,
+     "oneway_cost_pct": 0.0156,
+     "cost_if_filled_pct": 0.0137,
+     "cost_if_chased_pct": 0.4065,
+     "adverse_sel_60m_pct": -0.0055,
+     "missed_move_60m_pct": 0.1635
+    },
+    "tch15": {
+     "fill_rate": 0.995,
+     "oneway_cost_pct": 0.0171,
+     "cost_if_filled_pct": 0.0137,
+     "cost_if_chased_pct": 0.7224,
+     "adverse_sel_60m_pct": -0.0055,
+     "missed_move_60m_pct": 0.1635
+    }
+   }
+  },
+  "DOGEUSDT": {
+   "all": {
+    "n_decisions": 2104,
+    "half_spread_pct": 0.0053,
+    "taker_oneway_pct": 0.0553,
+    "thr1": {
+     "fill_rate": 0.805,
+     "oneway_cost_pct": 0.0409,
+     "cost_if_filled_pct": 0.015,
+     "cost_if_chased_pct": 0.1478,
+     "adverse_sel_60m_pct": 0.0171,
+     "missed_move_60m_pct": 0.0916
+    },
+    "thr5": {
+     "fill_rate": 0.906,
+     "oneway_cost_pct": 0.039,
+     "cost_if_filled_pct": 0.0149,
+     "cost_if_chased_pct": 0.2699,
+     "adverse_sel_60m_pct": 0.0165,
+     "missed_move_60m_pct": 0.2073
+    },
+    "thr15": {
+     "fill_rate": 0.948,
+     "oneway_cost_pct": 0.0374,
+     "cost_if_filled_pct": 0.0148,
+     "cost_if_chased_pct": 0.4502,
+     "adverse_sel_60m_pct": 0.0133,
+     "missed_move_60m_pct": 0.338
+    },
+    "tch1": {
+     "fill_rate": 0.934,
+     "oneway_cost_pct": 0.0261,
+     "cost_if_filled_pct": 0.0149,
+     "cost_if_chased_pct": 0.1855,
+     "adverse_sel_60m_pct": 0.0079,
+     "missed_move_60m_pct": 0.1854
+    },
+    "tch5": {
+     "fill_rate": 0.967,
+     "oneway_cost_pct": 0.0257,
+     "cost_if_filled_pct": 0.0148,
+     "cost_if_chased_pct": 0.3448,
+     "adverse_sel_60m_pct": 0.0068,
+     "missed_move_60m_pct": 0.3491
+    },
+    "tch15": {
+     "fill_rate": 0.982,
+     "oneway_cost_pct": 0.0243,
+     "cost_if_filled_pct": 0.0148,
+     "cost_if_chased_pct": 0.5363,
+     "adverse_sel_60m_pct": 0.004,
+     "missed_move_60m_pct": 0.496
+    }
+   },
+   "extreme": {
+    "n_decisions": 211,
+    "half_spread_pct": 0.0052,
+    "taker_oneway_pct": 0.0552,
+    "thr1": {
+     "fill_rate": 0.903,
+     "oneway_cost_pct": 0.0398,
+     "cost_if_filled_pct": 0.0148,
+     "cost_if_chased_pct": 0.272,
+     "adverse_sel_60m_pct": 0.0194,
+     "missed_move_60m_pct": 0.2289
+    },
+    "thr5": {
+     "fill_rate": 0.953,
+     "oneway_cost_pct": 0.043,
+     "cost_if_filled_pct": 0.0148,
+     "cost_if_chased_pct": 0.6096,
+     "adverse_sel_60m_pct": 0.0076,
+     "missed_move_60m_pct": 0.2567
+    },
+    "thr15": {
+     "fill_rate": 0.972,
+     "oneway_cost_pct": 0.0351,
+     "cost_if_filled_pct": 0.0148,
+     "cost_if_chased_pct": 0.7307,
+     "adverse_sel_60m_pct": 0.0189,
+     "missed_move_60m_pct": 0.8235
+    },
+    "tch1": {
+     "fill_rate": 0.957,
+     "oneway_cost_pct": 0.0271,
+     "cost_if_filled_pct": 0.0148,
+     "cost_if_chased_pct": 0.3017,
+     "adverse_sel_60m_pct": 0.0132,
+     "missed_move_60m_pct": 0.4123
+    },
+    "tch5": {
+     "fill_rate": 0.981,
+     "oneway_cost_pct": 0.0288,
+     "cost_if_filled_pct": 0.0148,
+     "cost_if_chased_pct": 0.7521,
+     "adverse_sel_60m_pct": 0.0136,
+     "missed_move_60m_pct": 0.9729
+    },
+    "tch15": {
+     "fill_rate": 0.988,
+     "oneway_cost_pct": 0.0244,
+     "cost_if_filled_pct": 0.0148,
+     "cost_if_chased_pct": 0.8264,
+     "adverse_sel_60m_pct": 0.0138,
+     "missed_move_60m_pct": 1.5846
+    }
+   }
+  }
+ },
+ "files": [
+  "BTCUSDT-aggTrades-2023-06-14.zip",
+  "BTCUSDT-aggTrades-2023-12-13.zip",
+  "BTCUSDT-aggTrades-2024-06-12.zip",
+  "BTCUSDT-aggTrades-2024-12-11.zip",
+  "BTCUSDT-aggTrades-2025-06-11.zip",
+  "BTCUSDT-aggTrades-2025-12-10.zip",
+  "BTCUSDT-aggTrades-2026-03-11.zip",
+  "BTCUSDT-aggTrades-2026-05-13.zip",
+  "ETHUSDT-aggTrades-2023-06-14.zip",
+  "ETHUSDT-aggTrades-2023-12-13.zip",
+  "ETHUSDT-aggTrades-2024-06-12.zip",
+  "ETHUSDT-aggTrades-2024-12-11.zip",
+  "ETHUSDT-aggTrades-2025-06-11.zip",
+  "ETHUSDT-aggTrades-2025-12-10.zip",
+  "ETHUSDT-aggTrades-2026-03-11.zip",
+  "ETHUSDT-aggTrades-2026-05-13.zip",
+  "SOLUSDT-aggTrades-2023-06-14.zip",
+  "SOLUSDT-aggTrades-2023-12-13.zip",
+  "SOLUSDT-aggTrades-2024-06-12.zip",
+  "SOLUSDT-aggTrades-2024-12-11.zip",
+  "SOLUSDT-aggTrades-2025-06-11.zip",
+  "SOLUSDT-aggTrades-2025-12-10.zip",
+  "SOLUSDT-aggTrades-2026-03-11.zip",
+  "SOLUSDT-aggTrades-2026-05-13.zip",
+  "BNBUSDT-aggTrades-2023-06-14.zip",
+  "BNBUSDT-aggTrades-2023-12-13.zip",
+  "BNBUSDT-aggTrades-2024-06-12.zip",
+  "BNBUSDT-aggTrades-2024-12-11.zip",
+  "BNBUSDT-aggTrades-2025-06-11.zip",
+  "BNBUSDT-aggTrades-2025-12-10.zip",
+  "BNBUSDT-aggTrades-2026-03-11.zip",
+  "BNBUSDT-aggTrades-2026-05-13.zip",
+  "XRPUSDT-aggTrades-2023-06-14.zip",
+  "XRPUSDT-aggTrades-2023-12-13.zip",
+  "XRPUSDT-aggTrades-2024-06-12.zip",
+  "XRPUSDT-aggTrades-2024-12-11.zip",
+  "XRPUSDT-aggTrades-2025-06-11.zip",
+  "XRPUSDT-aggTrades-2025-12-10.zip",
+  "XRPUSDT-aggTrades-2026-03-11.zip",
+  "XRPUSDT-aggTrades-2026-05-13.zip",
+  "DOGEUSDT-aggTrades-2023-06-14.zip",
+  "DOGEUSDT-aggTrades-2023-12-13.zip",
+  "DOGEUSDT-aggTrades-2024-06-12.zip",
+  "DOGEUSDT-aggTrades-2024-12-11.zip",
+  "DOGEUSDT-aggTrades-2025-06-11.zip",
+  "DOGEUSDT-aggTrades-2025-12-10.zip",
+  "DOGEUSDT-aggTrades-2026-03-11.zip",
+  "DOGEUSDT-aggTrades-2026-05-13.zip"
+ ],
+ "pooled": {
+  "all": {
+   "n_decisions": 12624,
+   "half_spread_pct": 0.0031,
+   "taker_oneway_pct": 0.0531,
+   "thr1": {
+    "fill_rate": 0.812,
+    "oneway_cost_pct": 0.0377,
+    "cost_if_filled_pct": 0.017,
+    "cost_if_chased_pct": 0.1272,
+    "adverse_sel_60m_pct": 0.0183,
+    "missed_move_60m_pct": 0.0918
+   },
+   "thr5": {
+    "fill_rate": 0.912,
+    "oneway_cost_pct": 0.0356,
+    "cost_if_filled_pct": 0.017,
+    "cost_if_chased_pct": 0.2274,
+    "adverse_sel_60m_pct": 0.0147,
+    "missed_move_60m_pct": 0.183
+   },
+   "thr15": {
+    "fill_rate": 0.951,
+    "oneway_cost_pct": 0.0344,
+    "cost_if_filled_pct": 0.0169,
+    "cost_if_chased_pct": 0.3771,
+    "adverse_sel_60m_pct": 0.0134,
+    "missed_move_60m_pct": 0.3226
+   },
+   "tch1": {
+    "fill_rate": 0.942,
+    "oneway_cost_pct": 0.0249,
+    "cost_if_filled_pct": 0.017,
+    "cost_if_chased_pct": 0.1554,
+    "adverse_sel_60m_pct": 0.0058,
+    "missed_move_60m_pct": 0.1443
+   },
+   "tch5": {
+    "fill_rate": 0.974,
+    "oneway_cost_pct": 0.024,
+    "cost_if_filled_pct": 0.0169,
+    "cost_if_chased_pct": 0.2852,
+    "adverse_sel_60m_pct": 0.0044,
+    "missed_move_60m_pct": 0.2772
+   },
+   "tch15": {
+    "fill_rate": 0.985,
+    "oneway_cost_pct": 0.0235,
+    "cost_if_filled_pct": 0.0169,
+    "cost_if_chased_pct": 0.4627,
+    "adverse_sel_60m_pct": 0.0034,
+    "missed_move_60m_pct": 0.4282
+   }
+  },
+  "extreme": {
+   "n_decisions": 1266,
+   "half_spread_pct": 0.0033,
+   "taker_oneway_pct": 0.0533,
+   "thr1": {
+    "fill_rate": 0.899,
+    "oneway_cost_pct": 0.0365,
+    "cost_if_filled_pct": 0.0167,
+    "cost_if_chased_pct": 0.2132,
+    "adverse_sel_60m_pct": 0.0265,
+    "missed_move_60m_pct": 0.2661
+   },
+   "thr5": {
+    "fill_rate": 0.953,
+    "oneway_cost_pct": 0.0372,
+    "cost_if_filled_pct": 0.0167,
+    "cost_if_chased_pct": 0.453,
+    "adverse_sel_60m_pct": 0.0212,
+    "missed_move_60m_pct": 0.4975
+   },
+   "thr15": {
+    "fill_rate": 0.971,
+    "oneway_cost_pct": 0.036,
+    "cost_if_filled_pct": 0.0167,
+    "cost_if_chased_pct": 0.6776,
+    "adverse_sel_60m_pct": 0.0206,
+    "missed_move_60m_pct": 0.7938
+   },
+   "tch1": {
+    "fill_rate": 0.957,
+    "oneway_cost_pct": 0.0259,
+    "cost_if_filled_pct": 0.0167,
+    "cost_if_chased_pct": 0.2311,
+    "adverse_sel_60m_pct": 0.0117,
+    "missed_move_60m_pct": 0.3338
+   },
+   "tch5": {
+    "fill_rate": 0.983,
+    "oneway_cost_pct": 0.0256,
+    "cost_if_filled_pct": 0.0167,
+    "cost_if_chased_pct": 0.5425,
+    "adverse_sel_60m_pct": 0.0105,
+    "missed_move_60m_pct": 0.7991
+   },
+   "tch15": {
+    "fill_rate": 0.988,
+    "oneway_cost_pct": 0.0246,
+    "cost_if_filled_pct": 0.0167,
+    "cost_if_chased_pct": 0.6871,
+    "adverse_sel_60m_pct": 0.0089,
+    "missed_move_60m_pct": 1.0168
+   }
+  }
+ }
+}
