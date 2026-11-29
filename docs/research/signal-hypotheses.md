@@ -667,3 +667,15 @@ estrategias nuevas.
 
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
+
+## 4l. Ronda 4 — frecuencia (2026-11-29)
+
+Detalle y tablas en `docs/research/experiments-log.md`. Costos 0,14 % ida y vuelta + funding.
+
+- **#6 frecuencia (T-2)**, `research/exploit6/e6_frequency.py`: v6.2 da 0,39 ops/sem
+  (0,92 en 2022, 0,17 en 2024). Frenan common_z > 0,5 (33 % de los días) y BTC < SMA100 (43 %);
+  la condición de dispersión casi no filtra. Ojo: el código usa `disp_z < −0,25 O diff(disp) < 0`,
+  no AND. 8 variantes declaradas (N acumulado de la 6 = 18): 🟡 débiles; OOS verdadero
+  (desde 2026-08-11) de 1–12 trades. La canasta de 5 pares llega a 2 ops/sem con el mismo
+  trigger: dimensionamiento de la 6, no estrategia nueva.
+- **K2-11**: cierre de P&L sobre el perp en curso. **K1-08 / K3-01**: ⛔ sin datos (cuota Tardis).
