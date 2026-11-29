@@ -1,0 +1,44 @@
+{
+ "central": {
+  "sharpe": 0.919,
+  "pnl_pct": 181.38,
+  "trades": 8337,
+  "pnl_sin_2_mejores_pct": 143.11
+ },
+ "h0.8": {
+  "sharpe": 0.958,
+  "pnl_pct": 183.7,
+  "trades": 9321,
+  "pnl_sin_2_mejores_pct": 140.6
+ },
+ "h1.2": {
+  "sharpe": 0.898,
+  "pnl_pct": 177.2,
+  "trades": 7678,
+  "pnl_sin_2_mejores_pct": 133.39
+ },
+ "tv0.8": {
+  "sharpe": 0.919,
+  "pnl_pct": 145.11,
+  "trades": 8337,
+  "pnl_sin_2_mejores_pct": 114.48
+ },
+ "tv1.2": {
+  "sharpe": 0.916,
+  "pnl_pct": 216.87,
+  "trades": 8337,
+  "pnl_sin_2_mejores_pct": 170.93
+ },
+ "cap1.6": {
+  "sharpe": 0.915,
+  "pnl_pct": 180.36,
+  "trades": 8337,
+  "pnl_sin_2_mejores_pct": 142.08
+ },
+ "cap2.4": {
+  "sharpe": 0.919,
+  "pnl_pct": 181.38,
+  "trades": 8337,
+  "pnl_sin_2_mejores_pct": 143.11
+ }
+}

@@ -818,3 +818,25 @@ Pre-registro `research/round4_hf/PREREG_7.md` (commit b69f41b, antes de correr).
 - Ninguna cumple: WF ≥ 0,5 falla en todas; DSR ≤ 0,21. R6d es la mejor (Sharpe IS 0,90 con maker) pero la ganancia es de 2020-21 y el neto/trade (0,14%) no llega a 3 × costo.
 - Aprendizaje: bajar el costo de 0,14% a 0,075% RT no rescata ideas cuyo bruto es < 0,25%/trade: el problema era el bruto inestable, no solo el costo. El costo maker sí importa para las que ya tienen edge (H20: su pata A ya usa límite).
 - N acumulado de la empresa para la próxima idea: **≥ 473**.
+
+## Ronda 8 · familias nunca probadas (@quant, T-31) — 2026-11-29 · 0 candidatas §5.1, 1 débil (F1, la mejor de las rondas HF)
+Pre-registro `research/round4_hf/PREREG_8.md` (commit 606eec6, antes de correr). Código `run_round8.py`, `robust_8.py`;
+resultados `out/results_8.json`, `out/robust_8_F1.json`, series `out/daily_8_F*.csv`. 6 pares USDT-M, velas 4h, IS 2020-01 → 2026-05,
+WF 730/182 desde 2022, OOS 2026-06-01 → 2026-11-28 (contaminado por régimen conocido, no decide).
+Costo principal: maker 0,075 % RT en F1, F2, F4 (decisión al cierre de barra 4h, sin urgencia: post-only); taker medido 0,106 % RT en F3 (ruptura).
+**N nuevo = 8 + 6 de ±20 % de F1 = 14; N acumulado 496 → 510** (el DSR de abajo usa 504; con 510 baja < 0,01).
+
+| id | familia | trades IS | ops/sem (IS · últ. 90 d) | neto/unidad (principal · 0,14 %) | Sharpe IS | maxDD | WF SR | costos×2 PnL | DSR v2 | corr 6 · X7 · R7c | bull/bear PnL | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 | TSMOM 1/3/7/14 d + vol target, long/short (a=0,5) | 8.337 | 24,9 · 24,3 | +0,24 % · +0,17 % | 0,92 | −29,6 % | **0,506** | +121 % | 0,23 | 0,00 · 0,20 · 0,10 | +162 % / +19 % | 667 tr, +11,0 %, SR 0,64 | **débil**: falla solo DSR (pide ≈ SR 1,2 para 0,50) |
+| F2 | pares ETH/BTC, SOL/ETH, SOL/BTC, BNB/BTC, z ±2 | 431 | 1,3 · 1,2 | +0,59 % · +0,47 % | 0,46 | −21,6 % | 0,15 | +39 % | 0,03 | 0,05 · 0,05 · 0,04 | +40 % / +11 % | 30 tr, +1,6 % | débil (WF < 0,5, < 2 ops/sem) |
+| F3 | ruptura Bollinger tras compresión p≤10 % | 1.240 | 3,7 · 2,6 | +0,23 % · +0,20 % | 0,42 | −34,5 % | 0,33 | +26 % (H2 −4 %) | 0,02 | 0,02 · 0,04 · 0,04 | +57 % / −9 % | 89 tr, +7,3 % | débil (WF < 0,5; solo gana en bull) |
+| F4 | rotación BTC vs canasta alts por ret 7 d, x=6 % | 326 | 1,0 · 0,1 | +0,48 % · +0,35 % | 0,90 | −5,5 % | 0,23 | +18 % | 0,21 | 0,02 · 0,16 · −0,07 | +20 % / +6 % | 3 tr, −0,3 % | débil (WF < 0,5, no dispara hoy) |
+
+**±20 % de F1** (maker): horizontes ×0,8 SR 0,96, ×1,2 SR 0,90; vol objetivo ±20 % SR 0,92; tope 1,6/2,4 SR 0,92. Ninguna celda cambia de signo;
+peor ≥ 97 % del central. PnL sin los 2 mejores trades +143 %. El umbral a solo tiene dos valores posibles (0,5 y 1,0, la grilla).
+Mitades F1: H1 +136 %, H2 +46 %: decae pero sigue positiva. En bear gana poco (+19 % en IS) pero opera igual (24 ops/sem).
+
+**Conclusión.** Ninguna pasa §5.1: no hay ficha ni tarea a @validacion. F1 es la primera señal HF con WF ≥ 0,5, robusta, ≥ 2 ops/sem
+hoy y sin correlación con la 6, X7 ni R7c; le falta Sharpe (0,92 vs ≈ 1,2 que pide el DSR con N 504). Queda en observación, sin ajustar
+nada sobre ella (cualquier cambio sería ensayo nuevo y subiría N).
