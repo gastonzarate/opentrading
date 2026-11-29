@@ -733,3 +733,27 @@ resultado pasa a depender de cortos sobre memecoins que entran al top-25 por vol
 viene de ahí y la mitad 2 del IS cae a +24 %. El PnL de T-9 era en buena parte sesgo de supervivencia del pool. Sobre el pool
 de 40 recortado a octubre, el OOS de T-9 (+47 %) se vuelve −8,5 %: casi todo vino de noviembre. La precisión de z (pool vs
 universo) mueve el WF SR de 1,14 a 0,93. X2 (control) se cae del todo con deslistados (WF SR 0,06).
+
+## Ronda 7 — carry líquido top-15 con deslistados (T-20, 2026-11-29) · 0 edge, 1 débil (R7c), 3 refutadas, 3 pendientes de datos
+
+Pre-registro `research/round7/PREREG_7.md` (commit cd9da2e, antes de correr). Runner `research/round7/run_round7.py`.
+Universo: 923 perps USDT-M de data.binance.vision con deslistados; top-15 por quote volume 90 d con ≥ 365 d de historia
+(78 símbolos pasan alguna vez). 0,14 % RT + funding. IS 2020-01→2026-05; WF 730/182 desde 2022; OOS 2026-06→10 (contaminado).
+2 variantes por idea (L funding 7/14 d), N nuevo 8 corridas de 14 pre-registradas → N acumulado 444 (se declara el total pre-registrado).
+DSR con la fórmula de §2.1, σ entre variantes 0,71 (ronda 5) y N bruto 444; con N = 422 el umbral ya era Sharpe IS ≈ 1,67.
+
+| id | regla | ops/sem IS / últ. 90 d | Sharpe IS | Sharpe IS en bear | WF PnL/SR | WF costos×2 | OOS PnL/SR | DSR N=444 | corr 6 | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R7a | carry neutral 3/3 top-15 | 2,61 / 3,89 | 0,77 | 0,59 | +18 % / 0,14 | +7 % / 0,06 | −25 % / −2,20 | 0,00 | −0,01 | refutada (WF < 0,5; pierde OOS) |
+| R7b | R7a si spread ≥ 10 % anual | 2,23 / 2,02 | 0,66 | 0,51 | −36 % / −0,31 | −23 % | −33 % / −3,41 | 0,00 | −0,01 | refutada |
+| R7c | short 3 alts de funding alto (≥ 5 % anual) + long BTC mismo nocional | 1,67 / 2,33 | 0,87 | 2,16 | +93 % / 1,20 | +84 % / 1,08 | −4,5 % / −0,53 | 0,003 | 0,01 | **débil** (pasa WF, costos×2, ops, corr; falla DSR) |
+| R7d | R7a solo con BTC < SMA200 | 1,25 / 0,54 | 0,33 | 0,55 | −36 % / −0,35 | −46 % | −32 % / −3,58 | 0,00 | −0,01 | refutada |
+| R7e | base spot-perp (premium index) | — | | | | | | | | sin datos (se baja en el próximo run) |
+| R7f | OI cross-section | — | | | | | | | | sin datos (se baja en el próximo run) |
+| R7g | funding Binance − Bybit | — | | | | | | | | sin datos (se baja en el próximo run) |
+
+Lecturas:
+- El carry puro neutral en perps líquidos no sobrevive al WF: la pata long pierde por precio (−44 % en WF) y el funding (+42 %) no alcanza.
+- R7c gana sobre todo por precio de la pata short (+75 % de +93 % en WF), no por funding (+5 %): es un trade alt/BTC
+  (dominancia) disparado por funding alto. Sharpe 2,16 en días bear del IS, pero OOS jun→oct −4,5 %. DSR 0,003: no entra a §5.1.
+- El filtro ≥ 365 d no saca todas las memecoins del top-15 (en oct-2026: 1000PEPE, AKE, BANK). Falta medir cuánto de R7c viene de ellas.
