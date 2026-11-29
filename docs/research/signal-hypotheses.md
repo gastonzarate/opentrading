@@ -709,3 +709,26 @@ sin reinicio por ronda. Máximo esperado por azar ≈ 1,04 anual; hace falta Sha
 Veredictos sin cambio: las tres siguen **débiles** (falla DSR). La regla vuelve el umbral alcanzable, pero cada variante nueva sube N para siempre.
 Consecuencia para la ronda 5: pocas hipótesis pre-registradas con Sharpe IS esperado ≥ 1,6 y grillas chicas; calcular N efectivo
 (clústeres con correlación diaria > 0,5) de las 137 y publicarlo.
+
+#### N efectivo de las 137 variantes de la ronda 4 (CRITERIO v1.1 §2.1) — 2026-11-29
+Código: `research/round4_hf/neff.py` (re-simula la serie diaria IS 2020-01-01 → 2026-05-31 de las 137 con los mismos runners;
+no toca el OOS). Salida: `out/neff.json` (agrupamiento completo). Correlación diaria entre variantes: mediana 0,02, p90 0,33,
+5,3% de las parejas > 0,5. Ninguna variante sin trades en IS.
+
+| método (corte corr. > 0,5) | N efectivo | máximo esperado por azar (anual) | Sharpe IS para DSR 0,90 |
+|---|---|---|---|
+| bruto | 137 | 1,04 | ≈1,55 |
+| **complete linkage** (todas las parejas del clúster > 0,5) — el que se declara | **40** | 0,86 | ≈1,37 |
+| average linkage | 26 | 0,80 | ≈1,30 |
+| participation ratio de autovalores (referencia) | 18 | 0,73 | ≈1,25 |
+
+DSR v1.1 (T = 2.343 días IS, skew/curtosis de cada serie) de las mejores:
+
+| variante | Sharpe IS | N=137 | N_ef=40 | N_ef=26 | N_ef=18 |
+|---|---|---|---|---|---|
+| H1b k=3,5 h=24 | 1,19 | 0,65 | 0,81 | 0,86 | 0,89 |
+| H1m o=0,3% | 1,10 | 0,56 | 0,76 | 0,82 | 0,86 |
+| H12 k=3 h=24 | 0,95 | 0,42 | 0,57 | 0,63 | 0,68 |
+
+Ninguna llega a 0,90 ni con el N efectivo más bajo. Veredictos sin cambio (débiles). H1b, H1m y H12 quedan en clústeres distintos
+(corr. 0,49 / 0,45 / 0,23). Siguiente: ronda 5 HF pre-registrada en `research/round4_hf/PREREG_5hf.md` (3 variantes, N=140).
