@@ -47,3 +47,25 @@ Tabla 1 del paper leída después de correr (debí leerla antes): horas de apert
 Coinbase 9:40, Kraken 9:15 (14:00-14:40 UTC). La apertura declarada (14:30 UTC) cae dentro del rango; la variante de robustez 14:00 UTC
 (= Bitstamp/CEX.IO) ya estaba corrida: L1a Sharpe −4,86, neto −0,128 %/trade; L1c −3,37. L1b no usa la apertura. El veredicto no cambia.
 No se agregan reglas ni N.
+
+## L17 · Bouri, Lau, Saeed, Wang y Zhao (2021), IRFA 76:101784 (commit antes de correr, 2026-11-29 23:25)
+Fuente: versión aceptada (KAR Kent), ec. (1)-(5), §4 (procedimiento rolling) y §5 pasos 1-5.
+
+Fijado por el paper:
+- Activo BTC (Bitstamp spot en el paper). Acá **BTCUSDT perpetuo**. Día = 00:00-24:00 UTC (el paper usa días de 290 puntos de 5 min sin hora de corte distinta).
+- CIDR y_t(u) = 100·(log P_t(u) − log P_t(0)).
+- FPCA en una ventana móvil de **S = 182 días** (t−181 … t), K = mínimo número de componentes que explica **≥ 90 %** de la varianza.
+- **FPAR**: para cada score, Ljung-Box; si rechaza independencia al 5 %, AR(1) y pronóstico a 1 día; si no, score pronosticado = 0 (curva = media funcional).
+- Pronóstico ŷ_{t+1}(u) = μ(u) + Σ θ̂_j φ_j(u). u_min = argmin ŷ; u_max = argmax de ŷ truncada antes de u_min. Long en u_min, salida en u_max, el mismo día. **Solo long** (restricción del paper). Si u_max = u_min: no opera.
+- Es **una regla** (FPAR, S=182, la principal del paper): **N += 1**. No corro Fmean, FPES ni S=365 (no se eligen ni se suman).
+
+Declarado por mí (el paper no lo fija para estos datos):
+- Grilla **15 min** (no tengo 5 min en `round4_data.pkl`): 97 puntos por día, P(k) = open de la vela 15m k (k = 0 … 95) y P(96) = open de las 00:00 del día siguiente.
+- Ljung-Box con **lag 1** (default de `Box.test` en R, que es lo que usa el paper).
+- AR(1) por OLS con constante sobre los scores de la ventana.
+- Ejecución: entrada al open de la vela u_min, salida al open de la vela u_max (harness `trades_from_signals`, señal en la vela anterior). Funding real si la posición cruza 08/16 UTC.
+- Tamaño 1× nocional. Costos como el marco común (0,14 % RT principal; la entrada/salida a hora fija no permite esperar un límite).
+- Robustez ±20 % (no elige): S = 146 y S = 218.
+- Ops/sem esperadas ≈ 6-7. Expectativa escrita antes de correr: **refutada** (el paper con 0,03 % de fee ya pierde un tercio del Sharpe; su curva se aplana después de 2017).
+
+N vigente tras L17: **514**. N §2.2-bis (reglas corridas del registro): **4** (L1a, L1b, L1c, L17); se reporta además con 18 (filas del registro) como cota conservadora.
