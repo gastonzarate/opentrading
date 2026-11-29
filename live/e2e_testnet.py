@@ -55,7 +55,7 @@ def main():
     st = e.load()
     st["cash"] += 60.0
     e.save(st)
-    e.rearm()
+    e.rearm(ref="e2e-testnet")  # tras C1 el rearm exige referencia (CRITERIO §7.2)
     r = e.tick(rebalance=True, weights={"LTCUSDT": 0.3, "LINKUSDT": -0.3})
     assert r["reconcile"]["ok"] and len(r["positions"]) == 2
     ok, r = e.kill()

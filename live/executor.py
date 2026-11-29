@@ -13,8 +13,13 @@ Límites (todos en la configuración, por estrategia):
   capital_usd          capital asignado fijo; el equity se mide sobre esto, no sobre el wallet.
   max_leverage         nocional bruto <= capital * max_leverage (se escalan los pesos); también se fija en el exchange.
   max_order_usd        tamaño máximo por orden; las órdenes más grandes se parten.
-  max_drawdown_pct     corte si equity/capital - 1 <= -X (desde el inicio). @validacion: 1,5x la peor racha del backtest.
-  max_daily_loss_pct   corte si equity/equity_inicio_del_día_UTC - 1 <= -X.
+  max_drawdown_pct     C1: corte si el drawdown pico a valle del equity <= -X. @validacion: 1,5x |maxDD| del backtest.
+  max_daily_loss_pct   C2: corte si equity/equity_inicio_del_día_UTC - 1 <= -X.
+  pilot_limits         {"file": "research/validation/pilot_limits.json", "id": "E6"}: toma C1/C2 (gana el más
+                       estricto contra la config) y sr_p_daily de la entrada de la estrategia (CRITERIO v2.2 §7).
+  shadow_csv           CSV de la sombra (date,pnl_shadow,ops_shadow) para C3b/C3c. sr_p_daily: Sharpe diario para C4.
+Cortes C3a (slippage), C3b (PnL vs sombra), C3c (ops vs sombra), C3d (estado sin confirmar), C4 (futilidad) en
+live/pilot_cuts.py; C5 (tope del piloto entero) en live/pilot.py.
 Corte = cierra todas las posiciones de la estrategia con reduceOnly, escribe var/KILLED y no vuelve a operar hasta
 `rearm` (que solo hace una persona).
 """
@@ -26,6 +31,7 @@ import math
 import os
 import sys
 
+from live import pilot_cuts as pc
 from live.brokers import MAINNET, TESTNET, BinanceFutures, BrokerError
 
 DAY_MS = 86_400_000
@@ -34,6 +40,7 @@ DEFAULTS = {
     "capital_usd": 500.0, "max_leverage": 2.0, "max_order_usd": 250.0, "max_drawdown_pct": None,
     "max_daily_loss_pct": None, "reconcile_tol_pct": 0.02, "allow_mainnet": False, "slippage_assumed_pct": 0.07,
     "symbols": None, "strategy": None, "strategy_args": {},
+    "pilot_limits": None, "shadow_csv": None, "sr_p_daily": None,
 }
 
 
@@ -51,6 +58,10 @@ def load_config(path):
     cfg.update(_read_json(path))
     cfg["_path"] = os.path.abspath(path)
     cfg.setdefault("var_dir", os.path.join(os.path.dirname(cfg["_path"]), "..", "var", cfg.get("name", "x")))
+    try:
+        pc.apply_limits(cfg)
+    except (pc.LimitsError, OSError) as e:
+        raise ConfigError(str(e)) from e
     validate(cfg)
     return cfg
 
@@ -69,6 +80,9 @@ def validate(cfg):
         if not cfg["allow_mainnet"] or armed != cfg["name"]:
             raise ConfigError("mainnet bloqueado: requiere allow_mainnet=true en la configuración y "
                               f"OPENTRADING_LIVE_ARMED={cfg['name']} en el entorno (puesta en real aprobada)")
+        missing = [k for k in ("pilot_limits", "shadow_csv", "sr_p_daily") if cfg.get(k) in (None, "")]
+        if missing:
+            raise ConfigError(f"mainnet requiere {missing}: sin ellos no se pueden aplicar C1-C4 de CRITERIO §7.2")
     elif cfg["base_url"].rstrip("/") != TESTNET:
         raise ConfigError(f"base_url desconocida: {cfg['base_url']}")
 
@@ -109,11 +123,17 @@ class Executor:
         p = self.path("state.json")
         if os.path.exists(p):
             with open(p) as f:
-                return json.load(f)
+                st = json.load(f)
+            for k, v in (("days", {}), ("today_ops", 0), ("slips_bps", []), ("unconfirmed", 0),
+                         ("mismatch_rebalances", 0), ("cut_code", None)):
+                st.setdefault(k, v)
+            return st
         c = float(self.cfg["capital_usd"])
         return {"capital": c, "cash": c, "pos": {}, "day": None, "day_start_equity": c, "peak": c,
                 "last_funding_ms": int(self.now_fn().timestamp() * 1000), "killed": False, "kill_reason": None,
-                "fees_total": 0.0, "funding_total": 0.0, "slippage_total": 0.0, "history": []}
+                "fees_total": 0.0, "funding_total": 0.0, "slippage_total": 0.0, "history": [],
+                "days": {}, "today_ops": 0, "slips_bps": [], "unconfirmed": 0, "mismatch_rebalances": 0,
+                "cut_code": None}
 
     def save(self, st):
         p = self.path("state.json")
@@ -140,6 +160,7 @@ class Executor:
         slip = (avg - mid) / mid * (1 if q > 0 else -1)
         st["fees_total"] += fill["fee"]
         st["slippage_total"] += abs(q) * mid * slip
+        st["slips_bps"] = (st["slips_bps"] + [round(slip * 1e4, 4)])[-100:]
         return slip
 
     def marks(self, st, extra=()):
@@ -207,6 +228,7 @@ class Executor:
             if not self.b.positions().get(s):
                 st["pos"].pop(s, None)
         st["killed"], st["kill_reason"] = True, reason
+        st["cut_code"] = reason.split()[0] if reason[:1] == "C" else None
         with open(self.path("KILLED"), "w") as f:
             f.write(f"{self.now_fn().isoformat()} {reason}\n")
         rec["killed"], rec["kill_reason"], rec["kill_errors"] = True, reason, errors
@@ -253,16 +275,39 @@ class Executor:
         return out
 
     def check_limits(self, st, eq, rec):
-        dd = eq / st["capital"] - 1
+        st["peak"] = max(st["peak"], eq)
+        dd = eq / st["peak"] - 1  # C1: pico a valle (CRITERIO §7.2), marcado a mercado y neto de costos
         day = eq / st["day_start_equity"] - 1
-        rec.update({"drawdown_pct": round(dd * 100, 4), "day_return_pct": round(day * 100, 4)})
+        rec.update({"drawdown_pct": round(dd * 100, 4), "day_return_pct": round(day * 100, 4),
+                    "pnl_from_start_pct": round((eq / st["capital"] - 1) * 100, 4)})
         if os.path.exists(self.path("KILL")):
             return "KILL manual"
         if dd <= -self.cfg["max_drawdown_pct"]:
-            return f"drawdown {dd:.2%} <= -{self.cfg['max_drawdown_pct']:.2%}"
+            return f"C1 drawdown {dd:.2%} <= -{self.cfg['max_drawdown_pct']:.2%}"
         if day <= -self.cfg["max_daily_loss_pct"]:
-            return f"pérdida diaria {day:.2%} <= -{self.cfg['max_daily_loss_pct']:.2%}"
-        return None
+            return f"C2 pérdida diaria {day:.2%} <= -{self.cfg['max_daily_loss_pct']:.2%}"
+        rules = self.cfg.get("rules") or pc.RULES_DEFAULT
+        return pc.c3a_slippage(st["slips_bps"], rules["deviation"]) or pc.c3d_state(
+            max(st["unconfirmed"], st["mismatch_rebalances"]), rules)
+
+    def close_day(self, st, eq0, today):
+        """Cierra el día UTC anterior en st["days"] y mira los cortes diarios/semanales (C3b, C3c, C4)."""
+        reason = None
+        if st["day"] is not None:
+            st["days"][st["day"]] = {"ret": round((eq0 - st["day_start_equity"]) / st["capital"], 8),
+                                     "ops": st["today_ops"]}
+            rules = self.cfg.get("rules") or pc.RULES_DEFAULT
+            shadow = pc.read_shadow(self.cfg.get("shadow_csv"))
+            if shadow is None:
+                if self.cfg.get("shadow_csv"):
+                    self.log(f"AVISO sin datos de la sombra en {self.cfg['shadow_csv']}: C3b/C3c no se evalúan hoy")
+            else:
+                dev = rules["deviation"]
+                reason = (pc.c3b_pnl_vs_shadow(st["days"], shadow, st["capital"], dev)
+                          or pc.c3c_ops_vs_shadow(st["days"], shadow, dev))
+            reason = reason or pc.c4_futility(st["days"], self.cfg.get("sr_p_daily"), rules)
+        st["day"], st["day_start_equity"], st["today_ops"] = today, eq0, 0
+        return reason
 
     def tick(self, rebalance=False, weights=None):
         now = self.now_fn()
@@ -275,14 +320,35 @@ class Executor:
             self.log(f"APAGADA ({st.get('kill_reason')}): no opera. Para volver: rearm (lo decide la persona)")
             rec.update({"killed": True, "kill_reason": st.get("kill_reason")})
             return rec
-        funding = self.collect_funding(st)
-        marks = self.marks(st)
+        try:
+            funding = self.collect_funding(st)
+            marks = self.marks(st)
+            ex_pos = self.b.positions()
+        except BrokerError as e:  # C3d: el bot no puede confirmar su estado
+            st["unconfirmed"] += 1
+            self.log(f"ALERTA estado sin confirmar ({st['unconfirmed']} ciclos): {e}")
+            reason = pc.c3d_state(st["unconfirmed"], self.cfg.get("rules") or pc.RULES_DEFAULT)
+            if reason:
+                try:
+                    self.flatten(st, rec, reason)
+                except BrokerError as e2:  # no se pudo cerrar: queda apagada igual y el KILL se reintenta a mano
+                    st["killed"], st["kill_reason"], st["cut_code"] = True, reason, "C3d"
+                    with open(self.path("KILLED"), "w") as f:
+                        f.write(f"{now.isoformat()} {reason} (cierre falló: {e2})\n")
+                    rec.update({"killed": True, "kill_reason": reason, "kill_errors": [str(e2)]})
+                    self.log(f"ERROR al cerrar tras C3d: {e2}. Correr kill cuando vuelva el exchange")
+            self.save(st)
+            return rec
+        st["unconfirmed"] = 0
+        rec["exchange_positions"] = {s: q for s, q in ex_pos.items()
+                                     if not self.cfg["symbols"] or s in self.cfg["symbols"]}
         eq0 = self.equity(st, marks)
-        if st["day"] != today:  # nuevo día UTC: el tope diario se mide desde aquí
-            st["day"], st["day_start_equity"] = today, eq0
+        day_reason = None
+        if st["day"] != today:  # nuevo día UTC: se cierra el anterior y el tope diario se mide desde aquí
+            day_reason = self.close_day(st, eq0, today)
         rec.update({"equity_before": round(eq0, 4), "funding": {s: round(v, 6) for s, v in funding.items()},
                     "funding_total": round(sum(funding.values()), 6)})
-        reason = self.check_limits(st, eq0, rec)
+        reason = self.check_limits(st, eq0, rec) or day_reason
         if reason:
             self.flatten(st, rec, reason)
         elif rebalance:
@@ -300,6 +366,7 @@ class Executor:
                 dq = tgt - cur
                 if abs(dq) * self.b.mid(s) < 1e-9 or abs(dq) < self.b.meta(s)["step"] - 1e-12:
                     continue
+                st["today_ops"] += 1  # una operación = un símbolo que cambia en el rebalanceo (como la sombra)
                 reduce = bool(cur) and abs(tgt) < abs(cur) and cur * dq < 0
                 if reduce:
                     self.send(st, s, dq, True, rec)
@@ -307,6 +374,8 @@ class Executor:
                     self.b.set_leverage(s, max(1, math.ceil(self.cfg["max_leverage"])))
                     self.send(st, s, dq, False, rec)
             rec["reconcile"] = self.reconcile(st, tq)
+            # C3d: un descuadre que sigue en el rebalanceo siguiente corta (lo mira check_limits abajo)
+            st["mismatch_rebalances"] = 0 if rec["reconcile"]["ok"] else st["mismatch_rebalances"] + 1
             # el corte también se mira después de operar (comisiones + slippage pueden cruzar el umbral)
             eq1 = self.equity(st, self.marks(st))
             reason = self.check_limits(st, eq1, rec)
@@ -314,6 +383,7 @@ class Executor:
                 self.flatten(st, rec, reason)
         eq = self.equity(st, self.marks(st))
         st["peak"] = max(st["peak"], eq)
+        rec["cut_code"] = st.get("cut_code") if rec["killed"] else None
         cost = rec["fees"] + rec["slippage_cost"]
         rec.update({
             "equity": round(eq, 4), "pnl_net_total": round(eq - st["capital"], 4),
@@ -363,9 +433,23 @@ class Executor:
         self.save(st)
         return ok, rec
 
-    def rearm(self):
+    def rearm(self, ref=None):
+        """Vuelve a encender. Tras un corte C1-C5 exige `ref` (aprobación o decisión de la persona, p. ej. #a-12):
+        C1/C4 no se reintentan en el piloto, C3 pide 1 semana de paper limpia + aprobación nueva, C5 decisión nueva."""
         st = self.load()
-        st["killed"], st["kill_reason"] = False, None
+        code = st.get("cut_code")
+        if code and not ref:
+            rule = "no se reintenta en este piloto" if code in pc.NO_RETRY else "pide una aprobación nueva"
+            raise ConfigError(f"rearm bloqueado: el corte fue {code} ({st.get('kill_reason')}); {rule}. "
+                              "Pasar --ref con la aprobación/decisión de la persona")
+        if os.path.exists(self.path("PILOT_KILLED")) and not ref:
+            raise ConfigError("rearm bloqueado: el piloto entero está cortado (C5); requiere --ref")
+        if ref:
+            self.log(f"REARM tras {code or 'KILL'} con referencia {ref}")
+        if os.path.exists(self.path("PILOT_KILLED")):
+            os.remove(self.path("PILOT_KILLED"))
+        st["killed"], st["kill_reason"], st["cut_code"] = False, None, None
+        st["unconfirmed"] = st["mismatch_rebalances"] = 0
         for f in ("KILL", "KILLED"):
             if os.path.exists(self.path(f)):
                 os.remove(self.path(f))
@@ -379,8 +463,9 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("tick")
     t.add_argument("--rebalance", action="store_true")
-    for c in ("kill", "status", "reconcile", "rearm"):
+    for c in ("kill", "status", "reconcile"):
         sub.add_parser(c)
+    sub.add_parser("rearm").add_argument("--ref", help="aprobación o decisión de la persona (obligatoria tras C1-C5)")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
     ex = Executor(cfg, make_broker(cfg))
@@ -395,13 +480,16 @@ def main(argv=None):
         sys.exit(0 if ok else 1)
     elif a.cmd == "status":
         st = ex.load()
-        print(json.dumps({k: st[k] for k in ("capital", "cash", "pos", "killed", "kill_reason", "fees_total",
-                                              "funding_total", "slippage_total")}, indent=1))
+        print(json.dumps({k: st.get(k) for k in ("capital", "cash", "pos", "peak", "killed", "kill_reason", "cut_code",
+                                                  "fees_total", "funding_total", "slippage_total", "unconfirmed",
+                                                  "mismatch_rebalances")}, indent=1))
+        print(json.dumps({"limits": {k: cfg.get(k) for k in ("max_drawdown_pct", "max_daily_loss_pct", "sr_p_daily",
+                                                              "shadow_csv", "limits_source")}}, indent=1))
     elif a.cmd == "reconcile":
         r = ex.reconcile(ex.load())
         sys.exit(0 if r["ok"] else 2)
     elif a.cmd == "rearm":
-        ex.rearm()
+        ex.rearm(a.ref)
 
 
 if __name__ == "__main__":

@@ -56,6 +56,9 @@ class Config(unittest.TestCase):
             ex.validate(c)
         os.environ["OPENTRADING_LIVE_ARMED"] = "x"
         try:
+            with self.assertRaises(ex.ConfigError):  # faltan pilot_limits, shadow_csv y sr_p_daily (§7.2)
+                ex.validate(c)
+            c.update(pilot_limits={"file": "x", "id": "E6"}, shadow_csv="s.csv", sr_p_daily=0.05)
             ex.validate(c)
         finally:
             del os.environ["OPENTRADING_LIVE_ARMED"]
@@ -125,7 +128,7 @@ class Cuts(Base):
         self.clock.t += dt.timedelta(days=1)
         r = self.e.tick()
         self.assertTrue(r["killed"])
-        self.assertIn("drawdown", r["kill_reason"])
+        self.assertIn("C1 drawdown", r["kill_reason"])
         self.assertEqual(self.b.positions(), {})
         self.assertTrue(os.path.exists(os.path.join(self.tmp, "KILLED")))
         n = len(self.b.orders)
@@ -138,7 +141,7 @@ class Cuts(Base):
         self.b.px["AAA"] = 94.0  # -6 % en el día > 5 %, dd -6 % < 10 %
         r = self.e.tick()
         self.assertTrue(r["killed"])
-        self.assertIn("diaria", r["kill_reason"])
+        self.assertIn("C2 pérdida diaria", r["kill_reason"])
         self.assertEqual(self.b.positions(), {})
 
     def test_daily_limit_resets_next_day(self):

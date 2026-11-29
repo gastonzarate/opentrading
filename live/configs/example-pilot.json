@@ -1,0 +1,5 @@
+{
+  "name": "piloto-ejemplo",
+  "cut_pilot": -0.42,
+  "configs": ["live/configs/example-testnet.json"]
+}

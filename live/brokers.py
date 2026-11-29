@@ -147,14 +147,19 @@ class SimBroker:
         self.fee, self.slip, self.step, self.min_notional = fee, slip, step, min_notional
         self.pos, self.lev, self.orders, self.funding = {}, {}, [], {}
         self.fail_on = set()
+        self.down = False  # True: el exchange no responde (para C3d)
 
     def meta(self, sym):
         return {"step": self.step, "min_notional": self.min_notional}
 
     def mid(self, sym):
+        if self.down:
+            raise BrokerError("simulado: exchange caído")
         return self.px[sym]
 
     def positions(self):
+        if self.down:
+            raise BrokerError("simulado: exchange caído")
         return {s: q for s, q in self.pos.items() if abs(q) > 1e-12}
 
     def set_leverage(self, sym, n):
