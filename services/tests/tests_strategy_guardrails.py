@@ -2,6 +2,7 @@
 Tests for the phase-2 deterministic guardrails: leverage cap and risk-per-trade
 cap enforced in code, plus the ADX regime classifier. Mocked client, no network.
 """
+from dataclasses import replace
 from unittest.mock import MagicMock
 
 from binance.exceptions import BinanceAPIException
@@ -10,6 +11,7 @@ from apps.genflows.trading_futures.strategy_config import (
     REGIME_RANGE,
     REGIME_TREND,
     REGIME_UNDEFINED,
+    STRATEGY,
     classify_regime,
 )
 from services.binance_client import BinanceClient
@@ -47,10 +49,22 @@ def make_client(max_leverage=5, risk_per_trade_pct=1.0, mark="100000", wallet="1
 
 # --- regime classifier -----------------------------------------------------
 
+# The live STRATEGY runs in LEARNING MODE with both ADX thresholds at 22, which
+# collapses the UNDEFINED band (prod values 25 / 20; see strategy_config.py).
+# The three-band logic is tested against the prod thresholds.
+PROD_REGIME = replace(STRATEGY, adx_trend_threshold=25.0, adx_range_threshold=20.0)
+
+
 def test_classify_regime_trend_range_undefined():
+    assert classify_regime(30, PROD_REGIME) == REGIME_TREND
+    assert classify_regime(15, PROD_REGIME) == REGIME_RANGE
+    assert classify_regime(22, PROD_REGIME) == REGIME_UNDEFINED
+    assert classify_regime(None, PROD_REGIME) == REGIME_UNDEFINED
+
+
+def test_classify_regime_learning_mode_has_no_undefined_band():
     assert classify_regime(30) == REGIME_TREND
     assert classify_regime(15) == REGIME_RANGE
-    assert classify_regime(22) == REGIME_UNDEFINED
     assert classify_regime(None) == REGIME_UNDEFINED
 
 
