@@ -207,3 +207,27 @@ Declarado por mí (valor único, antes de correr):
 
 N vigente tras L6: **527** (526 + 1). N §2.2-bis (reglas corridas): **16** (… L21, L6); también con 25 filas del registro.
 L3 (Zaremba et al. 2021) se pre-registra aparte cuando lea el texto completo (§3-4).
+
+## L3 · Zaremba, Bilgin, Long, Mercik y Szczygielski (2021), IRFA 78:101908 (T-39, commit antes de correr, 2026-11-30 00:20)
+Fuente: versión publicada open access (CC BY) leída en ScienceDirect desde el Chrome de la persona: §3 (datos, filtros, ec. 1) y
+Tabla 3 con su nota (§4.2). No leí §5 (momentum en las monedas grandes): **no se corre** esa parte.
+
+Fijado por el paper:
+- Señal ec. (1): LRET_{i,t} = ln P_{i,t−1} − ln P_{i,t−2} (retorno del último día); predice el retorno del día t.
+- Universo: todas las monedas con precio, volumen y market cap; sin precio 0; **≥ 20 semanas de historia**; log-retornos winsorizados a ±200 %.
+  Sin filtro de tamaño ni liquidez.
+- Quintiles diarios por LRET; estrategia High−Low del paper tiene retorno negativo (−2,96 %/día VW, −12,99 %/día EW, 2015-2021), así
+  que la regla operable es **long Low, short High** (reversión), rebalanceo diario.
+- Tabla 3 reporta las dos ponderaciones y el paper no elige: **L3a value-weighted** (market cap del día anterior) y **L3b equal-weighted**.
+  Se juzgan por separado. **N += 2**.
+
+Declarado por mí (valor único, antes de correr):
+- Datos, exclusiones, market cap PIT (snapshots CMC × ratio de precio) y cruce de símbolos: iguales a L6. Universo = perpetuos con
+  market cap CMC ese día (top 1.500) y ≥ 140 días de precio Binance. Sin mínimo de USD 1 M (el paper no lo pone). Mínimo 20 monedas.
+- Pesos: long 0,5 en Q1 (LRET bajo), short −0,5 en Q5 (LRET alto), dentro de cada pata por market cap (L3a) o iguales (L3b).
+  Ejecución al cierre del día t−1 (el mismo cierre que cierra LRET, como el paper); robustez: entrada con un día de retraso.
+- Costos, funding, trades, deslistados: igual que L15/L19 (`run_round9f.run`, rebalanceo diario contra pesos objetivo).
+- Expectativa escrita antes de correr: **refutada** las dos. Es la misma reversión diaria de L15 sin el filtro de volumen; L15 dio
+  bruto −0,5 pb/día en perpetuos. El −13 %/día EW del paper viene de miles de monedas ilíquidas que Binance no lista.
+
+N vigente tras L3: **529** (527 + 2). N §2.2-bis (reglas corridas): **18**; también con 25 filas del registro.
