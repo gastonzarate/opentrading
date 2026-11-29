@@ -60,14 +60,38 @@ estrategia 6: desde 2026-08-11.
   diario**; los Sharpe de la tabla de arriba están inflados por ese método. Deflated Sharpe con
   N = 18: 0,61–0,78 (< 0,90). Veredicto sin cambios.
 
-## 2026-11-29 · T-1 · K2-11 debut del perp: P&L ejecutable (declarado, corriendo)
+## 2026-11-29 · T-1 · K2-11 debut del perp: P&L ejecutable → 🟡 débil (no operable)
 
 - Script: `research/round3/tests/K2-11_perp_pnl.py` → `research/round3/results/extra/K2-11_perp_pnl.json`.
 - Trade: short token perp / long BTC perp 1:1, entrada t+1 h, salida t+121 h; 0,16 % de
   comisiones + slippage token 50 bp/lado (sensibilidad 100 bp) + 5 bp/lado BTC; funding real.
 - Controles: OOS 60/40 por fecha, subuniverso spot ≥ 30 d, placebo emparejado por pump previo.
 - Variantes: 6 en total con las 4 de `K2-11.py` (Bonferroni × 6).
-- Resultado: pendiente.
+- Resultado (corrida 2026-11-29 16:12, datos hasta 2026-10-28; 151 eventos, 0 exclusiones, 0 errores de descarga;
+  trades por evento en `results/extra/K2-11_perp_trades.csv`):
+
+  | corte | n | bruto/trade | funding/trade | neto/trade | mediana | win | Sharpe diario | t mensual | % meses + | peor trade | p5 | maxDD 1x |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | primaria 50 bp | 151 | +2,73 % | −1,59 % | −0,12 % | +4,8 % | 66 % | −0,05 | 0,42 | 57 % | −170 % (RARE) | −51 % | −377 % |
+  | 100 bp | 151 | +2,73 % | −1,59 % | −1,12 % | +3,8 % | 65 % | −0,50 | 0,01 | 52 % | −171 % | −52 % | −445 % |
+  | IS 60 % (hasta 2023-11-14) | 90 | +1,38 % | −1,27 % | −1,16 % | +3,6 % | 63 % | −0,58 | 1,16 | 59 % | −97 % (LOOM) | −44 % | −225 % |
+  | OOS 40 % | 61 | +4,73 % | −2,06 % | +1,41 % | +11,7 % | 69 % | 0,54 | −0,22 | 50 % | −170 % (RARE) | −60 % | −233 % |
+  | spot ≥ 30 d, 50 bp | 145 | +2,38 % | −1,65 % | −0,53 % | +4,2 % | 66 % | −0,23 | −0,06 | 56 % | −170 % | −53 % | −373 % |
+
+  - Placebo emparejado por pump previo (retorno del token en la ventana): todo −8,36 % vs −2,87 % (p 0,018);
+    IS −6,57 % vs −2,34 % (p 0,18); OOS −10,02 % vs −3,40 % (p 0,040). Con Bonferroni × 6 el p de la muestra
+    completa queda en 0,11.
+  - Sharpe: el script reparte el neto de cada trade en los días que dura (aproximación lineal al MTM diario).
+    La suma neta es negativa (−18 % a 1x en 151 trades), así que un MTM con precios horarios no puede dar
+    un Sharpe positivo relevante; solo agregaría la volatilidad intra-trade de los squeezes.
+  - Frecuencia: 0,59 ops/sem.
+  - Lectura: el token cae frente a BTC después del debut del perp, más que un placebo con el mismo pump previo.
+    El efecto bruto (+2,7 %/trade) no sobrevive a la ejecución: el funding del short se lleva −1,6 %/trade,
+    los costos 1,26 %, y la cola es de squeeze (5 % de los trades pierde más de 51 %, peor −170 % a 1x).
+    El OOS positivo (+1,4 %/trade, Sharpe 0,54) depende de pocos meses (t mensual −0,22, 50 % de meses +).
+  - **Veredicto: 🟡 débil.** Efecto de precio real, no operable como estrategia. Según la regla declarada
+    (falla el P&L → 🟡), sin ficha ni tarea a @validacion. Uso posible: filtro "no ir long en un token en
+    los 5 días posteriores a su debut en perp".
 
 ## 2026-11-29 · T-1 · K3-01 y K1-08 (cadena Deribit de Tardis)
 

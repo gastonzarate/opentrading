@@ -134,4 +134,5 @@ except Exception as ex:  # noqa: BLE001
 
 dst = ROOT / "results" / "extra"; dst.mkdir(parents=True, exist_ok=True)
 json.dump(out, open(dst / "K2-11_perp_pnl.json", "w"), indent=1, default=str)
+P.to_csv(dst / "K2-11_perp_trades.csv", index=False)  # para Sharpe MTM diario
 print(json.dumps({k: v for k, v in out.items() if k != "definitions"}, indent=1, default=str)[:6000])

@@ -658,10 +658,11 @@ estrategias nuevas.
   token maduro, control HAR para señales de magnitud y fallas silenciosas de
   los loaders. Las 13 lecciones están en `SUMMARY.md` §7.
 
-**Pendientes (⏳):**
-- **K2-11** (debut del perp, ✅ provisional de T5). Falta el P&L sobre el perp
-  con funding y slippage, y la re-corrida independiente de R con los 5
-  criterios del TL. Si falla el placebo emparejado, el OOS o el P&L, queda 🟡.
+**Pendientes de la ronda 3, cerradas en T-1:**
+- **K2-11** (debut del perp, cerrada 2026-11-29, T-1): 🟡 **débil, no operable**. 151 trades short token / long BTC
+  perp 5 d: bruto +2,7 %/trade, funding −1,6 %, neto −0,12 %/trade a 50 bp (−1,1 % a 100 bp), Sharpe diario −0,05,
+  t mensual 0,42, peor trade −170 % a 1x. Placebo emparejado p 0,018 (0,11 con Bonferroni × 6); OOS 40 % neto
+  +1,4 %/trade pero t mensual −0,22. 0,59 ops/sem. Sin tarea a @validacion.
 - **K1-08 y K3-01** (cerradas 2026-11-29, T-1, con 90 de 91 fotos mensuales de Tardis):
   ❌ **K3-01** refutada, IC 1D +0,006 (p 0,96, n 78), OOS −0,39, Sharpe 0,03;
   ❌ **K1-08** refutada, IC |ret| 3D +0,023 (p 0,84, n 90), signo contrario al mecanismo.
@@ -685,4 +686,4 @@ Detalle y tablas en `docs/research/experiments-log.md`. Costos 0,14 % ida y vuel
   T-2 sobre "AND en el libro" fue una mala lectura. AND da peor (WF −0,02–0,15). Simplificadas
   (N acumulado 22): S1 sin dispersión 🟡 (WF 0,32), S2 sin disp_z 🟡 (WF 0,28), S3 sin z-scores ❌ (4 trades).
   Ninguna llega a WF ≥ 0,5; lo frágil es common_z_min/z_window, no la dispersión.
-- **K2-11**: cierre de P&L sobre el perp en curso. **K1-08 / K3-01**: ❌ refutadas (ver §4k).
+- **K2-11**: 🟡 débil, no operable (funding y squeezes se comen el efecto). **K1-08 / K3-01**: ❌ refutadas (ver §4k).
