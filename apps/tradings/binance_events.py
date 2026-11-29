@@ -201,7 +201,9 @@ class UserStreamSupervisor:
             try:
                 self.start()
             except Exception as e:
-                logger.error(f"Binance user-data stream reopen failed ({e}); retrying in {self._backoff:.0f}s")
+                logger.error(
+                    f"Binance user-data stream reopen failed ({e}); retrying in {self._backoff:.0f}s"
+                )
                 continue
             with self._lock:
                 self.restarts += 1
