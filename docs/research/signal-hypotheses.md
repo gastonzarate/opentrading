@@ -575,3 +575,50 @@ Todos net de 0.08% RT + crédito de funding, Sharpe 1x, split BULL/BEAR (200dMA)
 - **Descartes útiles:** sizing por convicción (v4), cross-section (v5), canasta (v6), DVOL (v9), vol-target (v10) — no mejoran o empeoran.
 - **Todo sigue siendo modesto (Sharpe <0.5), bear-dependiente y cost-sensitive.** Las mejoras son control de cola/bull-avoidance, NO mayor win-rate.
 - **PRÓXIMO PASO:** combinar gate-de-régimen (100dMA) + stop-4% + sizing flat → "#6.2" y confirmar que stackean (esperado: Sharpe ~0.5-0.7, maxDD <−30%).
+
+---
+
+## 7. Dictámenes de @validacion (criterio: `research/validation/CRITERIO.md` v1)
+
+### 7.1 #6.2 (exploit_6, funding dispersion, gate SMA100 + stop 4%) — 2026-11-29 · ❌ RECHAZADA como "validada"
+Auditoría re-implementada desde `apps/genflows/exploits/funding_dispersion` (no reusa bt6v2, que se perdió con el scratchpad).
+Datos Binance USDT-M públicos bajados 2026-11-29, BTC 2019-09-08 → 2026-11-28, sin días faltantes. Script: `research/validation/exploit6_audit.py`. Detalle: `research/validation/DICTAMEN_exploit6.md`.
+
+| Prueba | Resultado | Pasa |
+|---|---|---|
+| Reproducción (0,08% RT) | Sharpe 0,60 vs +0,89 citado en config.py (maxDD −26% vs −45%); Δ 0,29, en el borde de ±0,3 | borde |
+| Ciclo completo 0,14% RT + funding | +53%, Sharpe 0,52, maxDD −30%, 144 trades | ✅ |
+| Costos ×2 (0,28%) | +33%, Sharpe 0,32 | ✅ |
+| OOS verdadero (≥ 2026-08-12) | 1 trade, −0,16% | sin datos |
+| Mitades H1 / H2 | +19% (0,35) / +34% (0,72); H1 90% en 2 trades | ✅ |
+| Walk-forward 730/182 | Sharpe 0,26, +17% | ❌ (< 0,5) |
+| ±20% por parámetro | peor z_window=24 → 0,20 (38% del central) | ❌ |
+| Grilla 3×3 umbrales | 0,23–0,54 (common_z_min 0,6 ≈ 0,23) | ❌ |
+| Sin 2 mejores trades | +36% | ✅ |
+| Deflated Sharpe (N=50) | 0,50 | ❌ (< 0,90) |
+| Regímenes | BTC<SMA200: +69% (Sharpe 1,07); BTC>SMA200: −16% (−0,62) | todo el PnL en bajista |
+| Ops/semana | 0,38 promedio; 0,77 en bajista; 0,06 en alcista | — |
+
+Lectura: edge real pero chico y frágil, dependiente del régimen bajista y de cómo se eligieron los parámetros (barrido 4i sobre toda la historia). Hoy BTC está bajo su SMA200 (desde 2026-11-12), el régimen donde la 6 rinde. Para re-evaluar: ≥ 30 trades OOS después del 2026-08-12 (~9 meses al ritmo bajista).
+
+---
+
+## Ronda 4 · alta frecuencia (@quant, T-6) — pre-registro 2026-11-29
+
+Lista declarada ANTES de correr nada: `research/round4_hf/PREREG.md` (reglas, grillas y regla de veredicto).
+11 hipótesis, **N = 95 variantes**, 6 pares USDT-M, 15m-4h, 0,14% RT + funding, OOS desde 2026-06-01
+(no se mira al elegir variante), Sharpe diario, DSR con N=95. Código: `research/round4_hf/run_round4.py`.
+
+| id | hipótesis | N | veredicto |
+|---|---|---|---|
+| H1 | reversión tras extremo 1h | 18 | pendiente |
+| H2 | reversión tras extremo 4h | 9 | pendiente |
+| H3 | momentum de sesión EU→US | 6 | pendiente |
+| H4 | reversión de Asia en Europa | 6 | pendiente |
+| H5 | deriva de precio alrededor del cobro de funding | 9 | pendiente |
+| H6 | estacionalidad horaria rolling | 4 | pendiente |
+| H7 | capitulación 15m (volumen extremo + movimiento extremo) | 18 | pendiente |
+| H8 | caída de OI + caída de precio (Bybit OI 1h) | 9 | pendiente |
+| H9 | ruptura del rango de apertura UTC | 4 | pendiente |
+| H10 | reversión cross-section entre los 6 pares | 6 | pendiente |
+| H11 | lead-lag BTC → alts 1h | 6 | pendiente |
