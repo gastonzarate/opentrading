@@ -1,0 +1,153 @@
+{
+ "n_vigente": 524,
+ "n_registry": 32,
+ "data_end": "2026-11-28",
+ "hyp": {
+  "A1": {
+   "c014": {
+    "is": {
+     "trades": 3932,
+     "ops_week": 11.75,
+     "net_pct_trade": -0.0048,
+     "gross_pct_trade": 0.1328,
+     "funding_sum": 0.308067,
+     "win": 0.439,
+     "pnl_pct": -9.45,
+     "sharpe": -0.046,
+     "maxdd_pct": -71.76,
+     "h1_pnl": 65.9,
+     "h2_pnl": -75.35
+    },
+    "wf": {
+     "sharpe": -0.521,
+     "pnl_pct": -53.01,
+     "note": "regla sin par\u00e1metros estimados: WF 730/182 = misma regla en cada segmento 2022\u2192IS_END"
+    },
+    "dsr_v2_n_vigente": {
+     "T": 2334,
+     "n": 524,
+     "sr_ann": -0.046,
+     "skew": 10.22,
+     "kurt": 240.3,
+     "null_max_sr_ann": 1.213,
+     "dsr": 0.001,
+     "sr_required_ann": 1.594
+    },
+    "dsr_v2_n_registry": {
+     "T": 2334,
+     "n": 32,
+     "sr_ann": -0.046,
+     "skew": 10.22,
+     "kurt": 240.3,
+     "null_max_sr_ann": 0.831,
+     "dsr": 0.014,
+     "sr_required_ann": 1.22
+    },
+    "corr": {
+     "e6": -0.003,
+     "X7": -0.031,
+     "R7c": 0.042,
+     "F1": 0.144
+    },
+    "bear": {
+     "pnl_pct": 23.17,
+     "trades": 1827,
+     "ops_week": 12.02,
+     "net_pct_trade": 0.0306
+    },
+    "pnl_bull_pct": -32.62,
+    "by_pair": {
+     "BTCUSDT": {
+      "trades": 1926,
+      "net_pct_trade": 0.0001
+     },
+     "ETHUSDT": {
+      "trades": 2006,
+      "net_pct_trade": -0.0095
+     }
+    },
+    "oos": {
+     "trades": 345,
+     "pnl_pct": -22.22,
+     "sharpe": -2.006
+    },
+    "ops_week_last90": 13.53,
+    "robust": {
+     "z=1.6": {
+      "sharpe": -0.247,
+      "net_pct_trade": -0.0172,
+      "trades": 6829
+     },
+     "z=2.4": {
+      "sharpe": 0.349,
+      "net_pct_trade": 0.0526,
+      "trades": 2173
+     },
+     "win=134": {
+      "sharpe": -0.268,
+      "net_pct_trade": -0.0249,
+      "trades": 4060
+     },
+     "win=202": {
+      "sharpe": -0.092,
+      "net_pct_trade": -0.0102,
+      "trades": 3771
+     },
+     "hold=13": {
+      "sharpe": -0.04,
+      "net_pct_trade": -0.0035,
+      "trades": 4326
+     },
+     "hold=19": {
+      "sharpe": 0.074,
+      "net_pct_trade": 0.0087,
+      "trades": 3932
+     }
+    }
+   },
+   "maker": {
+    "is": {
+     "trades": 3932,
+     "ops_week": 11.75,
+     "net_pct_trade": 0.0602,
+     "gross_pct_trade": 0.1328,
+     "funding_sum": 0.308067,
+     "win": 0.467,
+     "pnl_pct": 118.34,
+     "sharpe": 0.571,
+     "maxdd_pct": -42.66,
+     "h1_pnl": 128.89,
+     "h2_pnl": -10.54
+    }
+   },
+   "x2": {
+    "is": {
+     "trades": 3932,
+     "ops_week": 11.75,
+     "net_pct_trade": -0.1448,
+     "gross_pct_trade": 0.1328,
+     "funding_sum": 0.308067,
+     "win": 0.375,
+     "pnl_pct": -284.69,
+     "sharpe": -1.379,
+     "maxdd_pct": -97.65,
+     "h1_pnl": -69.76,
+     "h2_pnl": -214.93
+    }
+   },
+   "checks": {
+    "trades>=100": true,
+    "pnl>0": false,
+    "halves>0": false,
+    "wf>=0.5": false,
+    "x2>=0": false,
+    "dsr_v2>=0.50": false,
+    "ops_last90>=2": true,
+    "corr<0.5": true
+   },
+   "candidate_5_1": false,
+   "pass_2_2_bis": false,
+   "verdict": "refutada"
+  }
+ }
+}

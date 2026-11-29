@@ -36,3 +36,33 @@ Código `research/round9b_lit/run_9b_b1.py`, salida `out/results_9b_b1.json`.
 Veredicto: **refutada** (WF ≤ 0 y costos×2 < 0). El efecto del paper (2017-2019, sin costos) no aparece en perpetuos 2020-2026:
 el bruto de 9 pb por trade no cubre 14 pb RT. Descomposición (no se juzga, no se elige): S1 sola +0,43 %/trade y Sharpe 0,42 con
 solo 0,5 ops/sem; S2 sola −0,24 %/trade. Elegir S1 después de ver esto sería selección (N += 1) y además no llega a 2 ops/sem.
+
+## Ronda 9b · datos alternativos (@quant, T-37) — 2026-11-30
+
+Pre-registro: `research/round9b_alt/PREREG_9b.md`, commits `39a9ea3` (A1-A5 a correr, D1-D9 descartadas con motivo) y
+`4612e96` (enmienda de A2 antes de correr: USD/KRW con 10 días de rezago). Rama `research/r9b-alt`.
+N vigente antes: 523. A1 suma 1 → 524.
+
+### A1 · Prima de Coinbase (BTC-USD Coinbase vs BTCUSDT/ETHUSDT perp Binance) — **refutada**
+Regla: P = close Coinbase 1h / close perp − 1; z sobre 168 h; z ≥ 2 long, z ≤ −2 short; decisión 15 min después del
+cierre de la vela 1h, salida a 4 h, ½ del capital por par. Código `research/round9b_alt/run_9b_a1.py`, salida `out/results_9b_a1.json`.
+
+| métrica | valor |
+|---|---|
+| trades IS 2020-01 → 2026-05 | 3.932 (BTC 1.926, ETH 2.006) |
+| ops/sem total · en bajista · últimos 90 d | 11,75 · 12,02 · 13,53 |
+| bruto/trade | +0,133 % |
+| neto/trade 0,14 % RT + funding | **−0,005 %** (bajista +0,031 %) |
+| neto/trade 0,075 % maker | +0,060 % |
+| PnL IS | −9,5 % (1ª mitad +65,9 %, 2ª −75,4 %); bajista +23,2 %, alcista −32,6 % |
+| Sharpe diario MTM · maxDD | −0,05 · −71,8 % |
+| WF 730/182 (2022 → 2026-05) | Sharpe −0,52, PnL −53,0 % |
+| costos ×2 | −284,7 % |
+| robustez z 1,6/2,4 · ventana 134/202 h · salida 13/19 velas | Sharpe −0,25/+0,35 · −0,27/−0,09 · −0,04/+0,07 |
+| OOS 2026-06 → (solo reporte) | 345 trades, −22,2 %, Sharpe −2,0 |
+| corr diaria con 6 · X7 · R7c · F1 | −0,00 · −0,03 · +0,04 · +0,14 |
+| DSR v2 (N = 524) | 0,001 (SR requerido 1,59) |
+
+Lectura: la prima sí anticipa el perp (bruto +13 pb/trade, positivo), pero el efecto es del tamaño del costo y se apagó:
+la 1ª mitad gana y la 2ª pierde, y dos días (12-13 mar 2020) suman +75,8 %: sin ellos la 1ª mitad también es negativa. Con maker queda
++6 pb/trade, por debajo de 3 veces el costo. No es candidata.
