@@ -29,3 +29,11 @@ Fecha 2026-11-29, autor @investigacion. Escrito y commiteado **antes de correr**
 
 Parámetros fijos (no se ajustan): k = 3, pata 10 % (R7c: 10 % por alt, BTC 30 %), umbrales 10 % / 5 % anual, SMA200.
 Liquidaciones: Binance no publica histórico de liquidaciones; queda fuera salvo que aparezca proveedor (Tardis/0xArchive).
+
+## Addendum 2026-11-29 17:43 (antes de correr R7e y R7g; R7a-R7d ya corridas, no se tocan)
+Reglas exactas, mismo marco (top-15 con deslistados, k = 3, 10 % por pata, diario, L ∈ {7, 14}):
+- **R7e**: premium index 1d (close) de data.binance.vision, media L d. Long 3 con premium más negativo (perp barato vs índice spot),
+  short 3 con premium más positivo. Sin umbral (reemplaza el "umbral" de la tabla, que no estaba fijado).
+- **R7g**: spread = funding Binance medio L d − funding Bybit medio L d (suma diaria). Short 3 de spread más alto, long 3 de más bajo,
+  operado en Binance. Símbolos sin historial en Bybit ese día quedan fuera del ranking (se reporta cuántos faltan).
+- **R7f** (OI): queda para cuando se baje metrics (archivos diarios 5 min, ≈ 140 mil descargas): sin datos en esta tanda.
