@@ -80,7 +80,7 @@ def main(ids):
             "wf_cost_x2": rr.summ(wf2, rr.WF_FIRST, r7.END), "oos": rr.summ(bt, rr.OOS_START, r7.END),
             "ops_week_last90": round(last90["op"].sum() / (len(last90) / 7), 2),
             "sharpe_is_bear": round(rr.sharpe(bear_is["pnl"]), 3),
-            "dsr_v2_n444": round(rr.dsr(is_d, r7.SR_STD, r7.N_ACUM), 3),
+            "dsr_v2_n496": round(r7.dsr_v2(is_d), 3),
             "corr_exploit6": round(float(both.corr().iloc[0, 1]), 3) if len(both) > 30 else None,
             "coverage_min_2022": int(cover[cover.index >= rr.WF_FIRST].min()), "coverage_mean": round(float(cover.mean()), 1),
             "symbols_with_data": int(P.notna().any().sum()),
@@ -89,7 +89,7 @@ def main(ids):
         bt.to_csv(os.path.join(r7.OUT, f"daily_{hid}.csv"))
         res["ideas"][hid] = out
         print("==", hid, json.dumps({k: out[k] for k in ("chosen_L", "is", "wf", "wf_cost_x2", "oos", "ops_week_last90",
-                                                       "sharpe_is_bear", "dsr_v2_n444", "corr_exploit6",
+                                                       "sharpe_is_bear", "dsr_v2_n496", "corr_exploit6",
                                                        "coverage_min_2022", "symbols_with_data")}), flush=True)
     json.dump(res, open(path, "w"), indent=1, default=str)
 

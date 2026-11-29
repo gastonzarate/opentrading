@@ -19,8 +19,24 @@ import run_round5 as rr  # noqa: E402
 OUT = os.path.join(HERE, "out")
 ALL = os.path.expanduser("~/.cache/opentrading_round5/allperps_daily.pkl")
 END = pd.Timestamp("2026-10-31")
-N_ACUM = 444
-SR_STD = 0.71  # desvío de Sharpe entre variantes de la ronda 5 (mismo tipo de estrategia)
+N_ACUM = 496  # N oficial de la empresa (CRITERIO §2.2 v2.4, T-26, commit 0a29931)
+SR_STD = 0.71  # regla v1 (desvío entre variantes de ronda 5); ya no se usa para el DSR: ver dsr_v2
+
+
+def dsr_v2(d, n=N_ACUM):
+    """DSR según CRITERIO v2 §2.1.3 (= research/validation/dsr.py): σ nula = 1/sqrt(T-1) por día,
+    T = calendario IS completo con ceros, skew/curtosis con ddof=0."""
+    x = pd.Series(d, dtype=float)
+    T = len(x)
+    if T < 30 or x.std() == 0:
+        return 0.0
+    sr = x.mean() / x.std()
+    g3 = float(((x - x.mean()) ** 3).mean() / x.std(ddof=0) ** 3)
+    g4 = float(((x - x.mean()) ** 4).mean() / x.std(ddof=0) ** 4)
+    emc, nd = 0.5772156649015329, rr.NormalDist()
+    sr0 = (1 / math.sqrt(T - 1)) * ((1 - emc) * nd.inv_cdf(1 - 1 / n) + emc * nd.inv_cdf(1 - 1 / (n * math.e)))
+    den = math.sqrt(max(1e-12, 1 - g3 * sr + (g4 - 1) / 4 * sr ** 2))
+    return float(nd.cdf((sr - sr0) * math.sqrt(T - 1) / den))
 TOP, HIST, K, LEG = 15, 365, 3, 0.10
 GRID = [7, 14]
 
@@ -108,7 +124,7 @@ def run():
     ex6 = pd.read_csv(rr.EX6, parse_dates=["t"]).set_index("t")["ret"]
     btc = M["C"]["BTCUSDT"]
     bear = btc < btc.rolling(200, min_periods=200).mean()
-    res = {"end": str(END.date()), "fetched_at": M["fetched_at"], "n_acum": N_ACUM, "sr_std": SR_STD, "ideas": {}}
+    res = {"end": str(END.date()), "fetched_at": M["fetched_at"], "n_acum": N_ACUM, "dsr_rule": "CRITERIO v2 §2.1.3", "ideas": {}}
     mem = M["mem"][M["mem"].index <= END]
     res["universe_symbols"] = int(mem.any().sum())
     res["universe_last"] = sorted(mem.columns[mem.iloc[-1]].tolist())
@@ -130,14 +146,14 @@ def run():
             "wf_cost_x2": rr.summ(wf2, rr.WF_FIRST, END), "oos": rr.summ(bt, rr.OOS_START, END),
             "ops_week_last90": round(last90["op"].sum() / (len(last90) / 7), 2),
             "sharpe_is_bear": round(rr.sharpe(bear_is["pnl"]), 3), "pnl_is_bear_pct": round(bear_is["pnl"].sum() * 100, 2),
-            "dsr_v2_n444": round(rr.dsr(is_d, SR_STD, N_ACUM), 3),
+            "dsr_v2_n496": round(dsr_v2(is_d), 3),
             "corr_exploit6": round(float(both.corr().iloc[0, 1]), 3) if len(both) > 30 else None,
             "years": {str(y): round(g["pnl"].sum() * 100, 2) for y, g in bt.groupby(bt.index.year)},
         }
         bt.to_csv(os.path.join(OUT, f"daily_{hid}.csv"))
         res["ideas"][hid] = out
         print("==", hid, json.dumps({k: out[k] for k in ("chosen_L", "is", "wf", "wf_cost_x2", "oos", "ops_week_last90",
-                                                       "sharpe_is_bear", "dsr_v2_n444", "corr_exploit6")}), flush=True)
+                                                       "sharpe_is_bear", "dsr_v2_n496", "corr_exploit6")}), flush=True)
     json.dump(res, open(os.path.join(OUT, "results.json"), "w"), indent=1, default=str)
 
 
