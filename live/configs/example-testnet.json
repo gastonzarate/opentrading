@@ -1,0 +1,17 @@
+{
+  "name": "example-testnet",
+  "mode": "live",
+  "base_url": "https://demo-fapi.binance.com",
+  "key_env": "BINANCE_DEMO_API_KEY",
+  "secret_env": "BINANCE_DEMO_API_SECRET",
+  "capital_usd": 500.0,
+  "max_leverage": 2.0,
+  "max_order_usd": 150.0,
+  "max_drawdown_pct": 0.10,
+  "max_daily_loss_pct": 0.05,
+  "reconcile_tol_pct": 0.02,
+  "slippage_assumed_pct": 0.07,
+  "symbols": ["LTCUSDT", "ADAUSDT", "LINKUSDT"],
+  "strategy": "live.executor:fixed_weights",
+  "strategy_args": {"weights": {"LTCUSDT": 0.2, "ADAUSDT": -0.2}}
+}
