@@ -156,8 +156,9 @@ def h10(D, Lh, H):
     closes = pd.DataFrame({s: D["h1"][s]["close"] for s in L.PAIRS}).dropna()
     ret = closes / closes.shift(Lh) - 1
     dec = ((closes.index.hour + 1) % 4) == 0
-    worst = ret.idxmin(axis=1)
-    best = ret.idxmax(axis=1)
+    ok = ret.notna().all(axis=1)
+    worst = ret[ok].idxmin(axis=1).reindex(ret.index)
+    best = ret[ok].idxmax(axis=1).reindex(ret.index)
     for s in L.PAIRS:
         b = D["h1"][s].reindex(closes.index)
         sig = np.where(dec & (worst == s) & ret.notna().all(axis=1), 1,
