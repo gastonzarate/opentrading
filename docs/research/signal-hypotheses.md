@@ -906,4 +906,27 @@ m = 24 / 36 y entrada con 1 día de retraso (solo robustez): Sharpe −2,15 / �
 Lectura: en perpetuos de Binance 2020-2026 la reversión diaria condicionada a volumen bajo no existe ni en bruto (−0,5 pb/día), y el giro de 1,36× diario cuesta ~9,5 pb/día.
 El 1,22 %/día del paper vive en pares USD agregados de CryptoCompare 2017-2022, con monedas chicas que acá no están o no son operables.
 
-Pendiente en la ronda: leer y pre-registrar L2 (ResearchGate da 403; falta otra copia), L3, L4 y L6.
+Pendiente en la ronda: L3 y L6 (ver abajo). L2 y L4 se leyeron en SSRN.
+
+### L2 · Wen, Bouri, Xu y Zhao (2022), NAJEF — timing horario ec. (8) en BTC, 5 pares, refutadas
+Pre-registro commit d82d81f (antes de correr). Código `run_round9e.py`; resultados `out/results_9e.json`, series `out/daily_9_L2*.csv`.
+Regla: en la hora j, long si β·r_i ≥ 0, short si < 0; β expansivo re-estimado cada mes (180 d de calentamiento); BTCUSDT perpetuo; 1 trade/día por par.
+Pares: los 5 que el paper declara con valor económico (Tabla 7). **N nuevo = 5; N vigente 517 → 522.** §2.2-bis: N = 12 reglas corridas (también con 18).
+
+| id | trades IS | ops/sem (IS · bear · últ. 90 d) | bruto/trade | neto/trade 0,14 % · maker | Sharpe IS | WF SR | costos×2 PnL | DSR v2 N=522 · N=12 | corr 6 · X7 · R7c · F1 | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| L2a r3→r5 | 2.161 | 6,5 · 5,8 · 7,1 | −0,1 pb | −14,1 · −7,6 pb | −5,24 | −7,24 | −607 % | 0,00 · 0,00 | −0,01 · −0,07 · −0,03 · −0,02 | 181 tr, −20,6 %, SR −6,3 | **refutada** |
+| L2b r3→r15 | 2.161 | 6,5 · 5,8 · 7,1 | −3,4 pb | −17,4 · −10,9 pb | −3,74 | −4,00 | −679 % | 0,00 · 0,00 | 0,01 · 0,00 · 0,04 · −0,03 | 181 tr, −41,5 %, SR −6,3 | **refutada** |
+| L2c r8→r22 | 2.161 | 6,5 · 5,8 · 7,1 | +1,0 pb | −13,0 · −6,5 pb | −3,84 | −4,78 | −583 % | 0,00 · 0,00 | −0,04 · −0,01 · 0,06 · 0,06 | 181 tr, −15,5 %, SR −4,1 | **refutada** |
+| L2d r12→r13 | 2.161 | 6,5 · 5,8 · 7,1 | +1,9 pb | −12,1 · −5,6 pb | −3,13 | −4,54 | −564 % | 0,00 · 0,00 | −0,02 · 0,05 · −0,08 · −0,03 | 181 tr, −40,2 %, SR −8,8 | **refutada** |
+| L2e r22→r23 | 2.161 | 6,5 · 5,8 · 7,1 | +0,8 pb | −13,2 · −6,7 pb | −4,07 | −4,50 | −589 % | 0,00 · 0,00 | 0,02 · −0,05 · −0,03 · −0,01 | 181 tr, −25,1 %, SR −6,6 | **refutada** |
+
+Entrada 15 min tarde (solo robustez): Sharpe −6,0 / −3,7 / −4,1 / −3,2 / −4,9. PnL en suma de % por trade a 1× nocional.
+Lectura: el bruto por trade en perpetuos 2020-2026 va de −3,4 a +1,9 pb, contra 14 pb RT (y 7,5 pb maker). Ni con maker sale positivo. Coincide con la Tabla 7 del paper (2-9 pb brutos/día en Bitstamp 2013-2020).
+
+### L4 · Baur et al. (2019), FRL — descartado sin regla
+Leído en SSRN 3088472: documenta volumen por hora, más volumen con la bolsa de EE. UU. abierta y efecto lunes en retornos; los autores concluyen que no hay patrón de precio explotable. No hay regla de trading que replicar (y el lunes es 1 op/sem).
+
+### Pendientes de la ronda
+- L3 Zaremba et al. 2021 (IRFA, CC BY): ScienceDirect pide captcha desde el Chrome de la persona y ResearchGate no tiene el texto. Sin la sección de método no se corre.
+- L6 Liu-Tsyvinski-Wu 2022: sin market cap point-in-time, no se puede replicar el universo.
