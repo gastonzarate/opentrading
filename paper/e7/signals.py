@@ -17,7 +17,39 @@ import sys
 
 import pandas as pd
 
+import importlib.util
+
 from frozen import RESEARCH_DIR
+
+# r5a_run.py y run_round8.py (congelados, no se tocan) cargan al importarse
+# /Users/gaston/Documents/.../research/validation/dsr.py. Bajo launchd, abrir algo en ~/Documents
+# queda bloqueado por TCC y el tick se cuelga en open(). Si E7_DSR_PY apunta a una copia, se carga
+# esa, solo si su sha256 es el de la copia verificada (dsr.py no está versionado en e430825).
+DSR_DOCUMENTS = "/Users/gaston/Documents/Code/opentrading/research/validation/dsr.py"
+DSR_SHA256 = "74bccf952d267c0a6e7bb4fce02b7689d48aa76b15702a71348caf8b4f5c1860"
+DSR_COPY = os.environ.get("E7_DSR_PY")
+
+
+class DsrMismatch(RuntimeError):
+    pass
+
+
+def _install_dsr_redirect(copy: str | None = DSR_COPY) -> None:
+    if not copy:
+        return
+    if hashlib.sha256(open(copy, "rb").read()).hexdigest() != DSR_SHA256:
+        raise DsrMismatch(f"{copy}: sha256 distinto de dsr.py verificado")
+    orig = importlib.util.spec_from_file_location
+
+    def spec_from_file_location(name, location=None, *a, **kw):
+        if str(location) == DSR_DOCUMENTS:
+            location = copy
+        return orig(name, location, *a, **kw)
+
+    importlib.util.spec_from_file_location = spec_from_file_location
+
+
+_install_dsr_redirect()
 
 sys.path.insert(0, str(RESEARCH_DIR))
 import hf_lib as L  # noqa: E402
