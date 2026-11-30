@@ -179,3 +179,33 @@ Lectura: además de no llegar a 100 trades ni a 1 op/sem, pierde con costos base
 por el perp en los 15 min siguientes. Refutada.
 
 Cierre A1-A5 de T-37: las 5 refutadas, 0 candidatas. N vigente **533**.
+
+## Ronda 5B · on-chain (@investigacion, T-41) — 2026-11-30
+
+Pre-registro: `research/round5b_onchain/PREREG_5B.md`, commit `0d2ac82` (O1-O8, antes de correr). Rama `research/r5b-onchain`.
+N vigente antes: 533. Dato Coin Metrics Community (gratis, sin clave): BTC y ETH diarios desde 2017; el día t se cierra a
+t+1 02:00-04:00 UTC (AssetEODCompletionTime, mediana 27,2 h desde el inicio del día) → decisión 06:00 UTC de t+1.
+**Look-ahead:** Coin Metrics reescribe la historia al sumar etiquetas (los valores de 2017 tienen sello de 2021): estos
+resultados son cota superior. Código `research/round5b_onchain/run_5b_cm.py`, salida `out/results_5b_cm.json`.
+Costo 0,14 % RT + funding real, IS 2020-01 → 2026-05-31, OOS 2026-06-01 → 2026-11-28 sin tocar.
+
+| métrica | O1 netflow BTC+ETH | O2 reservas en exchanges (régimen) | O3 netflow relativo ETH−BTC |
+|---|---|---|---|
+| N usado | 534 | 535 | 536 |
+| trades IS · ops/sem · últimos 90 d | 300 · 0,90 · 1,09 | 434 · 1,30 · 1,40 | 386 · 1,15 · 1,56 |
+| bruto/trade · neto/trade | −0,053 % · −0,189 % | +0,805 % · +0,653 % | +0,064 % · −0,077 % |
+| PnL IS · mitades | −28,3 % · −2,5 / −25,9 | +134,0 % · +105,7 / +28,3 | −14,9 % · −26,7 / +11,7 |
+| Sharpe diario · maxDD | −0,27 · −37,4 % | 0,47 · −51,2 % | −0,18 · −36,1 % |
+| WF 2022 → 2026-05 Sharpe | −0,36 | 0,45 | 0,09 |
+| maker · costos ×2 | −18,6 % · −49,3 % | +148,1 % · +103,6 % | −2,4 % · −42,0 % |
+| OOS 2026-06 → | 23 trades, −4,3 %, Sharpe −1,14 | 35 trades, +7,9 %, Sharpe 0,75 | 38 trades, +5,4 %, Sharpe 1,93 |
+| DSR v2 (N usado) | 0,00 | 0,03 | 0,00 |
+| corr 6 · X7 · R7c · F1 | 0,01 · 0,02 · 0,03 · 0,00 | −0,07 · 0,02 · −0,07 · 0,03 | −0,03 · 0,00 · 0,03 · −0,04 |
+| robustez ±20 % (Sharpe) | −0,19 / −0,10 / 0,03 / −0,26 / −0,89 / 0,10 | 0,34 / 0,34 / 0,25 / 0,53 | 0,32 / −0,51 / −0,53 / −0,29 |
+| veredicto | **refutada** | **débil** | **refutada** |
+
+- O1: el lado short (depósitos grandes → vender) pierde −0,31 %/trade; BTC +0,20 %/trade, ETH −0,58 %. Repite el nulo de #4.
+- O2: casi todo el PnL viene del lado long (+1,25 %/trade vs −0,20 % short) y de días alcistas (+126,8 % vs +7,2 % en bajista).
+  Está en posición el 95,6 % de los días; corr con comprar y mantener BTC/ETH 50/50 = 0,06, pero su Sharpe (0,47) es la mitad
+  del de comprar y mantener (0,97) en el mismo IS. Falla WF ≥0,5, DSR y ops/sem (1,4). Con el look-ahead de etiquetas, no se promueve.
+- O3: el OOS positivo no compensa un IS negativo y ×2 −42 %.
