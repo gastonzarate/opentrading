@@ -974,3 +974,26 @@ Repetición: corr. de rangos semanal con B2 (Inv #19) en 27 tokens comunes y 176
   ventaja. La suba de tasa marca demanda de corto ya pagada, no venta por delante.
 - 0 candidatas. Abierto (variante nueva si se corre): MR2 con tope de pérdida o excluyendo tokens con OI subiendo (squeeze), solo con
   nuevo pre-registro.
+
+## 4v. Investigación familias 29-30 (T-73, 2026-12-01): prima coreana propia por alt, listados KRW de Bithumb
+
+### KP1 · Prima coreana propia por alt (familia Investigación 29; PREREG_INV29_kpremium.md commit a4ef610, runner a4b5a7b, N 921 → 925, DSR con N 925)
+
+Señal: prima_i = (KRW_i/USDT_i)/(KRW_BTC/USDT_BTC) − 1 con cierres diarios UTC de Upbit y del perp; desvío frente a su mediana de 30 d ≥ k pp,
+volumen Upbit ≥ 1.000 M KRW, episodios del mismo token separados ≥ 7 d. Entrada al cierre de d+1, H 2 d, perp cubierto con β·BTC.
+217 tokens, 146 con episodios. 0,14 % RT por pata + funding real; IS desde 2020-03; OOS 2026-06-01 → 2026-10-31 sellado.
+Resultados: `research/inv29_kpremium/out/results.json`. Jaccard de días con 8E 0,03-0,09 (no es repetida).
+
+| Variante | Trades IS | Bruto / neto por trade | SR IS | Placebo p | Sin top-10 | Pre-2025 / 2025-26 (neto/tr) | Costos ×2 | OOS | DSR | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seguir k 3 | 367 | −0,28 / −0,01 % | 0,00 | 0,18 | −0,78 % | −0,77 / +0,63 % | −0,36 % | 66 tr −0,14 % | 0,028 | ❌ refutada |
+| seguir k 5 | 194 | −1,16 / −0,85 % | −0,40 | 0,78 | −1,90 % | −0,80 / −0,90 % | −1,19 % | 45 tr −1,62 % | 0,001 | ❌ refutada |
+| revertir k 3 | 367 | +0,28 / −0,69 % | −0,29 | 0,84 | −1,15 % | +0,15 / −1,39 % | −1,04 % | 66 tr −0,45 % | 0,001 | ❌ refutada |
+| revertir k 5 | 194 | +1,16 / +0,16 % | 0,07 | 0,28 | −0,45 % | +0,17 / +0,16 % | −0,18 % | 45 tr +1,00 % | 0,084 | ❌ refutada |
+
+- Walk-forward 730/182 entre las 4: SR 0,04 (+2,7 %), cambia de variante casi en cada segmento.
+- Las 4 tienen placebo p > 0,1 (regla de refutada). El signo depende del régimen: seguir gana con BTC sobre la SMA200 (+1,79 %/tr) y pierde
+  bajo ella (−1,54 %/tr); revertir al revés. La prima propia no agrega nada sobre la dirección del mercado.
+- El funding pesa: en seguir k 3 el neto (−0,01 %) supera al bruto (−0,28 %) porque las alts con prima coreana alta tienen funding muy
+  negativo (los largos cobran). Revertir k 5 tiene bruto +1,16 %, pero el funding y los costos se lo comen y sin las 10 mejores pierde.
+- 0 candidatas. Ops/semana IS 0,6-1,1 (OOS 2-3).
