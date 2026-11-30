@@ -1,0 +1,92 @@
+{
+ "name": "7E V1 cartera de débiles, pesos iguales — forward sombra (T-46)",
+ "frozen_at_utc": "2026-11-30T02:32:39+00:00",
+ "forward_start_utc": "2026-12-01T00:00:00Z",
+ "variant": "V1",
+ "weights": {
+  "F1": 0.2,
+  "E2": 0.2,
+  "E3": 0.2,
+  "D2": 0.2,
+  "M7": 0.2
+ },
+ "rebalance": "ninguno: cada miembro opera con 1/5 del capital y su propio sizing; PnL cartera = media simple de los 5 PnL diarios (fracción de capital)",
+ "members": {
+  "F1": {
+   "rule": "run_round8.f1 / f1_shadow.state_machine",
+   "params": {
+    "a": 0.5,
+    "horizons_4h": [
+     6,
+     18,
+     42,
+     84
+    ],
+    "vol_bars": 180,
+    "vol_target": 0.02,
+    "w_cap": 2.0,
+    "max_hold_bars": 84
+   },
+   "tf": "4h",
+   "pairs": "hf_lib.PAIRS",
+   "cost_rt": 0.00075,
+   "cost_note": "maker medido T-19"
+  },
+  "E2": {
+   "rule": "r6c_run.e2 seguir FOMC",
+   "params": [
+    30,
+    24
+   ],
+   "params_doc": "ventana 30 min tras el anuncio; hold 24 h",
+   "tf": "15m",
+   "cost_rt": 0.0014
+  },
+  "E3": {
+   "rule": "r6c_run.e3 long pre-CPI",
+   "params": [
+    8,
+    120
+   ],
+   "params_doc": "entra T-8 h, sale T+120 min",
+   "tf": "15m",
+   "cost_rt": 0.0014
+  },
+  "D2": {
+   "rule": "r5c_run.d2 salto DVOL",
+   "params": [
+    2.5,
+    72
+   ],
+   "params_doc": "z(DVOL−DVOL[24h]) >= 2,5 → long 72 h",
+   "tf": "1h",
+   "cost_rt": 0.0014
+  },
+  "M7": {
+   "rule": "r5a_run.m7 cascada OI y rebote",
+   "params": [
+    0.03,
+    5
+   ],
+   "params_doc": "ΔOI 15m <= −3 % y vela <= −5σ → long (simétrico short), hold 16 barras 15m",
+   "tf": "15m",
+   "cost_rt": 0.0014
+  }
+ },
+ "funding": "cobrado/pagado en cada trade (hf_lib.trades_from_signals)",
+ "execution": "señal con barra cerrada, entrada en el open de la barra siguiente",
+ "no_changes_rule": "Ningún parámetro, peso, par ni archivo listado en code_sha256 se cambia durante el forward. Un bug de datos se corrige solo en la capa de descarga y se documenta en el log.",
+ "code_sha256": {
+  "hf_lib.py": "c2195f2ce725a112ca303dbfee9ebbfc9122f72d4529eb7d0f5da834749d4e51",
+  "run_round8.py": "b3fa1f0e7913e4529d7b6d204cbf47189e0e5801b901fb7bb4854435bd48350e",
+  "f1_shadow.py": "f18484fbaf22d2b48854acfb50a687933d862fffb1b83968e3a972fef27d14f7",
+  "r5a_run.py": "257184e3ee52b2fca7a16b47ef58f980aef78b3009dd12f4a52a84aaf4d45685",
+  "r5a_fetch.py": "476564cb6752d48abbf7f2ecdad3e1ab6a8f4e047f281e21f24350e17b75f767",
+  "r5c_run.py": "e7ba6d8271f45db51bfbc68d2fb62a106a683d17e86654ef78956db26b9f4710",
+  "r5c_fetch.py": "10accd5a04e6821ffdfb966791397cdbba2584ee33b205c06f85a31eed2955b5",
+  "r6c_run.py": "56f332d537d2fcf52dbf14a439539e1d7e51ca4b4373961794e6ca16a46f3415",
+  "r7e_run.py": "9a5738c8290c66d13540bb4daf1a9c4335b86044349ce725bfbca1d5ad37242b",
+  "PREREG_7E_ensemble.md": "f68db979e2a4cdf7b5117dc001b98206c922933a72fbd1c887f7417becfadeee"
+ },
+ "judge": "vara de @validacion en T-47 (muestra en operaciones)"
+}
