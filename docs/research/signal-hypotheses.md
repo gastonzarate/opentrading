@@ -912,3 +912,29 @@ con N real: los 6 pares replican el mismo evento (≈61 CPI, ≈43 FOMC en IS), 
 anual (0,66-0,82) con exposición de ~1 día por mes no alcanza los 2,1-2,2 que pide N=633. En OOS E2 siguió (+1,47 %/trade) y E3 casi se apagó (+0,10 %).
 **Conclusión.** 0 candidatas para @validacion. E2 y E3 quedan como débiles para seguir en paper/forward sin cambiar reglas; la familia no llega
 a 2 ops/sem (techo ≈ 3,7 ops/sem toda la familia). Combinar E2+E3 sería una hipótesis nueva (suma a N) y solo se juzga con datos posteriores al OOS.
+
+## Ronda 5C · opciones Deribit (@quant, familia 2) — 2026-11-30 · 0 candidatas §5.1, 1 débil (D2), 5 refutadas
+Pre-registro `research/round4_hf/PREREG_5C_deribit.md` (commit 951843a, antes de descargar). Código `r5c_fetch.py`, `r5c_run.py`; resultados `out/results_5C.json`,
+variantes congeladas `out/r5c_IS_frozen.json`, series `out/daily_5C_D*_IS.csv`. Datos gratuitos de Deribit: DVOL 1 h y muestra de trades de opciones por hora
+(history.deribit.com) para derivar ATM30, RR25, TERM y FLOW. Cobertura horaria IS: DVOL 82 %, RR25 77 % (BTC) / 69 % (ETH), ATM30 65 % / 60 %.
+6 pares (SOL, BNB, XRP, DOGE con opciones de BTC), barras 1 h, costo 0,14 % RT + funding, IS 2021-04-01 → 2026-05-31, WF 730/182, OOS 2026-06-01 → 2026-11-28 abierto solo tras congelar.
+**N nuevo = 24 → N global 633** (ya contadas en el total de 6C). DSR con N=633 (pide SR anual ≈ 2,0) y referencia N=24.
+
+| id | hipótesis | variante IS | trades IS | ops/sem | bruto · neto/trade | Sharpe IS | maxDD | 1ª/2ª mitad | WF SR | ±20 % SR | DSR 633 · 24 | corr 6 | bull/bear PnL | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D1 | VRP extrema (DVOL − RV 7 d) | k 2, 72 h | 761 | 2,8 | −0,75 · −0,92 % | −0,74 | −81 % | −44 / −74 % | −1,01 | −0,65 · −0,90 | 0,00 · 0,00 | 0,02 | −110 / −8 % | 78 tr, +1,34 %/tr, SR 1,9 (no cuenta: IS refutado) | refutada (las 4 variantes pierden) |
+| D2 | shock de DVOL 24 h → long | k 2,5, 72 h | 600 | 2,2 | +1,92 · +1,78 % | 0,93 | −48 % | +41 / +138 % | 1,24 | 0,92 · 0,66 | 0,17 · 0,55 | −0,07 | **+168 / +11 %** | 54 tr, +1,32 %/tr, SR 0,90 | **débil** (DSR; top-5 días 75 % del PnL; maxDD −48 %; 2022 −25 %, 2026 −15 %) |
+| D3 | nivel skew 25Δ | k 1,5, seguir | 6.259 | 23,2 | +0,29 · +0,14 % | 0,53 | −52 % | +27 / +116 % | 0,82 | 0,31 · 0,28 | 0,03 · 0,22 | −0,01 | +137 / +5 % | 542 tr, −0,11 %/tr, SR −0,6 | refutada (neto = 1× costo; ×2 costo pierde; top-5 días 90 %; OOS negativo) |
+| D4 | cambio de skew 24 h | k 1,5, 24 h | 6.188 | 23,0 | −0,02 neto | −0,07 | −74 % | +17 / −35 % | 0,04 | 0,06 · −0,23 | 0,00 · 0,02 | −0,03 | −14 / −4 % | 491 tr, SR −1,6 | refutada |
+| D5 | term structure invertida | k 2, 24 h | 2.505 | 9,3 | +0,09 neto | 0,22 | −41 % | +25 / +14 % | −0,07 | 0,23 · 0,28 | 0,00 · 0,07 | −0,04 | +23 / +16 % | 238 tr, SR −0,5 | refutada (neto < 1× costo, WF ≤ 0) |
+| D6 | flujo agresor 4 h | k 2, 4 h | 4.773 | 17,7 | −0,04 neto | −0,28 | −59 % | −49 / +17 % | −0,28 | −0,92 · −0,46 | 0,00 · 0,00 | 0,02 | −20 / −12 % | 435 tr, SR −0,2 | refutada |
+
+**Lectura.** D2 (long en los 6 pares cuando el salto de DVOL en 24 h tiene z ≥ 2,5, salida a 72 h) es la única con ventaja plausible: las 4 variantes
+de la grilla dan SR 0,84-0,93, neto/trade 1,1-1,9 % (8-13× el costo), ±20 % sin cambio de signo, WF 1,24, OOS positivo (+1,32 %/trade) y gana
+en mercado alcista (BTC > SMA200), sin correlación con la 6. Falla el DSR por mucho (0,17 con N=633; pide SR ≈ 2,0) y es un efecto de pocos episodios:
+los 6 pares compran a la vez tras el mismo pico de IV, así que el N efectivo son decenas de eventos, y los 5 mejores días hacen el 75 % del PnL.
+D3 muestra que el skew sigue al precio (la rama «contra» pierde lo mismo en espejo), pero a 24 h la ganancia bruta apenas cubre el costo.
+El flujo agresor (D6) y el cambio de skew (D4) no anticipan nada a 4-24 h con datos muestreados; la muestra de trades (≤ 1.000 por hora) y la
+cobertura de 60-80 % limitan RR25/TERM/FLOW. Gamma de dealers y pinning al vencimiento quedan **sin datos** (OI histórico por strike solo en Tardis.dev).
+**Conclusión.** 0 candidatas para @validacion. D2 queda como débil para seguir en forward sin cambiar reglas (≈ 2,2 ops/sem). DVOL como filtro
+de régimen de otras señales sería una hipótesis nueva que suma a N.
