@@ -674,8 +674,8 @@ Pre-registro: `research/inv3_predmkts/PREREG_INV3_predmkts.md` (escrito antes de
 correr). Datos: Kalshi FED/KXFED (40 reuniones, velas horarias, API pública),
 señal válida desde 2022-08-12 (antes, spreads > 0,10). Cartera 1/2 BTC + 1/2 ETH,
 0,14 % RT + funding real. IS hasta 2026-05-31, OOS 2026-06-01 → 2026-10-31.
-8 variantes; N vigente 795 (el pre-registro decía 767 → 775; @quant registró
-otras en paralelo). Resultados: `research/inv3_predmkts/out/results.json`.
+8 variantes (en el contador ocupan hasta N 783; el pre-registro decía 775 por
+rondas anotadas en paralelo). El DSR usa N 795, el vigente al correr. Resultados: `research/inv3_predmkts/out/results.json`.
 
 | | Elegida (mejor IS) | IS (trades, SR, PnL) | WF 730/182 | OOS (trades, SR, PnL) | ×2 costos | ±20 % k (SR) | Sin top-10 | Placebo p | DSR v2 | ops/sem IS / OOS | Veredicto |
 |---|---|---|---|---|---|---|---|---|---|---|---|
