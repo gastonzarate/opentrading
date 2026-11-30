@@ -17,10 +17,11 @@ import r5a_run as A
 import run_round4b as R4B
 
 OUT = A.OUT
-N_TOTAL, N_ROUND = int(os.environ.get("N_TOTAL", 881)), 4
+N_TOTAL, N_ROUND = int(os.environ.get("N_TOTAL", 881 if os.environ.get("COT_GRP") != "Lev_Money" else 885)), 4
 IS_END = A.IS_END
 START = max(L.START, pd.Timestamp("2021-06-01"))
 SEED = 20261130
+SFX = os.environ.get("COT_SFX", "")
 
 
 R7Q = os.path.expanduser("~/.cache/opentrading_round4/r7p")
@@ -28,7 +29,7 @@ COT = os.path.expanduser("~/.cache/opentrading_round4/r8d")
 PAIRS_8D = ["BTCUSDT", "ETHUSDT"]
 
 
-def load_cot():
+def load_cot(grp="Asset_Mgr"):
     import zipfile
     from pandas.tseries.holiday import USFederalHolidayCalendar
     fr = []
@@ -39,7 +40,7 @@ def load_cot():
     c = c[c["CFTC_Contract_Market_Code"].astype(str).str.strip() == "133741"].copy()
     c["d"] = pd.to_datetime(c["Report_Date_as_YYYY-MM-DD"])
     c = c.drop_duplicates("d").sort_values("d").set_index("d")
-    net = (c["Asset_Mgr_Positions_Long_All"] - c["Asset_Mgr_Positions_Short_All"]) / c["Open_Interest_All"]
+    net = (c[f"{grp}_Positions_Long_All"] - c[f"{grp}_Positions_Short_All"]) / c["Open_Interest_All"]
     dl = net.diff()
     z = dl / dl.rolling(52, min_periods=26).std().shift(1)
     z = z[~((z.index >= "2025-09-30") & (z.index <= "2025-11-25"))]
@@ -61,7 +62,9 @@ def load():
     for s in PAIRS_8D:
         X = pd.read_parquet(os.path.join(R7Q, f"{s}_1h.parquet")).asfreq("1h").ffill()
         D["h1"][s] = X[["open", "high", "low", "close"]]
-    zc = load_cot()
+    zc = load_cot(os.environ.get("COT_GRP", "Asset_Mgr"))
+    if os.environ.get("COT_GRP") == "Lev_Money":
+        zc = -zc  # C2: corto que se achica (z>0) -> corto
     idx = D["h1"]["BTCUSDT"].index
     if idx.tz is not None:
         zc.index = zc.index.tz_localize(idx.tz)
@@ -115,7 +118,7 @@ def stats(t, start, end):
 
 
 G = [(0.0, 72), (0.0, 120), (0.5, 72), (0.5, 120)]
-HYP = {"C1": G}
+HYP = {"C1": G} if os.environ.get("COT_GRP") != "Lev_Money" else {"C2": G}
 
 
 def main():
@@ -170,21 +173,21 @@ def main():
             ps.append(stats(pt[pt["t_in"] < L.OOS_START], START, IS_END)[1]["sharpe"])
         r["placebo_time"] = {"n": 50, "mean_sharpe": round(float(np.mean(ps)), 3),
                              "p": round(float(np.mean(np.array(ps) >= st["sharpe"])), 3)}
-        d.to_csv(os.path.join(OUT, f"daily_8D_{h}_IS.csv"), header=["pnl"])
+        d.to_csv(os.path.join(OUT, f"daily_8D{os.environ.get('COT_SFX', '')}_{h}_IS.csv"), header=["pnl"])
         fulls[h], frozen[h], res["hyp"][h] = rows[j]["_full"], list(bp), r
         print(h, r["best"], st, "WF", r["wf"]["sharpe"], "placebo", r["placebo_time"], flush=True)
     json.dump({"frozen_at": pd.Timestamp.now("UTC").isoformat(), "variants": frozen},
-              open(os.path.join(OUT, "r8d_IS_frozen.json"), "w"), indent=1)
+              open(os.path.join(OUT, f"r8d{SFX}_IS_frozen.json"), "w"), indent=1)
     for h, full in fulls.items():  # OOS sellado hasta aquí
         oos = full[full["t_in"] >= L.OOS_START]
         res["hyp"][h]["oos"] = stats(oos, L.OOS_START, end)[1] if len(oos) else {"trades": 0}
-    json.dump(res, open(os.path.join(OUT, "results_8D.json"), "w"), indent=1, default=str)
+    json.dump(res, open(os.path.join(OUT, f"results_8D{SFX}.json"), "w"), indent=1, default=str)
 
 
 if __name__ == "__main__":
     try:
         main()
-        open(os.path.join(OUT, "DONE_8D"), "w").write("ok " + pd.Timestamp.now("UTC").isoformat())
+        open(os.path.join(OUT, f"DONE_8D{SFX}"), "w").write("ok " + pd.Timestamp.now("UTC").isoformat())
     except Exception:  # noqa: BLE001
-        open(os.path.join(OUT, "DONE_8D"), "w").write("FAIL\n" + traceback.format_exc())
+        open(os.path.join(OUT, f"DONE_8D{SFX}"), "w").write("FAIL\n" + traceback.format_exc())
         raise

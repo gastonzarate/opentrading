@@ -25,3 +25,8 @@ Retorno semanal de BTC ~8 % de desvío; con una correlación de rango de 0,05-0,
 
 ## No probado antes
 Ni signal-hypotheses.md, ni busqueda-continua.md, ni el manifiesto de 342 variantes de la ronda 3 mencionan CFTC, COT ni Commitments of Traders. S4/A3 (flujos diarios de ETF spot) miden otra cosa (creaciones/redenciones, no futuros CME, y con historia desde 2024). No toca funding ni la 6.
+
+## Adenda 07:07 UTC · C2 (familia 40), escrita antes de correrla, después de ver C1 (refutada)
+Mecanismo distinto con el mismo reporte (flujo forzado): los fondos apalancados (Leveraged Funds) en CME están casi siempre cortos por el basis trade (largo spot/ETF, corto futuro). Cuando el corto se achica fuerte en una semana, el trade se está desarmando: venden el spot/ETF que tenían, presión vendedora que sigue los días siguientes. Al revés, un corto que crece fuerte marca compras de spot para armar el trade.
+LF_net = (Lev_Money_Long − Lev_Money_Short) / Open_Interest_All; z como en C1. Regla C2: z ≥ +k (el corto se achica) → corto BTC/ETH; z ≤ −k → largo. k ∈ {0; 0,5} × H ∈ {72; 120}: 4 variantes, N 881 → 885. Mismos horarios, controles, períodos y veredicto que C1. Episodios IS estimados: k 0 ≈ 250, k 0,5 ≈ 120.
+No probado antes: igual que C1; 7J/7K midieron la base en Binance, no el posicionamiento CME.
