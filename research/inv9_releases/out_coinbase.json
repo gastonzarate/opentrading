@@ -1,0 +1,2221 @@
+{
+ "conteo": {
+  "IS": 144,
+  "IS_2020": 7,
+  "IS_2021": 27,
+  "IS_2022": 20,
+  "IS_2023": 7,
+  "IS_2024": 12,
+  "IS_2025": 50,
+  "IS_2026": 21,
+  "OOS": 3,
+  "OOS_2026": 3
+ },
+ "filas": [
+  {
+   "sym": "1000000MOGUSDT",
+   "product": "MOG-USD",
+   "perp_first": "2024-11-07",
+   "cb_first": "2024-12-05",
+   "episodio": true
+  },
+  {
+   "sym": "1000BONKUSDT",
+   "product": "BONK-USD",
+   "perp_first": "2023-11-22",
+   "cb_first": "2023-12-14",
+   "episodio": true
+  },
+  {
+   "sym": "1000FLOKIUSDT",
+   "product": "FLOKI-USD",
+   "perp_first": "2023-05-06",
+   "cb_first": "2024-11-21",
+   "episodio": true
+  },
+  {
+   "sym": "1000PEPEUSDT",
+   "product": "PEPE-USD",
+   "perp_first": "2023-05-05",
+   "cb_first": "2024-11-13",
+   "episodio": true
+  },
+  {
+   "sym": "1000SHIBUSDT",
+   "product": "SHIB-USD",
+   "perp_first": "2021-05-10",
+   "cb_first": "2021-09-09",
+   "episodio": true
+  },
+  {
+   "sym": "1INCHUSDT",
+   "product": "1INCH-USD",
+   "perp_first": "2020-12-25",
+   "cb_first": "2021-04-09",
+   "episodio": true
+  },
+  {
+   "sym": "2ZUSDT",
+   "product": "2Z-USD",
+   "perp_first": "2025-10-02",
+   "cb_first": "2025-10-16",
+   "episodio": true
+  },
+  {
+   "sym": "AAVEUSDT",
+   "product": "AAVE-USD",
+   "perp_first": "2020-10-16",
+   "cb_first": "2020-12-15",
+   "episodio": true
+  },
+  {
+   "sym": "ACHUSDT",
+   "product": "ACH-USD",
+   "perp_first": "2023-02-22",
+   "cb_first": "2023-02-22",
+   "episodio": false
+  },
+  {
+   "sym": "ACXUSDT",
+   "product": "ACX-USD",
+   "perp_first": "2024-12-06",
+   "cb_first": "2024-12-06",
+   "episodio": false
+  },
+  {
+   "sym": "ADAUSDT",
+   "product": "ADA-USD",
+   "perp_first": "2020-01-31",
+   "cb_first": "2021-03-18",
+   "episodio": true
+  },
+  {
+   "sym": "AERGOUSDT",
+   "product": "AERGO-USD",
+   "perp_first": "2024-09-10",
+   "cb_first": "2024-09-10",
+   "episodio": false
+  },
+  {
+   "sym": "AEROUSDT",
+   "product": "AERO-USD",
+   "perp_first": "2024-12-04",
+   "cb_first": "2024-12-04",
+   "episodio": false
+  },
+  {
+   "sym": "AGLDUSDT",
+   "product": "AGLD-USD",
+   "perp_first": "2023-07-29",
+   "cb_first": "2023-07-29",
+   "episodio": false
+  },
+  {
+   "sym": "AIUSDT",
+   "product": "AI-USD",
+   "perp_first": "2024-01-08",
+   "cb_first": "2026-04-29",
+   "episodio": true
+  },
+  {
+   "sym": "AKTUSDT",
+   "product": "AKT-USD",
+   "perp_first": "2024-11-18",
+   "cb_first": "2024-11-18",
+   "episodio": false
+  },
+  {
+   "sym": "ALGOUSDT",
+   "product": "ALGO-USD",
+   "perp_first": "2020-06-16",
+   "cb_first": "2020-06-16",
+   "episodio": false
+  },
+  {
+   "sym": "ALICEUSDT",
+   "product": "ALICE-USD",
+   "perp_first": "2021-03-16",
+   "cb_first": "2022-02-24",
+   "episodio": true
+  },
+  {
+   "sym": "ALLOUSDT",
+   "product": "ALLO-USD",
+   "perp_first": "2025-11-11",
+   "cb_first": "2025-11-12",
+   "episodio": true
+  },
+  {
+   "sym": "ALTUSDT",
+   "product": "ALT-USD",
+   "perp_first": "2024-01-25",
+   "cb_first": "2025-03-27",
+   "episodio": true
+  },
+  {
+   "sym": "ANKRUSDT",
+   "product": "ANKR-USD",
+   "perp_first": "2021-01-26",
+   "cb_first": "2021-03-25",
+   "episodio": true
+  },
+  {
+   "sym": "ANTUSDT",
+   "product": "ANT-USD",
+   "perp_first": "2021-12-27",
+   "cb_first": "2022-12-08",
+   "episodio": true
+  },
+  {
+   "sym": "APEUSDT",
+   "product": "APE-USD",
+   "perp_first": "2022-03-17",
+   "cb_first": "2022-03-17",
+   "episodio": false
+  },
+  {
+   "sym": "API3USDT",
+   "product": "API3-USD",
+   "perp_first": "2022-02-22",
+   "cb_first": "2022-02-22",
+   "episodio": false
+  },
+  {
+   "sym": "APRUSDT",
+   "product": "APR-USD",
+   "perp_first": "2025-10-23",
+   "cb_first": "2025-10-23",
+   "episodio": false
+  },
+  {
+   "sym": "APTUSDT",
+   "product": "APT-USD",
+   "perp_first": "2022-10-19",
+   "cb_first": "2022-10-19",
+   "episodio": false
+  },
+  {
+   "sym": "ARBUSDT",
+   "product": "ARB-USD",
+   "perp_first": "2023-03-23",
+   "cb_first": "2023-03-23",
+   "episodio": false
+  },
+  {
+   "sym": "ARKMUSDT",
+   "product": "ARKM-USD",
+   "perp_first": "2023-07-28",
+   "cb_first": "2024-04-02",
+   "episodio": true
+  },
+  {
+   "sym": "ARPAUSDT",
+   "product": "ARPA-USD",
+   "perp_first": "2021-10-19",
+   "cb_first": "2021-10-19",
+   "episodio": false
+  },
+  {
+   "sym": "ARXUSDT",
+   "product": "ARX-USD",
+   "perp_first": "2026-06-23",
+   "cb_first": "2026-06-23",
+   "episodio": false
+  },
+  {
+   "sym": "ASTERUSDT",
+   "product": "ASTER-USD",
+   "perp_first": "2025-09-19",
+   "cb_first": "2025-11-20",
+   "episodio": true
+  },
+  {
+   "sym": "ATAUSDT",
+   "product": "ATA-USD",
+   "perp_first": "2021-08-31",
+   "cb_first": "2022-06-16",
+   "episodio": true
+  },
+  {
+   "sym": "ATHUSDT",
+   "product": "ATH-USD",
+   "perp_first": "2025-04-02",
+   "cb_first": "2025-04-02",
+   "episodio": false
+  },
+  {
+   "sym": "ATOMUSDT",
+   "product": "ATOM-USD",
+   "perp_first": "2020-02-07",
+   "cb_first": "2020-02-07",
+   "episodio": false
+  },
+  {
+   "sym": "AUCTIONUSDT",
+   "product": "AUCTION-USD",
+   "perp_first": "2023-12-15",
+   "cb_first": "2023-12-15",
+   "episodio": false
+  },
+  {
+   "sym": "AUDIOUSDT",
+   "product": "AUDIO-USD",
+   "perp_first": "2021-08-19",
+   "cb_first": "2023-01-26",
+   "episodio": true
+  },
+  {
+   "sym": "AVAXUSDT",
+   "product": "AVAX-USD",
+   "perp_first": "2020-09-23",
+   "cb_first": "2021-09-30",
+   "episodio": true
+  },
+  {
+   "sym": "AVNTUSDT",
+   "product": "AVNT-USD",
+   "perp_first": "2025-09-09",
+   "cb_first": "2025-09-09",
+   "episodio": false
+  },
+  {
+   "sym": "AWEUSDT",
+   "product": "AWE-USD",
+   "perp_first": "2025-05-21",
+   "cb_first": "2025-09-04",
+   "episodio": true
+  },
+  {
+   "sym": "AXLUSDT",
+   "product": "AXL-USD",
+   "perp_first": "2024-03-01",
+   "cb_first": "2024-03-01",
+   "episodio": false
+  },
+  {
+   "sym": "AXSUSDT",
+   "product": "AXS-USD",
+   "perp_first": "2020-11-20",
+   "cb_first": "2021-08-12",
+   "episodio": true
+  },
+  {
+   "sym": "AZTECUSDT",
+   "product": "AZTEC-USD",
+   "perp_first": "2026-02-11",
+   "cb_first": "2026-02-12",
+   "episodio": true
+  },
+  {
+   "sym": "B3USDT",
+   "product": "B3-USD",
+   "perp_first": "2025-02-13",
+   "cb_first": "2025-02-13",
+   "episodio": false
+  },
+  {
+   "sym": "BADGERUSDT",
+   "product": "BADGER-USD",
+   "perp_first": "2023-11-09",
+   "cb_first": "2023-11-09",
+   "episodio": false
+  },
+  {
+   "sym": "BALUSDT",
+   "product": "BAL-USD",
+   "perp_first": "2020-09-01",
+   "cb_first": "2020-10-06",
+   "episodio": true
+  },
+  {
+   "sym": "BANDUSDT",
+   "product": "BAND-USD",
+   "perp_first": "2020-07-29",
+   "cb_first": "2020-08-11",
+   "episodio": true
+  },
+  {
+   "sym": "BARDUSDT",
+   "product": "BARD-USD",
+   "perp_first": "2025-09-18",
+   "cb_first": "2025-09-18",
+   "episodio": false
+  },
+  {
+   "sym": "BATUSDT",
+   "product": "BAT-USD",
+   "perp_first": "2020-02-13",
+   "cb_first": "2021-04-20",
+   "episodio": true
+  },
+  {
+   "sym": "BCHUSDT",
+   "product": "BCH-USD",
+   "perp_first": "2020-01-01",
+   "cb_first": "2020-01-01",
+   "episodio": false
+  },
+  {
+   "sym": "BERAUSDT",
+   "product": "BERA-USD",
+   "perp_first": "2025-02-06",
+   "cb_first": "2025-02-06",
+   "episodio": false
+  },
+  {
+   "sym": "BICOUSDT",
+   "product": "BICO-USD",
+   "perp_first": "2023-09-28",
+   "cb_first": "2023-09-28",
+   "episodio": false
+  },
+  {
+   "sym": "BIGTIMEUSDT",
+   "product": "BIGTIME-USD",
+   "perp_first": "2023-10-12",
+   "cb_first": "2023-10-12",
+   "episodio": false
+  },
+  {
+   "sym": "BILLUSDT",
+   "product": "BILL-USD",
+   "perp_first": "2026-05-07",
+   "cb_first": "2026-05-07",
+   "episodio": false
+  },
+  {
+   "sym": "BIOUSDT",
+   "product": "BIO-USD",
+   "perp_first": "2025-01-03",
+   "cb_first": "2025-07-31",
+   "episodio": true
+  },
+  {
+   "sym": "BIRBUSDT",
+   "product": "BIRB-USD",
+   "perp_first": "2026-01-29",
+   "cb_first": "2026-01-29",
+   "episodio": false
+  },
+  {
+   "sym": "BLURUSDT",
+   "product": "BLUR-USD",
+   "perp_first": "2023-04-28",
+   "cb_first": "2023-04-28",
+   "episodio": false
+  },
+  {
+   "sym": "BLZUSDT",
+   "product": "BLZ-USD",
+   "perp_first": "2020-09-17",
+   "cb_first": "2021-12-09",
+   "episodio": true
+  },
+  {
+   "sym": "BNBUSDT",
+   "product": "BNB-USD",
+   "perp_first": "2020-02-10",
+   "cb_first": "2025-10-22",
+   "episodio": true
+  },
+  {
+   "sym": "BNTUSDT",
+   "product": "BNT-USD",
+   "perp_first": "2023-08-10",
+   "cb_first": "2023-08-10",
+   "episodio": false
+  },
+  {
+   "sym": "BONDUSDT",
+   "product": "BOND-USD",
+   "perp_first": "2023-10-15",
+   "cb_first": "2023-10-15",
+   "episodio": false
+  },
+  {
+   "sym": "BREVUSDT",
+   "product": "BREV-USD",
+   "perp_first": "2025-12-30",
+   "cb_first": "2026-01-06",
+   "episodio": true
+  },
+  {
+   "sym": "BTCUSDT",
+   "product": "BTC-USD",
+   "perp_first": "2020-01-01",
+   "cb_first": "2020-01-01",
+   "episodio": false
+  },
+  {
+   "sym": "C98USDT",
+   "product": "C98-USD",
+   "perp_first": "2021-08-24",
+   "cb_first": "2022-06-07",
+   "episodio": true
+  },
+  {
+   "sym": "CAKEUSDT",
+   "product": "CAKE-USD",
+   "perp_first": "2023-11-02",
+   "cb_first": "2025-06-12",
+   "episodio": true
+  },
+  {
+   "sym": "CAPUSDT",
+   "product": "CAP-USD",
+   "perp_first": "2026-06-27",
+   "cb_first": "2026-06-27",
+   "episodio": false
+  },
+  {
+   "sym": "CELRUSDT",
+   "product": "CELR-USD",
+   "perp_first": "2021-03-29",
+   "cb_first": "2022-08-16",
+   "episodio": true
+  },
+  {
+   "sym": "CFGUSDT",
+   "product": "CFG-USD",
+   "perp_first": "2026-03-16",
+   "cb_first": "2026-03-16",
+   "episodio": false
+  },
+  {
+   "sym": "CHIPUSDT",
+   "product": "CHIP-USD",
+   "perp_first": "2026-04-16",
+   "cb_first": "2026-04-21",
+   "episodio": true
+  },
+  {
+   "sym": "CHZUSDT",
+   "product": "CHZ-USD",
+   "perp_first": "2021-01-21",
+   "cb_first": "2021-06-17",
+   "episodio": true
+  },
+  {
+   "sym": "CLANKERUSDT",
+   "product": "CLANKER-USD",
+   "perp_first": "2025-11-12",
+   "cb_first": "2025-11-12",
+   "episodio": false
+  },
+  {
+   "sym": "COMPUSDT",
+   "product": "COMP-USD",
+   "perp_first": "2020-06-30",
+   "cb_first": "2020-06-30",
+   "episodio": false
+  },
+  {
+   "sym": "COOKIEUSDT",
+   "product": "COOKIE-USD",
+   "perp_first": "2025-01-07",
+   "cb_first": "2025-03-11",
+   "episodio": true
+  },
+  {
+   "sym": "COTIUSDT",
+   "product": "COTI-USD",
+   "perp_first": "2021-03-10",
+   "cb_first": "2021-08-26",
+   "episodio": true
+  },
+  {
+   "sym": "COWUSDT",
+   "product": "COW-USD",
+   "perp_first": "2024-11-06",
+   "cb_first": "2024-11-06",
+   "episodio": false
+  },
+  {
+   "sym": "CRVUSDT",
+   "product": "CRV-USD",
+   "perp_first": "2020-09-01",
+   "cb_first": "2021-03-25",
+   "episodio": true
+  },
+  {
+   "sym": "CTRUSDT",
+   "product": "CTR-USD",
+   "perp_first": "2026-05-28",
+   "cb_first": "2026-05-28",
+   "episodio": false
+  },
+  {
+   "sym": "CTSIUSDT",
+   "product": "CTSI-USD",
+   "perp_first": "2021-10-26",
+   "cb_first": "2021-10-26",
+   "episodio": false
+  },
+  {
+   "sym": "CTUSDT",
+   "product": "CT-USD",
+   "perp_first": "2026-10-01",
+   "cb_first": "2026-10-01",
+   "episodio": false
+  },
+  {
+   "sym": "CVCUSDT",
+   "product": "CVC-USD",
+   "perp_first": "2020-11-11",
+   "cb_first": "2021-11-03",
+   "episodio": true
+  },
+  {
+   "sym": "CVXUSDT",
+   "product": "CVX-USD",
+   "perp_first": "2022-09-22",
+   "cb_first": "2022-09-22",
+   "episodio": false
+  },
+  {
+   "sym": "DARUSDT",
+   "product": "DAR-USD",
+   "perp_first": "2022-04-29",
+   "cb_first": "2022-06-16",
+   "episodio": true
+  },
+  {
+   "sym": "DASHUSDT",
+   "product": "DASH-USD",
+   "perp_first": "2020-02-04",
+   "cb_first": "2020-02-04",
+   "episodio": false
+  },
+  {
+   "sym": "DEEPUSDT",
+   "product": "DEEP-USD",
+   "perp_first": "2025-04-22",
+   "cb_first": "2026-02-11",
+   "episodio": true
+  },
+  {
+   "sym": "DEGENUSDT",
+   "product": "DEGEN-USD",
+   "perp_first": "2024-11-15",
+   "cb_first": "2024-11-15",
+   "episodio": false
+  },
+  {
+   "sym": "DIAUSDT",
+   "product": "DIA-USD",
+   "perp_first": "2024-10-02",
+   "cb_first": "2024-10-02",
+   "episodio": false
+  },
+  {
+   "sym": "DOGEUSDT",
+   "product": "DOGE-USD",
+   "perp_first": "2020-07-10",
+   "cb_first": "2021-06-03",
+   "episodio": true
+  },
+  {
+   "sym": "DOLOUSDT",
+   "product": "DOLO-USD",
+   "perp_first": "2025-05-01",
+   "cb_first": "2025-09-11",
+   "episodio": true
+  },
+  {
+   "sym": "DOODUSDT",
+   "product": "DOOD-USD",
+   "perp_first": "2025-05-09",
+   "cb_first": "2026-02-05",
+   "episodio": true
+  },
+  {
+   "sym": "DOTUSDT",
+   "product": "DOT-USD",
+   "perp_first": "2020-08-22",
+   "cb_first": "2021-06-16",
+   "episodio": true
+  },
+  {
+   "sym": "DRIFTUSDT",
+   "product": "DRIFT-USD",
+   "perp_first": "2024-11-08",
+   "cb_first": "2024-11-08",
+   "episodio": false
+  },
+  {
+   "sym": "EDGEUSDT",
+   "product": "EDGE-USD",
+   "perp_first": "2026-03-19",
+   "cb_first": "2026-03-19",
+   "episodio": false
+  },
+  {
+   "sym": "EGLDUSDT",
+   "product": "EGLD-USD",
+   "perp_first": "2020-09-14",
+   "cb_first": "2022-12-07",
+   "episodio": true
+  },
+  {
+   "sym": "EIGENUSDT",
+   "product": "EIGEN-USD",
+   "perp_first": "2024-10-01",
+   "cb_first": "2024-10-01",
+   "episodio": false
+  },
+  {
+   "sym": "ELSAUSDT",
+   "product": "ELSA-USD",
+   "perp_first": "2026-01-22",
+   "cb_first": "2026-01-22",
+   "episodio": false
+  },
+  {
+   "sym": "ENAUSDT",
+   "product": "ENA-USD",
+   "perp_first": "2024-04-02",
+   "cb_first": "2025-06-05",
+   "episodio": true
+  },
+  {
+   "sym": "ENJUSDT",
+   "product": "ENJ-USD",
+   "perp_first": "2020-09-29",
+   "cb_first": "2021-04-09",
+   "episodio": true
+  },
+  {
+   "sym": "ENSUSDT",
+   "product": "ENS-USD",
+   "perp_first": "2021-11-30",
+   "cb_first": "2021-11-30",
+   "episodio": false
+  },
+  {
+   "sym": "EOSUSDT",
+   "product": "EOS-USD",
+   "perp_first": "2020-01-08",
+   "cb_first": "2020-01-08",
+   "episodio": false
+  },
+  {
+   "sym": "ERAUSDT",
+   "product": "ERA-USD",
+   "perp_first": "2025-07-17",
+   "cb_first": "2025-07-17",
+   "episodio": false
+  },
+  {
+   "sym": "ESPUSDT",
+   "product": "ESP-USD",
+   "perp_first": "2026-02-10",
+   "cb_first": "2026-02-13",
+   "episodio": true
+  },
+  {
+   "sym": "ETCUSDT",
+   "product": "ETC-USD",
+   "perp_first": "2020-01-16",
+   "cb_first": "2020-01-16",
+   "episodio": false
+  },
+  {
+   "sym": "ETHFIUSDT",
+   "product": "ETHFI-USD",
+   "perp_first": "2024-03-18",
+   "cb_first": "2025-02-06",
+   "episodio": true
+  },
+  {
+   "sym": "ETHUSDT",
+   "product": "ETH-USD",
+   "perp_first": "2020-01-01",
+   "cb_first": "2020-01-01",
+   "episodio": false
+  },
+  {
+   "sym": "EULUSDT",
+   "product": "EUL-USD",
+   "perp_first": "2025-10-13",
+   "cb_first": "2025-10-13",
+   "episodio": false
+  },
+  {
+   "sym": "FARTCOINUSDT",
+   "product": "FARTCOIN-USD",
+   "perp_first": "2024-12-20",
+   "cb_first": "2025-06-12",
+   "episodio": true
+  },
+  {
+   "sym": "FETUSDT",
+   "product": "FET-USD",
+   "perp_first": "2023-01-17",
+   "cb_first": "2023-01-17",
+   "episodio": false
+  },
+  {
+   "sym": "FIDAUSDT",
+   "product": "FIDA-USD",
+   "perp_first": "2024-09-19",
+   "cb_first": "2024-09-19",
+   "episodio": false
+  },
+  {
+   "sym": "FIGHTUSDT",
+   "product": "FIGHT-USD",
+   "perp_first": "2026-01-23",
+   "cb_first": "2026-01-23",
+   "episodio": false
+  },
+  {
+   "sym": "FILUSDT",
+   "product": "FIL-USD",
+   "perp_first": "2020-10-16",
+   "cb_first": "2020-12-09",
+   "episodio": true
+  },
+  {
+   "sym": "FISUSDT",
+   "product": "FIS-USD",
+   "perp_first": "2025-04-25",
+   "cb_first": "2025-04-25",
+   "episodio": false
+  },
+  {
+   "sym": "FLOCKUSDT",
+   "product": "FLOCK-USD",
+   "perp_first": "2025-09-09",
+   "cb_first": "2025-09-09",
+   "episodio": false
+  },
+  {
+   "sym": "FLOWUSDT",
+   "product": "FLOW-USD",
+   "perp_first": "2022-02-10",
+   "cb_first": "2022-05-19",
+   "episodio": true
+  },
+  {
+   "sym": "FLUIDUSDT",
+   "product": "FLUID-USD",
+   "perp_first": "2025-09-24",
+   "cb_first": "2025-11-25",
+   "episodio": true
+  },
+  {
+   "sym": "FORTHUSDT",
+   "product": "FORTH-USD",
+   "perp_first": "2025-04-08",
+   "cb_first": "2025-04-08",
+   "episodio": false
+  },
+  {
+   "sym": "GALAUSDT",
+   "product": "GALA-USD",
+   "perp_first": "2021-09-18",
+   "cb_first": "2021-11-16",
+   "episodio": true
+  },
+  {
+   "sym": "GALUSDT",
+   "product": "GAL-USD",
+   "perp_first": "2022-05-05",
+   "cb_first": "2022-05-05",
+   "episodio": false
+  },
+  {
+   "sym": "GHSTUSDT",
+   "product": "GHST-USD",
+   "perp_first": "2024-09-23",
+   "cb_first": "2024-09-23",
+   "episodio": false
+  },
+  {
+   "sym": "GLMUSDT",
+   "product": "GLM-USD",
+   "perp_first": "2024-02-22",
+   "cb_first": "2024-02-22",
+   "episodio": false
+  },
+  {
+   "sym": "GMTUSDT",
+   "product": "GMT-USD",
+   "perp_first": "2022-03-15",
+   "cb_first": "2022-04-28",
+   "episodio": true
+  },
+  {
+   "sym": "GRASSUSDT",
+   "product": "GRASS-USD",
+   "perp_first": "2024-11-08",
+   "cb_first": "2026-08-26",
+   "episodio": true
+  },
+  {
+   "sym": "GRTUSDT",
+   "product": "GRT-USD",
+   "perp_first": "2020-12-19",
+   "cb_first": "2020-12-19",
+   "episodio": false
+  },
+  {
+   "sym": "GRVTUSDT",
+   "product": "GRVT-USD",
+   "perp_first": "2026-07-31",
+   "cb_first": "2026-07-31",
+   "episodio": false
+  },
+  {
+   "sym": "GTCUSDT",
+   "product": "GTC-USD",
+   "perp_first": "2021-06-11",
+   "cb_first": "2021-06-11",
+   "episodio": false
+  },
+  {
+   "sym": "GUSDT",
+   "product": "G-USD",
+   "perp_first": "2024-08-15",
+   "cb_first": "2024-08-15",
+   "episodio": false
+  },
+  {
+   "sym": "GWEIUSDT",
+   "product": "GWEI-USD",
+   "perp_first": "2026-01-29",
+   "cb_first": "2026-02-24",
+   "episodio": true
+  },
+  {
+   "sym": "HBARUSDT",
+   "product": "HBAR-USD",
+   "perp_first": "2021-03-17",
+   "cb_first": "2022-10-13",
+   "episodio": true
+  },
+  {
+   "sym": "HFTUSDT",
+   "product": "HFT-USD",
+   "perp_first": "2023-04-06",
+   "cb_first": "2023-04-06",
+   "episodio": false
+  },
+  {
+   "sym": "HIGHUSDT",
+   "product": "HIGH-USD",
+   "perp_first": "2023-02-07",
+   "cb_first": "2023-02-07",
+   "episodio": false
+  },
+  {
+   "sym": "HNTUSDT",
+   "product": "HNT-USD",
+   "perp_first": "2020-09-28",
+   "cb_first": "2023-07-12",
+   "episodio": true
+  },
+  {
+   "sym": "HOMEUSDT",
+   "product": "HOME-USD",
+   "perp_first": "2025-06-10",
+   "cb_first": "2025-06-10",
+   "episodio": false
+  },
+  {
+   "sym": "HYPERUSDT",
+   "product": "HYPER-USD",
+   "perp_first": "2025-04-22",
+   "cb_first": "2025-12-10",
+   "episodio": true
+  },
+  {
+   "sym": "HYPEUSDT",
+   "product": "HYPE-USD",
+   "perp_first": "2025-05-30",
+   "cb_first": "2026-02-05",
+   "episodio": true
+  },
+  {
+   "sym": "ICNTUSDT",
+   "product": "ICNT-USD",
+   "perp_first": "2025-07-03",
+   "cb_first": "2026-03-25",
+   "episodio": true
+  },
+  {
+   "sym": "ICPUSDT",
+   "product": "ICP-USD",
+   "perp_first": "2021-05-11",
+   "cb_first": "2021-05-11",
+   "episodio": false
+  },
+  {
+   "sym": "IDEXUSDT",
+   "product": "IDEX-USD",
+   "perp_first": "2023-05-03",
+   "cb_first": "2023-05-03",
+   "episodio": false
+  },
+  {
+   "sym": "ILVUSDT",
+   "product": "ILV-USD",
+   "perp_first": "2023-11-10",
+   "cb_first": "2023-11-10",
+   "episodio": false
+  },
+  {
+   "sym": "IMXUSDT",
+   "product": "IMX-USD",
+   "perp_first": "2022-02-11",
+   "cb_first": "2022-02-11",
+   "episodio": false
+  },
+  {
+   "sym": "INJUSDT",
+   "product": "INJ-USD",
+   "perp_first": "2022-08-17",
+   "cb_first": "2022-09-20",
+   "episodio": true
+  },
+  {
+   "sym": "INXUSDT",
+   "product": "INX-USD",
+   "perp_first": "2026-01-30",
+   "cb_first": "2026-01-30",
+   "episodio": false
+  },
+  {
+   "sym": "IOTXUSDT",
+   "product": "IOTX-USD",
+   "perp_first": "2021-08-12",
+   "cb_first": "2021-08-12",
+   "episodio": false
+  },
+  {
+   "sym": "IOUSDT",
+   "product": "IO-USD",
+   "perp_first": "2024-06-11",
+   "cb_first": "2024-10-09",
+   "episodio": true
+  },
+  {
+   "sym": "IPUSDT",
+   "product": "IP-USD",
+   "perp_first": "2025-02-13",
+   "cb_first": "2025-02-13",
+   "episodio": false
+  },
+  {
+   "sym": "IRYSUSDT",
+   "product": "IRYS-USD",
+   "perp_first": "2025-11-26",
+   "cb_first": "2025-11-26",
+   "episodio": false
+  },
+  {
+   "sym": "JASMYUSDT",
+   "product": "JASMY-USD",
+   "perp_first": "2022-04-20",
+   "cb_first": "2022-04-20",
+   "episodio": false
+  },
+  {
+   "sym": "JTOUSDT",
+   "product": "JTO-USD",
+   "perp_first": "2023-12-08",
+   "cb_first": "2023-12-08",
+   "episodio": false
+  },
+  {
+   "sym": "KAITOUSDT",
+   "product": "KAITO-USD",
+   "perp_first": "2025-02-20",
+   "cb_first": "2025-02-20",
+   "episodio": false
+  },
+  {
+   "sym": "KATUSDT",
+   "product": "KAT-USD",
+   "perp_first": "2026-03-02",
+   "cb_first": "2026-03-18",
+   "episodio": true
+  },
+  {
+   "sym": "KAVAUSDT",
+   "product": "KAVA-USD",
+   "perp_first": "2020-07-28",
+   "cb_first": "2023-01-19",
+   "episodio": true
+  },
+  {
+   "sym": "KEEPUSDT",
+   "product": "KEEP-USD",
+   "perp_first": "2021-06-22",
+   "cb_first": "2021-06-22",
+   "episodio": false
+  },
+  {
+   "sym": "KERNELUSDT",
+   "product": "KERNEL-USD",
+   "perp_first": "2025-04-14",
+   "cb_first": "2025-04-14",
+   "episodio": false
+  },
+  {
+   "sym": "KITEUSDT",
+   "product": "KITE-USD",
+   "perp_first": "2025-10-29",
+   "cb_first": "2025-11-03",
+   "episodio": true
+  },
+  {
+   "sym": "KMNOUSDT",
+   "product": "KMNO-USD",
+   "perp_first": "2024-12-20",
+   "cb_first": "2025-09-11",
+   "episodio": true
+  },
+  {
+   "sym": "KNCUSDT",
+   "product": "KNC-USD",
+   "perp_first": "2020-06-22",
+   "cb_first": "2020-06-22",
+   "episodio": false
+  },
+  {
+   "sym": "KSMUSDT",
+   "product": "KSM-USD",
+   "perp_first": "2020-10-14",
+   "cb_first": "2022-06-02",
+   "episodio": true
+  },
+  {
+   "sym": "LAUSDT",
+   "product": "LA-USD",
+   "perp_first": "2025-06-05",
+   "cb_first": "2025-06-05",
+   "episodio": false
+  },
+  {
+   "sym": "LAYERUSDT",
+   "product": "LAYER-USD",
+   "perp_first": "2025-02-11",
+   "cb_first": "2025-09-11",
+   "episodio": true
+  },
+  {
+   "sym": "LDOUSDT",
+   "product": "LDO-USD",
+   "perp_first": "2022-09-22",
+   "cb_first": "2022-11-17",
+   "episodio": true
+  },
+  {
+   "sym": "LINEAUSDT",
+   "product": "LINEA-USD",
+   "perp_first": "2025-09-01",
+   "cb_first": "2025-10-09",
+   "episodio": true
+  },
+  {
+   "sym": "LINKUSDT",
+   "product": "LINK-USD",
+   "perp_first": "2020-01-17",
+   "cb_first": "2020-01-17",
+   "episodio": false
+  },
+  {
+   "sym": "LITUSDT",
+   "product": "LIT-USD",
+   "perp_first": "2021-02-18",
+   "cb_first": "2022-12-06",
+   "episodio": true
+  },
+  {
+   "sym": "LOKAUSDT",
+   "product": "LOKA-USD",
+   "perp_first": "2024-09-24",
+   "cb_first": "2024-09-24",
+   "episodio": false
+  },
+  {
+   "sym": "LOOMUSDT",
+   "product": "LOOM-USD",
+   "perp_first": "2023-10-11",
+   "cb_first": "2025-05-31",
+   "episodio": true
+  },
+  {
+   "sym": "LPTUSDT",
+   "product": "LPT-USD",
+   "perp_first": "2021-11-11",
+   "cb_first": "2021-11-11",
+   "episodio": false
+  },
+  {
+   "sym": "LQTYUSDT",
+   "product": "LQTY-USD",
+   "perp_first": "2023-03-10",
+   "cb_first": "2023-03-10",
+   "episodio": false
+  },
+  {
+   "sym": "LRCUSDT",
+   "product": "LRC-USD",
+   "perp_first": "2020-10-19",
+   "cb_first": "2020-10-19",
+   "episodio": false
+  },
+  {
+   "sym": "LTCUSDT",
+   "product": "LTC-USD",
+   "perp_first": "2020-01-09",
+   "cb_first": "2020-01-09",
+   "episodio": false
+  },
+  {
+   "sym": "MAGICUSDT",
+   "product": "MAGIC-USD",
+   "perp_first": "2023-01-25",
+   "cb_first": "2023-01-25",
+   "episodio": false
+  },
+  {
+   "sym": "MANAUSDT",
+   "product": "MANA-USD",
+   "perp_first": "2021-03-15",
+   "cb_first": "2021-04-20",
+   "episodio": true
+  },
+  {
+   "sym": "MASKUSDT",
+   "product": "MASK-USD",
+   "perp_first": "2021-08-27",
+   "cb_first": "2021-08-27",
+   "episodio": false
+  },
+  {
+   "sym": "MATICUSDT",
+   "product": "MATIC-USD",
+   "perp_first": "2020-10-22",
+   "cb_first": "2021-03-11",
+   "episodio": true
+  },
+  {
+   "sym": "MDTUSDT",
+   "product": "MDT-USD",
+   "perp_first": "2023-06-30",
+   "cb_first": "2023-06-30",
+   "episodio": false
+  },
+  {
+   "sym": "MEGAUSDT",
+   "product": "MEGA-USD",
+   "perp_first": "2026-01-30",
+   "cb_first": "2026-04-30",
+   "episodio": true
+  },
+  {
+   "sym": "METAUSDT",
+   "product": "META-USD",
+   "perp_first": "2026-03-26",
+   "cb_first": "2026-05-28",
+   "episodio": true
+  },
+  {
+   "sym": "METISUSDT",
+   "product": "METIS-USD",
+   "perp_first": "2024-03-12",
+   "cb_first": "2024-03-12",
+   "episodio": false
+  },
+  {
+   "sym": "METUSDT",
+   "product": "MET-USD",
+   "perp_first": "2025-10-11",
+   "cb_first": "2025-10-23",
+   "episodio": true
+  },
+  {
+   "sym": "MEUSDT",
+   "product": "ME-USD",
+   "perp_first": "2024-12-10",
+   "cb_first": "2024-12-10",
+   "episodio": false
+  },
+  {
+   "sym": "MINAUSDT",
+   "product": "MINA-USD",
+   "perp_first": "2023-02-07",
+   "cb_first": "2023-02-07",
+   "episodio": false
+  },
+  {
+   "sym": "MKRUSDT",
+   "product": "MKR-USD",
+   "perp_first": "2020-08-13",
+   "cb_first": "2020-08-13",
+   "episodio": false
+  },
+  {
+   "sym": "MLNUSDT",
+   "product": "MLN-USD",
+   "perp_first": "2025-03-31",
+   "cb_first": "2025-03-31",
+   "episodio": false
+  },
+  {
+   "sym": "MONUSDT",
+   "product": "MON-USD",
+   "perp_first": "2025-10-10",
+   "cb_first": "2025-11-24",
+   "episodio": true
+  },
+  {
+   "sym": "MOODENGUSDT",
+   "product": "MOODENG-USD",
+   "perp_first": "2024-10-25",
+   "cb_first": "2024-12-04",
+   "episodio": true
+  },
+  {
+   "sym": "MORPHOUSDT",
+   "product": "MORPHO-USD",
+   "perp_first": "2024-11-27",
+   "cb_first": "2025-02-27",
+   "episodio": true
+  },
+  {
+   "sym": "MOVEUSDT",
+   "product": "MOVE-USD",
+   "perp_first": "2024-12-09",
+   "cb_first": "2024-12-09",
+   "episodio": false
+  },
+  {
+   "sym": "MTLUSDT",
+   "product": "MTL-USD",
+   "perp_first": "2021-03-31",
+   "cb_first": "2022-07-21",
+   "episodio": true
+  },
+  {
+   "sym": "NEARUSDT",
+   "product": "NEAR-USD",
+   "perp_first": "2020-10-15",
+   "cb_first": "2022-09-01",
+   "episodio": true
+  },
+  {
+   "sym": "NEWTUSDT",
+   "product": "NEWT-USD",
+   "perp_first": "2025-06-19",
+   "cb_first": "2025-06-24",
+   "episodio": true
+  },
+  {
+   "sym": "NKNUSDT",
+   "product": "NKN-USD",
+   "perp_first": "2021-04-09",
+   "cb_first": "2021-04-09",
+   "episodio": false
+  },
+  {
+   "sym": "NMRUSDT",
+   "product": "NMR-USD",
+   "perp_first": "2023-06-22",
+   "cb_first": "2023-06-22",
+   "episodio": false
+  },
+  {
+   "sym": "NOMUSDT",
+   "product": "NOM-USD",
+   "perp_first": "2025-10-01",
+   "cb_first": "2025-11-13",
+   "episodio": true
+  },
+  {
+   "sym": "NUUSDT",
+   "product": "NU-USD",
+   "perp_first": "2021-10-21",
+   "cb_first": "2021-10-21",
+   "episodio": false
+  },
+  {
+   "sym": "OCEANUSDT",
+   "product": "OCEAN-USD",
+   "perp_first": "2020-11-03",
+   "cb_first": "2022-09-08",
+   "episodio": true
+  },
+  {
+   "sym": "OGNUSDT",
+   "product": "OGN-USD",
+   "perp_first": "2021-04-01",
+   "cb_first": "2021-04-09",
+   "episodio": true
+  },
+  {
+   "sym": "OMGUSDT",
+   "product": "OMG-USD",
+   "perp_first": "2020-07-02",
+   "cb_first": "2020-07-02",
+   "episodio": false
+  },
+  {
+   "sym": "OMNIUSDT",
+   "product": "OMNI-USD",
+   "perp_first": "2024-04-17",
+   "cb_first": "2024-04-17",
+   "episodio": false
+  },
+  {
+   "sym": "ONDOUSDT",
+   "product": "ONDO-USD",
+   "perp_first": "2024-01-20",
+   "cb_first": "2024-01-22",
+   "episodio": true
+  },
+  {
+   "sym": "OPGUSDT",
+   "product": "OPG-USD",
+   "perp_first": "2026-04-22",
+   "cb_first": "2026-04-22",
+   "episodio": false
+  },
+  {
+   "sym": "OPNUSDT",
+   "product": "OPN-USD",
+   "perp_first": "2026-02-21",
+   "cb_first": "2026-03-05",
+   "episodio": true
+  },
+  {
+   "sym": "OPUSDT",
+   "product": "OP-USD",
+   "perp_first": "2022-06-01",
+   "cb_first": "2022-06-01",
+   "episodio": false
+  },
+  {
+   "sym": "ORCAUSDT",
+   "product": "ORCA-USD",
+   "perp_first": "2024-12-06",
+   "cb_first": "2024-12-06",
+   "episodio": false
+  },
+  {
+   "sym": "OUSDT",
+   "product": "O-USD",
+   "perp_first": "2026-06-24",
+   "cb_first": "2026-06-24",
+   "episodio": false
+  },
+  {
+   "sym": "OXTUSDT",
+   "product": "OXT-USD",
+   "perp_first": "2023-08-11",
+   "cb_first": "2023-08-11",
+   "episodio": false
+  },
+  {
+   "sym": "PAXGUSDT",
+   "product": "PAXG-USD",
+   "perp_first": "2025-03-27",
+   "cb_first": "2025-05-08",
+   "episodio": true
+  },
+  {
+   "sym": "PENDLEUSDT",
+   "product": "PENDLE-USD",
+   "perp_first": "2023-07-28",
+   "cb_first": "2025-03-27",
+   "episodio": true
+  },
+  {
+   "sym": "PENGUUSDT",
+   "product": "PENGU-USD",
+   "perp_first": "2024-12-17",
+   "cb_first": "2025-02-13",
+   "episodio": true
+  },
+  {
+   "sym": "PERPUSDT",
+   "product": "PERP-USD",
+   "perp_first": "2023-03-06",
+   "cb_first": "2023-03-06",
+   "episodio": false
+  },
+  {
+   "sym": "PLUMEUSDT",
+   "product": "PLUME-USD",
+   "perp_first": "2025-03-21",
+   "cb_first": "2025-12-10",
+   "episodio": true
+  },
+  {
+   "sym": "PNUTUSDT",
+   "product": "PNUT-USD",
+   "perp_first": "2024-11-11",
+   "cb_first": "2025-01-14",
+   "episodio": true
+  },
+  {
+   "sym": "POLUSDT",
+   "product": "POL-USD",
+   "perp_first": "2024-09-13",
+   "cb_first": "2024-09-13",
+   "episodio": false
+  },
+  {
+   "sym": "PONSUSDT",
+   "product": "PONS-USD",
+   "perp_first": "2026-09-06",
+   "cb_first": "2026-10-07",
+   "episodio": true
+  },
+  {
+   "sym": "POPCATUSDT",
+   "product": "POPCAT-USD",
+   "perp_first": "2024-08-22",
+   "cb_first": "2025-02-13",
+   "episodio": true
+  },
+  {
+   "sym": "POWRUSDT",
+   "product": "POWR-USD",
+   "perp_first": "2023-10-27",
+   "cb_first": "2023-10-27",
+   "episodio": false
+  },
+  {
+   "sym": "PRLUSDT",
+   "product": "PRL-USD",
+   "perp_first": "2026-04-01",
+   "cb_first": "2026-04-01",
+   "episodio": false
+  },
+  {
+   "sym": "PROMPTUSDT",
+   "product": "PROMPT-USD",
+   "perp_first": "2025-04-11",
+   "cb_first": "2025-04-11",
+   "episodio": false
+  },
+  {
+   "sym": "PROVEUSDT",
+   "product": "PROVE-USD",
+   "perp_first": "2025-08-05",
+   "cb_first": "2025-08-05",
+   "episodio": false
+  },
+  {
+   "sym": "PUMPUSDT",
+   "product": "PUMP-USD",
+   "perp_first": "2025-04-12",
+   "cb_first": "2025-07-15",
+   "episodio": true
+  },
+  {
+   "sym": "PUNDIXUSDT",
+   "product": "PUNDIX-USD",
+   "perp_first": "2025-04-30",
+   "cb_first": "2025-04-30",
+   "episodio": false
+  },
+  {
+   "sym": "PYTHUSDT",
+   "product": "PYTH-USD",
+   "perp_first": "2023-11-22",
+   "cb_first": "2025-02-20",
+   "episodio": true
+  },
+  {
+   "sym": "QNTUSDT",
+   "product": "QNT-USD",
+   "perp_first": "2022-10-20",
+   "cb_first": "2022-10-20",
+   "episodio": false
+  },
+  {
+   "sym": "QUICKUSDT",
+   "product": "QUICK-USD",
+   "perp_first": "2024-09-06",
+   "cb_first": "2024-09-06",
+   "episodio": false
+  },
+  {
+   "sym": "RADUSDT",
+   "product": "RAD-USD",
+   "perp_first": "2023-05-10",
+   "cb_first": "2023-05-10",
+   "episodio": false
+  },
+  {
+   "sym": "RAREUSDT",
+   "product": "RARE-USD",
+   "perp_first": "2024-08-15",
+   "cb_first": "2024-08-15",
+   "episodio": false
+  },
+  {
+   "sym": "RAVEUSDT",
+   "product": "RAVE-USD",
+   "perp_first": "2025-12-14",
+   "cb_first": "2026-02-11",
+   "episodio": true
+  },
+  {
+   "sym": "RAYUSDT",
+   "product": "RAY-USD",
+   "perp_first": "2021-08-20",
+   "cb_first": "2026-01-14",
+   "episodio": true
+  },
+  {
+   "sym": "RECALLUSDT",
+   "product": "RECALL-USD",
+   "perp_first": "2025-10-15",
+   "cb_first": "2025-10-15",
+   "episodio": false
+  },
+  {
+   "sym": "REDUSDT",
+   "product": "RED-USD",
+   "perp_first": "2025-03-06",
+   "cb_first": "2025-03-12",
+   "episodio": true
+  },
+  {
+   "sym": "RENDERUSDT",
+   "product": "RENDER-USD",
+   "perp_first": "2024-07-26",
+   "cb_first": "2024-07-26",
+   "episodio": false
+  },
+  {
+   "sym": "RENUSDT",
+   "product": "REN-USD",
+   "perp_first": "2020-10-13",
+   "cb_first": "2020-10-13",
+   "episodio": false
+  },
+  {
+   "sym": "REUSDT",
+   "product": "RE-USD",
+   "perp_first": "2026-06-18",
+   "cb_first": "2026-06-18",
+   "episodio": false
+  },
+  {
+   "sym": "REZUSDT",
+   "product": "REZ-USD",
+   "perp_first": "2024-04-30",
+   "cb_first": "2025-03-06",
+   "episodio": true
+  },
+  {
+   "sym": "RLCUSDT",
+   "product": "RLC-USD",
+   "perp_first": "2020-07-31",
+   "cb_first": "2021-05-06",
+   "episodio": true
+  },
+  {
+   "sym": "RLSUSDT",
+   "product": "RLS-USD",
+   "perp_first": "2025-12-02",
+   "cb_first": "2025-12-02",
+   "episodio": false
+  },
+  {
+   "sym": "RNDRUSDT",
+   "product": "RNDR-USD",
+   "perp_first": "2023-02-03",
+   "cb_first": "2023-02-03",
+   "episodio": false
+  },
+  {
+   "sym": "ROBOUSDT",
+   "product": "ROBO-USD",
+   "perp_first": "2026-02-27",
+   "cb_first": "2026-02-27",
+   "episodio": false
+  },
+  {
+   "sym": "RONINUSDT",
+   "product": "RONIN-USD",
+   "perp_first": "2024-02-06",
+   "cb_first": "2024-03-21",
+   "episodio": true
+  },
+  {
+   "sym": "ROSEUSDT",
+   "product": "ROSE-USD",
+   "perp_first": "2021-12-31",
+   "cb_first": "2022-04-26",
+   "episodio": true
+  },
+  {
+   "sym": "RPLUSDT",
+   "product": "RPL-USD",
+   "perp_first": "2024-09-09",
+   "cb_first": "2024-09-09",
+   "episodio": false
+  },
+  {
+   "sym": "RSRUSDT",
+   "product": "RSR-USD",
+   "perp_first": "2020-10-19",
+   "cb_first": "2025-04-22",
+   "episodio": true
+  },
+  {
+   "sym": "SAFEUSDT",
+   "product": "SAFE-USD",
+   "perp_first": "2024-10-25",
+   "cb_first": "2024-10-25",
+   "episodio": false
+  },
+  {
+   "sym": "SANDUSDT",
+   "product": "SAND-USD",
+   "perp_first": "2021-01-25",
+   "cb_first": "2022-05-26",
+   "episodio": true
+  },
+  {
+   "sym": "SAPIENUSDT",
+   "product": "SAPIEN-USD",
+   "perp_first": "2025-08-20",
+   "cb_first": "2025-08-20",
+   "episodio": false
+  },
+  {
+   "sym": "SEIUSDT",
+   "product": "SEI-USD",
+   "perp_first": "2023-08-17",
+   "cb_first": "2023-08-17",
+   "episodio": false
+  },
+  {
+   "sym": "SENTUSDT",
+   "product": "SENT-USD",
+   "perp_first": "2025-11-14",
+   "cb_first": "2026-01-22",
+   "episodio": true
+  },
+  {
+   "sym": "SIGNUSDT",
+   "product": "SIGN-USD",
+   "perp_first": "2025-04-28",
+   "cb_first": "2026-04-21",
+   "episodio": true
+  },
+  {
+   "sym": "SKLUSDT",
+   "product": "SKL-USD",
+   "perp_first": "2020-12-08",
+   "cb_first": "2021-03-11",
+   "episodio": true
+  },
+  {
+   "sym": "SKRUSDT",
+   "product": "SKR-USD",
+   "perp_first": "2026-01-22",
+   "cb_first": "2026-01-22",
+   "episodio": false
+  },
+  {
+   "sym": "SKYUSDT",
+   "product": "SKY-USD",
+   "perp_first": "2025-09-09",
+   "cb_first": "2025-09-09",
+   "episodio": false
+  },
+  {
+   "sym": "SNTUSDT",
+   "product": "SNT-USD",
+   "perp_first": "2023-11-02",
+   "cb_first": "2023-11-02",
+   "episodio": false
+  },
+  {
+   "sym": "SNXUSDT",
+   "product": "SNX-USD",
+   "perp_first": "2020-08-14",
+   "cb_first": "2020-12-15",
+   "episodio": true
+  },
+  {
+   "sym": "SOLUSDT",
+   "product": "SOL-USD",
+   "perp_first": "2020-09-14",
+   "cb_first": "2021-06-17",
+   "episodio": true
+  },
+  {
+   "sym": "SPELLUSDT",
+   "product": "SPELL-USD",
+   "perp_first": "2022-09-06",
+   "cb_first": "2022-09-06",
+   "episodio": false
+  },
+  {
+   "sym": "SPKUSDT",
+   "product": "SPK-USD",
+   "perp_first": "2025-06-17",
+   "cb_first": "2025-06-17",
+   "episodio": false
+  },
+  {
+   "sym": "SPXUSDT",
+   "product": "SPX-USD",
+   "perp_first": "2024-12-10",
+   "cb_first": "2025-09-09",
+   "episodio": true
+  },
+  {
+   "sym": "SQDUSDT",
+   "product": "SQD-USD",
+   "perp_first": "2025-06-11",
+   "cb_first": "2025-06-12",
+   "episodio": true
+  },
+  {
+   "sym": "STABLEUSDT",
+   "product": "STABLE-USD",
+   "perp_first": "2025-11-06",
+   "cb_first": "2026-10-27",
+   "episodio": true
+  },
+  {
+   "sym": "STGUSDT",
+   "product": "STG-USD",
+   "perp_first": "2022-08-25",
+   "cb_first": "2022-08-25",
+   "episodio": false
+  },
+  {
+   "sym": "STORJUSDT",
+   "product": "STORJ-USD",
+   "perp_first": "2020-09-16",
+   "cb_first": "2021-03-25",
+   "episodio": true
+  },
+  {
+   "sym": "STRKUSDT",
+   "product": "STRK-USD",
+   "perp_first": "2024-02-20",
+   "cb_first": "2024-02-21",
+   "episodio": true
+  },
+  {
+   "sym": "STXUSDT",
+   "product": "STX-USD",
+   "perp_first": "2023-02-21",
+   "cb_first": "2023-02-21",
+   "episodio": false
+  },
+  {
+   "sym": "SUIUSDT",
+   "product": "SUI-USD",
+   "perp_first": "2023-05-03",
+   "cb_first": "2023-05-18",
+   "episodio": true
+  },
+  {
+   "sym": "SUPERUSDT",
+   "product": "SUPER-USD",
+   "perp_first": "2023-11-26",
+   "cb_first": "2023-11-26",
+   "episodio": false
+  },
+  {
+   "sym": "SUSDT",
+   "product": "S-USD",
+   "perp_first": "2025-01-16",
+   "cb_first": "2025-06-24",
+   "episodio": true
+  },
+  {
+   "sym": "SUSHIUSDT",
+   "product": "SUSHI-USD",
+   "perp_first": "2020-09-04",
+   "cb_first": "2021-03-11",
+   "episodio": true
+  },
+  {
+   "sym": "SWELLUSDT",
+   "product": "SWELL-USD",
+   "perp_first": "2024-11-08",
+   "cb_first": "2024-11-08",
+   "episodio": false
+  },
+  {
+   "sym": "SXTUSDT",
+   "product": "SXT-USD",
+   "perp_first": "2025-05-02",
+   "cb_first": "2025-05-08",
+   "episodio": true
+  },
+  {
+   "sym": "SYNUSDT",
+   "product": "SYN-USD",
+   "perp_first": "2024-08-16",
+   "cb_first": "2024-08-16",
+   "episodio": false
+  },
+  {
+   "sym": "SYRUPUSDT",
+   "product": "SYRUP-USD",
+   "perp_first": "2025-05-07",
+   "cb_first": "2025-05-07",
+   "episodio": false
+  },
+  {
+   "sym": "TAOUSDT",
+   "product": "TAO-USD",
+   "perp_first": "2024-04-11",
+   "cb_first": "2025-02-20",
+   "episodio": true
+  },
+  {
+   "sym": "TIAUSDT",
+   "product": "TIA-USD",
+   "perp_first": "2023-10-31",
+   "cb_first": "2023-11-01",
+   "episodio": true
+  },
+  {
+   "sym": "TNSRUSDT",
+   "product": "TNSR-USD",
+   "perp_first": "2024-04-08",
+   "cb_first": "2024-04-08",
+   "episodio": false
+  },
+  {
+   "sym": "TONUSDT",
+   "product": "TON-USD",
+   "perp_first": "2024-03-01",
+   "cb_first": "2025-11-18",
+   "episodio": true
+  },
+  {
+   "sym": "TOSHIUSDT",
+   "product": "TOSHI-USD",
+   "perp_first": "2025-09-17",
+   "cb_first": "2025-09-17",
+   "episodio": false
+  },
+  {
+   "sym": "TOWNSUSDT",
+   "product": "TOWNS-USD",
+   "perp_first": "2025-08-05",
+   "cb_first": "2025-08-05",
+   "episodio": false
+  },
+  {
+   "sym": "TRBUSDT",
+   "product": "TRB-USD",
+   "perp_first": "2020-09-03",
+   "cb_first": "2021-05-06",
+   "episodio": true
+  },
+  {
+   "sym": "TREEUSDT",
+   "product": "TREE-USD",
+   "perp_first": "2025-07-29",
+   "cb_first": "2025-07-29",
+   "episodio": false
+  },
+  {
+   "sym": "TRIAUSDT",
+   "product": "TRIA-USD",
+   "perp_first": "2026-02-06",
+   "cb_first": "2026-02-06",
+   "episodio": false
+  },
+  {
+   "sym": "TRUMPUSDT",
+   "product": "TRUMP-USD",
+   "perp_first": "2025-01-18",
+   "cb_first": "2025-01-21",
+   "episodio": true
+  },
+  {
+   "sym": "TRUSTUSDT",
+   "product": "TRUST-USD",
+   "perp_first": "2025-11-05",
+   "cb_first": "2025-11-05",
+   "episodio": false
+  },
+  {
+   "sym": "TRUUSDT",
+   "product": "TRU-USD",
+   "perp_first": "2023-03-07",
+   "cb_first": "2023-03-07",
+   "episodio": false
+  },
+  {
+   "sym": "TURBOUSDT",
+   "product": "TURBO-USD",
+   "perp_first": "2024-05-30",
+   "cb_first": "2024-12-11",
+   "episodio": true
+  },
+  {
+   "sym": "TUSDT",
+   "product": "T-USD",
+   "perp_first": "2023-02-01",
+   "cb_first": "2023-02-01",
+   "episodio": false
+  },
+  {
+   "sym": "UMAUSDT",
+   "product": "UMA-USD",
+   "perp_first": "2023-05-10",
+   "cb_first": "2023-05-10",
+   "episodio": false
+  },
+  {
+   "sym": "UNFIUSDT",
+   "product": "UNFI-USD",
+   "perp_first": "2021-02-19",
+   "cb_first": "2022-01-25",
+   "episodio": true
+  },
+  {
+   "sym": "UNIUSDT",
+   "product": "UNI-USD",
+   "perp_first": "2020-09-18",
+   "cb_first": "2020-09-18",
+   "episodio": false
+  },
+  {
+   "sym": "USELESSUSDT",
+   "product": "USELESS-USD",
+   "perp_first": "2025-08-15",
+   "cb_first": "2025-08-20",
+   "episodio": true
+  },
+  {
+   "sym": "VETUSDT",
+   "product": "VET-USD",
+   "perp_first": "2020-02-14",
+   "cb_first": "2023-09-13",
+   "episodio": true
+  },
+  {
+   "sym": "VIRTUALUSDT",
+   "product": "VIRTUAL-USD",
+   "perp_first": "2024-12-10",
+   "cb_first": "2026-04-29",
+   "episodio": true
+  },
+  {
+   "sym": "VOXELUSDT",
+   "product": "VOXEL-USD",
+   "perp_first": "2024-08-20",
+   "cb_first": "2024-08-20",
+   "episodio": false
+  },
+  {
+   "sym": "VTHOUSDT",
+   "product": "VTHO-USD",
+   "perp_first": "2025-01-22",
+   "cb_first": "2025-01-22",
+   "episodio": false
+  },
+  {
+   "sym": "VVVUSDT",
+   "product": "VVV-USD",
+   "perp_first": "2025-01-29",
+   "cb_first": "2025-01-29",
+   "episodio": false
+  },
+  {
+   "sym": "WALUSDT",
+   "product": "WAL-USD",
+   "perp_first": "2025-03-27",
+   "cb_first": "2026-02-11",
+   "episodio": true
+  },
+  {
+   "sym": "WCTUSDT",
+   "product": "WCT-USD",
+   "perp_first": "2025-04-15",
+   "cb_first": "2025-08-14",
+   "episodio": true
+  },
+  {
+   "sym": "WETUSDT",
+   "product": "WET-USD",
+   "perp_first": "2025-12-10",
+   "cb_first": "2025-12-10",
+   "episodio": false
+  },
+  {
+   "sym": "WIFUSDT",
+   "product": "WIF-USD",
+   "perp_first": "2024-01-18",
+   "cb_first": "2024-11-13",
+   "episodio": true
+  },
+  {
+   "sym": "WLDUSDT",
+   "product": "WLD-USD",
+   "perp_first": "2023-07-24",
+   "cb_first": "2025-04-30",
+   "episodio": true
+  },
+  {
+   "sym": "WLFIUSDT",
+   "product": "WLFI-USD",
+   "perp_first": "2025-08-23",
+   "cb_first": "2025-09-01",
+   "episodio": true
+  },
+  {
+   "sym": "WUSDT",
+   "product": "W-USD",
+   "perp_first": "2024-04-03",
+   "cb_first": "2025-07-02",
+   "episodio": true
+  },
+  {
+   "sym": "XANUSDT",
+   "product": "XAN-USD",
+   "perp_first": "2025-09-29",
+   "cb_first": "2025-09-29",
+   "episodio": false
+  },
+  {
+   "sym": "XCNUSDT",
+   "product": "XCN-USD",
+   "perp_first": "2025-04-11",
+   "cb_first": "2025-04-11",
+   "episodio": false
+  },
+  {
+   "sym": "XLMUSDT",
+   "product": "XLM-USD",
+   "perp_first": "2020-01-20",
+   "cb_first": "2020-01-20",
+   "episodio": false
+  },
+  {
+   "sym": "XPLUSDT",
+   "product": "XPL-USD",
+   "perp_first": "2025-08-22",
+   "cb_first": "2025-12-02",
+   "episodio": true
+  },
+  {
+   "sym": "XRPUSDT",
+   "product": "XRP-USD",
+   "perp_first": "2020-01-06",
+   "cb_first": "2020-01-06",
+   "episodio": false
+  },
+  {
+   "sym": "XTZUSDT",
+   "product": "XTZ-USD",
+   "perp_first": "2020-02-06",
+   "cb_first": "2020-02-06",
+   "episodio": false
+  },
+  {
+   "sym": "YBUSDT",
+   "product": "YB-USD",
+   "perp_first": "2025-10-10",
+   "cb_first": "2025-10-15",
+   "episodio": true
+  },
+  {
+   "sym": "YFIIUSDT",
+   "product": "YFII-USD",
+   "perp_first": "2020-09-03",
+   "cb_first": "2021-09-01",
+   "episodio": true
+  },
+  {
+   "sym": "YFIUSDT",
+   "product": "YFI-USD",
+   "perp_first": "2020-08-31",
+   "cb_first": "2020-09-15",
+   "episodio": true
+  },
+  {
+   "sym": "ZAMAUSDT",
+   "product": "ZAMA-USD",
+   "perp_first": "2026-01-09",
+   "cb_first": "2026-02-02",
+   "episodio": true
+  },
+  {
+   "sym": "ZECUSDT",
+   "product": "ZEC-USD",
+   "perp_first": "2020-02-05",
+   "cb_first": "2020-12-08",
+   "episodio": true
+  },
+  {
+   "sym": "ZENUSDT",
+   "product": "ZEN-USD",
+   "perp_first": "2020-11-24",
+   "cb_first": "2021-09-16",
+   "episodio": true
+  },
+  {
+   "sym": "ZETAUSDT",
+   "product": "ZETA-USD",
+   "perp_first": "2024-02-02",
+   "cb_first": "2024-02-02",
+   "episodio": false
+  },
+  {
+   "sym": "ZKCUSDT",
+   "product": "ZKC-USD",
+   "perp_first": "2025-09-15",
+   "cb_first": "2025-09-15",
+   "episodio": false
+  },
+  {
+   "sym": "ZKPUSDT",
+   "product": "ZKP-USD",
+   "perp_first": "2025-12-21",
+   "cb_first": "2025-12-21",
+   "episodio": false
+  },
+  {
+   "sym": "ZKUSDT",
+   "product": "ZK-USD",
+   "perp_first": "2024-06-17",
+   "cb_first": "2024-09-25",
+   "episodio": true
+  },
+  {
+   "sym": "ZORAUSDT",
+   "product": "ZORA-USD",
+   "perp_first": "2025-07-25",
+   "cb_first": "2025-07-25",
+   "episodio": false
+  },
+  {
+   "sym": "ZROUSDT",
+   "product": "ZRO-USD",
+   "perp_first": "2024-06-20",
+   "cb_first": "2024-06-20",
+   "episodio": false
+  },
+  {
+   "sym": "ZRXUSDT",
+   "product": "ZRX-USD",
+   "perp_first": "2020-06-24",
+   "cb_first": "2020-06-24",
+   "episodio": false
+  }
+ ]
+}

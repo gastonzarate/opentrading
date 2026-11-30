@@ -667,3 +667,147 @@ estrategias nuevas.
 
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
+
+## 4t. Familia Investigación 13 · Listados spot USD en Coinbase de monedas con perp USDT-M → perp 1 h (seguir / revertir) — 2026-11-30
+
+Pre-registro: `research/inv13_coinbase/PREREG_INV13_coinbase.md` (commit 235b6c1), escrito tras contar sólo fechas
+(`research/inv9_releases/count_coinbase.py`, 144 episodios IS, 3 OOS). Hora del evento: primera vela de 1 h de <BASE>-USD
+en Coinbase Exchange (t0); entrada a la apertura de t0 + 1 h en el perp de Binance, salida a H horas. 0,14 % RT por pata +
+funding real. 4 variantes (dirección × H 4/24 h), N 877 → 881, DSR con N 881. Placebo local: 200 réplicas con horas al azar
+del mismo token en ±45 días, fuera de ±72 h. Corte por fecha pedido por @lead: tiene que ganar antes de 2025 y en 2025-2026.
+140 episodios con datos (LOOM y otros 3 sin velas). Resultados: `research/inv13_coinbase/results_INV13.json`.
+
+| Variante | Trades IS | Bruto | Neto | Mediana neta | Placebo p (media) | Sin top-10 | ×2 costos | Cubierta β·BTC | Pre-2025 / 2025-26 | OOS (n 3) | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Seguir H 4 (mejor SR) | 140 | +0,26 % | +0,15 % | −0,18 % | 0,14 (−0,17 %) | −0,96 % | +0,01 % | +0,03 % | +0,38 % / −0,08 % | −1,88 % | 🟡 débil |
+| Seguir H 24 | 140 | +0,35 % | +0,45 % | −1,69 % | 0,22 (−0,17 %) | −3,28 % | +0,31 % | −0,01 % | +1,85 % / −0,95 % | −5,67 % | ❌ refutada |
+| Revertir H 4 | 140 | −0,26 % | −0,43 % | −0,10 % | 0,825 | −1,20 % | −0,57 % | −0,66 % | −0,66 % / −0,20 % | +1,60 % | ❌ refutada |
+| Revertir H 24 | 140 | −0,35 % | −0,73 % | +1,41 % | 0,81 | −2,72 % | −0,87 % | −0,62 % | −2,13 % / +0,67 % | +5,39 % | ❌ refutada |
+
+- Ninguna llega al filtro de bruto ≥ 0,4 %/trade. El «seguir» positivo depende de pocos saltos grandes (mediana negativa,
+  sin los 10 mejores −1 a −3 %) y sólo del tramo anterior a 2025; en 2025-2026 (71 episodios, mayoría memecoins) pierde.
+  Cubierto con β·BTC queda en 0. DSR 0,05 (N 881).
+- Frecuencia: 140 episodios en 6,4 años ≈ 0,4/semana; aunque pasara, no movería el objetivo de 5 ops/semana.
+- 0 candidatas. Familia 13 cerrada. Familia 14 (rebalanceos de índices) descartada por diseño (estimación < 100 episodios).
+
+## 4s. Familia Inv #9 (familia Investigación 10) · Releases de nodo en GitHub → largo en el perp cubierto con β·BTC (mayores y menores) — 2026-11-30
+
+Pre-registro: `research/inv9_releases/PREREG_INV9_releases.md` (commit e4c1326), escrito tras contar sólo fechas y clases
+(`fetch_releases.py`, `out_count.json`: 1.072 días con release mayor y 1.950 con menor en IS, perp vivo). Datos: GitHub
+Releases (`published_at`, sin drafts ni prereleases) de los 47 repos de Inv #8; cierres diarios y funding de los perps.
+Regla: entrada al cierre del día UTC de la release, largo 1 en el perp y corto β·BTC (β 90 d, [0, 3]), salida a H días, sin
+solapamiento por token. «Mayor» = versión x.y.0; «menor» = parche. 0,14 % RT por pata + funding real de las dos patas. 4
+variantes (N 873 → 877), DSR con N 877. Resultados: `research/inv9_releases/out/results_INV9.json`.
+
+| Variante | Trades IS | Bruto/trade | Neto/trade | SR IS | Placebo p (media placebo) | Sin top-10 | ×2 costos | Mitades IS (suma diaria) | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mayor H 10 (elegida por SR IS) | 878 | +0,06 % | −0,20 % | 0,10 | 0,265 (−0,50 %) | −1,04 % | −0,51 % | +78 % / −32 % | 2,7 | ❌ refutada |
+| Mayor H 3 | 1.021 | +0,10 % | −0,19 % | −0,31 | 0,26 (−0,34 %) | −0,58 % | −0,50 % | +14 % / −122 % | 3,1 | ❌ refutada |
+| Menor H 3 | 1.735 | +0,21 % | −0,08 % | −0,38 | 0,105 (−0,31 %) | −0,36 % | −0,39 % | −75 % / −90 % | 5,2 | ❌ refutada |
+| Menor H 10 | 1.350 | −0,33 % | −0,57 % | −0,25 | 0,665 (−0,41 %) | −1,18 % | −0,88 % | +27 % / −126 % | 4,1 | ❌ refutada |
+
+- Las 4 pierden neto en IS y ninguna llega al filtro de bruto ≥ 0,4 %/trade. WF 730/182 −1,17 (−266 % sumado); DSR 0,0001.
+- El placebo (mismos tokens, días al azar) pierde −0,3 a −0,5 %/trade: un alt largo cubierto con β·BTC pierde en general en
+  2020-2026. Las releases quedan algo por encima de esa base (p 0,10-0,27), pero sin significancia y con neto negativo.
+- OOS sellado (sólo mayor H 10): 79 trades, neto +1,19 %/trade (bruto +1,38 %). Con IS negativo, WF negativo y la 2.ª mitad
+  del IS en −32 % no cambia el veredicto; se anota como dato.
+- 0 candidatas. Familia 10 cerrada. Cola de Investigación vacía: propuestas 12-14 en busqueda-continua.md (12 descartada por
+  diseño: 81 cambios de intervalo de funding en IS; sigue la 13, listados en Coinbase).
+
+## 4r. Familia Inv #8 · Actividad de desarrollo en GitHub (aterrizajes y autores en la rama por default) → sección cruzada semanal larga/corta (D1-D2) — 2026-11-30
+
+Pre-registro: `research/inv8_github/PREREG_INV8_github.md` (commit e1e01bd, con los 48 repos fijados en `repos.json` antes de
+bajar actividad ni precios; ICX salió en el runner a51c778 porque su repo no existe, quedan 47). Datos: API pública de GitHub
+(commits first-parent de la rama por default, retraso de seguridad de 7 días), cierres diarios y funding de los perps USDT-M.
+Unidad: rebalanceo semanal (H 1) o cada 4 semanas (H 4), tercio de mayor aceleración largo y tercio de menor corto, neutral en
+dólares; 25,5 tokens elegibles de media en IS desde 2020-02. 0,14 % RT por pata sobre el giro + funding real. IS hasta
+2026-05-31; OOS 2026-06-01 → 2026-10-31 mirado una vez con la variante de mejor Sharpe IS (D2 H 1). 4 variantes (N 863 → 867),
+DSR con N 867. Resultados: `research/inv8_github/out/results_INV8.json`.
+
+| | Elegida (mejor IS) | IS (rebalanceos, neto/reb., SR, PnL, maxDD) | WF 730/182 | OOS (reb., neto/reb., SR) | ×2 costos | ±20 % ventana 21/31 sem (SR) | Sin top-10 | Mitades IS (PnL) | Placebo p | DSR v2 | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D2 autores únicos | H 1 sem | 330, −0,002 % (bruto +0,036 %), −0,005, −0,6 %, −40 % | −0,73, −41 % | 22, +0,04 %, +0,16 | −11,0 % | −0,32 / +0,11 | −88,7 % | +12,3 % / −12,9 % | 0,245 | 0,028 | 1,0 reb. | ❌ refutada |
+| D2 H 4 | — | 83, −0,38 %, −0,30, −31,5 %, −45 % | | | −37,5 % | −0,11 / −0,19 | −96,4 % | +1,4 % / −33,0 % | 0,715 | 0,004 | 0,25 | ❌ refutada |
+| D1 aterrizajes H 1 | — | 330, −0,18 %, −0,53, −59,2 %, −56 % | | | −69,1 % | −0,74 / −0,47 | −131 % | −48,2 % / −11,0 % | 0,695 | 0,002 | 1,0 | ❌ refutada |
+| D1 H 4 | — | 83, −0,55 %, −0,45, −45,7 %, −53 % | | | −51,5 % | −0,72 / −0,36 | −110 % | −24,8 % / −20,9 % | 0,785 | 0,001 | 0,25 | ❌ refutada |
+
+- Ninguna variante gana en IS. La mejor (D2 H 1) tiene bruto +0,036 % por rebalanceo, un décimo del filtro T-53 (≥ 0,4 %),
+  y el placebo de permutar la señal entre tokens la iguala (p 0,245). Sin las 10 mejores semanas pierde −89 %.
+- D1 (aterrizajes) da el signo contrario al esperado de forma estable en las dos mitades: los repos que aceleran merges
+  rinden peor. No se invierte la señal: sería una variante nueva sin mecanismo pre-registrado y con el placebo en p 0,70.
+- WF 730/182 −0,73 (−41 %); beta frente a BTC ≈ 0 (la cartera es neutral, el resultado no es mercado).
+- El runner calculó el OOS de las 4 variantes en el JSON; la decisión usa solo el de D2 H 1 (+0,04 %/reb., SR 0,16), que
+  no cambia el veredicto.
+- 0 candidatas. Familia 8 cerrada.
+- Familias 9 (hackeos, DefiLlama: 79 episodios con perp en IS) y 11 (Launchpool/Megadrop: 72 programas en IS; los
+  HODLer Airdrops son retroactivos) descartadas por diseño sin correr: < 100 episodios, N +0. Sigue la 10.
+
+---
+
+## 4q. Familia Inv #7 · Propuestas de gobernanza aprobadas en Snapshot (fee switch, recompras, quema, emisión) → largo en el perp (G1-G2) — 2026-11-30
+
+Pre-registro: `research/inv7_governance/PREREG_INV7_governance.md` (commit 4ef3b4b, escrito antes de bajar precios).
+Datos: API GraphQL pública de Snapshot (13.637 propuestas cerradas de 56 espacios fijos), klines 1 h y funding de
+data.binance.vision. Filtro fijado con conteos, sin retornos: título con palabra de flujo de caja u oferta, sin palabra de
+rutina (weekly/monthly/gauge/epoch), ≥ 100 votos, opción ganadora «sí». 101 episodios (token, día de cierre), 90 con perp en
+t0; 86 en IS desde 2020-09, de los que 59 tienen klines en la hora de entrada. Entrada en la primera barra 1 h tras el cierre
+de la votación. 0,14 % RT por pata + funding real. IS hasta 2026-05-31, OOS desde 2026-06-01. 4 variantes (N 859 → 863),
+DSR con N 863. Resultados: `research/inv7_governance/out/results_INV7.json`.
+
+| | Elegida (mejor IS) | IS (trades, neto/trade, SR, PnL, maxDD) | WF 730/182 | OOS (trades, neto/trade, SR) | ×2 costos | ±20 % H (SR) | Sin top-10 | Mitades IS (SR) | Placebo p | DSR v2 | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| G1 largo sin cubrir | H 168 h | 59, −0,18 %, −0,04, −18,1 %, −55 % | −0,68, −37 % | 4, −1,65 %, −1,44 | SR −0,07 | −0,33 / +0,13 | −4,55 %/trade | +0,69 / −0,99 | 0,50 | 0,004 | 0,20 | ❌ refutada |
+| G1 H 72 h | — | 59, −0,69 %, −0,32, −21,3 % | | | | | | | | | | ❌ |
+| G2 cubierto β·BTC | H 72 / 168 h | 59, −0,95 % / −1,05 %, SR −0,96 / −0,54 | | | | | | | | | | ❌ refutada |
+
+- Las 4 variantes pierden en IS; la mejor tiene bruto −0,04 %/trade y el placebo de tiempo da lo mismo (p 0,50).
+- La primera mitad gana (2021: +23 %/trade, pocas monedas en la burbuja DeFi) y la segunda pierde; WF −0,68.
+- Cubrir con BTC empeora: el efecto que hay es beta de mercado, no del token.
+- Frecuencia 0,2 ops/semana, y menos desde 2025 (13 propuestas en alcance en 2025, 9 en 2026). Aunque ganara, no sirve para
+  la meta de 5 ops/semana.
+- Tally quedó fuera (pide key); en los tokens con perp las votaciones on-chain llegan después de un temperature check de
+  Snapshot que ya está en la muestra.
+- 0 candidatas.
+
+---
+
+## 4p. Familia Inv #6 · Recortes del ratio de colateral Cross Margin / Portfolio Margin de Binance → corto en el perp (C1-C2) — 2026-11-30
+
+Pre-registro: `research/inv6_margin/PREREG_INV6_collateral.md` (commit cc33f79, escrito antes de bajar precios). Datos: CMS de
+anuncios de Binance (catálogo 49, 4.531 artículos; 195 con «collateral» en el título, cuerpos bajados con `fetch_bodies.py`),
+klines 1 h y funding USDT-M de data.binance.vision. Cobertura del parseo: 93 avisos de Cross/Portfolio Margin desde 2022
+(los 11 de 2020-21 de Cross Collateral de futuros no cuentan): 70 con recorte, 15 que solo suben ratios, 8 sin parsear
+(6 de Cross Margin en formato «Asset No.» 2025-07 → 2026-01, 2 con tabla mixta de ratio y apalancamiento) = 91 % parseado.
+El primer aviso con tabla legible es de 2024-05-31, así que el IS es de 2 años (WF 365/91, no 730/182). 69 avisos con perp,
+54 en IS. Costo 0,14 % RT por pata + funding real. IS hasta 2026-05-31, OOS desde 2026-06-01. 8 variantes (N 843 → 851 al
+pre-registrar); DSR con el N vigente al correr, 863. Resultados: `research/inv6_margin/out/results_INV6.json`.
+
+| | Elegida (mejor IS) | IS (avisos, neto/aviso, SR, PnL, maxDD) | WF 365/91 | OOS (avisos, neto/aviso, SR, PnL) | ×2 costos | ±20 % H (SR) | Sin top-10 | Mitades IS (SR) | Placebo p | DSR v2 | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1 corto sin cubrir | t0 publicación, H 24 h | 54, +1,33 %, 1,21, +40,3 %, −5,3 % | 1,49, +29,6 % | 15, −2,92 %, −0,76, −28,2 % (maxDD −40 %) | SR 1,09 | 1,15 / 0,98 | −0,48 %/aviso | 0,84 / 1,49 | 0,045 | 0,004 | 0,52 | 🟡 débil, no candidata |
+| C1 resto | pub 72 h; hora efectiva 24/72 h | SR 0,61; −0,10; −0,33 | | | | | | | | | | |
+| C2 corto cubierto β·BTC | pub 72 h (mejor) | 54, +0,14 %, 0,30, +3,4 % | | | | | | | | | | ❌ refutada |
+
+- C1 pub 24 h pasa el placebo de tiempo (p 0,045) y el WF corto, pero con 54 avisos en IS no llega a los 100 que pide
+  CRITERIO §2, sin los 10 mejores avisos pierde (−0,48 %/aviso) y el DSR con N 863 es 0,004.
+- Cubierto contra BTC (C2) el efecto casi desaparece (+0,06 a +0,14 %/aviso en publicación, negativo en hora efectiva): lo que
+  gana C1 es sobre todo caída de mercado en los días de aviso, no venta forzada del token.
+- Medido desde la hora efectiva del recorte, las 4 variantes pierden: si hay flujo forzado, se adelanta a la publicación.
+- OOS 15 avisos: gana 13 de 15 pero pierde −2,9 %/aviso por uno o dos squeezes grandes (maxDD −40 %); un corto sin tope en
+  tokens chicos tiene esa cola.
+- La mitad «tasas de interés de margen» de la familia quedó sin datos (0 avisos en el CMS), +0 al N.
+- 0 candidatas.
+
+## Investigación familias 15-17 (T-65, 2026-11-30): deslistados spot, bajas de margen, flujos de ETF
+
+N sin cambio: 0 variantes corridas (N vigente 893 tras la ronda 8E de @quant, releído en contador-intentos.md y n-vigente-dsr.md antes de escribir).
+
+| Familia | Fuente del conteo | Episodios IS | Veredicto |
+|---|---|---|---|
+| 15 Deslistado spot de Binance con perp vivo (flujo forzado anuncio → fecha) | CMS Binance catálogo 161 (447 avisos desde 2022-02), cruzado con perps vivos de allperps_daily.pkl | 59 tokens en 25 días de anuncio (OOS 14) | descartada por diseño (< 100) |
+| 16 Bajas de token prestable / pares de margen (recompra forzada de préstamos) | 148 avisos de margen del catálogo 161 con cuerpo | token prestable ≤ 101 token-días en 39 días; pares aislados 331 token-días en 46 días, flujo chico | descartada por diseño (< 100 independientes) |
+| 17 Flujos netos diarios de ETF spot de BTC (Farside) → BTC/ETH 1-3 d | farside_btc.csv de la ronda 9b-alt (739 días, 2024-01-11 → 2026-11-27), `research/inv9_releases/count_etf17.py`; σ60 = desvío de los 60 días previos, episodios a > 5 días entre sí | \|flujo/σ60\| ≥ 1,5: 85 días, 45 episodios (2024: 16, 2025: 20, 2026: 9); ≥ 2: 52 días, 30 episodios | descartada por diseño (< 100); además repite A3 de la ronda 9b-alt (refutada) |
+
+- Corrección a «no probado antes» de la familia 17: F1 de la ronda 9b quedó DATA-GATED, pero el mismo dato sí se corrió en A3 (ronda 9b-alt, T-37, PR #40: umbral ±US$100 M, 24 h, 267 trades, neto ≈ 0 al operar todos los días, OOS −8,7 %, refutada) y en S4 (6D). La versión normalizada por σ60 es el mismo mecanismo con otro umbral, y aun así no llega a 100 episodios. Los deslistados de perps quedan en la familia 27 de @quant.
+- Las tres familias (15-17) cerradas sin correr: ninguna llega a 100 episodios independientes en IS.
+- 0 candidatas.
