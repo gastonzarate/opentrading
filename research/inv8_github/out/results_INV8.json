@@ -1,0 +1,215 @@
+{
+ "n_vigente": 867,
+ "tokens": 47,
+ "variants": {
+  "D1_H1": {
+   "IS": {
+    "ops": 330,
+    "ops_week": 1.0,
+    "pnl_pct": -59.19,
+    "net_per_trade_pct": -0.179,
+    "gross_pct": -43.62,
+    "gross_per_trade_pct": -0.132,
+    "sharpe": -0.525,
+    "maxdd_pct": -56.37,
+    "funding_pct": -5.62,
+    "cost_pct": 9.95
+   },
+   "OOS": {
+    "ops": 22,
+    "ops_week": 1.01,
+    "pnl_pct": 9.16,
+    "net_per_trade_pct": 0.416,
+    "gross_pct": 9.76,
+    "gross_per_trade_pct": 0.444,
+    "sharpe": 1.569,
+    "maxdd_pct": -5.96,
+    "funding_pct": 0.01,
+    "cost_pct": 0.61
+   },
+   "is_start": "2020-02-02",
+   "n_tokens_mean_IS": 25.5,
+   "cost2_IS": -69.14,
+   "rob_W21": -0.741,
+   "rob_W31": -0.474,
+   "sin_top10_IS_pct": -131.43,
+   "halves_IS_pct": [
+    -48.17,
+    -11.02
+   ],
+   "beta_btc_IS": 0.015,
+   "placebo_p": 0.695,
+   "dsr": 0.0019
+  },
+  "D1_H4": {
+   "IS": {
+    "ops": 83,
+    "ops_week": 0.25,
+    "pnl_pct": -45.68,
+    "net_per_trade_pct": -0.55,
+    "gross_pct": -34.08,
+    "gross_per_trade_pct": -0.411,
+    "sharpe": -0.445,
+    "maxdd_pct": -53.28,
+    "funding_pct": -5.73,
+    "cost_pct": 5.86
+   },
+   "OOS": {
+    "ops": 5,
+    "ops_week": 0.23,
+    "pnl_pct": 1.85,
+    "net_per_trade_pct": 0.371,
+    "gross_pct": 0.4,
+    "gross_per_trade_pct": 0.08,
+    "sharpe": 0.323,
+    "maxdd_pct": -7.41,
+    "funding_pct": 1.8,
+    "cost_pct": 0.35
+   },
+   "is_start": "2020-02-02",
+   "n_tokens_mean_IS": 25.3,
+   "cost2_IS": -51.54,
+   "rob_W21": -0.717,
+   "rob_W31": -0.363,
+   "sin_top10_IS_pct": -110.14,
+   "halves_IS_pct": [
+    -24.78,
+    -20.89
+   ],
+   "beta_btc_IS": -0.001,
+   "placebo_p": 0.785,
+   "dsr": 0.0012
+  },
+  "D2_H1": {
+   "IS": {
+    "ops": 330,
+    "ops_week": 1.0,
+    "pnl_pct": -0.61,
+    "net_per_trade_pct": -0.002,
+    "gross_pct": 11.88,
+    "gross_per_trade_pct": 0.036,
+    "sharpe": -0.005,
+    "maxdd_pct": -40.24,
+    "funding_pct": -2.11,
+    "cost_pct": 10.37
+   },
+   "OOS": {
+    "ops": 22,
+    "ops_week": 1.01,
+    "pnl_pct": 0.89,
+    "net_per_trade_pct": 0.041,
+    "gross_pct": 2.21,
+    "gross_per_trade_pct": 0.101,
+    "sharpe": 0.163,
+    "maxdd_pct": -7.24,
+    "funding_pct": -0.62,
+    "cost_pct": 0.7
+   },
+   "is_start": "2020-02-02",
+   "n_tokens_mean_IS": 25.5,
+   "cost2_IS": -10.98,
+   "rob_W21": -0.322,
+   "rob_W31": 0.11,
+   "sin_top10_IS_pct": -88.66,
+   "halves_IS_pct": [
+    12.27,
+    -12.88
+   ],
+   "beta_btc_IS": 0.006,
+   "placebo_p": 0.245,
+   "dsr": 0.0283
+  },
+  "D2_H4": {
+   "IS": {
+    "ops": 83,
+    "ops_week": 0.25,
+    "pnl_pct": -31.54,
+    "net_per_trade_pct": -0.38,
+    "gross_pct": -22.14,
+    "gross_per_trade_pct": -0.267,
+    "sharpe": -0.298,
+    "maxdd_pct": -44.85,
+    "funding_pct": -3.42,
+    "cost_pct": 5.98
+   },
+   "OOS": {
+    "ops": 5,
+    "ops_week": 0.23,
+    "pnl_pct": 0.75,
+    "net_per_trade_pct": 0.151,
+    "gross_pct": -1.06,
+    "gross_per_trade_pct": -0.212,
+    "sharpe": 0.126,
+    "maxdd_pct": -6.68,
+    "funding_pct": 2.18,
+    "cost_pct": 0.36
+   },
+   "is_start": "2020-02-02",
+   "n_tokens_mean_IS": 25.3,
+   "cost2_IS": -37.52,
+   "rob_W21": -0.107,
+   "rob_W31": -0.187,
+   "sin_top10_IS_pct": -96.42,
+   "halves_IS_pct": [
+    1.43,
+    -32.97
+   ],
+   "beta_btc_IS": -0.01,
+   "placebo_p": 0.715,
+   "dsr": 0.0037
+  }
+ },
+ "sr_std_ann_IS": 0.229,
+ "wf": {
+  "variants": [
+   "D1_H1",
+   "D1_H4",
+   "D2_H1",
+   "D2_H4"
+  ],
+  "sharpe": -0.728,
+  "pnl_pct": -41.26,
+  "segments": [
+   {
+    "start": "2022-02-01",
+    "variant": 2
+   },
+   {
+    "start": "2022-08-02",
+    "variant": 2
+   },
+   {
+    "start": "2023-01-31",
+    "variant": 3
+   },
+   {
+    "start": "2023-08-01",
+    "variant": 3
+   },
+   {
+    "start": "2024-01-30",
+    "variant": 3
+   },
+   {
+    "start": "2024-07-30",
+    "variant": 3
+   },
+   {
+    "start": "2025-01-28",
+    "variant": 0
+   },
+   {
+    "start": "2025-07-29",
+    "variant": 2
+   },
+   {
+    "start": "2026-01-27",
+    "variant": 2
+   },
+   {
+    "start": "2026-07-28",
+    "variant": 2
+   }
+  ]
+ }
+}

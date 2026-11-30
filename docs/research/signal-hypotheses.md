@@ -668,6 +668,34 @@ estrategias nuevas.
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
 
+## 4r. Familia Inv #8 · Actividad de desarrollo en GitHub (aterrizajes y autores en la rama por default) → sección cruzada semanal larga/corta (D1-D2) — 2026-11-30
+
+Pre-registro: `research/inv8_github/PREREG_INV8_github.md` (commit e1e01bd, con los 48 repos fijados en `repos.json` antes de
+bajar actividad ni precios; ICX salió en el runner a51c778 porque su repo no existe, quedan 47). Datos: API pública de GitHub
+(commits first-parent de la rama por default, retraso de seguridad de 7 días), cierres diarios y funding de los perps USDT-M.
+Unidad: rebalanceo semanal (H 1) o cada 4 semanas (H 4), tercio de mayor aceleración largo y tercio de menor corto, neutral en
+dólares; 25,5 tokens elegibles de media en IS desde 2020-02. 0,14 % RT por pata sobre el giro + funding real. IS hasta
+2026-05-31; OOS 2026-06-01 → 2026-10-31 mirado una vez con la variante de mejor Sharpe IS (D2 H 1). 4 variantes (N 863 → 867),
+DSR con N 867. Resultados: `research/inv8_github/out/results_INV8.json`.
+
+| | Elegida (mejor IS) | IS (rebalanceos, neto/reb., SR, PnL, maxDD) | WF 730/182 | OOS (reb., neto/reb., SR) | ×2 costos | ±20 % ventana 21/31 sem (SR) | Sin top-10 | Mitades IS (PnL) | Placebo p | DSR v2 | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D2 autores únicos | H 1 sem | 330, −0,002 % (bruto +0,036 %), −0,005, −0,6 %, −40 % | −0,73, −41 % | 22, +0,04 %, +0,16 | −11,0 % | −0,32 / +0,11 | −88,7 % | +12,3 % / −12,9 % | 0,245 | 0,028 | 1,0 reb. | ❌ refutada |
+| D2 H 4 | — | 83, −0,38 %, −0,30, −31,5 %, −45 % | | | −37,5 % | −0,11 / −0,19 | −96,4 % | +1,4 % / −33,0 % | 0,715 | 0,004 | 0,25 | ❌ refutada |
+| D1 aterrizajes H 1 | — | 330, −0,18 %, −0,53, −59,2 %, −56 % | | | −69,1 % | −0,74 / −0,47 | −131 % | −48,2 % / −11,0 % | 0,695 | 0,002 | 1,0 | ❌ refutada |
+| D1 H 4 | — | 83, −0,55 %, −0,45, −45,7 %, −53 % | | | −51,5 % | −0,72 / −0,36 | −110 % | −24,8 % / −20,9 % | 0,785 | 0,001 | 0,25 | ❌ refutada |
+
+- Ninguna variante gana en IS. La mejor (D2 H 1) tiene bruto +0,036 % por rebalanceo, un décimo del filtro T-53 (≥ 0,4 %),
+  y el placebo de permutar la señal entre tokens la iguala (p 0,245). Sin las 10 mejores semanas pierde −89 %.
+- D1 (aterrizajes) da el signo contrario al esperado de forma estable en las dos mitades: los repos que aceleran merges
+  rinden peor. No se invierte la señal: sería una variante nueva sin mecanismo pre-registrado y con el placebo en p 0,70.
+- WF 730/182 −0,73 (−41 %); beta frente a BTC ≈ 0 (la cartera es neutral, el resultado no es mercado).
+- El runner calculó el OOS de las 4 variantes en el JSON; la decisión usa solo el de D2 H 1 (+0,04 %/reb., SR 0,16), que
+  no cambia el veredicto.
+- 0 candidatas. Familia 8 cerrada.
+
+---
+
 ## 4q. Familia Inv #7 · Propuestas de gobernanza aprobadas en Snapshot (fee switch, recompras, quema, emisión) → largo en el perp (G1-G2) — 2026-11-30
 
 Pre-registro: `research/inv7_governance/PREREG_INV7_governance.md` (commit 4ef3b4b, escrito antes de bajar precios).
