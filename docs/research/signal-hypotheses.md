@@ -1469,3 +1469,20 @@ Pre-registro `research/round4_hf/PREREG_8N_perpled.md` (c4c4f44, antes de correr
 Elegida: WF −1,14, placebo p 0,60, DSR 0,00, mitades +19 / −60 %, toro −47 % / oso +6 %, OOS 142 trades −0,18 %/trade. Por pata (diagnóstico, no suma a N): revertir lo liderado por el perp da bruto +0,33 % solo con k 2 H 24 h (SR IS 0,36, WF −0,43, OOS 94 trades −0,50 %); seguir lo liderado por el spot pierde en las 4 variantes (bruto −0,04 a −1,36 %): los movimientos con mucho spot también revierten, así que la composición del volumen no separa información de apalancamiento.
 
 **Veredicto: refutada.**
+
+## Ronda 8O · hackeos de protocolos → corto en el token de la cadena, cubierto con BTC (@quant, familia 56) — 2026-11-30 · 0 candidatas, refutada
+
+Filtro de familias 54-56 fuera de «reversión de precio intradía» (pre-registro `research/round4_hf/PREREG_8O_hacks.md`, 84e4c7a, antes de correr). 54 (avisos de Launchpool/Megadrop/Launchpad de Binance → largo BNB) descartada por diseño, +0: unos 70 eventos en el IS (97 avisos en 85 fechas del catálogo 48), < 100 trades y 0,27 ops/sem; los HODLer Airdrops son retroactivos, sin flujo forzado. 55 (picos de fees de Bitcoin → corto BTC) descartada por diseño, +0: historia gratis diaria/12 h, un solo par, picos causados por inscripciones desde 2023 y fuente ya usada en Inv #20.
+
+56 corrida: runner `r8o_run.py`, resultados `out/results_8O.json`. DefiLlama `/hacks` (fecha con resolución de día), cadena → ETH (Ethereum y L2), BNB, SOL, BTC; corto en la apertura de D+1 00:00 UTC, ETH/BNB/SOL cubiertos con β·BTC. IS 2021-06-01 → 2026-05-31, N global 953 → 957.
+
+| A, H | trades IS | bruto/tr | neto/tr | SR IS |
+|---|---|---|---|---|
+| 5 M, 24 h | 148 | +0,07 % | −0,22 % | −0,50 |
+| 5 M, 72 h | 135 | +0,06 % | −0,24 % | −0,30 |
+| 10 M, 24 h | 101 | +0,07 % | −0,22 % | −0,36 |
+| **10 M, 72 h (elegida)** | 93 | +0,29 % | −0,02 % | −0,02 |
+
+Elegida: WF −0,17, placebo p 0,28 (media −0,15), DSR 0,001, mitades +0,5 / −0,8 %, toro −5,6 % / oso +5,3 %, sin los 10 mejores días −10,9 %, ±20 % de H: SR −0,32 / +0,03, sin cobertura −0,97 % bruto/trade, corr. diaria con la 6 0,02, OOS 10 trades +0,45 %/trade. Por token: ETH (69 trades) bruto −0,07 %; BNB 8 y BTC 6 trades positivos, muestra mínima. Un hackeo en Ethereum no mueve ETH frente a BTC en 1-3 días, coherente con que lo robado se cambia a ETH para lavarlo y compensa la venta.
+
+**Veredicto: refutada.** Las 4 variantes pierden neto y la mejor no llega a 100 trades ni a 0,4 ops/sem.
