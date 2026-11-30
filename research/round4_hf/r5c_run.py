@@ -19,7 +19,7 @@ import run_round4b as R4B
 
 OUT = A.OUT
 R5C = os.path.expanduser("~/.cache/opentrading_round4/r5c")
-N_TOTAL, N_ROUND = 593, 24
+N_TOTAL, N_ROUND = 613, 24  # 569 + 20 (6B, corrida antes) + 24
 IS_END = A.IS_END
 z = A.z
 sig_from = A.sig_from
