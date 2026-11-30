@@ -1161,3 +1161,16 @@ Compresión = rango de 24 h ≤ cuantil q de los 60 días previos; caja válida 
 
 **Lectura.** Las 4 variantes pierden en IS (bruto entre −0,01 % y +0,13 % por trade): la ruptura de un rango comprimido no corre lo suficiente para pagar 0,14 %. El SR 0,44 de q ×0,8 es un control, no cambia el veredicto (WF −0,55, OOS −0,36 %/trade).
 **Conclusión.** 0 candidatas. Cierra la familia 21.
+
+## Familia 22 · rebalanceo de cierre de ETF apalancados de BTC/ETH (@quant) — 2026-11-30 · descartada por diseño, sin correr, N sin cambio
+El examen fija 0,14 % ida y vuelta como taker (CRITERIO.md §2), así que una versión maker no es la que rinde @validacion, y el llenado maker al cierre carga selección adversa. El bruto esperado (0,1-0,3 % por evento) queda bajo 3 × costo. El flujo es chico: el rebalanceo de un 2× es ≈ 2 × AUM × r; con 2-3 mil M USD de AUM da ~150 M USD en un día de 3 %, frente a decenas de miles de M de volumen diario de BTC, y se cubre en buena parte con swaps y CME. BITU y ETHU arrancan en 2024 y BITX tenía AUM mínimo en 2023: el IS con flujo relevante no llega a 3 años.
+
+## Ronda 7R · reversión tras la ventana del fixing BRR de los ETF spot, 1 h (@quant, familia 23) — 2026-11-30 · 0 candidatas §5.1, 1 refutada
+Pre-registro `research/round4_hf/PREREG_7R_brrfix.md` (commit 4bb4b1f, antes de correr). Código `r7r_run.py`; resultados `out/results_7R.json`, `out/r7r_IS_frozen.json`. BTC desde 2024-01-11, ETH desde 2024-07-23; IS hasta 2026-05-31; costo 0,14 % + funding. N 795 → 799.
+
+| Hipótesis | Elegida (k, H) | Trades IS | Ops/sem | Bruto / neto por trade | SR IS | WF | DSR 799 | MaxDD | Toro / oso | ±20 % SR | Pre-ETF BTC | Placebo de hora | Costos ×2 | OOS | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| R1 · revertir la barra 15-16 h Londres si \|r\| ≥ k·sd | 1,5, 12 h | 371 | 2,98 | −0,07 % / −0,21 % | −0,94 | −2,33 | 0,00 | −12,3 % | −3,9 / −9,0 % | −0,98 · −0,67 | 169 tr, −0,61 % neto | media −0,29, p 0,91 | −21,6 % | 94 tr, −0,42 %, SR −2,02 | refutada |
+
+**Lectura.** Las 4 variantes tienen bruto negativo (−0,03 % a −0,08 % por trade): el movimiento de la hora del fixing no se devuelve, ni antes ni después de los ETF. La hora real queda en el percentil 9 de las 24 horas. Corr. diaria con la 6: −0,06.
+**Conclusión.** 0 candidatas. Cierra la familia 23; sigue la 24 (shock de volumen por hora de la semana).
