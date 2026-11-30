@@ -17,11 +17,11 @@ def get(u):
     raise RuntimeError(u)
 
 
-for coin in ["BTC", "ETH", "XRP", "DOGE"]:
+for coin in os.environ.get("COINS", "BTC,ETH,XRP,DOGE").split(","):
     out = os.path.join(C, f"upbit_{coin}_1h.parquet")
     if os.path.exists(out):
         continue
-    rows, to = [], pd.Timestamp.utcnow().tz_localize(None).floor("h")
+    rows, to = [], pd.Timestamp.now("UTC").tz_localize(None).floor("h")
     while to > START:
         u = f"https://api.upbit.com/v1/candles/minutes/60?market=KRW-{coin}&to={to:%Y-%m-%dT%H:%M:%S}Z&count=200"
         js = json.loads(get(u))
@@ -36,5 +36,7 @@ for coin in ["BTC", "ETH", "XRP", "DOGE"]:
     df.to_parquet(out)
     print(coin, len(df), df.index[0], df.index[-1], flush=True)
 
+if os.environ.get("COINS"):
+    raise SystemExit(0)
 open(os.path.join(C, "dexkous.csv"), "wb").write(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS"))
 open(os.path.join(C, "DONE_FETCH"), "w").write("ok\n")
