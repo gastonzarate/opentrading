@@ -1,0 +1,169 @@
+{
+ "n_vigente": 537,
+ "data_end": "2026-11-28",
+ "note": "STH-SOPR gratis desde 2022-11-30 hasta t\u22127 d: IS 2022-12 \u2192 2026-05 (3,5 a\u00f1os)",
+ "hyp": {
+  "O4": {
+   "c014": {
+    "is": {
+     "trades": 164,
+     "ops_week": 0.49,
+     "net_pct_trade": -0.1788,
+     "gross_pct_trade": -0.0069,
+     "funding_sum": 0.07592,
+     "win": 0.463,
+     "pnl_pct": -29.32,
+     "sharpe": -0.217,
+     "maxdd_pct": -60.02,
+     "h1_pnl": 8.51,
+     "h2_pnl": -37.83
+    },
+    "halves": {
+     "mid": "2024-08-31",
+     "h1_pnl": -30.09,
+     "h2_pnl": 0.77
+    },
+    "wf": {
+     "sharpe": -0.262,
+     "pnl_pct": -29.32,
+     "note": "regla sin par\u00e1metros estimados: WF 730/182 = misma regla en cada segmento 2022\u2192IS_END"
+    },
+    "dsr_v2_n_vigente": {
+     "T": 1278,
+     "n": 537,
+     "sr_ann": -0.294,
+     "skew": 0.13,
+     "kurt": 14.8,
+     "null_max_sr_ann": 1.643,
+     "dsr": 0.0,
+     "sr_required_ann": 2.341
+    },
+    "dsr_v2_n_registry": {
+     "T": 1278,
+     "n": 8,
+     "sr_ann": -0.294,
+     "skew": 0.13,
+     "kurt": 14.8,
+     "null_max_sr_ann": 0.78,
+     "dsr": 0.022,
+     "sr_required_ann": 1.469
+    },
+    "corr": {
+     "e6": 0.046,
+     "X7": -0.05,
+     "R7c": -0.069,
+     "F1": -0.171
+    },
+    "pnl_bull_pct": -6.21,
+    "pnl_bear_pct": -23.11,
+    "by_pair": {
+     "BTCUSDT": {
+      "trades": 164,
+      "net_pct_trade": -0.1788
+     }
+    },
+    "by_side": {
+     "-1": {
+      "trades": 56,
+      "net_pct_trade": -0.3271
+     },
+     "1": {
+      "trades": 108,
+      "net_pct_trade": -0.1019
+     }
+    },
+    "oos": {
+     "trades": 26,
+     "pnl_pct": -18.38,
+     "sharpe": -1.394,
+     "net_pct_trade": -0.707
+    },
+    "ops_week_last90": 0.86,
+    "robust": {
+     "thr=0.99": {
+      "sharpe": -0.407,
+      "net_pct_trade": -0.3035,
+      "trades": 160
+     },
+     "thr=1.01": {
+      "sharpe": 0.065,
+      "net_pct_trade": 0.0477,
+      "trades": 214
+     },
+     "sma=160": {
+      "sharpe": -0.116,
+      "net_pct_trade": -0.0976,
+      "trades": 151
+     },
+     "sma=240": {
+      "sharpe": -0.027,
+      "net_pct_trade": -0.022,
+      "trades": 172
+     },
+     "hold=230": {
+      "sharpe": -0.386,
+      "net_pct_trade": -0.2791,
+      "trades": 164
+     },
+     "hold=344": {
+      "sharpe": 0.213,
+      "net_pct_trade": 0.2058,
+      "trades": 139
+     }
+    }
+   },
+   "maker": {
+    "is": {
+     "trades": 164,
+     "ops_week": 0.49,
+     "net_pct_trade": -0.1138,
+     "gross_pct_trade": -0.0069,
+     "funding_sum": 0.07592,
+     "win": 0.476,
+     "pnl_pct": -18.66,
+     "sharpe": -0.138,
+     "maxdd_pct": -57.85,
+     "h1_pnl": 9.42,
+     "h2_pnl": -28.08
+    },
+    "halves": {
+     "mid": "2024-08-31",
+     "h1_pnl": -24.96,
+     "h2_pnl": 6.29
+    }
+   },
+   "x2": {
+    "is": {
+     "trades": 164,
+     "ops_week": 0.49,
+     "net_pct_trade": -0.3188,
+     "gross_pct_trade": -0.0069,
+     "funding_sum": 0.07592,
+     "win": 0.427,
+     "pnl_pct": -52.28,
+     "sharpe": -0.387,
+     "maxdd_pct": -64.35,
+     "h1_pnl": 6.55,
+     "h2_pnl": -58.83
+    },
+    "halves": {
+     "mid": "2024-08-31",
+     "h1_pnl": -41.15,
+     "h2_pnl": -11.13
+    }
+   },
+   "checks": {
+    "trades>=100": true,
+    "pnl>0": false,
+    "halves>0": false,
+    "wf>=0.5": false,
+    "x2>=0": false,
+    "dsr_v2>=0.50": false,
+    "ops_last90>=2": false,
+    "corr<0.5": true
+   },
+   "candidate_5_1": false,
+   "verdict": "refutada"
+  }
+ }
+}

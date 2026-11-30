@@ -930,3 +930,90 @@ Leído en SSRN 3088472: documenta volumen por hora, más volumen con la bolsa de
 ### Pendientes de la ronda
 - L3 Zaremba et al. 2021 (IRFA, CC BY): ScienceDirect pide captcha desde el Chrome de la persona y ResearchGate no tiene el texto. Sin la sección de método no se corre.
 - L6 Liu-Tsyvinski-Wu 2022: sin market cap point-in-time, no se puede replicar el universo.
+
+## Ronda 5B · on-chain (T-41, @investigacion) — 2026-11-30
+
+Pre-registro `research/round5b_onchain/PREREG_5B.md` (commit `0d2ac82`, antes de correr): 8 hipótesis, un valor por
+parámetro, ±20 % solo robustez, OOS desde 2026-06-01 sin tocar, 0,14 % RT + funding. Detalle en
+`docs/research/experiments-log.md` §«Ronda 5B · on-chain». Rama `research/r5b-onchain`, PR #41.
+
+| # | Hipótesis | Dato | Veredicto | Números clave (IS 0,14 % + funding) |
+|---|---|---|---|---|
+| O1 | Netflow a exchanges BTC+ETH, z90d ±2, 24 h | Coin Metrics Community | 🔴 refutada | 300 trades, neto −0,19 %/trade, WF −0,36, OOS −4,3 % |
+| O2 | Reservas en exchanges bajan (30 d y 7 d) → long / suben → short | Coin Metrics Community | 🟡 débil | 434 trades, +0,65 %/trade, Sharpe 0,47, WF 0,45, ×2 +104 %, OOS +7,9 %, DSR 0,03, 1,4 ops/sem; PnL casi todo long en alcista; look-ahead de etiquetas |
+| O3 | Netflow relativo ETH−BTC, par neutral 72 h | Coin Metrics Community | 🔴 refutada | 386 trades, −0,08 %/trade, ×2 −42 % |
+| O4 | STH-SOPR en equilibrio (con SMA200), 72 h | BGeometrics | 🔴 refutada | 164 trades, −0,18 %/trade, WF −0,26, OOS −18,4 % |
+| O5 | Salida neta de wallets de mineros, z90d ≥ 2 → short BTC 24 h | GitHub ErcinDedeoglu/crypto-market-data (gratis, 2022-12+) | 🔴 refutada | 38 trades, +0,14 %/trade, Sharpe 0,24, WF 0,29, ×2 −0,15 %, OOS 7 trades +2,45 %, 0,11 ops/sem; proxy (no minero→exchange) y dato reescrito |
+| O6 | Flujo neto USDT+USDC a wallets de exchange, z90d ±2 → long/short BTC+ETH 24 h | BigQuery (2022+) | 🔴 refutada | 186 trades, neto −0,72 %/trade, Sharpe −0,72, WF −0,87, ×2 −80 %, OOS 18 trades −3,2 %, 0,56 ops/sem |
+| O7 | Depósitos ≥1.000 ETH a exchange, horario, short 4 h | BigQuery (2022+) | 🔴 refutada | 6.954 trades, bruto +0,005 %/trade, neto −0,13 %, WF −3,36, OOS −106 % |
+| O8 | Market makers/fondos depositando tokens ≥ US$1 M → short del perp 24 h | BigQuery (2022+) | 🔴 refutada | 158 trades, bruto +0,13 %/trade, neto −0,05 %, Sharpe −0,03, WF −0,03, ×2 −6,0 %, OOS 1 trade, 0,08 ops/sem últimos 90 d |
+
+**Cierre:** 8/8 corridas · 0 edge · 1 débil (O2) · 7 refutadas · 0 sin datos. N vigente 533 → **541** (+8, una por
+hipótesis; 38 variantes de robustez ±20 % aparte, que no eligen nada). Ninguna pasa a @validacion; ninguna suma ops/sem.
+Los flujos on-chain públicos no anticipan el precio del perp neto de costos a 4 h-3 d: no conviene pagar datos on-chain
+(BGeometrics Advanced, Arkham/Nansen) para estas familias.
+
+### O8 · Market makers y fondos depositando tokens a exchanges — **refutada**
+Dato: `crypto_ethereum.token_transfers` (BigQuery, 2022-01 → 2026-11-28, 565 GB); origen = nameTag de MM/fondo en
+dawsbot/eth-labels, destino = wallet de exchange. 31.817 transferencias MM→CEX, 23.789 de tokens con perp USDT-M,
+179 ≥ US$1 M en 176 horas y 33 pares (BTC 42, APE 18, FTM 14, SHIB 14, CHZ 13; Jump 74, Alameda 66, Wintermute 17,
+Auros 15). **Desvíos declarados:** IS desde 2022-01 (costo BigQuery), solo Ethereum L1, etiquetas actuales (riesgo medio
+de look-ahead). Regla del registro: ≥ US$1 M → short del perp en h+1h15m, 95 velas, 1/5 del capital, máx. 5 abiertas.
+N usado 540. Código `research/round5b_onchain/run_5b_o8.py`, salida `out/results_5b_o8.json`.
+
+| métrica | valor |
+|---|---|
+| trades IS · ops/sem · últimos 90 d | 158 · 0,47 · 0,08 |
+| bruto/trade · neto/trade | +0,13 % · −0,05 % |
+| PnL IS · mitades · Sharpe · maxDD · WF | −1,5 % · +0,9/−2,4 · −0,03 · −20,2 % · −0,03 |
+| maker · ×2 | +0,5 % · −6,0 % |
+| OOS 2026-06 → | 1 trade, +0,29 % |
+| robustez (Sharpe) umbral 0,8/1,2 M · salida 76/114 | 0,20/0,10 · −0,20/−0,15 |
+| alcista · bajista | −6,7 % · +5,2 % |
+| DSR v2 · corr 6/X7/R7c/F1 | 0,00 · 0,11/0,01/0,05/0,11 |
+
+- Un bruto de +0,13 %/trade no cubre el 0,14 % RT. El evento es casi todo 2022 (Alameda, 3AC, Jump antes de FTX):
+  en los últimos 90 días disparó una vez, así que aunque tuviera ventaja no sumaría frecuencia.
+
+### O6 · Stablecoins a exchanges — **refutada**
+Dato: transferencias ERC-20 USDT+USDC desde/hacia wallets etiquetadas de exchange (BigQuery, horario agregado a diario,
+2022-01 → 2026-11-28, 1.795 días; netflow medio −12,7 M, desvío 463,5 M USD). **Desvíos declarados:** (1) IS 2022-03 →
+2026-05 (no 2020, por costo de BigQuery); (2) se usa ΔS (flujo neto en USD) en lugar de ΔS/S porque no hay saldo
+inicial confiable. Regla del registro: z90 ≥ +2 → long BTCUSDT y ETHUSDT (½ cada uno) 95 velas; z ≤ −2 → short; entrada
+01:00 UTC de t+1. N usado 539. Código `research/round5b_onchain/run_5b_o6.py`.
+
+| métrica | valor |
+|---|---|
+| trades IS · ops/sem · últimos 90 d | 186 · 0,56 · 0,93 |
+| bruto/trade · neto/trade | −0,59 % · −0,72 % |
+| PnL IS · mitades · Sharpe · maxDD · WF | −66,9 % · −30,8/−36,1 · −0,72 · −52,6 % · −0,87 |
+| maker · ×2 | −60,8 % · −79,9 % |
+| OOS 2026-06 → | 18 trades, −3,21 %, Sharpe −0,95 |
+| robustez (Sharpe) umbral 1,6/2,4 · ventana 72/108 | −0,68/−0,92 · −0,66/−0,62 |
+| por lado (neto/trade) long · short | −0,50 % (76) · −0,87 % (110) |
+| DSR v2 · corr 6/X7/R7c/F1 | 0,00 · −0,00/−0,07/0,01/0,00 |
+
+- El bruto ya es negativo en las dos mitades, en los dos lados y en las cuatro variantes de robustez. La entrada de
+  stablecoins no anticipa suba en 24 h; si algo, el signo es contrario (no se invierte: sería ajustar en muestra).
+  Coincide con D2/L4/4d (emisión y tesorería, refutadas).
+
+### O5 · Mineros (dato gratis) — **refutada** · no justifica comprar BGeometrics Advanced
+Dato: `data/daily/btc_miner_netflow_total.json` de github.com/ErcinDedeoglu/crypto-market-data (diario, 2022-12-03 →
+2026-11-29, 1.458 días). **Desvíos declarados:** (1) el registro pide flujo minero→exchanges; el dato gratis es el
+netflow total de wallets de mineros, así que se usa la salida neta (−netflow) como proxy; (2) las filas se reescribieron
+(mediana de `last_modified` 720 días después del día), así que es cota superior. Regla del registro: z90 ≥ +2 → short
+BTCUSDT 95 velas, decisión 06:00 UTC de t+1. N usado 541. Código `research/round5b_onchain/run_5b_o5.py`.
+
+| métrica | valor |
+|---|---|
+| trades IS · ops/sem · últimos 90 d | 38 · 0,11 · 0,31 |
+| bruto/trade · neto/trade | +0,25 % · +0,14 % |
+| PnL IS · mitades · Sharpe · maxDD · WF | +5,2 % · +4,7/+0,5 · 0,24 · −5,8 % · 0,29 |
+| maker · ×2 | +7,6 % · −0,15 % |
+| OOS 2026-06 → | 7 trades, +2,45 % |
+| robustez (Sharpe) umbral 1,6/2,4 · ventana 72/108 · salida 76/114 | −0,06/0,18 · 0,10/0,18 · 0,00/0,30 |
+| DSR v2 · corr 6/X7/R7c/F1 | 0,006 · 0,01/−0,01/0,03/0,01 |
+
+- Falla trades ≥ 100, WF ≥ 0,5, ×2 ≥ 0 y ops/sem. Aunque el dato pago fuera perfecto, la regla dispara ~6 veces por
+  año: no suma frecuencia al objetivo de 5 ops/sem. Recomendación: no comprar BGeometrics Advanced por O5.
+

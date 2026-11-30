@@ -1,0 +1,165 @@
+{
+ "n_vigente": 538,
+ "data_end": "2026-11-28",
+ "note": "IS 2022-01 \u2192 2026-05 (recorte por costo de BigQuery); solo transferencias de primer nivel",
+ "events": {
+  "tx_ge800_all": 490610,
+  "deposits_ge800": 104939,
+  "deposits_ge1000": 82668,
+  "hours_ge1000": 30339
+ },
+ "hyp": {
+  "O7": {
+   "c014": {
+    "is": {
+     "trades": 6954,
+     "ops_week": 20.78,
+     "net_pct_trade": -0.1318,
+     "gross_pct_trade": 0.0054,
+     "funding_sum": 0.282917,
+     "win": 0.43,
+     "pnl_pct": -916.85,
+     "sharpe": -2.772,
+     "maxdd_pct": -100.0,
+     "h1_pnl": -221.13,
+     "h2_pnl": -695.73
+    },
+    "halves": {
+     "mid": "2024-03-17",
+     "h1_pnl": -475.9,
+     "h2_pnl": -440.95
+    },
+    "wf": {
+     "sharpe": -3.358,
+     "pnl_pct": -916.85,
+     "note": "regla sin par\u00e1metros estimados: WF 730/182 = misma regla en cada segmento 2022\u2192IS_END"
+    },
+    "dsr_v2_n_vigente": {
+     "T": 1612,
+     "n": 538,
+     "sr_ann": -3.358,
+     "skew": 0.22,
+     "kurt": 8.2,
+     "null_max_sr_ann": 1.463,
+     "dsr": 0.0,
+     "sr_required_ann": 2.073
+    },
+    "dsr_v2_n_registry": {
+     "T": 1612,
+     "n": 8,
+     "sr_ann": -3.358,
+     "skew": 0.22,
+     "kurt": 8.2,
+     "null_max_sr_ann": 0.694,
+     "dsr": 0.0,
+     "sr_required_ann": 1.302
+    },
+    "corr": {
+     "e6": 0.225,
+     "X7": 0.112,
+     "R7c": 0.228,
+     "F1": 0.128
+    },
+    "pnl_bull_pct": -542.72,
+    "pnl_bear_pct": -374.13,
+    "by_pair": {
+     "ETHUSDT": {
+      "trades": 6954,
+      "net_pct_trade": -0.1318
+     }
+    },
+    "by_side": {
+     "-1": {
+      "trades": 6954,
+      "net_pct_trade": -0.1318
+     },
+     "1": {
+      "trades": 0,
+      "net_pct_trade": NaN
+     }
+    },
+    "oos": {
+     "trades": 807,
+     "pnl_pct": -105.96,
+     "sharpe": -4.179,
+     "net_pct_trade": -0.129
+    },
+    "ops_week_last90": 31.5,
+    "robust": {
+     "thr=800": {
+      "sharpe": -2.856,
+      "net_pct_trade": -0.1329,
+      "trades": 7183
+     },
+     "thr=1200": {
+      "sharpe": -2.774,
+      "net_pct_trade": -0.1345,
+      "trades": 6754
+     },
+     "hold=13": {
+      "sharpe": -3.644,
+      "net_pct_trade": -0.1377,
+      "trades": 8512
+     },
+     "hold=19": {
+      "sharpe": -2.606,
+      "net_pct_trade": -0.1319,
+      "trades": 6954
+     }
+    }
+   },
+   "maker": {
+    "is": {
+     "trades": 6954,
+     "ops_week": 20.78,
+     "net_pct_trade": -0.0668,
+     "gross_pct_trade": 0.0054,
+     "funding_sum": 0.282917,
+     "win": 0.463,
+     "pnl_pct": -464.88,
+     "sharpe": -1.411,
+     "maxdd_pct": -99.66,
+     "h1_pnl": -100.0,
+     "h2_pnl": -364.88
+    },
+    "halves": {
+     "mid": "2024-03-17",
+     "h1_pnl": -255.68,
+     "h2_pnl": -209.19
+    }
+   },
+   "x2": {
+    "is": {
+     "trades": 6954,
+     "ops_week": 20.78,
+     "net_pct_trade": -0.2718,
+     "gross_pct_trade": 0.0054,
+     "funding_sum": 0.282917,
+     "win": 0.364,
+     "pnl_pct": -1890.34,
+     "sharpe": -5.626,
+     "maxdd_pct": -100.0,
+     "h1_pnl": -482.02,
+     "h2_pnl": -1408.33
+    },
+    "halves": {
+     "mid": "2024-03-17",
+     "h1_pnl": -950.22,
+     "h2_pnl": -940.12
+    }
+   },
+   "checks": {
+    "trades>=100": true,
+    "pnl>0": false,
+    "halves>0": false,
+    "wf>=0.5": false,
+    "x2>=0": false,
+    "dsr_v2>=0.50": false,
+    "ops_last90>=2": true,
+    "corr<0.5": true
+   },
+   "candidate_5_1": false,
+   "verdict": "refutada"
+  }
+ }
+}
