@@ -1109,3 +1109,16 @@ Datos de 7L. Pares BTC, ETH, SOL, DOGE (1/6 por par). Días hábiles; ventana = 
 **Lectura M2.** Positiva en las 4 variantes, en ambas mitades, en toro (más que en oso), con costos ×2, con ±20 % y en el OOS, y le gana al placebo (p 0,02). Corr con la 6: 0,07. No llega a edge: SR IS 0,71 < 1, DSR 759 = 0,04 y el neto por trade (0,26 %) no llega a 3 veces el costo (0,42 %). Diagnóstico: 405 días con señal (1,3 pares por día), acierto por día 0,49; los 5 mejores días suman 19,5 de los 23,2 % (2022-05-11 Terra, 2024-11-11 elecciones, 2025-10-10 la liquidación grande); sin los 10 mejores el IS da −5,2 %. La ganancia viene de colas a favor, no de un sesgo diario estable. La grilla mejora con k (1,5 es el borde) y con +20 % sube a SR 1,26 con 325 trades: eso sugiere probar k más alto, pero el OOS ya está abierto, así que solo vale como pre-registro nuevo con N sumado o como forward.
 **Lectura M1.** El cambio de prima tiene bruto positivo pero el neto apenas cubre el costo (costos ×2 = +0,4 %). Refutada.
 **Conclusión.** 0 candidatas para @validacion. M2 queda como débil viva; igual que P3 de 7L, gana también con BTC sobre su SMA200. Cierra la familia 16.
+
+## Ronda 7N · compras recurrentes por calendario (@quant, familia 17) — 2026-11-30 · 0 candidatas §5.1, 2 refutadas
+Pre-registro `research/round4_hf/PREREG_7N_calendar.md` (commit ff55053, antes de correr). Código `r7n_run.py`; resultados `out/results_7N.json`, variantes congeladas `out/r7n_IS_frozen.json`.
+Mecanismo: flujo comprador sin información en fechas fijas (compra recurrente, nómina, rebalanceo de fin de mes; turn-of-the-month de acciones). Solo largos, 6 pares 1 h (1/6 por par), entrada 00:00 UTC del día marcado + offset. IS 2021-06-01 → 2026-05-31, OOS abierto tras congelar.
+**N nuevo = 8 → N global 767.**
+
+| hip | elegida (offset, H) | trades IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 767 (N 8) | costos×2 | mitades | ±20 % H (SR 0,8 · 1,2) | placebo p | bull/bear | corr 6 | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1 · fin/inicio de mes | −1 d, 96 h | 360 | 1,38 | +0,63 % | +0,42 % | 0,32 | −0,29 | 0,01 (0,23) | +25,8 % | +40,7 / −6,7 % | 0,10 · 0,01 | 0,26 | +25,4 / +8,7 % | −0,08 | 30, +0,17 %, 0,18 | refutada (WF < 0, placebo p 0,26, ±20 % ≈ 0) |
+| T2 · días 1 y 15 | −1 d, 48 h | 720 | 2,76 | +0,86 % | +0,70 % | 0,80 | 0,58 | 0,07 (0,63) | +68,7 % | +111,5 / −26,2 % | 0,56 · 0,61 | 0,06 | +51,3 / +34,0 % | −0,09 | 66, −0,60 %, −0,71 | refutada (placebo p 0,06 > 0,05, 2.ª mitad y OOS pierden) |
+
+**Lectura.** T2 parece buena en el IS completo (0,70 % neto por trade, 2,8 ops/sem, estable a ±20 %), pero toda la ganancia está en 2021-2023: desde 2023-12 pierde 26 % y el OOS pierde 0,60 % por trade. El placebo que corre las fechas 7-180 días da SR medio 0,03 y no la descarta con p ≤ 0,05. Es un efecto que, si existió, se arbitró o era ruido del mercado de 2021. T1 no pasa walk-forward. Ninguna cruza con la 6 (corr −0,08/−0,09).
+**Conclusión.** 0 candidatas para @validacion. Cierra la familia 17.
