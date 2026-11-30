@@ -32,7 +32,7 @@ Ninguna ronda usó ratios de colateral (grep «collateral/colateral/haircut» en
 161, incluye «Delist and Update the Leverage & Margin Tiers»); familia 29 (tramos de apalancamiento de futuros) se descartó por diseño
 sin correr. Inv #2 son desbloqueos. Se excluyen de esta ronda los avisos que además deslistan el token (ya en 7V).
 
-## Hipótesis y variantes (8, N global 839 → 847)
+## Hipótesis y variantes (8, N global 843 → 851 (843 releído en contador-intentos.md 06:40 UTC, tras 7X))
 Universo: tokens con recorte (After < Before en la tabla Cross Margin / Portfolio Margin) que tengan perp USDT-M con klines en t0.
 - **C1 corto en el perp:** entrada en la apertura de la primera barra 1 h que empieza después de t0; salida a H horas.
   Grilla t0 ∈ {publicación del aviso; hora efectiva del recorte} × H ∈ {24 h; 72 h}.
@@ -45,6 +45,6 @@ IS desde el primer aviso disponible → 2026-05-31; OOS desde 2026-06-01, sellad
 Costo 0,14 % RT por pata + funding real de cada símbolo. Elegida por Sharpe diario IS (capital 1, episodios simultáneos repartidos).
 Pruebas: WF 730/182 (si el IS no llega a 730 d + 182 d, WF con 365/91 y se dice), ±20 % de H, costos ×2, mitades, placebo de tiempo
 (200 corrimientos de −7 a −180 días del mismo token, misma regla), IS sin los 10 mejores episodios, DSR con el N vigente al correr
-(847 o el que haya), corr. diaria con la 6, regímenes (SMA200 de BTC).
+(851 o el que haya), corr. diaria con la 6, regímenes (SMA200 de BTC).
 Edge = CRITERIO §2 completo; débil = IS > 0 y placebo p ≤ 0,05; refutada si no; sin datos si < 30 episodios con recorte y perp.
 Riesgo de ejecución declarado: tokens chicos, spread mayor que 0,14 %; si hay candidata, @validacion lo mide con libro.
