@@ -1424,3 +1424,18 @@ Pre-registro `research/round4_hf/PREREG_8K_altlag.md` (fddc062, antes de correr)
 Elegida: WF −0,46, placebo p 0,06, DSR 0,00, mitades −2,2 / −6,5 %, ±20 %: −0,07 / +0,07 %/trade neto, corr. 6 0,04. OOS 52 trades +0,22 %/trade.
 
 **Veredicto: refutada.** El hueco que deja la alt existe, pero se cierra con un bruto de 0,00-0,08 %/trade, muy por debajo de 3 × 0,14 %. A 15 m el ajuste BTC → alt ya lo hacen los arbitrajistas antes de que una entrada taker en la barra siguiente llegue.
+
+## Ronda 8L · reversión del residuo de 4 h de cada alt frente a BTC, cubierta (@quant, familia 50) — 2026-11-30 · 0 candidatas, refutada
+
+Pre-registro `research/round4_hf/PREREG_8L_resrev.md` (e93cf9e, antes de correr), runner `r8l_run.py`; resultados `out/results_8L.json`. e = R4h_alt − β·R4h_BTC en cierres de 4 h UTC, z frente a 30 días; z ≥ k → corto alt + largo β BTC (y al revés), H h; la pata BTC paga costo y funding × β. ETH, SOL, BNB, XRP, DOGE; IS 2021-06-01 → 2026-05-31, N global 941 → 945.
+
+| k, H | trades IS | bruto/tr (cartera) | neto/tr | SR IS |
+|---|---|---|---|---|
+| 2, 4 h | 2.573 | +0,02 % | −0,28 % | −2,62 |
+| 2, 8 h | 2.345 | −0,06 % | −0,36 % | −2,44 |
+| **3, 4 h (elegida)** | 984 | +0,10 % | −0,19 % | −0,87 |
+| 3, 8 h | 922 | −0,00 % | −0,30 % | −1,00 |
+
+Elegida: WF −1,30, DSR 0,00, mitades −24 / −7 %, ±20 %: bruto +0,04 / +0,09 %, OOS 101 trades −0,19 %/trade. El placebo da p 0,00 solo porque las entradas al azar pagan los mismos costos y pierden más (media SR −3,1); no indica ventaja.
+
+**Veredicto: refutada.** El residuo de 4 h de las alts frente a BTC casi no revierte (bruto ≤ 0,10 %) y la cobertura duplica el costo a ~0,28 %.
