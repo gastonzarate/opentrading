@@ -113,12 +113,25 @@ def fetch_spot(sym):
     print("spot", sym, df.shape, flush=True)
 
 
+def _job(arg):
+    global PAIRS
+    kind, sym = arg
+    PAIRS = (sym,)
+    if kind == "metrics":
+        fetch_daily("metrics", _metrics_day, "2021-01-01")
+    else:
+        fetch_daily("depth", _depth_day, "2023-01-01")
+
+
 if __name__ == "__main__":
+    from concurrent.futures import ProcessPoolExecutor
+
     os.makedirs(CACHE, exist_ok=True)
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(fetch_spot, PAIRS))
-    fetch_daily("metrics", _metrics_day, "2021-01-01")
-    fetch_daily("depth", _depth_day, "2023-01-01")
+    jobs = [("depth", s) for s in PAIRS] + [("metrics", s) for s in PAIRS]
+    with ProcessPoolExecutor(12) as ex:
+        list(ex.map(_job, jobs))
     open(os.path.join(CACHE, "DONE_fetch"), "w").write(time.strftime("%F %T"))
     print("DONE", flush=True)
     sys.exit(0)

@@ -840,3 +840,32 @@ Mitades F1: H1 +136 %, H2 +46 %: decae pero sigue positiva. En bear gana poco (+
 **Conclusión.** Ninguna pasa §5.1: no hay ficha ni tarea a @validacion. F1 es la primera señal HF con WF ≥ 0,5, robusta, ≥ 2 ops/sem
 hoy y sin correlación con la 6, X7 ni R7c; le falta Sharpe (0,92 vs ≈ 1,2 que pide el DSR con N 504). Queda en observación, sin ajustar
 nada sobre ella (cualquier cambio sería ensayo nuevo y subiría N).
+
+## Ronda 5A · microestructura (@quant, T-40) — 2026-11-30 · 0 candidatas §5.1, 1 débil (M7)
+Pre-registro `research/round4_hf/PREREG_5A.md` (commit 2615f88, antes de descargar los datos). Código `r5a_fetch.py`, `r5a_run.py`;
+resultados `out/results_5A.json`, variantes congeladas por IS `out/r5a_IS_frozen.json`, series `out/daily_5A_M*_IS.csv`.
+Datos gratuitos de Binance: bookDepth ±0,2-5 % (~30 s, desde 2023-01), metrics 5 m (OI, L/S top y cuentas), klines spot 15 m con taker.
+6 pares USDT-M, costo 0,14 % RT + funding, IS → 2026-05-31, WF 730/182, OOS 2026-06-01 → 2026-11-28 (calculado recién después de congelar).
+**N nuevo = 32; N acumulado 510 → 542** (DSR con N=542; referencia N=32).
+
+| id | hipótesis | variante IS | trades IS | ops/sem | bruto · neto/trade | Sharpe IS | maxDD | WF SR | ±20 % (0,8 · 1,2) SR | DSR 542 · 32 | corr 6 | bull/bear PnL | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| M1 | OBI del libro persistente | ±0,2 %, k 2,5 | 302 | 1,7 | +0,06 · −0,08 % | −0,62 | −6,1 % | −1,42 | −0,91 · 0,02 | 0,00 · 0,00 | −0,05 | 0 / −4 % | 476 tr, SR −3,9 | refutada |
+| M2 | ΔOBI con precio quieto | k 2,5, 12 h | 861 | 4,8 | +0,08 · −0,06 % | −0,38 | −14,5 % | −0,72 | −0,82 · −0,26 | 0,00 · 0,00 | 0,04 | −6 / −3 % | 88 tr, SR −0,2 | refutada |
+| M3 | libro fino (p5 %) | reversión | 5.176 | 29,1 | +0,01 · −0,13 % | −1,54 | −70 % | −1,86 | −1,34 · −1,76 | 0,00 · 0,00 | 0,05 | −74 / −36 % | 759 tr, SR 1,9 (no decide) | refutada |
+| M4 | top traders vs multitud | k 1,5, Δ24 h | 785 | 2,8 | +0,06 · −0,08 % | −0,37 | −19,3 % | −0,71 | −0,98 · −0,36 | 0,00 · 0,00 | −0,02 | −10 / −1 % | 87 tr, SR −1,2 | refutada |
+| M5 | taker spot vs perp | k 2,5, 12 h | 2.739 | 9,7 | −0,04 · −0,19 % | −1,49 | −60 % | −1,32 | −1,61 · −1,06 | 0,00 · 0,00 | 0,01 | −66 / −19 % | 238 tr, SR 0,3 | refutada |
+| M6 | absorción (CVD contra precio) | W 12 h, k 2,5 | 132 | 0,5 | +0,21 · +0,06 % | 0,16 | −3,0 % | −0,46 | −0,71 · −0,18 | 0,00 · 0,04 | 0,00 | +1 / +0,4 % | 10 tr | refutada (WF < 0, neto < 3× costo) |
+| M7 | cascada OI 15 m y rebote | OI −3 %, 5 σ | 383 | 1,4 | +0,70 · **+0,54 %** | **0,71** | −10,2 % | **0,27** | 0,48 · 0,58 | 0,04 · 0,29 | −0,02 | **+26 / +8 %** | 9 tr, +1,7 %/tr | **débil** |
+| M8 | resiliencia del libro tras shock | r 0,8, ambas ramas | 2.555 | 14,4 | +0,03 · −0,11 % | −0,88 | −41 % | −2,10 | −1,45 · −0,56 | 0,00 · 0,00 | −0,07 | −27 / −18 % | 412 tr, SR −1,6 | refutada |
+
+**M7 en detalle.** Pasa ≥ 100 trades, neto/trade 3,8× el costo, WF > 0, ±20 % sin cambio de signo y gana en alcista (+26 % con BTC > SMA200),
+sin correlación con la 6 (−0,02). Falla el DSR por mucho (0,04 con N=542; pediría SR ≈ 1,26 aun con N=32) y tiene tres problemas más:
+(1) cola extrema: asimetría 12,6, curtosis 241; los 5 mejores días suman +37,5 % contra +34,2 % del total, o sea sin ellos pierde;
+(2) decae: por año +1,5 / +9,8 / +11,0 / +10,7 / +1,4 / −0,2 % (2021-2026); (3) 1,4 ops/sem, debajo de 2.
+Las cuatro variantes de la grilla son positivas y suben con el umbral (SR 0,15 → 0,71), coherente con el mecanismo; el proxy de OI 5 m es grueso.
+La vía para mejorarla es el feed real de liquidaciones (forceOrder), que Binance no publica en histórico: Tardis.dev (mín. 1.950 USD) o grabar
+el stream en vivo desde hoy (gratis, tarda meses en juntar muestra). Cualquier versión nueva es ensayo nuevo y suma a N.
+
+**Conclusión.** 0 candidatas para @validacion. El libro agregado (bookDepth) y el posicionamiento de 5 m no tienen ventaja a 4-12 h que pague
+0,14 %: siete de ocho pierden ya en bruto o apenas cubren costos. M3 en OOS (SR 1,9) contradice su IS (−1,5) y no se usa.
