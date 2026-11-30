@@ -55,7 +55,12 @@ def get(url):
 
 def canonical(title):
     q = urllib.parse.urlencode({"action": "query", "titles": title, "redirects": 1, "format": "json"})
-    d = get("https://en.wikipedia.org/w/api.php?" + q)
+    d = None
+    for i in range(5):  # la API de resolución corta con 429 en ráfagas: reintentar antes de dar el título por perdido
+        d = get("https://en.wikipedia.org/w/api.php?" + q)
+        if d:
+            break
+        time.sleep(5 * (i + 1))
     if not d:
         return None
     pages = d.get("query", {}).get("pages", {})
@@ -72,7 +77,19 @@ def main():
     for sym, t in UNIVERSE.items():
         path = os.path.join(OUT, f"{sym}.json")
         c = canonical(t)
+        time.sleep(1.0)
+        # PREREG: "perps con artículo propio". Si la redirección cae en una desambiguación o en el artículo
+        # de otro símbolo del universo (p. ej. Optimism → Ethereum), no hay artículo propio: se excluye.
+        otros = {v for k, v in UNIVERSE.items() if k != sym} | {x["canonico"] for x in titles.values() if x["canonico"]}
+        if c is not None and ("(disambiguation)" in c or c in otros):
+            titles[sym] = {"pedido": t, "canonico": c, "excluido": "sin artículo propio"}
+            if os.path.exists(path):
+                os.remove(path)
+            print(sym, t, "->", c, "(excluido: sin artículo propio)", flush=True)
+            continue
         titles[sym] = {"pedido": t, "canonico": c}
+        if os.path.exists(path) and os.path.getsize(path) <= 2:
+            os.remove(path)  # serie vacía de una corrida anterior: reintentar
         if c is None or os.path.exists(path):
             print(sym, t, "->", c, "(salta)", flush=True)
             continue
