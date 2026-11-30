@@ -667,3 +667,28 @@ estrategias nuevas.
 
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
+
+## 4q. Familia Inv #7 · Propuestas de gobernanza aprobadas en Snapshot (fee switch, recompras, quema, emisión) → largo en el perp (G1-G2) — 2026-11-30
+
+Pre-registro: `research/inv7_governance/PREREG_INV7_governance.md` (commit 4ef3b4b, escrito antes de bajar precios).
+Datos: API GraphQL pública de Snapshot (13.637 propuestas cerradas de 56 espacios fijos), klines 1 h y funding de
+data.binance.vision. Filtro fijado con conteos, sin retornos: título con palabra de flujo de caja u oferta, sin palabra de
+rutina (weekly/monthly/gauge/epoch), ≥ 100 votos, opción ganadora «sí». 101 episodios (token, día de cierre), 90 con perp en
+t0; 86 en IS desde 2020-09, de los que 59 tienen klines en la hora de entrada. Entrada en la primera barra 1 h tras el cierre
+de la votación. 0,14 % RT por pata + funding real. IS hasta 2026-05-31, OOS desde 2026-06-01. 4 variantes (N 859 → 863),
+DSR con N 863. Resultados: `research/inv7_governance/out/results_INV7.json`.
+
+| | Elegida (mejor IS) | IS (trades, neto/trade, SR, PnL, maxDD) | WF 730/182 | OOS (trades, neto/trade, SR) | ×2 costos | ±20 % H (SR) | Sin top-10 | Mitades IS (SR) | Placebo p | DSR v2 | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| G1 largo sin cubrir | H 168 h | 59, −0,18 %, −0,04, −18,1 %, −55 % | −0,68, −37 % | 4, −1,65 %, −1,44 | SR −0,07 | −0,33 / +0,13 | −4,55 %/trade | +0,69 / −0,99 | 0,50 | 0,004 | 0,20 | ❌ refutada |
+| G1 H 72 h | — | 59, −0,69 %, −0,32, −21,3 % | | | | | | | | | | ❌ |
+| G2 cubierto β·BTC | H 72 / 168 h | 59, −0,95 % / −1,05 %, SR −0,96 / −0,54 | | | | | | | | | | ❌ refutada |
+
+- Las 4 variantes pierden en IS; la mejor tiene bruto −0,04 %/trade y el placebo de tiempo da lo mismo (p 0,50).
+- La primera mitad gana (2021: +23 %/trade, pocas monedas en la burbuja DeFi) y la segunda pierde; WF −0,68.
+- Cubrir con BTC empeora: el efecto que hay es beta de mercado, no del token.
+- Frecuencia 0,2 ops/semana, y menos desde 2025 (13 propuestas en alcance en 2025, 9 en 2026). Aunque ganara, no sirve para
+  la meta de 5 ops/semana.
+- Tally quedó fuera (pide key); en los tokens con perp las votaciones on-chain llegan después de un temperature check de
+  Snapshot que ya está en la muestra.
+- 0 candidatas.
