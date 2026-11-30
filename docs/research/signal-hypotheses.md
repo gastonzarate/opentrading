@@ -938,3 +938,30 @@ El flujo agresor (D6) y el cambio de skew (D4) no anticipan nada a 4-24 h con da
 cobertura de 60-80 % limitan RR25/TERM/FLOW. Gamma de dealers y pinning al vencimiento quedan **sin datos** (OI histórico por strike solo en Tardis.dev).
 **Conclusión.** 0 candidatas para @validacion. D2 queda como débil para seguir en forward sin cambiar reglas (≈ 2,2 ops/sem). DVOL como filtro
 de régimen de otras señales sería una hipótesis nueva que suma a N.
+
+## Ronda 6D · estacionalidad (@quant, familia 5, T-45) — 2026-11-30 · 0 candidatas §5.1, 0 débiles, 5 refutadas
+Pre-registro `research/round4_hf/PREREG_6D_seasonal.md` (commit 7916282) y adenda de placebos al azar y tope top-5 (commit 3fc94c0), ambos antes de correr.
+Código `r6d_run.py` (commit ad01fec); resultados `out/results_6D.json`, variantes congeladas `out/r6d_IS_frozen.json`. Datos: klines 15 m y funding Binance de 6 pares;
+calendario fijo de vencimientos Deribit; flujos ETF spot de farside.co.uk (BTC desde 2024-01-11, 739 días; ETH desde 2024-07-23, 601 días; tabla actual, no point-in-time).
+Costo 0,14 % RT + funding, IS 2021-04-01 → 2026-05-31 (S4 desde el ETF), WF 730/182, OOS 2026-06-01 → 2026-11-28 abierto solo tras congelar.
+**N nuevo = 20 → N global 653** (contadas desde el pre-registro). DSR con N=653 (pide SR anual ≈ 1,9-2,2) y referencia N=20.
+Placebos (no suman a N): semana desplazada (mismo día y hora sin evento) y 50 réplicas con el evento movido al azar (semilla 20261130); p = (réplicas ≥ real + 1)/51. Candidata exige p < 0,05 y top-5 días ≤ 50 % del PnL.
+
+| id | hipótesis | variante IS | trades IS | ops/sem | bruto · neto/trade | Sharpe IS | maxDD | 1ª/2ª mitad | WF SR | ±20 % SR | DSR 653 · 20 | placebo semana (p) | placebo azar media · p95 (p) | top-5 días | corr 6 | bull/bear PnL | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S1 | cambio de mes, long | D 2, X 2 | 372 | 1,38 | +1,56 · +1,34 % | 0,81 | −36 % | +88 / +3 % | −0,33 | 0,58 · 0,34 | 0,08 · 0,47 | +0,83 % (p 0,24) | +0,23 · +1,42 % (p 0,12) | 63 % | −0,08 | +44 / +47 % | 30 tr, −0,57 %/tr, SR −0,48 | refutada (no supera al placebo; 2021 = +84 % de +91 %; WF < 0; OOS < 0) |
+| S2 | momentum tras vencimiento Deribit | mensual, k 1,0 | 104 | 0,39 | −0,06 · −0,21 % | −0,14 | −14 % | −6 / +3 % | −0,37 | −0,23 · −0,12 | 0,00 · 0,01 | +0,28 % (p 0,78) | −0,31 · +1,40 % (p 0,49) | — (PnL < 0) | 0,04 | −6 / +3 % | 12 tr, −1,87 %/tr | refutada (las 4 variantes pierden) |
+| S3 | viernes de cierre CME, long | 19:00 → dom 22:00 | 1.620 | 6,0 | +0,42 · +0,25 % | 0,45 | −40 % | +58 / +8 % | 0,30 | 0,46 · 0,34 | 0,02 · 0,22 | igual (p 0,50) | +0,18 · +0,51 % (p 0,41) | 79 % | −0,11 | +74 / −7 % | 150 tr, +0,57 %/tr, SR 1,49 (no cuenta: IS refutado) | refutada (neto 1,8× costo; igual a cualquier otro día: es beta long de fin de semana; 2025 −10 %, 2026 −27 %) |
+| S4 | flujo ETF spot d−1 (BTC, ETH) | u 100 M, d+1 13:30 | 364 | 2,9 | +0,21 · +0,06 % | 0,26 | −11 % | −6 / +10 % | −0,20 | −0,27 · 0,01 | 0,00 · 0,05 | −0,28 % (p 0,05) | −0,12 · +0,08 % (p 0,10) | 200 % | −0,06 | 0 / +4 % | 76 tr, −0,03 %/tr | refutada (neto 0,5× costo; repite A3 de 9b-alt con ejecución intradía) |
+| S5 | Asia sigue a EE. UU. | k 2,0, seguir | 1.013 | 3,8 | +0,45 · +0,30 % | 0,60 | −17 % | +62 / −11 % | −0,46 | 0,23 · 0,56 | 0,03 · 0,25 | igual (p 0,50) | +0,03 · +0,32 % (p 0,10) | 99 % | −0,03 | +27 / +23 % | 89 tr, −0,04 %/tr, SR −0,22 | refutada (todo es 2021 +59 %, 2022-2026 negativos; WF < 0; OOS < 0) |
+
+PnL anual de la elegida (IS, %): S1 2021 +84, 2022 +1, 2023 +10, 2024 −14, 2025 +11, 2026 0 · S3 +25, −2, +43, +38, −10, −27 · S5 +59, −1, +4, −2, −4, −5.
+
+**Lectura.** Ningún efecto de calendario supera a su placebo al azar (p 0,10-0,49; hace falta < 0,05), así que lo que ganan viene de estar long
+en crypto en ese tramo y no de la fecha u hora. S1 (cambio de mes) tiene el mejor neto por trade de la ronda (+1,34 %, 9,6× el costo) pero el 92 %
+del PnL es 2021, el WF es negativo y en OOS pierde. S3 es la única con ≥ 5 ops/sem y WF positivo, pero sus 6 trades por semana son una sola
+apuesta long de fin de semana: el placebo moviendo el viernes a otro día hábil gana casi lo mismo (+0,18 %/trade), en bajista pierde y 2025-2026
+son negativos. S5 (seguir de noche en Asia el movimiento de la sesión de EE. UU.) vivió de 2021. S4 confirma A3: el flujo de ETF de ayer no
+anticipa el precio de hoy por encima del costo. S2 pierde en las 4 variantes; el «clavado» por gamma no deja momentum medible tras el vencimiento.
+**Conclusión.** 0 candidatas para @validacion, 0 débiles. La estacionalidad intradía/semanal queda cerrada para el bot: con H3-H6, H14, K3-16, K3-22 y ahora S1-S5,
+ninguna hora ni día da ventaja neta que sobreviva al placebo.
