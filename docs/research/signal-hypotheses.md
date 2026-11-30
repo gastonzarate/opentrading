@@ -1454,3 +1454,18 @@ Pre-registro `research/round4_hf/PREREG_8M_volrev.md` (330c392, antes de correr)
 Elegida: WF 0,05, placebo de tiempo p 0,06 (media −0,28), DSR (N 949) 0,018, ±20 % de H: SR −0,11 / +0,15, costos ×2 +35 %, mitades +24 / +33 %, toro +53 % / oso +4 %, sin los 10 mejores días −26 %, corr. diaria con la 6 0,05, maxDD −35 %. OOS 105 trades, neto −0,49 %/trade, SR −1,17. Diagnóstico con volumen bajo (no suma a N): las 4 variantes pierden en IS (bruto −0,06 a −1,28 %), así que el volumen sí separa algo, pero no lo suficiente.
 
 **Veredicto: débil no candidata, en el borde de refutada.** Solo 1 de 4 variantes gana, la ganancia depende de 10 días, no aguanta ±20 % de H, el WF queda en cero y el OOS pierde.
+
+## Ronda 8N · movimientos de 4 h liderados por el perp (revertir) frente a liderados por el spot (seguir) (@quant, familia 52) — 2026-11-30 · 0 candidatas, refutada
+
+Pre-registro `research/round4_hf/PREREG_8N_perpled.md` (c4c4f44, antes de correr), runner `r8n_run.py`; resultados `out/results_8N.json`. Mismo z de 4 h que 8M; c = Vperp / (Vperp + Vspot) de Binance en esas 4 h; |z| ≥ k con c ≥ p80 de 30 días → contraria, con c ≤ p20 → a favor. 6 pares, IS 2021-06-01 → 2026-05-31, N global 949 → 953.
+
+| k, H | trades IS | bruto/tr | neto/tr | SR IS |
+|---|---|---|---|---|
+| 2, 8 h | 1.464 | −0,05 % | −0,19 % | −0,81 |
+| **2, 24 h (elegida)** | 1.223 | −0,06 % | −0,20 % | −0,46 |
+| 3, 8 h | 540 | −0,38 % | −0,53 % | −1,22 |
+| 3, 24 h | 470 | −0,79 % | −0,94 % | −1,18 |
+
+Elegida: WF −1,14, placebo p 0,60, DSR 0,00, mitades +19 / −60 %, toro −47 % / oso +6 %, OOS 142 trades −0,18 %/trade. Por pata (diagnóstico, no suma a N): revertir lo liderado por el perp da bruto +0,33 % solo con k 2 H 24 h (SR IS 0,36, WF −0,43, OOS 94 trades −0,50 %); seguir lo liderado por el spot pierde en las 4 variantes (bruto −0,04 a −1,36 %): los movimientos con mucho spot también revierten, así que la composición del volumen no separa información de apalancamiento.
+
+**Veredicto: refutada.**
