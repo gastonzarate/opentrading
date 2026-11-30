@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.opentrading.e7paper</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/gaston/.cache/opentrading_round4/venv/bin/python</string>
+    <string>/Users/gaston/Documents/Code/opentrading-paper-7e/paper/e7/e7_paper.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/gaston/Documents/Code/opentrading-paper-7e/paper/e7</string>
+  <key>EnvironmentVariables</key><dict><key>E7_BACKEND</key><string>sim</string></dict>
+  <key>StartInterval</key><integer>60</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>/Users/gaston/Documents/Code/opentrading-paper-7e/paper/e7/var/launchd.out</string>
+  <key>StandardErrorPath</key><string>/Users/gaston/Documents/Code/opentrading-paper-7e/paper/e7/var/launchd.err</string>
+</dict>
+</plist>
