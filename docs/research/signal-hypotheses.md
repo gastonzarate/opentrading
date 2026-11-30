@@ -1359,3 +1359,18 @@ Pre-registro `research/round4_hf/PREREG_8G_gdelt.md` (87a3a06, antes de bajar da
 
 **Conclusión.** Sin datos. La familia 26 con hora exacta por moneda necesita una fuente horaria con acceso estable: BigQuery de GDELT (cuenta de Google Cloud, consulta sobre GKG con filtro por palabra clave) o un plan de noticias pago. Con la API gratuita no se puede bajar la serie.
 
+
+## Ronda 8H · asimetría realizada intradía → reversión (@quant, familia 45) — 2026-11-30 · 0 candidatas, 1 refutada
+
+Pre-registro `research/round4_hf/PREREG_8H_rskew.md` (cc5a771, antes de correr), runner `r8h_run.py`; resultados `out/results_8H.json`, `out/r8h_IS_frozen.json`. RSK = asimetría de los últimos 72 retornos de 1 h al cierre de cada barra de 4 h; RSK ≥ cuantil 1−q de 60 días → corto H h, ≤ cuantil q → largo. 6 pares, IS 2021-06-01 → 2026-05-31, N 897 → 901.
+
+| q, H | trades IS | bruto/tr | neto/tr | SR IS |
+|---|---|---|---|---|
+| 0,05, 24 h | 1.650 | +0,04 % | −0,10 % | −0,27 |
+| **0,05, 72 h (elegida)** | 954 | +0,06 % | −0,04 % | −0,05 |
+| 0,10, 24 h | 2.852 | +0,02 % | −0,11 % | −0,41 |
+| 0,10, 72 h | 1.492 | −0,09 % | −0,20 % | −0,31 |
+
+Elegida: 3,7 ops/sem, maxDD −51 %, WF 730/182 Sharpe −0,68, placebo de tiempo p 0,40 (media −0,18), DSR 0,00 (N 901) y 0,12 (N 4), mitades −25,6 / +18,7 %, toro +8,6 % / oso −15,5 %, costos ×2 −29 %, ±20 % neto −0,12 / +0,12 %, corr 6 +0,15. OOS (abierto tras congelar): 107 trades, −0,80 %/trade, SR −1,24.
+
+**Veredicto: refutada.** El bruto (0,02-0,06 %) queda muy por debajo de 3 × costo y no se distingue de corrimientos al azar. La demanda de lotería de las acciones no aparece en serie de tiempo en estos 6 perps a 1-3 días.
