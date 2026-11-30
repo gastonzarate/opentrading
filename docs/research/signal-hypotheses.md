@@ -1000,3 +1000,21 @@ A 12 h el salto propio sigue en su dirección en lugar de cerrarse, y más cuand
 del par y no son flujo forzado. El filtro de volumen (R3) mejora el bruto y le gana al placebo (p 0,04), pero el neto sigue en −0,22 %/op; no alcanza ni a cubrir una pata.
 **Conclusión.** 0 candidatas para @validacion. Cierra la familia 7 junto con H10 y F2: la reversión entre alts y BTC a 1-4 h no paga costos taker de dos patas.
 Una posible continuación del residuo a 12 h (R2) no se probó como regla propia: sería una ronda nueva y sumaría a N.
+
+## Ronda 7G · números redondos (@quant, familia 9) — 2026-11-30 · 0 candidatas §5.1, 0 débiles, 4 refutadas
+Pre-registro `research/round4_hf/PREREG_7G_roundnumbers.md` (commit 79af499, antes de correr). Código `r7g_run.py`; resultados `out/results_7G.json`, series `out/daily_7G_G*_IS.csv`.
+1 h, 6 pares USDT-M, IS 2020-01-01 → 2026-05-31, OOS desde 2026-06-01 abierto solo tras `r7g_IS_frozen.json`. Costo 0,14 % RT + funding.
+Paso redondo s = 10^(floor(log10 P) − 1) (BTC 1.000, ETH 100, SOL/BNB 10, XRP 0,1, DOGE 0,01); nivel mayor 5·s.
+Mecanismo (Osler 2003/2005): take-profit justo antes del número (rebote), stops justo después (cascada al cruzar).
+**N nuevo = 16 → N global 683.** Placebo: la elegida con niveles corridos medio paso (no suma).
+
+| hip | regla | elegida | trades IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 683 | costos×2 | mitades | ±20 % (SR) | placebo neto/trade | bull/bear | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| G1 | rechazo antes del nivel s | b 0,2 %, H 12 | 2.637 | 7,9 | +0,00 % | −0,13 % | −0,94 | −1,19 | 0,00 | −119 % | −28 / −30 % | −0,95 · −1,23 | −0,12 % | −34 / −23 % | 376, −0,22 %, −2,69 | refutada |
+| G2 | continuación tras cruzar s | c 0,3 %, H 12 | 12.493 | 37,3 | +0,04 % | −0,11 % | −0,88 | −1,19 | 0,00 | −512 % | −84 / −137 % | −1,48 · −0,45 | −0,12 % | −116 / −105 % | 847, −0,16 %, −2,28 | refutada |
+| G3 | rechazo antes del nivel 5·s | b 0,5 %, H 12 | 2.170 | 6,5 | −0,05 % | −0,19 % | −1,19 | −0,64 | 0,00 | −119 % | −57 / −11 % | −1,20 · −0,96 | −0,20 % | −41 / −28 % | 282, −0,28 %, −2,64 | refutada |
+| G4 | continuación tras cruzar 5·s | c 0,3 %, H 12 | 4.166 | 12,5 | +0,17 % | +0,02 % | 0,08 | −0,74 | 0,00 | −84 % | +72 / −59 % | −0,39 · +0,03 | −0,07 % | +28 / −14 % | 304, −0,37 %, −3,16 | refutada |
+
+**Lectura.** En los niveles s el precio no frena ni acelera más que en niveles al azar: el real y el placebo de medio paso tienen el mismo neto (−0,12 % vs −0,13 % en G1, −0,11 % vs −0,12 % en G2).
+Solo G4 (cruce de un nivel mayor) le gana al placebo por 0,09 pp, con bruto +0,17 % por trade, pero todo el PnL está en la primera mitad (2020-2023), el WF es −0,74 y el OOS pierde −0,37 %/trade.
+**Conclusión.** 0 candidatas para @validacion. Cierra la familia 9. Si los números redondos movían el precio en cripto, el efecto ya no paga 0,14 % de costo.

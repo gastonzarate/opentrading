@@ -1,0 +1,145 @@
+"""Ronda 7G · números redondos: G1-G4 de PREREG_7G_roundnumbers.md (16 variantes). @quant.
+
+    ~/.cache/opentrading_round4/venv/bin/python research/round4_hf/r7g_run.py
+
+Elige variante por Sharpe IS (hasta 2026-05-31), escribe out/r7g_IS_frozen.json y recién entonces calcula el OOS.
+Controles (no suman a N): placebo con niveles corridos medio paso y ±20 % de b/c y H. Salida: out/results_7G.json,
+out/daily_7G_<id>_IS.csv, out/DONE_7G.
+"""
+import json
+import os
+import traceback
+
+import numpy as np
+import pandas as pd
+
+import hf_lib as L
+import r5a_run as A
+import run_round4b as R4B
+
+OUT = A.OUT
+N_TOTAL, N_ROUND = int(os.environ.get("N_TOTAL", 683)), 16
+IS_END = A.IS_END
+START = L.START
+
+
+def load():
+    raw = L.load()
+    return {"funding": raw["funding"], "h1": {s: L.resample(raw["k15"][s], "1h") for s in L.PAIRS}}
+
+
+def signal(X, h, p, sc=1.0, shift=0.0):
+    """h in G1..G4; p=(b_or_c, H). shift en fracciones del paso (placebo 0,5)."""
+    x, H = p
+    x, H = x * sc, max(1, int(round(H * sc)))
+    c = X["close"].to_numpy()
+    hi, lo = X["high"].to_numpy(), X["low"].to_numpy()
+    cp = np.r_[np.nan, c[:-1]]
+    c24 = np.r_[np.full(24, np.nan), c[:-24]]
+    step = 10.0 ** (np.floor(np.log10(cp)) - 1)
+    if h in ("G3", "G4"):
+        step = step * 5
+    off = shift * step
+    up = np.ceil((c - off) / step) * step + off      # próximo nivel por encima (o igual)
+    dn = np.floor((c - off) / step) * step + off     # nivel por debajo (o igual)
+    sig = np.zeros(len(c), int)
+    if h in ("G1", "G3"):
+        s_short = (c < up) & (c >= up * (1 - x / 100)) & (hi < up) & (c > c24)
+        s_long = (c > dn) & (c <= dn * (1 + x / 100)) & (lo > dn) & (c < c24)
+        sig[s_short] = -1
+        sig[s_long & ~s_short] = 1
+    else:
+        lvl_up = np.floor((c - off) / step) * step + off   # nivel más alto ≤ close
+        cross_up = (cp < lvl_up) & (c >= lvl_up * (1 + x / 100))
+        lvl_dn = np.ceil((c - off) / step) * step + off    # nivel más bajo ≥ close
+        cross_dn = (cp > lvl_dn) & (c <= lvl_dn * (1 - x / 100))
+        sig[cross_up] = 1
+        sig[cross_dn & ~cross_up] = -1
+    bad = ~np.isfinite(step) | ~np.isfinite(c24) if h in ("G1", "G3") else ~np.isfinite(step)
+    sig[bad] = 0
+    sig[X.index < START] = 0
+    return sig, H
+
+
+def run(D, h, p, sc=1.0, shift=0.0):
+    parts = []
+    for s in L.PAIRS:
+        X = D["h1"][s]
+        sig, H = signal(X, h, p, sc, shift)
+        t = L.trades_from_signals(X, sig, H, D["funding"][s])
+        t["pair"] = s
+        parts.append(t)
+    return pd.concat(parts, ignore_index=True)
+
+
+def stats(t, start, end):
+    d = L.daily_series(t, start=start, end=end)
+    weeks = (d.index[-1] - d.index[0]).days / 7
+    return d, {"trades": int(len(t)), "ops_week": round(len(t) / weeks, 2),
+               "gross_pct": round(float(t["gross"].mean() * 100), 4) if len(t) else None,
+               "net_pct": round(float(t["net"].mean() * 100), 4) if len(t) else None,
+               "win": round(float((t["net"] > 0).mean()), 3) if len(t) else None,
+               "pnl_pct": round(float(d.sum() * 100), 2), "sharpe": round(L.sharpe(d), 3),
+               "maxdd_pct": round(L.max_dd(d) * 100, 2)}
+
+
+HYP = {g: ([(0.2, 4), (0.2, 12), (0.5, 4), (0.5, 12)] if g in ("G1", "G3") else [(0.0, 4), (0.0, 12), (0.3, 4), (0.3, 12)])
+       for g in ("G1", "G2", "G3", "G4")}
+
+
+def main():
+    D = load()
+    e6 = pd.read_csv(R4B.E6, index_col=0, parse_dates=True).iloc[:, 0]
+    btc_d = L.resample(L.load()["k15"]["BTCUSDT"], "1D")["close"]
+    bull = (btc_d > btc_d.rolling(200).mean()).shift(1).fillna(False)
+    end = D["h1"]["BTCUSDT"].index[-1].normalize() - pd.Timedelta("1D")
+    res, frozen, fulls = {"n_total": N_TOTAL, "n_round": N_ROUND, "cost_rt": L.COST, "data_end": str(end.date()), "hyp": {}}, {}, {}
+    for h, grid in HYP.items():
+        rows = []
+        for p in grid:
+            full = run(D, h, p)
+            rows.append({"params": list(p), "_full": full, "_t": full[full["t_in"] < L.OOS_START].reset_index(drop=True)})
+        ds = [stats(r["_t"], START, IS_END) for r in rows]
+        j = int(np.argmax([x[1]["sharpe"] for x in ds]))
+        d, st = ds[j]
+        bp = tuple(rows[j]["params"])
+        r = {"best": list(bp), "grid": [{"params": rr["params"], **x[1]} for rr, x in zip(rows, ds)], "is": st}
+        wt, segs = R4B.walk_forward(rows, IS_END + pd.Timedelta("1D"))
+        wd = L.daily_series(wt, start=pd.Timestamp("2022-01-01"), end=IS_END)
+        r["wf"] = {"sharpe": round(L.sharpe(wd), 3), "pnl_pct": round(float(wd.sum() * 100), 2),
+                   "ops": int(len(wt)), "segs": [x["params"] for x in segs]}
+        r["dsr_N%d" % N_TOTAL] = A.VD.dsr(d, N_TOTAL)
+        r["dsr_N16"] = A.VD.dsr(d, N_ROUND)
+        o = e6.reindex(d.index).fillna(0)
+        m = (d != 0) | (o != 0)
+        r["corr_e6"] = round(float(d[m].corr(o[m])), 3) if m.sum() > 30 else None
+        bm = bull.reindex(d.index).fillna(False).astype(bool)
+        r["pnl_bull_pct"], r["pnl_bear_pct"] = round(float(d[bm].sum() * 100), 2), round(float(d[~bm].sum() * 100), 2)
+        r["x2_pnl_pct"] = round(float(L.daily_series(rows[j]["_t"], start=START, end=IS_END, cost_mult=2).sum() * 100), 2)
+        half = pd.Timestamp("2023-03-15")
+        r["halves_pnl_pct"] = [round(float(d[d.index < half].sum() * 100), 2), round(float(d[d.index >= half].sum() * 100), 2)]
+        rob = {}
+        for sc in (0.8, 1.2):
+            tt = run(D, h, bp, sc)
+            rob[str(sc)] = stats(tt[tt["t_in"] < L.OOS_START], START, IS_END)[1]
+        r["robust_pm20"] = rob
+        pt = run(D, h, bp, shift=0.5)
+        r["placebo_half_step"] = stats(pt[pt["t_in"] < L.OOS_START], START, IS_END)[1]
+        d.to_csv(os.path.join(OUT, f"daily_7G_{h}_IS.csv"), header=["pnl"])
+        fulls[h], frozen[h], res["hyp"][h] = rows[j]["_full"], list(bp), r
+        print(h, r["best"], st, "WF", r["wf"]["sharpe"], "placebo", r["placebo_half_step"]["net_pct"], flush=True)
+    json.dump({"frozen_at": pd.Timestamp.now("UTC").isoformat(), "variants": frozen},
+              open(os.path.join(OUT, "r7g_IS_frozen.json"), "w"), indent=1)
+    for h, full in fulls.items():  # OOS sellado hasta aquí
+        oos = full[full["t_in"] >= L.OOS_START]
+        res["hyp"][h]["oos"] = stats(oos, L.OOS_START, end)[1] if len(oos) else {"trades": 0}
+    json.dump(res, open(os.path.join(OUT, "results_7G.json"), "w"), indent=1, default=str)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+        open(os.path.join(OUT, "DONE_7G"), "w").write("ok " + pd.Timestamp.now("UTC").isoformat())
+    except Exception:  # noqa: BLE001
+        open(os.path.join(OUT, "DONE_7G"), "w").write("FAIL\n" + traceback.format_exc())
+        raise
