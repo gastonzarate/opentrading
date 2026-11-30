@@ -257,3 +257,11 @@ Código `research/round5b_onchain/run_5b_o7.py`, salida `out/results_5b_o7.json`
 - IS: 38 trades, +0,14 %/trade neto, PnL +5,2 %, Sharpe 0,24, WF 0,29, ×2 −0,15 %, DSR 0,006; OOS 7 trades +2,45 %.
 - Veredicto: refutada (×2 < 0). 0,11 ops/sem. No justifica pagar BGeometrics Advanced (A-26).
 
+### O6 · Stablecoins a exchanges (T-41) — 2026-11-30 — refutada
+- Dato: flujo neto diario USDT+USDC (ERC-20) a wallets etiquetadas de exchange, BigQuery 2022-01 → 2026-11-28.
+  Desvíos: IS desde 2022-03 (costo BigQuery) y ΔS en USD en lugar de ΔS/S (sin saldo inicial).
+- Regla: z90 ±2 → long/short BTCUSDT+ETHUSDT (½ c/u) 95 velas, entrada 01:00 UTC t+1. 5 variantes (1 + 4 de
+  robustez); N vigente 539.
+- IS: 186 trades, bruto −0,59 %/trade, neto −0,72 %, PnL −66,9 %, Sharpe −0,72, WF −0,87, ×2 −79,9 %, DSR 0,00;
+  OOS 18 trades −3,21 %. Negativo en ambas mitades, ambos lados y toda la robustez. 0,56 ops/sem.
+- Veredicto: refutada. Código `research/round5b_onchain/run_5b_o6.py`, salida `out/results_5b_o6.json`.

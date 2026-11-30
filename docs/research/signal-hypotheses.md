@@ -944,9 +944,31 @@ parámetro, ±20 % solo robustez, OOS desde 2026-06-01 sin tocar, 0,14 % RT + fu
 | O3 | Netflow relativo ETH−BTC, par neutral 72 h | Coin Metrics Community | 🔴 refutada | 386 trades, −0,08 %/trade, ×2 −42 % |
 | O4 | STH-SOPR en equilibrio (con SMA200), 72 h | BGeometrics | 🔴 refutada | 164 trades, −0,18 %/trade, WF −0,26, OOS −18,4 % |
 | O5 | Salida neta de wallets de mineros, z90d ≥ 2 → short BTC 24 h | GitHub ErcinDedeoglu/crypto-market-data (gratis, 2022-12+) | 🔴 refutada | 38 trades, +0,14 %/trade, Sharpe 0,24, WF 0,29, ×2 −0,15 %, OOS 7 trades +2,45 %, 0,11 ops/sem; proxy (no minero→exchange) y dato reescrito |
-| O6 | Saldo USDT+USDC en wallets de exchange | BigQuery | pendiente | |
+| O6 | Flujo neto USDT+USDC a wallets de exchange, z90d ±2 → long/short BTC+ETH 24 h | BigQuery (2022+) | 🔴 refutada | 186 trades, neto −0,72 %/trade, Sharpe −0,72, WF −0,87, ×2 −80 %, OOS 18 trades −3,2 %, 0,56 ops/sem |
 | O7 | Depósitos ≥1.000 ETH a exchange, horario, short 4 h | BigQuery (2022+) | 🔴 refutada | 6.954 trades, bruto +0,005 %/trade, neto −0,13 %, WF −3,36, OOS −106 % |
 | O8 | Market makers/fondos depositando tokens ≥ US$1 M | BigQuery | pendiente | |
+
+### O6 · Stablecoins a exchanges — **refutada**
+Dato: transferencias ERC-20 USDT+USDC desde/hacia wallets etiquetadas de exchange (BigQuery, horario agregado a diario,
+2022-01 → 2026-11-28, 1.795 días; netflow medio −12,7 M, desvío 463,5 M USD). **Desvíos declarados:** (1) IS 2022-03 →
+2026-05 (no 2020, por costo de BigQuery); (2) se usa ΔS (flujo neto en USD) en lugar de ΔS/S porque no hay saldo
+inicial confiable. Regla del registro: z90 ≥ +2 → long BTCUSDT y ETHUSDT (½ cada uno) 95 velas; z ≤ −2 → short; entrada
+01:00 UTC de t+1. N usado 539. Código `research/round5b_onchain/run_5b_o6.py`.
+
+| métrica | valor |
+|---|---|
+| trades IS · ops/sem · últimos 90 d | 186 · 0,56 · 0,93 |
+| bruto/trade · neto/trade | −0,59 % · −0,72 % |
+| PnL IS · mitades · Sharpe · maxDD · WF | −66,9 % · −30,8/−36,1 · −0,72 · −52,6 % · −0,87 |
+| maker · ×2 | −60,8 % · −79,9 % |
+| OOS 2026-06 → | 18 trades, −3,21 %, Sharpe −0,95 |
+| robustez (Sharpe) umbral 1,6/2,4 · ventana 72/108 | −0,68/−0,92 · −0,66/−0,62 |
+| por lado (neto/trade) long · short | −0,50 % (76) · −0,87 % (110) |
+| DSR v2 · corr 6/X7/R7c/F1 | 0,00 · −0,00/−0,07/0,01/0,00 |
+
+- El bruto ya es negativo en las dos mitades, en los dos lados y en las cuatro variantes de robustez. La entrada de
+  stablecoins no anticipa suba en 24 h; si algo, el signo es contrario (no se invierte: sería ajustar en muestra).
+  Coincide con D2/L4/4d (emisión y tesorería, refutadas).
 
 ### O5 · Mineros (dato gratis) — **refutada** · no justifica comprar BGeometrics Advanced
 Dato: `data/daily/btc_miner_netflow_total.json` de github.com/ErcinDedeoglu/crypto-market-data (diario, 2022-12-03 →
