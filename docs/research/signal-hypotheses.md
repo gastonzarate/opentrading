@@ -1174,3 +1174,13 @@ Pre-registro `research/round4_hf/PREREG_7R_brrfix.md` (commit 4bb4b1f, antes de 
 
 **Lectura.** Las 4 variantes tienen bruto negativo (−0,03 % a −0,08 % por trade): el movimiento de la hora del fixing no se devuelve, ni antes ni después de los ETF. La hora real queda en el percentil 9 de las 24 horas. Corr. diaria con la 6: −0,06.
 **Conclusión.** 0 candidatas. Cierra la familia 23; sigue la 24 (shock de volumen por hora de la semana).
+
+## Ronda 7S · shock de volumen en hora tranquila vs base por hora de la semana, 1 h (@quant, familia 24) — 2026-11-30 · 0 candidatas §5.1, 1 refutada
+Pre-registro `research/round4_hf/PREREG_7S_volhow.md` (commit fb58efe, antes de correr). Código `r7s_run.py`; resultados `out/results_7S.json`, `out/r7s_IS_frozen.json`. 6 pares, IS 2021-06-01 → 2026-05-31; costo 0,14 % + funding. N 799 → 803.
+
+| Hipótesis | Elegida (m, H) | Trades IS | Ops/sem | Bruto / neto por trade | SR IS | WF | DSR 803 | MaxDD | Toro / oso | ±20 % SR | Horas ruidosas (control) | Placebo de tiempo | Costos ×2 | OOS | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| W1 · seguir la barra con volumen ≥ m × base de su hora de la semana, \|r\| ≥ σ, en hora tranquila | 4, 24 h | 2.118 (1.238 episodios) | 8,1 | +0,01 % / −0,13 % | −0,42 | −0,76 | 0,00 | −61,0 % | −16,9 / −28,8 % | −0,56 · −0,60 | 1.650 tr, −0,25 % neto, SR −0,64 | media −0,52, p 0,40 | −95,1 % | 210 tr, −0,07 %, SR −0,27 | refutada |
+
+**Lectura.** Las 4 variantes pierden en IS (SR −0,42 a −1,12); el bruto va de −0,09 % a +0,01 % por trade, lejos del 0,4 % esperado. El shock de volumen en hora tranquila no anuncia continuación: el precio de la barra ya incorporó el flujo. En horas ruidosas pierde más, pero las dos versiones tienen bruto ≈ 0. Pierde en las dos mitades y en toro y oso. Corr. diaria con la 6: −0,03.
+**Conclusión.** 0 candidatas. Cierra la familia 24; sigue la 25 (shocks diarios de tasas y dólar → BTC/ETH).
