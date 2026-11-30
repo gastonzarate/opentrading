@@ -1122,3 +1122,16 @@ Mecanismo: flujo comprador sin información en fechas fijas (compra recurrente, 
 
 **Lectura.** T2 parece buena en el IS completo (0,70 % neto por trade, 2,8 ops/sem, estable a ±20 %), pero toda la ganancia está en 2021-2023: desde 2023-12 pierde 26 % y el OOS pierde 0,60 % por trade. El placebo que corre las fechas 7-180 días da SR medio 0,03 y no la descarta con p ≤ 0,05. Es un efecto que, si existió, se arbitró o era ruido del mercado de 2021. T1 no pasa walk-forward. Ninguna cruza con la 6 (corr −0,08/−0,09).
 **Conclusión.** 0 candidatas para @validacion. Cierra la familia 17.
+
+## Ronda 7O · saltos de precio con OI nuevo vs sin OI nuevo (@quant, familia 18) — 2026-11-30 · 0 candidatas §5.1, 2 refutadas
+Pre-registro `research/round4_hf/PREREG_7O_oisplit.md` (commit e72dad4, antes de correr). Código `r7o_run.py`; resultados `out/results_7O.json`, `out/r7o_IS_frozen.json`.
+Datos: metrics 5 m de la ronda 5A (OI por par). Salto = |r 1 h| ≥ k·σ(720); zOI = z(720) del cambio log de OI en la barra (OI 0 tratado como faltante, corregido antes de ver resultados). IS 2021-06-01 → 2026-05-31.
+**N nuevo = 8 → N global 775.**
+
+| hip | elegida (k, H) | trades IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 775 (N 8) | costos×2 | mitades | ±20 % (SR 0,8 · 1,2) | placebo p | bull/bear | corr 6 | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| O1 · revertir salto con OI nuevo | 3, 4 | 1.184 | 4,54 | +0,00 % | −0,13 % | −0,52 | −0,66 | 0,00 (0,00) | −52,6 % | +3,3 / −28,2 % | −0,65 · −0,22 | 0,12 | −12,7 / −12,3 % | 0,01 | 128, +0,11 %, 0,80 | refutada (bruto 0) |
+| O2 · seguir salto sin OI nuevo | 3, 8 | 1.902 | 7,30 | −0,01 % | −0,15 % | −0,57 | −0,64 | 0,00 (0,00) | −90,3 % | −33,4 / −12,6 % | −1,32 · −0,47 | 0,32 | −34,7 / −11,2 % | 0,04 | 232, −0,32 %, −1,76 | refutada (bruto 0) |
+
+**Lectura.** Las 8 variantes tienen bruto entre −0,11 % y +0,00 % por trade: el signo del cambio de OI no separa saltos que revierten de saltos que siguen a 4-8 h. Con lo de M7, H8 y K1-K2, el OI de Binance a 1 h no aporta dirección por encima del costo en estos pares.
+**Conclusión.** 0 candidatas. Cierra la familia 18.
