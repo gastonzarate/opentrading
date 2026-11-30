@@ -70,10 +70,14 @@ def binance(c):
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for c in BN:
+        if os.path.exists(os.path.join(OUT, f"bn_{c}_1h.parquet")):
+            continue
         df = binance(c)
         df.to_parquet(os.path.join(OUT, f"bn_{c}_1h.parquet"))
         print("bn", c, len(df), df["ts"].min(), df["ts"].max(), flush=True)
     for c in CB:
+        if os.path.exists(os.path.join(OUT, f"cb_{c}_1h.parquet")):
+            continue
         df = coinbase(c)
         df.to_parquet(os.path.join(OUT, f"cb_{c}_1h.parquet"))
         print("cb", c, len(df), df["ts"].min(), df["ts"].max(), (df["volume"] > 0).mean().round(3), flush=True)
