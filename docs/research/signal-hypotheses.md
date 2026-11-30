@@ -1374,3 +1374,21 @@ Pre-registro `research/round4_hf/PREREG_8H_rskew.md` (cc5a771, antes de correr),
 Elegida: 3,7 ops/sem, maxDD −51 %, WF 730/182 Sharpe −0,68, placebo de tiempo p 0,40 (media −0,18), DSR 0,00 (N 901) y 0,12 (N 4), mitades −25,6 / +18,7 %, toro +8,6 % / oso −15,5 %, costos ×2 −29 %, ±20 % neto −0,12 / +0,12 %, corr 6 +0,15. OOS (abierto tras congelar): 107 trades, −0,80 %/trade, SR −1,24.
 
 **Veredicto: refutada.** El bruto (0,02-0,06 %) queda muy por debajo de 3 × costo y no se distingue de corrimientos al azar. La demanda de lotería de las acciones no aparece en serie de tiempo en estos 6 perps a 1-3 días.
+
+## Ronda 8I · desvío del VWAP diario anclado → reversión (@quant, familia 46) — 2026-11-30 · 0 candidatas, 1 débil no candidata
+
+Pre-registro `research/round4_hf/PREREG_8I_vwap.md` (ed0c09d, antes de correr), runner `r8i_run.py`, diagnóstico `r8i_diag.py` (no suma a N); resultados `out/results_8I.json`. z = log(close/VWAP desde 00:00 UTC) / (σ 1 h de 720 barras × √horas del día), desde la 4.ª hora; z ≥ k → corto H h, z ≤ −k → largo. 6 pares, 1 h, IS 2021-06-01 → 2026-05-31, N global 929 → 933.
+
+| k, H | trades IS | bruto/tr | neto/tr | SR IS | maxDD |
+|---|---|---|---|---|---|
+| 2, 4 h | 404 | +0,57 % | +0,44 % | 0,56 | −11,7 % |
+| 2, 8 h | 356 | +0,36 % | +0,22 % | 0,22 | −26,2 % |
+| **3, 4 h (elegida)** | 76 | +2,22 % | +2,12 % | 1,11 | −2,4 % |
+| 3, 8 h | 72 | +1,20 % | +1,05 % | 0,44 | −10,0 % |
+
+Elegida (k 3, H 4): 0,29 ops/sem, 38 episodios, WF 730/182 Sharpe 1,12, placebo de tiempo p 0,00 (media −0,22), DSR 0,12 con N 933 (0,99 con N 4), sin los 10 mejores días −0,7 % (total +26,8 %), toro +8,5 % / oso +18,3 %, costos ×2 +25 %, ±20 %: 206 tr +0,84 % (SR 0,72) y 29 tr +3,76 %, corr 6 0,00. OOS: 12 trades, +1,51 %/trade.
+Diagnóstico de k 2, H 4 (misma grilla, no suma): placebo p 0,00, sin los 10 mejores días −21 % (total +29 %), OOS 55 trades +0,41 %/trade.
+
+**Lectura.** Todo el resultado viene del lado largo después de caídas de capitulación (k 2: largos 214 tr +1,18 %, cortos 190 tr −0,40 %; k 3: largos 52 tr +3,11 %, cortos 24 tr −0,04 %). Los mejores trades son LUNA (2022-05-11), FTX (2022-11-08/09), el desarme del yen (2024-08-05) y junio de 2021. Es el mismo rebote de capitulación de 7Y y M7, medido contra el VWAP.
+
+**Veredicto: débil, no candidata.** Menos de 100 trades en la elegida, depende de ≤10 días y el DSR con N real es 0,12. Una versión solo larga sería selección a posteriori con el OOS ya visto, así que no se corre ni entra al forward 7E.
