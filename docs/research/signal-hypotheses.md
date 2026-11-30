@@ -871,3 +871,21 @@ IS desde 2022-10 (B2) / 2023-01 (B1) → 2026-05-31, OOS 2026-06-01 → 2026-10-
 - B1 H 14: la pata corta sola cubierta con β·BTC gana +36 % en IS (SR 0,46), en la dirección declarada, pero el placebo no la separa del azar.
 - Walk-forward 730/182 entre las 4: SR 0,26 (+10,1 %), elige B2 H 14 desde 2025-07.
 - Frecuencia: B2 ~1,3 ops/semana (1,96 en 2025-26). 0 candidatas. Familia 20 (fees de gas por cadena) sigue en la cola.
+
+### G1 · Fees de gas por cadena (familia 20, PREREG_INV20_chainfees.md commit fb53f10, N 901 → 905, DSR con N 905)
+
+Señal: log(Σ fees L d / Σ fees L d previos) − log(Σ volumen del perp L d / Σ previos) (residuo frente al volumen del perp, para no
+premiar fees que suben con el precio). Largo el grupo de mayor señal, corto el de menor, domingos, dato con 2 días de retraso,
+30 tokens (DefiLlama summary/fees, 34 cadenas). IS 2021-03-28 → 2026-05-31. Resultados: `research/inv20_chainfees/out/results.json`.
+
+| Variante | Rebal. IS | Neto/rebal. | SR IS | Placebo p | Sin top-10 | Pre-2025 / 2025-26 | Larga cubierta β·BTC | OOS (22) | DSR | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| L 7 quintil | 264 | −0,42 % | −0,68 | 0,86 | −230 % | −79 % / −32 % | +37 % | +18,4 % | 0,00 | ❌ refutada |
+| L 7 tercil | 264 | −0,44 % | −0,92 | 0,92 | −207 % | −87 % / −28 % | −7 % | +7,6 % | 0,00 | ❌ refutada |
+| L 28 quintil | 256 | −0,28 % | −0,45 | 0,78 | −175 % | −58 % / −14 % | −13 % | +0,3 % | 0,00 | ❌ refutada |
+| L 28 tercil | 256 | −0,14 % | −0,29 | 0,57 | −116 % | −29 % / −6 % | +32 % | +6,4 % | 0,00 | ❌ refutada |
+
+- Las 4 pierden en bruto en IS (−26 a −91 %) y en ambos cortes; walk-forward 730/182 SR −0,10. Correlación de rangos con F1 0,11-0,15 y con S1 0,01.
+- El signo invertido (corto las cadenas cuyo uso crece más que el trading del perp) sería una idea post hoc; el OOS va en contra
+  (las 4 ganan en OOS en la dirección pre-registrada), así que no se propone.
+- Ronda 18-20 de Investigación cerrada: 18 refutada, 19 débil (B2 H 14, no candidata), 20 refutada; 0 candidatas, N 905.
