@@ -667,3 +667,29 @@ estrategias nuevas.
 
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
+
+## 4l. Familia Inv #2 · Desbloqueos y emisiones programadas (U1-U3) — 2026-11-30
+
+Pre-registro: `research/inv2_unlocks/PREREG_INV2_unlocks.md` (escrito antes de
+correr). Datos: calendarios de DefiLlama (2.196 eventos, 194 tokens con perp
+USDT-M, incluye deslistados). Costos 0,14 % RT por pata + funding real; pata
+β·BTC en U1/U2. IS hasta 2026-05-31, OOS 2026-06-01 → 2026-10-31. 12 variantes
+(N 727 → 739; el contador vigente ya va en 759 con 7L/7M). Resultados:
+`research/inv2_unlocks/out/results.json` y `extras.json`.
+
+| | Elegida | IS Sharpe | WF Sharpe | OOS (trades, SR, PnL) | ×2 costos | ±20 % | Placebo p | DSR v2 | ops/sem (últ. 180 d IS / OOS) | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| U1 corto alt / largo β·BTC 7 d antes del cliff de insiders ≥ 1 % | k 1 %, W 7 | 0,82 | 0,87 | 81, 1,14, +26,5 % | SR 0,65, +142 % | 0,92 / 0,69 | 0,01 | 0,086 | 4,1 / 3,7 | 🟡 débil |
+| U2 largo alt después del cliff | k 3 %, H 7 | −0,08 | −0,64 | 31, 1,73, +30,3 % | < 0 | cambia de signo | 0,12 | 0,00 | 2,1 / 1,4 | ❌ refutada |
+| U3 sección cruzada por emisión a 90 d, quintiles | L 90, Q5 | 0,75 | 0,44 | 132, 2,46, +20,4 % | SR 0,73 | 0,38 / 0,66 | 0,03 | 0,01 | 4,1 / 6,1 | 🟡 débil |
+
+- **U1** pasa todas las filas de CRITERIO §2 salvo el DSR: mitades +15 % / +164 %,
+  606 trades IS, sin los 2 mejores sigue > 0, WF 0,87, OOS positivo con 81
+  trades. Falla el DSR (0,086 < 0,50 de §5.1.3), así que no entra a la prueba
+  en adelante. Además el maxDD es −57 % IS y el PnL viene de 2023-2025
+  (2021 −19 %, 2026 IS −3 %). Funding en contra del corto: −41 % acumulado IS.
+- **U2** confirma que no hay rebote: el placebo da igual y 2024-2025 pierden −78 %.
+- **U3** tiene placebo de permutación p 0,03 y el mejor OOS, pero el WF (0,44)
+  queda bajo 0,5 y el PnL se concentra en 2020-2022 (H1 +113 % vs H2 +24 %).
+- 0 candidatas. U1 y U3 sirven como filtro o feature (evitar largos en alts
+  la semana previa a un cliff grande; sesgo corto en tokens de alta emisión).
