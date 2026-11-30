@@ -1,0 +1,6 @@
+kind,event_utc,event_local,source,fetched_utc
+fomc,2026-12-09 19:00:00,2026-12-09 14:00 ET (decisión del 8-9 dic),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-30T02:40Z
+fomc,2027-01-27 19:00:00,2027-01-27 14:00 ET (reunión 26-27 ene),https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm,2026-11-30T02:40Z
+cpi,2026-12-10 13:30:00,2026-12-10 08:30 ET (CPI de noviembre),https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-30T02:40Z
+cpi,2027-01-13 13:30:00,2027-01-13 08:30 ET (CPI de diciembre),https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-30T02:40Z
+cpi,2027-02-11 13:30:00,2027-02-11 08:30 ET (CPI de enero),https://www.bls.gov/schedule/news_release/cpi.htm,2026-11-30T02:40Z
