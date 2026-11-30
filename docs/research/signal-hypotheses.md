@@ -907,3 +907,23 @@ extremos del cambio (umbrales del IS). Resultados: `research/inv21_difficulty/ou
 - D2 H 3 no pierde en IS y tiene placebo p 0,07, pero toda la ganancia está en 10 trades y antes de 2025; la misma regla sobre ETH
   gana más (+1,31 %/trade) y BTC cubierto con β·ETH pierde (−0,44 %). Eso apunta a un efecto de mercado en fechas de ajuste, no a
   venta de mineros específica de BTC. OOS negativo. 0 candidatas. ~0,3-0,5 ops/semana aunque funcionara.
+
+### LS1 · Flujo neto a liquid staking por token (familia Investigación 22b, reemplazo de la 22; PREREG_INV22_lst.md commit bedb95a, N 909 → 913, DSR con N 913)
+
+Señal: crecimiento en unidades del token del TVL de liquid staking por cadena (DefiLlama `/protocol/{slug}`, 303 protocolos «Liquid
+Staking» vivos y muertos, sumados por cadena → token nativo; 29 tokens con LST ≥ 5 M USD y perp USDT-M; 215 semanas IS con ≥ 8 tokens).
+Sección cruzada semanal: largo el grupo de mayor entrada neta, corto el de mayor salida, 0,5 por lado, dato t usable en t+2; 0,14 % RT
++ funding real. IS con trades desde 2022-12-18. Resultados: `research/inv22_lst/out/results.json` (commit 53f7c3b).
+
+| Variante | Trades IS | Neto/trade | SR IS | Placebo p | Sin top-10 | Pre-2025 / 2025-26 | Larga cubierta β·BTC | L ±20 % (SR) | OOS | DSR | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| L 7 quintil | 180 | −0,34 % | −0,73 | 0,82 | −122 % | −45 % / −15 % | −87 % | −0,37 / −0,99 | 22 tr +0,85 % | 0,00 | ❌ refutada |
+| L 7 tercil | 180 | −0,15 % | −0,44 | 0,66 | −86 % | −11 % / −17 % | −71 % | −0,26 / −1,03 | 22 tr +0,27 % | 0,00 | ❌ refutada |
+| L 28 quintil | 180 | +0,11 % | 0,23 | 0,215 | −53 % | +12 % / +7 % | −72 % | −0,10 / −0,47 | 22 tr +0,66 % | 0,00 | ❌ refutada |
+| L 28 tercil | 180 | +0,19 % | 0,57 | 0,08 | −15 % | +19 % / +15 % | −43 % | −0,17 / +0,36 | 22 tr +0,95 % | 0,01 | 🟡 débil, no candidata |
+
+- Walk-forward 730/182 entre las 4: SR 0,97 (+30 %), elige L 28 tercil en los 3 primeros tramos; un solo IS de ~3,5 años con trades.
+- L 28 tercil: positiva en los dos cortes y OOS positivo, pero SR 0,57 < 1, placebo p 0,08 > 0,05, sin las 10 mejores semanas pierde,
+  L 22 da SR −0,17 (frágil al parámetro) y la pata larga sola cubierta con BTC pierde −43 %: lo que gana es la diferencia larga-corta,
+  no la compra de los tokens con entradas. DSR 0,01. No candidata. Corr. de rangos con F1 0,26 y con S1 0,08 (no es repetida).
+- ~1 op/semana (rebalanceo semanal, 4-12 patas). 0 candidatas.
