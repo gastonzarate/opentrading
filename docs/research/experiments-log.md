@@ -265,3 +265,22 @@ Código `research/round5b_onchain/run_5b_o7.py`, salida `out/results_5b_o7.json`
 - IS: 186 trades, bruto −0,59 %/trade, neto −0,72 %, PnL −66,9 %, Sharpe −0,72, WF −0,87, ×2 −79,9 %, DSR 0,00;
   OOS 18 trades −3,21 %. Negativo en ambas mitades, ambos lados y toda la robustez. 0,56 ops/sem.
 - Veredicto: refutada. Código `research/round5b_onchain/run_5b_o6.py`, salida `out/results_5b_o6.json`.
+
+### O8 · Market makers y fondos depositando tokens a exchanges (T-41) — 2026-11-30 — refutada
+- Dato: `bigquery-public-data.crypto_ethereum.token_transfers` 2022-01 → 2026-11-28 (565 GB), origen = wallet con nameTag
+  de MM/fondo en dawsbot/eth-labels (Wintermute, Jump, Alameda, Auros, 3AC, Galaxy, etc.), destino = wallet de exchange.
+  31.817 transferencias MM→CEX, 23.789 de tokens con perp USDT-M, 179 ≥ US$1 M (176 horas, 33 pares; Jump 74, Alameda 66).
+  Desvíos: IS desde 2022-01 (costo BigQuery), solo Ethereum L1, etiquetas actuales (riesgo medio de look-ahead).
+- Regla del registro: ≥ US$1 M → short del perp en h+1h15m, salida 95 velas, 1/5 del capital por evento, máx. 5 abiertas.
+  5 variantes (1 + 4 de robustez); N vigente 540 (cada hipótesis suma 1; la ronda cierra en 541).
+- IS: 158 trades, 0,47 ops/sem (0,08 en los últimos 90 d), bruto +0,13 %/trade, neto −0,05 %, PnL −1,5 %, Sharpe −0,03,
+  maxDD −20,2 %, mitades +0,9/−2,4, WF −0,03, maker +0,5 %, ×2 −6,0 %, DSR 0,00; OOS 1 trade +0,29 %.
+- Robustez (Sharpe): umbral 0,8/1,2 M 0,20/0,10; salida 76/114 −0,20/−0,15. corr 6/X7/R7c/F1 0,11/0,01/0,05/0,11.
+- Veredicto: refutada (WF ≤ 0 y ×2 < 0). El evento casi desapareció tras 2022 (Alameda/3AC): no aporta frecuencia.
+  Código `research/round5b_onchain/run_5b_o8.py` + `bq_o8.py`, salida `out/results_5b_o8.json`.
+
+### Cierre Ronda 5B · on-chain (T-41)
+8 hipótesis pre-registradas, 8 corridas: 0 edge, 1 débil (O2), 7 refutadas, 0 sin datos. N vigente 533 → **541**
+(+8, una por hipótesis según el registro; además se corrieron 38 variantes de robustez ±20 % que no eligieron nada).
+Ninguna pasa a @validacion. Conclusión: los flujos on-chain públicos (exchange, stablecoins, mineros, ballenas, MM) no
+dan ventaja neta de costos en perps de Binance a 4 h-3 d; repite los nulos de #4, 4d, 4f y 4g.

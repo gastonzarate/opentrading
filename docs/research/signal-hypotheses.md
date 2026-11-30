@@ -946,7 +946,34 @@ parámetro, ±20 % solo robustez, OOS desde 2026-06-01 sin tocar, 0,14 % RT + fu
 | O5 | Salida neta de wallets de mineros, z90d ≥ 2 → short BTC 24 h | GitHub ErcinDedeoglu/crypto-market-data (gratis, 2022-12+) | 🔴 refutada | 38 trades, +0,14 %/trade, Sharpe 0,24, WF 0,29, ×2 −0,15 %, OOS 7 trades +2,45 %, 0,11 ops/sem; proxy (no minero→exchange) y dato reescrito |
 | O6 | Flujo neto USDT+USDC a wallets de exchange, z90d ±2 → long/short BTC+ETH 24 h | BigQuery (2022+) | 🔴 refutada | 186 trades, neto −0,72 %/trade, Sharpe −0,72, WF −0,87, ×2 −80 %, OOS 18 trades −3,2 %, 0,56 ops/sem |
 | O7 | Depósitos ≥1.000 ETH a exchange, horario, short 4 h | BigQuery (2022+) | 🔴 refutada | 6.954 trades, bruto +0,005 %/trade, neto −0,13 %, WF −3,36, OOS −106 % |
-| O8 | Market makers/fondos depositando tokens ≥ US$1 M | BigQuery | pendiente | |
+| O8 | Market makers/fondos depositando tokens ≥ US$1 M → short del perp 24 h | BigQuery (2022+) | 🔴 refutada | 158 trades, bruto +0,13 %/trade, neto −0,05 %, Sharpe −0,03, WF −0,03, ×2 −6,0 %, OOS 1 trade, 0,08 ops/sem últimos 90 d |
+
+**Cierre:** 8/8 corridas · 0 edge · 1 débil (O2) · 7 refutadas · 0 sin datos. N vigente 533 → **541** (+8, una por
+hipótesis; 38 variantes de robustez ±20 % aparte, que no eligen nada). Ninguna pasa a @validacion; ninguna suma ops/sem.
+Los flujos on-chain públicos no anticipan el precio del perp neto de costos a 4 h-3 d: no conviene pagar datos on-chain
+(BGeometrics Advanced, Arkham/Nansen) para estas familias.
+
+### O8 · Market makers y fondos depositando tokens a exchanges — **refutada**
+Dato: `crypto_ethereum.token_transfers` (BigQuery, 2022-01 → 2026-11-28, 565 GB); origen = nameTag de MM/fondo en
+dawsbot/eth-labels, destino = wallet de exchange. 31.817 transferencias MM→CEX, 23.789 de tokens con perp USDT-M,
+179 ≥ US$1 M en 176 horas y 33 pares (BTC 42, APE 18, FTM 14, SHIB 14, CHZ 13; Jump 74, Alameda 66, Wintermute 17,
+Auros 15). **Desvíos declarados:** IS desde 2022-01 (costo BigQuery), solo Ethereum L1, etiquetas actuales (riesgo medio
+de look-ahead). Regla del registro: ≥ US$1 M → short del perp en h+1h15m, 95 velas, 1/5 del capital, máx. 5 abiertas.
+N usado 540. Código `research/round5b_onchain/run_5b_o8.py`, salida `out/results_5b_o8.json`.
+
+| métrica | valor |
+|---|---|
+| trades IS · ops/sem · últimos 90 d | 158 · 0,47 · 0,08 |
+| bruto/trade · neto/trade | +0,13 % · −0,05 % |
+| PnL IS · mitades · Sharpe · maxDD · WF | −1,5 % · +0,9/−2,4 · −0,03 · −20,2 % · −0,03 |
+| maker · ×2 | +0,5 % · −6,0 % |
+| OOS 2026-06 → | 1 trade, +0,29 % |
+| robustez (Sharpe) umbral 0,8/1,2 M · salida 76/114 | 0,20/0,10 · −0,20/−0,15 |
+| alcista · bajista | −6,7 % · +5,2 % |
+| DSR v2 · corr 6/X7/R7c/F1 | 0,00 · 0,11/0,01/0,05/0,11 |
+
+- Un bruto de +0,13 %/trade no cubre el 0,14 % RT. El evento es casi todo 2022 (Alameda, 3AC, Jump antes de FTX):
+  en los últimos 90 días disparó una vez, así que aunque tuviera ventaja no sumaría frecuencia.
 
 ### O6 · Stablecoins a exchanges — **refutada**
 Dato: transferencias ERC-20 USDT+USDC desde/hacia wallets etiquetadas de exchange (BigQuery, horario agregado a diario,
