@@ -667,3 +667,35 @@ estrategias nuevas.
 
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
+
+---
+
+## 4o. Familia Inv #5 · Flujos DeFi: TVL por cadena, fees de protocolos, DEX vs CEX (F1-F3) — 2026-11-30
+
+Pre-registro: `research/inv5_defi/PREREG_INV5_defi.md` (commit 638b286, escrito antes
+de bajar datos). Datos: DefiLlama API pública (TVL diario por cadena, volumen DEX por
+cadena, fees diarios por protocolo), usados con 48 h de retraso. Precio, qvol y funding
+de `allperps_daily.pkl`. Universo fijo: 26 cadenas con dato (F1), 21 protocolos (F2),
+25 cadenas con volumen DEX (F3); sin serie: DEX de DOT, ATOM y TIA, fees de 1INCH
+(quedan fuera por la regla de ≥ 120 días, sin cambiar el universo). FTM→S y MATIC→POL
+empalmados. Sección cruzada semanal (lunes 00:00 UTC), neutral en dólares, 0,5 por
+pata, 0,14 % RT + funding real. IS hasta 2026-05-31, OOS 2026-06-01 → 2026-10-31.
+12 variantes (N 823 → 835); DSR con N 835. Resultados: `research/inv5_defi/out/results.json`.
+
+| | Elegida (mejor IS) | IS (rebal., SR, PnL, maxDD) | WF 730/182 | OOS (SR, PnL) | ×2 costos | ±20 % L (SR) | Sin top-10 sem. | Mitades IS | Placebo p | DSR v2 | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 flujo TVL − precio, largo alto / corto bajo | L 7, quintil | 251, 0,43, +62,6 %, −41 % | 0,21, +15,9 % | 3,62, +34,5 % | +35 % | 0,33 / 0,02 | −52 % | +58 / +4 | 0,065 | 0,06 | 0,99 | ❌ refutada |
+| F2 crecimiento de fees | L 7, tercil | 261, 0,24, +28,4 %, −47 % | 0,40, +36,6 % | 0,97, +8,3 % | +1 % | −0,16 / −0,60 | −59 % | +7 / +21 | 0,15 | 0,01 | 0,98 | ❌ refutada |
+| F3 DEX vs CEX | L 28, quintil | 204, −0,45, −45,5 %, −57 % | −0,12, −8,1 % | 1,72, +17,3 % | −52 % | −0,28 / −0,26 | −113 % | +18 / −63 | 0,66 | 0,00 | 1,0 | ❌ refutada |
+
+- Las 12 variantes fallan el walk-forward (máximo 0,40 < 0,7) y el DSR (máximo 0,06).
+- **F1**: solo L 7 gana en IS, y casi todo antes de 2024 (mitades +58 % / +4 %); con
+  L 8 el Sharpe cae a 0,02 y sin las 10 mejores semanas queda −52 %. L 28 pierde en IS.
+- **F2**: signo inestable entre variantes (dos ganan, dos pierden) y ±20 % de L lo da vuelta.
+- **F3**: las 4 variantes pierden en IS; el OOS positivo de 5 meses en F1 y F3 (SR 1,7-3,8)
+  no rescata nada por regla, porque el IS y el WF no lo sostienen. Queda anotado por si
+  el régimen de 2026 (cadenas con TVL subiendo más que su token) se repite.
+- Préstamos y liquidaciones Aave/Compound: sin datos en esta tanda (DefiLlama no los da
+  con historia; los subgraphs piden key del gateway de The Graph). Pedida en #t-58; no suma al N.
+- Frecuencia: 1 rebalanceo/semana por hipótesis con 5-13 patas, dentro del techo declarado.
+- 0 candidatas.
