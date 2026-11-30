@@ -1244,3 +1244,20 @@ Elegida Upbit-seguir: DSR **0,028** con N 827 (0,79 con N de ronda 4); sin los 1
 
 **Lectura.** Hay una deriva alcista real en las 24 h siguientes a un aviso de listado KRW en Upbit (placebo p = 0,02), pero la media la hacen unas pocas monedas que siguen subiendo después del salto inicial; la mediana pierde. Con 97 episodios no llega a los 100 de CRITERIO §2, el DSR es 0,03, el walk-forward pierde y el OOS es negativo. Binance no tiene episodios suficientes (la mayoría de sus listados spot llegan antes que el perp).
 **Conclusión.** Upbit-seguir: **débil** por la regla pre-registrada (IS > 0 y placebo p ≤ 0,05), no candidata (falla §2, WF y OOS). Las otras 3: refutadas. Cierra la familia 30.
+
+## Ronda 7X · barrido fallido del máximo/mínimo del día anterior (@quant, familia 31, T-56) — 2026-11-30 · 0 candidatas, 1 refutada
+Pre-registro `research/round4_hf/PREREG_7X_pdsweep.md` (commit c63c432, antes de correr). Código `r7x_run.py` (marco de `r7q_run.py`), salida `out/results_7X.json`, `out/r7x_IS_frozen.json`. 6 pares, 1 h, IS 2021-06-01 → 2026-05-31, costo 0,14 % + funding real. Regla: corto si la barra perfora el máximo del día UTC anterior en ≥ e y cierra debajo (largo simétrico en el mínimo), primera señal por lado y día, salida a H h. N 839 → 843.
+
+| Variante (e, H) | Trades IS | Bruto/trade | Neto/trade | Sharpe diario |
+|---|---|---|---|---|
+| (0, 6 h) | 7.828 | +0,04 % | −0,10 % | −1,39 |
+| (0, 24 h) | 5.421 | +0,01 % | −0,12 % | −0,68 |
+| (0,5 %, 6 h) | 4.407 | +0,05 % | −0,09 % | −0,89 |
+| **(0,5 %, 24 h)** elegida | 3.502 (2.117 episodios) | +0,03 % | −0,10 % | −0,43 |
+
+Elegida: PnL IS −60 %, DD −70 %; placebo de tiempo p 0,30 (media −0,67); WF 730/182 −0,90; ±20 %: −0,22 / −0,36; costos ×2 −141 %; mitades −21 % / −39 %; toro −50 %, oso −10 %; sin los 10 mejores días −129 %; DSR (N 843) 0,00; corr. diaria con la 6 −0,005. OOS (abierto después de congelar): 277 trades, bruto −0,18 %, neto −0,32 %, Sharpe −1,49.
+
+**Conclusión.** Refutada. La perforación fallida del rango del día anterior no revierte más que el azar: el bruto (≤ 0,05 %/trade) es un tercio del costo en las 4 variantes. Cierra la familia 31.
+
+## Familia 32 · avisos de advertencia (Upbit «거래 유의», etiqueta de monitoreo de Binance) — descartada por diseño, N +0
+El historial público de Upbit (828 avisos de la categoría trade) tiene 63 designaciones «거래 유의 종목 지정» nuevas en IS y 47 «유의 촉구» desde 2022-05, menos aún con perp USDT-M; la etiqueta de monitoreo de Binance sale en lotes (< 30 días de lote). No llega a 100 episodios independientes y, como 7V/7W, ganaría con pocos derrumbes grandes (filtro de T-56). Sin correr.
