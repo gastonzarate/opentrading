@@ -1439,3 +1439,18 @@ Pre-registro `research/round4_hf/PREREG_8L_resrev.md` (e93cf9e, antes de correr)
 Elegida: WF −1,30, DSR 0,00, mitades −24 / −7 %, ±20 %: bruto +0,04 / +0,09 %, OOS 101 trades −0,19 %/trade. El placebo da p 0,00 solo porque las entradas al azar pagan los mismos costos y pierden más (media SR −3,1); no indica ventaja.
 
 **Veredicto: refutada.** El residuo de 4 h de las alts frente a BTC casi no revierte (bruto ≤ 0,10 %) y la cobertura duplica el costo a ~0,28 %.
+
+## Ronda 8M · movimientos de 4 h con volumen alto → reversión (@quant, familia 51) — 2026-11-30 · 0 candidatas, débil no candidata
+
+Pre-registro `research/round4_hf/PREREG_8M_volrev.md` (330c392, antes de correr), runner `r8m_run.py`; resultados `out/results_8M.json`. En cierres de 4 h UTC: z = R4h / σ de 30 días; si |z| ≥ k y el volumen de 4 h ≥ percentil 80 de sus 30 días previos, posición contraria H h. 6 pares, IS 2021-06-01 → 2026-05-31, N global 945 → 949 (Campbell, Grossman y Wang 1993).
+
+| k, H | trades IS | bruto/tr | neto/tr | SR IS |
+|---|---|---|---|---|
+| 2, 8 h | 2.660 | −0,09 % | −0,22 % | −0,88 |
+| 2, 24 h | 2.030 | +0,12 % | −0,01 % | −0,02 |
+| 3, 8 h | 1.111 | −0,07 % | −0,22 % | −0,51 |
+| **3, 24 h (elegida)** | 928 (3,6 ops/sem) | +0,48 % | +0,37 % | 0,51 |
+
+Elegida: WF 0,05, placebo de tiempo p 0,06 (media −0,28), DSR (N 949) 0,018, ±20 % de H: SR −0,11 / +0,15, costos ×2 +35 %, mitades +24 / +33 %, toro +53 % / oso +4 %, sin los 10 mejores días −26 %, corr. diaria con la 6 0,05, maxDD −35 %. OOS 105 trades, neto −0,49 %/trade, SR −1,17. Diagnóstico con volumen bajo (no suma a N): las 4 variantes pierden en IS (bruto −0,06 a −1,28 %), así que el volumen sí separa algo, pero no lo suficiente.
+
+**Veredicto: débil no candidata, en el borde de refutada.** Solo 1 de 4 variantes gana, la ganancia depende de 10 días, no aguanta ±20 % de H, el WF queda en cero y el OOS pierde.
