@@ -1,0 +1,17 @@
+{
+ "best": [
+  "G1",
+  "end",
+  168
+ ],
+ "is": {
+  "trades": 59,
+  "ops_week": 0.198,
+  "net_pct": -0.178,
+  "gross_pct": -0.038,
+  "win": 0.407,
+  "pnl_pct": -18.09,
+  "sharpe": -0.041,
+  "maxdd_pct": -54.96
+ }
+}
