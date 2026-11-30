@@ -22,7 +22,7 @@ Ventana de apertura = barras 1 h que empiezan 09:00 y 10:00 NY. Decisión al cie
 z ≥ k → long; z ≤ −k → short; H barras. k ∈ {1,0; 1,5} × H ∈ {4, 8}. Una posición por par a la vez.
 
 ## Resto igual que 7L
-0,14 % RT + funding, Sharpe diario MTM, 1/4 de la cartera por par (1/6 por par como en hf_lib, los pares ausentes quedan en caja).
+0,14 % RT + funding, Sharpe diario MTM, 1/6 por par como en hf_lib (XRP y BNB quedan en caja).
 IS 2021-06-01 → 2026-05-31; OOS desde 2026-06-01 sellado hasta `out/r7m_IS_frozen.json`. Elección por Sharpe IS. WF 730/182.
 Controles (no suman a N): placebo de tiempo (circular 7-180 días, 50 réplicas, semilla 20261130), ±20 % de k y H, costos ×2, mitades, toro/oso, corr. con la 6.
 Veredicto: edge = CRITERIO §5.1 completo con N 759 y placebo p < 0,05; débil = SR IS > 0, WF > 0, placebo p < 0,10; si no, refutada.
