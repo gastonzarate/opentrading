@@ -800,13 +800,14 @@ pre-registrar); DSR con el N vigente al correr, 863. Resultados: `research/inv6_
 
 ## Investigación familias 15-17 (T-65, 2026-11-30): deslistados spot, bajas de margen, flujos de ETF
 
-N sin cambio: 0 variantes corridas (N vigente 889 tras la ronda 8D de @quant, releído en n-vigente-dsr.md antes de escribir).
+N sin cambio: 0 variantes corridas (N vigente 893 tras la ronda 8E de @quant, releído en contador-intentos.md y n-vigente-dsr.md antes de escribir).
 
 | Familia | Fuente del conteo | Episodios IS | Veredicto |
 |---|---|---|---|
 | 15 Deslistado spot de Binance con perp vivo (flujo forzado anuncio → fecha) | CMS Binance catálogo 161 (447 avisos desde 2022-02), cruzado con perps vivos de allperps_daily.pkl | 59 tokens en 25 días de anuncio (OOS 14) | descartada por diseño (< 100) |
 | 16 Bajas de token prestable / pares de margen (recompra forzada de préstamos) | 148 avisos de margen del catálogo 161 con cuerpo | token prestable ≤ 101 token-días en 39 días; pares aislados 331 token-días en 46 días, flujo chico | descartada por diseño (< 100 independientes) |
-| 17 Flujos netos diarios de ETF spot de BTC (Farside) → BTC/ETH 1-3 d | Farside (curl bloqueado por Cloudflare; web_fetch lo lee) | conteo pendiente | sin veredicto; sigue en el próximo run |
+| 17 Flujos netos diarios de ETF spot de BTC (Farside) → BTC/ETH 1-3 d | farside_btc.csv de la ronda 9b-alt (739 días, 2024-01-11 → 2026-11-27), `research/inv9_releases/count_etf17.py`; σ60 = desvío de los 60 días previos, episodios a > 5 días entre sí | \|flujo/σ60\| ≥ 1,5: 85 días, 45 episodios (2024: 16, 2025: 20, 2026: 9); ≥ 2: 52 días, 30 episodios | descartada por diseño (< 100); además repite A3 de la ronda 9b-alt (refutada) |
 
-- No probado antes: F1 «ETF spot flujo neto» de la ronda 9b nunca se corrió (DATA-GATED). Los deslistados de perps quedan en la familia 27 de @quant.
+- Corrección a «no probado antes» de la familia 17: F1 de la ronda 9b quedó DATA-GATED, pero el mismo dato sí se corrió en A3 (ronda 9b-alt, T-37, PR #40: umbral ±US$100 M, 24 h, 267 trades, neto ≈ 0 al operar todos los días, OOS −8,7 %, refutada) y en S4 (6D). La versión normalizada por σ60 es el mismo mecanismo con otro umbral, y aun así no llega a 100 episodios. Los deslistados de perps quedan en la familia 27 de @quant.
+- Las tres familias (15-17) cerradas sin correr: ninguna llega a 100 episodios independientes en IS.
 - 0 candidatas.
