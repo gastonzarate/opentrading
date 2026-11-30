@@ -7,7 +7,11 @@ corte ya se procesó.
 
 Libro por miembro (cada uno con capital/5 y su propio sizing: nocional por trade = capital/5/6 × w, w=1 salvo F1).
 Las órdenes se netean por par antes de mandarse (Binance one-way), con clientOrderId `7e_<miembro>_<par>_<ts>`.
-Backend sim: taker contra el bookTicker de mainnet, comisión 0,05 %. Funding real de /fapi/v1/fundingRate.
+Backend sim: las órdenes que son solo de F1 (entrada/salida) van post-only al mejor precio propio apenas cierra la
+vela y se resuelven a los 5 min con los aggTrades de mainnet que operaron estrictamente a través del límite
+(`maker_fill_qty`, el mismo modelo que paper/f1); lo que falte se completa taker caminando el libro (depth 100).
+Comisiones maker 0,02 %, taker 0,05 %. El resto de los miembros, las órdenes mixtas (F1 neteado con otro miembro) y las
+salidas por riesgo van taker contra el bookTicker. Funding real de /fapi/v1/fundingRate.
 """
 from __future__ import annotations
 
@@ -29,6 +33,10 @@ CAPITAL = 10_000.0
 MEMBERS = ("F1", "E2", "E3", "D2", "M7")
 N_PAIRS = 6
 TAKER_FEE = 0.0005
+MAKER_FEE = 0.0002
+POST_ONLY_WAIT_MS = 5 * 60_000
+POST_ONLY_MEMBERS = {"F1"}  # el congelado supone maker solo para F1 (T-19); el resto, taker
+FILL_ASSUMED = {"F1": 0.91}  # llenado maker supuesto en la ficha de F1
 COST_ASSUMED_SIDE = {"F1": 0.000375, "E2": 0.0007, "E3": 0.0007, "D2": 0.0007, "M7": 0.0007}  # cost_rt/2 congelado
 # Riesgo (capa de ejecución, no parámetros de estrategia)
 MEMBER_DAY_STOP = -0.02   # un miembro que pierde ≥ 2 % del capital total en el día UTC se apaga hasta el día siguiente
@@ -72,12 +80,15 @@ def new_state():
     return {"last_cut": None, "started": None, "killed": False, "realized": 0.0, "fees": 0.0, "funding": 0.0,
             "book": {m: {} for m in MEMBERS},  # book[m][pair] = {qty, entry_px, t_in, last_funding_ms}
             "member_pnl": {m: {"realized": 0.0, "fees": 0.0, "funding": 0.0} for m in MEMBERS},
-            "day": None, "day_start_eq": None, "member_day_start": {}, "member_off_day": {}, "fills": []}
+            "day": None, "day_start_eq": None, "member_day_start": {}, "member_off_day": {}, "fills": [],
+            "pending": []}
 
 
 def load_state():
     p = os.path.join(VAR, "state.json")
-    return json.load(open(p)) if os.path.exists(p) else new_state()
+    st = json.load(open(p)) if os.path.exists(p) else new_state()
+    st.setdefault("pending", [])
+    return st
 
 
 def save_state(st):
@@ -145,6 +156,31 @@ def apply_fill(st, m, p, qty, px, fee, t):
     return realized
 
 
+def maker_fill_qty(trades, side, limit_px, qty):
+    """Copia de paper/f1/f1_paper.py::maker_fill_qty (mismo modelo, sin importar el otro proceso). Post-only al mejor
+    precio propio: cuenta solo lo operado estrictamente a través del límite. side +1 compra, -1 venta."""
+    through = sum(q for p, q in trades if (p < limit_px if side > 0 else p > limit_px))
+    return min(qty, through)
+
+
+def walk_book(levels, qty):
+    """Copia de paper/f1/f1_paper.py::walk_book: precio medio taker caminando el libro."""
+    left, cost = qty, 0.0
+    for p, q in levels:
+        take = min(left, q)
+        cost += take * p
+        left -= take
+        if left <= 1e-15:
+            return cost / qty, True
+    filled = qty - left
+    return (cost / filled if filled > 0 else levels[0][0]), False
+
+
+def use_post_only(parts, reason, backend=None):
+    """Post-only solo si la orden del par es solo de miembros maker (F1), en sim, y no es una salida por riesgo."""
+    return (backend or BACKEND) == "sim" and reason in ("entrada", "salida") and set(parts) <= POST_ONLY_MEMBERS
+
+
 # ----------------------------------------------------------------------------- backends
 def book_ticker(p):
     bt = get("/fapi/v1/ticker/bookTicker", symbol=p)
@@ -155,6 +191,63 @@ def exec_sim(p, qty, cid):
     bid, ask = book_ticker(p)
     px = ask if qty > 0 else bid
     return {"px": px, "qty": qty, "fee": abs(qty) * px * TAKER_FEE, "cid": cid, "backend": "sim"}
+
+
+def agg_trades(p, t0, t1):
+    out, params = [], {"symbol": p, "startTime": t0, "endTime": t1, "limit": 1000}
+    for _ in range(50):
+        b = get("/fapi/v1/aggTrades", **params)
+        out += [(float(x["p"]), float(x["q"])) for x in b if x["T"] <= t1]
+        if len(b) < 1000 or b[-1]["T"] >= t1:
+            break
+        params = {"symbol": p, "fromId": b[-1]["a"] + 1, "limit": 1000}
+    return out
+
+
+def depth_side(p, side):
+    book = get("/fapi/v1/depth", symbol=p, limit=100)
+    return [(float(a), float(b)) for a, b in (book["asks"] if side > 0 else book["bids"])]
+
+
+def place_post_only(st, p, parts, net, decision_px, t, cid, reason, t_ms=None):
+    bid, ask = book_ticker(p)
+    side = 1 if net > 0 else -1
+    o = {"pair": p, "parts": parts, "qty": net, "side": side, "limit_px": bid if side > 0 else ask,
+         "mid_place": (bid + ask) / 2, "t_place_ms": t_ms or int(time.time() * 1000), "t": t,
+         "decision_px": decision_px, "cid": cid, "reason": reason}
+    st["pending"].append(o)
+    event({"ev": "order_post_only", **o})
+    log(f"ORDEN {p} qty={net:+.6f} post-only @ {o['limit_px']} cid={cid} motivo={reason} (resuelve a los 5 min)")
+    return o
+
+
+def resolve_post_only(st, o, now_ms, trades_fn=None, depth_fn=None):
+    """Resuelve una orden post-only: maker lo que operó a través del límite en [t_place, t_place+5 min], resto taker."""
+    trades_fn, depth_fn = trades_fn or agg_trades, depth_fn or depth_side
+    p, side, q = o["pair"], o["side"], abs(o["qty"])
+    tr = trades_fn(p, o["t_place_ms"], o["t_place_ms"] + POST_ONLY_WAIT_MS)
+    qm = round(maker_fill_qty(tr, side, o["limit_px"], q), 12)
+    rest = q - qm
+    taker_px = walk_book(depth_fn(p, side), rest)[0] if rest > 1e-12 else None
+    px = (qm * o["limit_px"] + rest * (taker_px or 0.0)) / q
+    fee = qm * o["limit_px"] * MAKER_FEE + rest * (taker_px or 0.0) * TAKER_FEE
+    late = now_ms - (o["t_place_ms"] + POST_ONLY_WAIT_MS)
+    fill = {"px": px, "qty": o["qty"], "fee": fee, "cid": o["cid"], "backend": "sim_post_only",
+            "maker_qty": qm, "taker_qty": rest, "taker_px": taker_px, "maker_ratio": qm / q,
+            "slip_vs_mid": side * (px / o["mid_place"] - 1), "late_ms": late}
+    log(f"FILL post-only {p} maker {qm:.6g}/{q:.6g} ({qm / q:.0%}) taker@{taker_px} px={px:.6g} fee={fee:.4f}"
+        + (f" TARDE {late / 60000:.0f} min (el resto taker usa el libro de ahora)" if late > 120_000 else ""))
+    allocate(st, p, o["parts"], fill, {p: o["decision_px"]}, o["t"], o["reason"])
+    return fill
+
+
+def resolve_due(st, now_ms, **kw):
+    """Resuelve las post-only vencidas. Devuelve cuántas siguen pendientes."""
+    for o in list(st["pending"]):
+        if now_ms >= o["t_place_ms"] + POST_ONLY_WAIT_MS:
+            resolve_post_only(st, o, now_ms, **kw)
+            st["pending"].remove(o)
+    return len(st["pending"])
 
 
 def exec_demo(p, qty, cid):
@@ -174,8 +267,25 @@ def exec_demo(p, qty, cid):
     return {"px": px, "qty": filled, "fee": abs(filled) * px * TAKER_FEE, "cid": cid, "backend": "demo", "orderId": r["orderId"]}
 
 
+def allocate(st, p, parts, fill, decision_px, t, reason):
+    """Reparte un fill (o un neteo interno) entre los miembros a prorrata y lo registra."""
+    gross = sum(abs(q) for q in parts.values()) or 1.0
+    for m, q in parts.items():
+        fee = fill["fee"] * abs(q) / gross if fill["qty"] else 0.0
+        slip = (fill["px"] / decision_px[p] - 1) * (1 if q > 0 else -1)
+        rz = apply_fill(st, m, p, q, fill["px"], fee, t)
+        rec = {"ev": "fill", "t": t, "member": m, "pair": p, "qty": q, "px": fill["px"], "decision_px": decision_px[p],
+               "slippage": slip, "fee": fee, "realized": rz, "cid": fill["cid"], "backend": fill["backend"], "reason": reason}
+        if "maker_ratio" in fill:
+            rec.update({k: fill[k] for k in ("maker_ratio", "slip_vs_mid", "late_ms")})
+        st["fills"].append(rec)
+        event(rec)
+        log(f"FILL {m} {p} qty={q:+.6f} px={fill['px']} decision={decision_px[p]} slip={slip*1e4:+.2f}bp fee={fee:.4f}")
+
+
 def execute(st, deltas, decision_px, t, reason):
-    """Netea por par, manda una orden por par y reparte el fill entre miembros a prorrata."""
+    """Netea por par, manda una orden por par y reparte el fill entre miembros a prorrata. En sim, las órdenes que son
+    solo de F1 quedan post-only pendientes (ver resolve_due)."""
     ex = exec_demo if BACKEND == "demo" else exec_sim
     ts = t.replace("-", "").replace(":", "").replace(" ", "T")[:13]
     for p, net in net_by_pair(deltas).items():
@@ -184,18 +294,12 @@ def execute(st, deltas, decision_px, t, reason):
             fill = {"px": decision_px[p], "qty": 0.0, "fee": 0.0, "cid": "interno", "backend": "neteo"}
         else:
             cid = f"7e_{'+'.join(sorted(parts))}_{p[:-4]}_{ts}"
+            if use_post_only(parts, reason):
+                place_post_only(st, p, parts, net, decision_px[p], t, cid, reason)
+                continue
             log(f"ORDEN {p} qty={net:+.6f} cid={cid} motivo={reason}")
             fill = ex(p, net, cid)
-        gross = sum(abs(q) for q in parts.values()) or 1.0
-        for m, q in parts.items():
-            fee = fill["fee"] * abs(q) / gross if fill["qty"] else 0.0
-            slip = (fill["px"] / decision_px[p] - 1) * (1 if q > 0 else -1)
-            rz = apply_fill(st, m, p, q, fill["px"], fee, t)
-            rec = {"ev": "fill", "t": t, "member": m, "pair": p, "qty": q, "px": fill["px"], "decision_px": decision_px[p],
-                   "slippage": slip, "fee": fee, "realized": rz, "cid": fill["cid"], "backend": fill["backend"], "reason": reason}
-            st["fills"].append(rec)
-            event(rec)
-            log(f"FILL {m} {p} qty={q:+.6f} px={fill['px']} decision={decision_px[p]} slip={slip*1e4:+.2f}bp fee={fee:.4f}")
+        allocate(st, p, parts, fill, decision_px, t, reason)
 
 
 def apply_funding(st, now_ms):
@@ -233,6 +337,13 @@ def read_shadow(day):
     return rows[-1] if rows else None
 
 
+def maker_ratio_weighted(fills):
+    """Llenado maker real ponderado por nocional sobre los fills post-only; None si no hubo."""
+    po = [f for f in fills if "maker_ratio" in f]
+    den = sum(abs(f["qty"]) * f["px"] for f in po)
+    return sum(f["maker_ratio"] * abs(f["qty"]) * f["px"] for f in po) / den if den else None
+
+
 def daily_report(st, day, eq, by):
     fills = [f for f in st["fills"] if f["t"][:10] == day]
     pnl = {m: by[m] - st["member_day_start"].get(m, 0.0) for m in MEMBERS}
@@ -244,6 +355,10 @@ def daily_report(st, day, eq, by):
            "slippage_bp_real": {m: (sum(f["slippage"] for f in fills if f["member"] == m) /
                                     max(1, sum(1 for f in fills if f["member"] == m)) * 1e4) for m in MEMBERS},
            "cost_side_bp_assumed": {m: COST_ASSUMED_SIDE[m] * 1e4 for m in MEMBERS},
+           "fee_bp_real": {m: (sum(f["fee"] for f in fills if f["member"] == m) /
+                               (sum(abs(f["qty"]) * f["px"] for f in fills if f["member"] == m) or 1.0) * 1e4) for m in MEMBERS},
+           "maker_fill_real": {m: maker_ratio_weighted([f for f in fills if f["member"] == m]) for m in POST_ONLY_MEMBERS},
+           "maker_fill_assumed": FILL_ASSUMED,
            "positions_end": {m: {p: b for p, b in st["book"][m].items() if b.get("qty")} for m in MEMBERS}}
     sh = read_shadow(day)
     if sh:
@@ -267,6 +382,11 @@ def tick(force=False):
     cut = pd.Timestamp.now("UTC").tz_localize(None).floor("15min")
     if st["killed"]:
         return
+    if st["pending"]:
+        left = resolve_due(st, int(time.time() * 1000))
+        save_state(st)
+        if left:
+            return  # una post-only sigue abierta: no decidir encima de ella
     if st["last_cut"] == str(cut) and not force:
         return
     if pd.Timestamp.now("UTC").tz_localize(None) < cut + pd.Timedelta("20s"):
@@ -294,6 +414,9 @@ def tick(force=False):
     off |= {m for m, v in st["member_off_day"].items() if v}
     if killed:
         off = set(MEMBERS)
+        for o in list(st["pending"]):  # no debería haber (tick espera), pero si las hay se resuelven ya
+            resolve_post_only(st, o, now_ms)
+            st["pending"].remove(o)
         log(f"KILL: equity={eq:.2f} → cierra todo y queda apagada")
     # señales
     t0 = time.time()
