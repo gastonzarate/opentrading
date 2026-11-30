@@ -1,0 +1,331 @@
+{
+ "total": {
+  "OOS_menor": 185,
+  "IS_menor": 1950,
+  "IS_mayor": 1072,
+  "OOS_mayor": 117,
+  "IS_sin_version": 255,
+  "OOS_sin_version": 49
+ },
+ "mayor_por_anio_sin_filtro_perp": {
+  "2013": 2,
+  "2014": 5,
+  "2015": 3,
+  "2016": 29,
+  "2017": 22,
+  "2018": 45,
+  "2019": 58,
+  "2020": 144,
+  "2021": 162,
+  "2022": 235,
+  "2023": 191,
+  "2024": 264,
+  "2025": 283,
+  "2026": 140
+ },
+ "por_token": {
+  "ADAUSDT": {
+   "releases": 105,
+   "OOS_menor": 3,
+   "IS_menor": 45,
+   "IS_mayor": 21
+  },
+  "ALGOUSDT": {
+   "releases": 195,
+   "OOS_menor": 11,
+   "OOS_mayor": 2,
+   "IS_mayor": 60,
+   "IS_menor": 95
+  },
+  "APTUSDT": {
+   "releases": 402,
+   "OOS_menor": 24,
+   "OOS_mayor": 3,
+   "IS_mayor": 89,
+   "IS_menor": 149,
+   "IS_sin_version": 18
+  },
+  "ARBUSDT": {
+   "releases": 343,
+   "OOS_menor": 6,
+   "OOS_mayor": 2,
+   "OOS_sin_version": 1,
+   "IS_menor": 47,
+   "IS_mayor": 17,
+   "IS_sin_version": 7
+  },
+  "ATOMUSDT": {
+   "releases": 291,
+   "OOS_menor": 2,
+   "OOS_mayor": 1,
+   "IS_menor": 92,
+   "IS_mayor": 26
+  },
+  "AVAXUSDT": {
+   "releases": 165,
+   "OOS_menor": 2,
+   "OOS_mayor": 1,
+   "IS_menor": 111,
+   "IS_mayor": 14
+  },
+  "BTCUSDT": {
+   "releases": 74,
+   "OOS_mayor": 3,
+   "IS_mayor": 29,
+   "IS_menor": 4
+  },
+  "CELOUSDT": {
+   "releases": 49,
+   "IS_menor": 19,
+   "IS_mayor": 5
+  },
+  "DASHUSDT": {
+   "releases": 149,
+   "OOS_menor": 4,
+   "IS_menor": 20,
+   "IS_mayor": 17
+  },
+  "DOGEUSDT": {
+   "releases": 42,
+   "IS_menor": 7
+  },
+  "DOTUSDT": {
+   "releases": 135,
+   "OOS_sin_version": 15,
+   "IS_sin_version": 72,
+   "IS_menor": 4,
+   "IS_mayor": 14
+  },
+  "EGLDUSDT": {
+   "releases": 296,
+   "OOS_menor": 12,
+   "IS_menor": 71
+  },
+  "EOSUSDT": {
+   "releases": 31,
+   "IS_menor": 14,
+   "IS_mayor": 4
+  },
+  "ETCUSDT": {
+   "releases": 50,
+   "OOS_menor": 1,
+   "IS_menor": 42,
+   "IS_mayor": 2
+  },
+  "ETHUSDT": {
+   "releases": 237,
+   "OOS_menor": 7,
+   "IS_menor": 99,
+   "IS_mayor": 8
+  },
+  "FILUSDT": {
+   "releases": 341,
+   "OOS_menor": 6,
+   "OOS_mayor": 2,
+   "IS_mayor": 31,
+   "IS_menor": 53
+  },
+  "FLOWUSDT": {
+   "releases": 86,
+   "OOS_mayor": 2,
+   "IS_mayor": 10,
+   "IS_menor": 26
+  },
+  "FTMUSDT": {
+   "releases": 20,
+   "IS_menor": 7,
+   "IS_sin_version": 1,
+   "IS_mayor": 3
+  },
+  "HBARUSDT": {
+   "releases": 263,
+   "OOS_menor": 6,
+   "OOS_mayor": 3,
+   "IS_mayor": 60,
+   "IS_menor": 118
+  },
+  "ICPUSDT": {
+   "releases": 312,
+   "OOS_sin_version": 33,
+   "OOS_menor": 2,
+   "IS_sin_version": 156,
+   "IS_menor": 14,
+   "IS_mayor": 7
+  },
+  "IOTAUSDT": {
+   "releases": 207,
+   "OOS_menor": 7,
+   "OOS_mayor": 4,
+   "IS_menor": 34,
+   "IS_mayor": 23
+  },
+  "KASUSDT": {
+   "releases": 37,
+   "OOS_mayor": 2,
+   "OOS_menor": 1,
+   "IS_sin_version": 1,
+   "IS_mayor": 4,
+   "IS_menor": 8
+  },
+  "KAVAUSDT": {
+   "releases": 112,
+   "IS_menor": 30,
+   "IS_mayor": 18
+  },
+  "LINKUSDT": {
+   "releases": 164,
+   "OOS_mayor": 22,
+   "IS_mayor": 64,
+   "IS_menor": 56
+  },
+  "LTCUSDT": {
+   "releases": 23,
+   "OOS_menor": 2,
+   "IS_menor": 8
+  },
+  "MINAUSDT": {
+   "releases": 131,
+   "OOS_menor": 4,
+   "OOS_mayor": 2,
+   "IS_mayor": 7,
+   "IS_menor": 7
+  },
+  "NEARUSDT": {
+   "releases": 270,
+   "OOS_mayor": 3,
+   "OOS_menor": 4,
+   "IS_menor": 50,
+   "IS_mayor": 44
+  },
+  "NEOUSDT": {
+   "releases": 36,
+   "OOS_menor": 2,
+   "OOS_mayor": 1,
+   "IS_menor": 12,
+   "IS_mayor": 10
+  },
+  "ONEUSDT": {
+   "releases": 93,
+   "OOS_menor": 3,
+   "OOS_mayor": 1,
+   "IS_mayor": 10,
+   "IS_menor": 21
+  },
+  "ONTUSDT": {
+   "releases": 66,
+   "OOS_menor": 3,
+   "IS_mayor": 6,
+   "IS_menor": 8
+  },
+  "OPUSDT": {
+   "releases": 2432,
+   "OOS_mayor": 20,
+   "OOS_menor": 11,
+   "IS_mayor": 109,
+   "IS_menor": 110
+  },
+  "QTUMUSDT": {
+   "releases": 52,
+   "OOS_mayor": 2,
+   "IS_mayor": 9,
+   "IS_menor": 5
+  },
+  "ROSEUSDT": {
+   "releases": 132,
+   "OOS_mayor": 1,
+   "IS_mayor": 17,
+   "IS_menor": 45
+  },
+  "SEIUSDT": {
+   "releases": 139,
+   "OOS_menor": 7,
+   "OOS_mayor": 2,
+   "IS_menor": 38,
+   "IS_mayor": 13
+  },
+  "SOLUSDT": {
+   "releases": 202,
+   "OOS_mayor": 10,
+   "OOS_menor": 6,
+   "IS_menor": 83,
+   "IS_mayor": 15
+  },
+  "STXUSDT": {
+   "releases": 209,
+   "OOS_menor": 5,
+   "OOS_mayor": 2,
+   "IS_mayor": 54
+  },
+  "SUIUSDT": {
+   "releases": 410,
+   "OOS_mayor": 7,
+   "OOS_menor": 23,
+   "IS_menor": 160,
+   "IS_mayor": 46
+  },
+  "TIAUSDT": {
+   "releases": 342,
+   "OOS_mayor": 3,
+   "OOS_menor": 4,
+   "IS_menor": 30,
+   "IS_mayor": 30
+  },
+  "TONUSDT": {
+   "releases": 60,
+   "OOS_mayor": 5,
+   "OOS_menor": 1,
+   "IS_mayor": 33,
+   "IS_menor": 2
+  },
+  "TRXUSDT": {
+   "releases": 88,
+   "OOS_menor": 6,
+   "IS_menor": 25,
+   "IS_mayor": 10
+  },
+  "VETUSDT": {
+   "releases": 91,
+   "OOS_mayor": 1,
+   "OOS_menor": 1,
+   "IS_menor": 29,
+   "IS_mayor": 10
+  },
+  "WAVESUSDT": {
+   "releases": 187,
+   "OOS_menor": 2,
+   "IS_menor": 45
+  },
+  "XLMUSDT": {
+   "releases": 244,
+   "OOS_mayor": 6,
+   "OOS_menor": 1,
+   "IS_mayor": 60,
+   "IS_menor": 14
+  },
+  "XMRUSDT": {
+   "releases": 63,
+   "OOS_menor": 3,
+   "IS_menor": 29,
+   "IS_mayor": 7
+  },
+  "XRPUSDT": {
+   "releases": 145,
+   "OOS_menor": 2,
+   "OOS_mayor": 3,
+   "IS_menor": 23,
+   "IS_mayor": 16
+  },
+  "ZECUSDT": {
+   "releases": 86,
+   "OOS_mayor": 1,
+   "OOS_menor": 1,
+   "IS_menor": 17,
+   "IS_mayor": 30
+  },
+  "ZILUSDT": {
+   "releases": 162,
+   "IS_menor": 24,
+   "IS_mayor": 10
+  }
+ }
+}
