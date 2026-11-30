@@ -1,0 +1,113 @@
+{
+ "n_vigente": 881,
+ "prereg": "235b6c1",
+ "episodios_con_datos": 146,
+ "variants": {
+  "seguir_H4": {
+   "trades_IS": 140,
+   "gross_pct": 0.258,
+   "net_pct": 0.148,
+   "fund_pct": 0.029,
+   "median_net_pct": -0.182,
+   "hit": 0.45,
+   "sr_per_trade": 0.025,
+   "placebo_p": 0.14,
+   "placebo_mean_pct": -0.166,
+   "sin_top10_pct": -0.964,
+   "x2_cost_pct": 0.008,
+   "hedged_pct": 0.03,
+   "pre2025": {
+    "n": 70,
+    "net_pct": 0.38
+   },
+   "y2025_26": {
+    "n": 70,
+    "net_pct": -0.084
+   },
+   "OOS": {
+    "n": 3,
+    "net_pct": -1.883
+   }
+  },
+  "seguir_H24": {
+   "trades_IS": 140,
+   "gross_pct": 0.348,
+   "net_pct": 0.448,
+   "fund_pct": 0.24,
+   "median_net_pct": -1.691,
+   "hit": 0.393,
+   "sr_per_trade": 0.025,
+   "placebo_p": 0.22,
+   "placebo_mean_pct": -0.17,
+   "sin_top10_pct": -3.281,
+   "x2_cost_pct": 0.308,
+   "hedged_pct": -0.01,
+   "pre2025": {
+    "n": 70,
+    "net_pct": 1.848
+   },
+   "y2025_26": {
+    "n": 70,
+    "net_pct": -0.952
+   },
+   "OOS": {
+    "n": 3,
+    "net_pct": -5.672
+   }
+  },
+  "revertir_H4": {
+   "trades_IS": 140,
+   "gross_pct": -0.258,
+   "net_pct": -0.428,
+   "fund_pct": -0.029,
+   "median_net_pct": -0.098,
+   "hit": 0.471,
+   "sr_per_trade": -0.073,
+   "placebo_p": 0.825,
+   "placebo_mean_pct": -0.115,
+   "sin_top10_pct": -1.196,
+   "x2_cost_pct": -0.568,
+   "hedged_pct": -0.658,
+   "pre2025": {
+    "n": 70,
+    "net_pct": -0.66
+   },
+   "y2025_26": {
+    "n": 70,
+    "net_pct": -0.196
+   },
+   "OOS": {
+    "n": 3,
+    "net_pct": 1.603
+   }
+  },
+  "revertir_H24": {
+   "trades_IS": 140,
+   "gross_pct": -0.348,
+   "net_pct": -0.728,
+   "fund_pct": -0.24,
+   "median_net_pct": 1.411,
+   "hit": 0.579,
+   "sr_per_trade": -0.041,
+   "placebo_p": 0.81,
+   "placebo_mean_pct": -0.129,
+   "sin_top10_pct": -2.72,
+   "x2_cost_pct": -0.868,
+   "hedged_pct": -0.617,
+   "pre2025": {
+    "n": 70,
+    "net_pct": -2.128
+   },
+   "y2025_26": {
+    "n": 70,
+    "net_pct": 0.672
+   },
+   "OOS": {
+    "n": 3,
+    "net_pct": 5.392
+   }
+  }
+ },
+ "best": "seguir_H4",
+ "dsr": 0.0545
+}

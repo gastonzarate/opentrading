@@ -668,6 +668,28 @@ estrategias nuevas.
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
 
+## 4t. Familia Investigación 13 · Listados spot USD en Coinbase de monedas con perp USDT-M → perp 1 h (seguir / revertir) — 2026-11-30
+
+Pre-registro: `research/inv13_coinbase/PREREG_INV13_coinbase.md` (commit 235b6c1), escrito tras contar sólo fechas
+(`research/inv9_releases/count_coinbase.py`, 144 episodios IS, 3 OOS). Hora del evento: primera vela de 1 h de <BASE>-USD
+en Coinbase Exchange (t0); entrada a la apertura de t0 + 1 h en el perp de Binance, salida a H horas. 0,14 % RT por pata +
+funding real. 4 variantes (dirección × H 4/24 h), N 877 → 881, DSR con N 881. Placebo local: 200 réplicas con horas al azar
+del mismo token en ±45 días, fuera de ±72 h. Corte por fecha pedido por @lead: tiene que ganar antes de 2025 y en 2025-2026.
+140 episodios con datos (LOOM y otros 3 sin velas). Resultados: `research/inv13_coinbase/results_INV13.json`.
+
+| Variante | Trades IS | Bruto | Neto | Mediana neta | Placebo p (media) | Sin top-10 | ×2 costos | Cubierta β·BTC | Pre-2025 / 2025-26 | OOS (n 3) | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Seguir H 4 (mejor SR) | 140 | +0,26 % | +0,15 % | −0,18 % | 0,14 (−0,17 %) | −0,96 % | +0,01 % | +0,03 % | +0,38 % / −0,08 % | −1,88 % | 🟡 débil |
+| Seguir H 24 | 140 | +0,35 % | +0,45 % | −1,69 % | 0,22 (−0,17 %) | −3,28 % | +0,31 % | −0,01 % | +1,85 % / −0,95 % | −5,67 % | ❌ refutada |
+| Revertir H 4 | 140 | −0,26 % | −0,43 % | −0,10 % | 0,825 | −1,20 % | −0,57 % | −0,66 % | −0,66 % / −0,20 % | +1,60 % | ❌ refutada |
+| Revertir H 24 | 140 | −0,35 % | −0,73 % | +1,41 % | 0,81 | −2,72 % | −0,87 % | −0,62 % | −2,13 % / +0,67 % | +5,39 % | ❌ refutada |
+
+- Ninguna llega al filtro de bruto ≥ 0,4 %/trade. El «seguir» positivo depende de pocos saltos grandes (mediana negativa,
+  sin los 10 mejores −1 a −3 %) y sólo del tramo anterior a 2025; en 2025-2026 (71 episodios, mayoría memecoins) pierde.
+  Cubierto con β·BTC queda en 0. DSR 0,05 (N 881).
+- Frecuencia: 140 episodios en 6,4 años ≈ 0,4/semana; aunque pasara, no movería el objetivo de 5 ops/semana.
+- 0 candidatas. Familia 13 cerrada. Familia 14 (rebalanceos de índices) descartada por diseño (estimación < 100 episodios).
+
 ## 4s. Familia Inv #9 (familia Investigación 10) · Releases de nodo en GitHub → largo en el perp cubierto con β·BTC (mayores y menores) — 2026-11-30
 
 Pre-registro: `research/inv9_releases/PREREG_INV9_releases.md` (commit e4c1326), escrito tras contar sólo fechas y clases
