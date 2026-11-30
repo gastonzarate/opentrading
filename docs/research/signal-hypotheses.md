@@ -1392,3 +1392,20 @@ Diagnóstico de k 2, H 4 (misma grilla, no suma): placebo p 0,00, sin los 10 mej
 **Lectura.** Todo el resultado viene del lado largo después de caídas de capitulación (k 2: largos 214 tr +1,18 %, cortos 190 tr −0,40 %; k 3: largos 52 tr +3,11 %, cortos 24 tr −0,04 %). Los mejores trades son LUNA (2022-05-11), FTX (2022-11-08/09), el desarme del yen (2024-08-05) y junio de 2021. Es el mismo rebote de capitulación de 7Y y M7, medido contra el VWAP.
 
 **Veredicto: débil, no candidata.** Menos de 100 trades en la elegida, depende de ≤10 días y el DSR con N real es 0,12. Una versión solo larga sería selección a posteriori con el OOS ya visto, así que no se corre ni entra al forward 7E.
+
+## Ronda 8J · ruptura del máximo/mínimo de semanas anteriores → seguir (@quant, familia 48) — 2026-11-30 · 0 candidatas, 1 débil no candidata
+
+Pre-registro `research/round4_hf/PREREG_8J_weekbrk.md` (7ffd87e, antes de correr), runner `r8j_run.py`; resultados `out/results_8J.json`. Nivel = máximo de `high` (mínimo de `low`) de las W semanas ISO UTC completas anteriores; cierre de 1 h que cruza el nivel → seguir H h. 6 pares, 1 h, IS 2021-06-01 → 2026-05-31, N global 933 → 937.
+
+| W, H | trades IS | bruto/tr | neto/tr | SR IS | maxDD |
+|---|---|---|---|---|---|
+| 1 sem, 24 h | 2.122 | +0,16 % | +0,01 % | 0,03 | −34,6 % |
+| 1 sem, 72 h | 1.429 | +0,19 % | +0,02 % | 0,02 | −51,0 % |
+| 4 sem, 24 h | 940 | +0,30 % | +0,14 % | 0,25 | −28,0 % |
+| **4 sem, 72 h (elegida)** | 661 | +0,83 % | +0,59 % | 0,52 | −26,2 % |
+
+Elegida: 2,54 ops/sem, 182 episodios, WF 730/182 Sharpe 0,61, placebo de tiempo p 0,02 (media −0,24), DSR 0,018 con N 937 (0,54 con N 4), sin los 10 mejores días −18,4 % (total +65,3 %), toro +57,5 % / oso +7,8 %, costos ×2 +49,9 %, mitades +43,1 / +22,2 %, ±20 % de H: SR 0,50 y 0,75 sin cambio de signo, corr 6 0,04. Por año: 2021 −7,7 %, 2022 +25,4, 2023 +29,7, 2024 +29,8, 2025 −10,1, 2026 (5 meses) −1,8. OOS: 78 trades, +1,33 %/trade neto, SR 1,62.
+
+**Lectura.** Es seguimiento de tendencia de varias semanas: la corr. diaria con F1 (TSMOM, `out/daily_8_F1.csv`) es 0,62 y se parece a H15 (Donchian, ronda 4c, débil). Los niveles de 1 semana no pagan costos; solo funciona el de 4 semanas con 72 h, y la ganancia viene de pocos días de tendencia fuerte (sin los 10 mejores, pierde). 2025-26 negativo.
+
+**Veredicto: débil, no candidata.** SR IS 0,52 < 1, DSR 0,018 con N real y depende de ≤ 10 días. Gana en toro y está descorrelacionada de la 6, pero eso ya lo aporta F1 (en simulación como observación), con la que comparte el 62 % de la variación diaria. No suma una estrategia nueva.
