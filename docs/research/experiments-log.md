@@ -249,3 +249,11 @@ Código `research/round5b_onchain/run_5b_o7.py`, salida `out/results_5b_o7.json`
 - El bruto es cero (+0,005 %/trade en 6.954 trades): el depósito grande no anticipa caída en 4 h. Con etiquetas
   incompletas parte de los «depósitos» son movimientos entre wallets del mismo exchange u OTC, pero subir el umbral a
   1.200 ETH no cambia nada. Repite el nulo de #4 y O1 a resolución horaria.
+
+### O5 · Mineros, dato gratis (T-41) — 2026-11-30 — refutada
+- Dato: netflow total de wallets de mineros BTC, diario 2022-12 → 2026-11 (repo público ErcinDedeoglu/crypto-market-data,
+  valores reescritos ⇒ cota superior). Proxy −netflow en lugar de minero→exchange (desvío declarado).
+- Regla: z90 ≥ 2 → short BTCUSDT 95 velas. 7 variantes (1 + 6 de robustez); N vigente 541.
+- IS: 38 trades, +0,14 %/trade neto, PnL +5,2 %, Sharpe 0,24, WF 0,29, ×2 −0,15 %, DSR 0,006; OOS 7 trades +2,45 %.
+- Veredicto: refutada (×2 < 0). 0,11 ops/sem. No justifica pagar BGeometrics Advanced (A-26).
+

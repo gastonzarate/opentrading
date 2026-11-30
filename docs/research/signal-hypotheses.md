@@ -943,7 +943,28 @@ parámetro, ±20 % solo robustez, OOS desde 2026-06-01 sin tocar, 0,14 % RT + fu
 | O2 | Reservas en exchanges bajan (30 d y 7 d) → long / suben → short | Coin Metrics Community | 🟡 débil | 434 trades, +0,65 %/trade, Sharpe 0,47, WF 0,45, ×2 +104 %, OOS +7,9 %, DSR 0,03, 1,4 ops/sem; PnL casi todo long en alcista; look-ahead de etiquetas |
 | O3 | Netflow relativo ETH−BTC, par neutral 72 h | Coin Metrics Community | 🔴 refutada | 386 trades, −0,08 %/trade, ×2 −42 % |
 | O4 | STH-SOPR en equilibrio (con SMA200), 72 h | BGeometrics | 🔴 refutada | 164 trades, −0,18 %/trade, WF −0,26, OOS −18,4 % |
-| O5 | Mineros → exchanges | — | pendiente | sin histórico gratis conocido |
+| O5 | Salida neta de wallets de mineros, z90d ≥ 2 → short BTC 24 h | GitHub ErcinDedeoglu/crypto-market-data (gratis, 2022-12+) | 🔴 refutada | 38 trades, +0,14 %/trade, Sharpe 0,24, WF 0,29, ×2 −0,15 %, OOS 7 trades +2,45 %, 0,11 ops/sem; proxy (no minero→exchange) y dato reescrito |
 | O6 | Saldo USDT+USDC en wallets de exchange | BigQuery | pendiente | |
 | O7 | Depósitos ≥1.000 ETH a exchange, horario, short 4 h | BigQuery (2022+) | 🔴 refutada | 6.954 trades, bruto +0,005 %/trade, neto −0,13 %, WF −3,36, OOS −106 % |
 | O8 | Market makers/fondos depositando tokens ≥ US$1 M | BigQuery | pendiente | |
+
+### O5 · Mineros (dato gratis) — **refutada** · no justifica comprar BGeometrics Advanced
+Dato: `data/daily/btc_miner_netflow_total.json` de github.com/ErcinDedeoglu/crypto-market-data (diario, 2022-12-03 →
+2026-11-29, 1.458 días). **Desvíos declarados:** (1) el registro pide flujo minero→exchanges; el dato gratis es el
+netflow total de wallets de mineros, así que se usa la salida neta (−netflow) como proxy; (2) las filas se reescribieron
+(mediana de `last_modified` 720 días después del día), así que es cota superior. Regla del registro: z90 ≥ +2 → short
+BTCUSDT 95 velas, decisión 06:00 UTC de t+1. N usado 541. Código `research/round5b_onchain/run_5b_o5.py`.
+
+| métrica | valor |
+|---|---|
+| trades IS · ops/sem · últimos 90 d | 38 · 0,11 · 0,31 |
+| bruto/trade · neto/trade | +0,25 % · +0,14 % |
+| PnL IS · mitades · Sharpe · maxDD · WF | +5,2 % · +4,7/+0,5 · 0,24 · −5,8 % · 0,29 |
+| maker · ×2 | +7,6 % · −0,15 % |
+| OOS 2026-06 → | 7 trades, +2,45 % |
+| robustez (Sharpe) umbral 1,6/2,4 · ventana 72/108 · salida 76/114 | −0,06/0,18 · 0,10/0,18 · 0,00/0,30 |
+| DSR v2 · corr 6/X7/R7c/F1 | 0,006 · 0,01/−0,01/0,03/0,01 |
+
+- Falla trades ≥ 100, WF ≥ 0,5, ×2 ≥ 0 y ops/sem. Aunque el dato pago fuera perfecto, la regla dispara ~6 veces por
+  año: no suma frecuencia al objetivo de 5 ops/sem. Recomendación: no comprar BGeometrics Advanced por O5.
+
