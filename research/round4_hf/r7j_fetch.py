@@ -69,6 +69,12 @@ def main():
                 continue
             keys = [k for k in listing(f"data/futures/um/monthly/klines/{sym}/1h/") if k.endswith(".zip")]
             parts = [read_zip(f"{DL}/{k}") for k in keys]
+            # El mes en curso todavía no tiene zip mensual: completar con diarios.
+            months = {re.search(r"(\d{4}-\d{2})\.zip$", k).group(1) for k in keys}
+            if pd.Timestamp("20" + sym[-6:], tz="UTC") >= pd.Timestamp.utcnow().normalize().replace(day=1):
+                dkeys = [k for k in listing(f"data/futures/um/daily/klines/{sym}/1h/") if k.endswith(".zip")]
+                dkeys = [k for k in dkeys if re.search(r"(\d{4}-\d{2})-\d{2}\.zip$", k).group(1) not in months]
+                parts += [read_zip(f"{DL}/{k}") for k in dkeys]
             parts = [p for p in parts if p is not None and len(p)]
             if not parts:
                 print("vacío", sym, flush=True)
