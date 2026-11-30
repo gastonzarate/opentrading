@@ -1184,3 +1184,13 @@ Pre-registro `research/round4_hf/PREREG_7S_volhow.md` (commit fb58efe, antes de 
 
 **Lectura.** Las 4 variantes pierden en IS (SR −0,42 a −1,12); el bruto va de −0,09 % a +0,01 % por trade, lejos del 0,4 % esperado. El shock de volumen en hora tranquila no anuncia continuación: el precio de la barra ya incorporó el flujo. En horas ruidosas pierde más, pero las dos versiones tienen bruto ≈ 0. Pierde en las dos mitades y en toro y oso. Corr. diaria con la 6: −0,03.
 **Conclusión.** 0 candidatas. Cierra la familia 24; sigue la 25 (shocks diarios de tasas y dólar → BTC/ETH).
+
+## Ronda 7T · shocks diarios de la tasa a 2 años de EE. UU. (FRED DGS2) → BTC/ETH (@quant, familia 25) — 2026-11-30 · 0 candidatas §5.1, 1 refutada
+Pre-registro `research/round4_hf/PREREG_7T_rates.md` (commit dddb393, antes de correr). Código `r7t_run.py`; resultados `out/results_7T.json`, `out/r7t_IS_frozen.json`. BTC y ETH, entrada 12:00 UTC del día siguiente al dato; IS 2021-06-01 → 2026-05-31; costo 0,14 % + funding. N 803 → 807.
+
+| Hipótesis | Elegida (k, H) | Trades IS | Ops/sem | Bruto / neto por trade | SR IS | WF | DSR 807 | MaxDD | Toro / oso | Mitades | ±20 % SR | Placebo de tiempo | Sin 10 mejores días | OOS | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Y1 · contra el salto de la tasa a 2 años si \|Δ\| ≥ k·σ_250 | 2, 24 h | 188 (94 episodios) | 0,72 | +0,69 % / +0,55 % | 0,64 | 0,14 | 0,04 | −6,6 % | +13,3 / +3,8 % | +20,6 / −3,5 % | 0,32 · 0,48 | media −0,01, p 0,06 | −5,2 % | 24 tr, −0,16 %, SR −0,40 | refutada (borde) |
+
+**Lectura.** Es la primera familia de las últimas rondas con bruto IS por encima de 3 × costo (+0,69 %/trade) y las 4 variantes ganan en IS (SR 0,05-0,64), con signo del mecanismo y más en toro que en oso. Pero no pasa la vara pre-registrada: placebo p 0,06 (> 0,05), 94 episodios (< 100), toda la ganancia en la 1.ª mitad (2021-2023, ciclo de subas de la Fed), WF 0,14, sin los 10 mejores días −5,2 % y OOS 24 trades negativo. Lo mismo que las débiles anteriores: vive de pocos días de 2022. Corr. diaria con la 6: 0,07.
+**Conclusión.** 0 candidatas. Cierra la familia 25 y la tanda 23-25. No se re-ajusta sobre esta muestra (OOS abierto).
