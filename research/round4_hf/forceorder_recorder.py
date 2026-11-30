@@ -17,7 +17,7 @@ import time
 
 import websocket
 
-URL = "wss://fstream.binance.com/ws/!forceOrder@arr"
+URL = "wss://fstream.binance.com/market/ws/!forceOrder@arr"  # la ruta vieja /ws/ ya no entrega mensajes (probado 2026-11-30)
 DIR = os.path.expanduser("~/.cache/opentrading_round4/forceorder")
 STATE = {"events": 0, "last_event": None, "connects": 0, "started": dt.datetime.now(dt.timezone.utc).isoformat()}
 _last_beat = [0.0]
