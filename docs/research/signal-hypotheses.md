@@ -890,3 +890,25 @@ de 0,14 % se come entero; con taker no es operable. X3 y X4 pierden en bruto de 
 reversión contra el apalancamiento de Hyperliquid va en contra del precio, casi todo en alcista. El signo opuesto (seguir a Hyperliquid)
 no se prueba aquí: ya vimos el IS, sería una hipótesis nueva que suma a N y solo podría juzgarse con datos posteriores al OOS actual.
 **Conclusión.** 0 candidatas para @validacion. Familia 3 cerrada con los datos gratuitos; queda OKX (solo descarga manual de su web).
+
+## Ronda 6C · eventos macro CPI/NFP/FOMC (@quant, familia 4) — 2026-11-30 · 0 candidatas §5.1, 2 débiles (E2, E3), 3 refutadas
+Pre-registro `research/round4_hf/PREREG_6C_macro.md` (commit d9dde75, antes de mirar precios). Código `r6c_run.py`; resultados `out/results_6C.json`,
+variantes congeladas `out/r6c_IS_frozen.json`, series `out/daily_6C_E*_IS.csv`. Calendarios ALFRED (70 NFP, 70 CPI) y Fed (47 FOMC programadas).
+6 pares, barras 15 m, costo 0,14 % RT + funding, IS 2021-04-01 → 2026-05-31, WF 730/182, OOS 2026-06-01 → 2026-11-28 abierto solo tras congelar.
+**N nuevo = 20 → N global 633.** DSR con N=633 y referencia N=20. Placebo: misma regla a la misma hora en días hábiles sin evento.
+
+| id | hipótesis | variante IS | trades IS | ops/sem | bruto · neto/trade | Sharpe IS | maxDD | 1ª/2ª mitad | WF SR | ±20 % SR | DSR 633 · 20 | placebo neto (p) | corr 6 | bull/bear PnL | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | fade salto NFP 30 min | k 2, 4 h | 92 | 0,34 | +0,69 · +0,54 % | 0,55 | −3 % | +1 / +7 % | 0,52 | 0,49 · 0,65 | 0,01 · 0,22 | +0,23 % (p 0,17) | 0,04 | +2 / +6 % | 6 tr, −0,04 % | refutada (<100 trades, igual al placebo; repite K3-13) |
+| E2 | seguir FOMC | w 30 min, 24 h | 246 | 0,91 | +1,14 · +1,00 % | 0,66 | −27 % | −6 / +47 % | 1,41 | 0,45 · 0,74 | 0,06 · 0,35 | −0,13 % (p 0,0002) | 0,01 | **+44 / −2 %** | 24 tr, +1,47 %/tr, SR 2,1 | **débil** (DSR, maxDD, 1ª mitad negativa, 2022 −11 %, top-5 días 33 %) |
+| E3 | long pre-CPI | T−8 h → T+2 h | 366 | 1,36 | +0,91 · +0,79 % | 0,82 | −16 % | +20 / +28 % | 1,50 | 0,91 · 0,77 | 0,07 · 0,48 | −0,17 % (p < 0,001) | −0,01 | **+42 / +7 %** | 36 tr, +0,10 %/tr, SR 0,14 | **débil** (DSR; OOS neto < 3× costo) |
+| E4 | seguir CPI 1-2 d | signo, 24 h | 366 | 1,36 | +0,17 · +0,03 % | 0,03 | −28 % | +14 / −12 % | −0,50 | 0,11 · −0,02 | 0,00 · 0,03 | p 0,24 | 0,02 | −2 / +4 % | 36 tr, SR 2,7 (no cuenta: IS refutado) | refutada |
+| E5 | alts detrás de BTC | k 2,5, 4 h | 52 | 0,19 | −0,36 · −0,46 % | −0,41 | −5 % | −5 / +1 % | 0,08 | −0,46 · −0,52 | 0,00 · 0,00 | p 0,64 | −0,01 | +2 / −6 % | 1 tr | refutada |
+
+**Lectura.** E3 (long las 8 h previas al CPI hasta 2 h después) es la señal más limpia de las rondas HF: todos los años positivos, ±20 % estable,
+WF 1,50, y el placebo a la misma hora pierde −0,17 %/trade, así que el efecto es del evento y no de la hora. E2 (seguir el signo de los primeros
+30 min tras la FOMC durante 24 h) también supera al placebo y gana casi todo en alcista, pero su PnL depende de 2024-2025. Las dos fallan el DSR
+con N real: los 6 pares replican el mismo evento (≈61 CPI, ≈43 FOMC en IS), así que el N efectivo es el número de eventos y el Sharpe diario
+anual (0,66-0,82) con exposición de ~1 día por mes no alcanza los 2,1-2,2 que pide N=633. En OOS E2 siguió (+1,47 %/trade) y E3 casi se apagó (+0,10 %).
+**Conclusión.** 0 candidatas para @validacion. E2 y E3 quedan como débiles para seguir en paper/forward sin cambiar reglas; la familia no llega
+a 2 ops/sem (techo ≈ 3,7 ops/sem toda la familia). Combinar E2+E3 sería una hipótesis nueva (suma a N) y solo se juzga con datos posteriores al OOS.
