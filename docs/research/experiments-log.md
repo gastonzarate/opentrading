@@ -209,3 +209,19 @@ Costo 0,14 % RT + funding real, IS 2020-01 → 2026-05-31, OOS 2026-06-01 → 20
   Está en posición el 95,6 % de los días; corr con comprar y mantener BTC/ETH 50/50 = 0,06, pero su Sharpe (0,47) es la mitad
   del de comprar y mantener (0,97) en el mismo IS. Falla WF ≥0,5, DSR y ops/sem (1,4). Con el look-ahead de etiquetas, no se promueve.
 - O3: el OOS positivo no compensa un IS negativo y ×2 −42 %.
+
+### O4 · STH-SOPR en el punto de equilibrio (BGeometrics) — **refutada**
+Regla: BTC > SMA200 y STH-SOPR_t < 1 → long; BTC < SMA200 y STH-SOPR_t ≥ 1 → short; decisión 06:00 UTC de t+1, salida 72 h,
+100 % BTCUSDT. Dato gratis desde 2022-11-30 (los últimos 7 días solo con plan pago): IS 2022-12 → 2026-05. N usado 537.
+Código `research/round5b_onchain/run_5b_o4.py`, salida `out/results_5b_o4.json`.
+
+| métrica | valor |
+|---|---|
+| trades IS · ops/sem · últimos 90 d | 164 · 0,49 · 0,86 |
+| bruto/trade · neto/trade | −0,007 % · −0,179 % (long −0,10 %, short −0,33 %) |
+| PnL IS · mitades (desde primer trade) | −29,3 % · −30,1 / +0,8 |
+| Sharpe · maxDD · WF | −0,22 · −60,0 % · −0,26 |
+| maker · ×2 | −18,7 % · −52,3 % |
+| OOS 2026-06 → | 26 trades, −18,4 %, Sharpe −1,39 |
+| robustez (Sharpe) umbral 0,99/1,01 · SMA 160/240 · salida 230/344 | −0,41/0,07 · −0,12/−0,03 · −0,39/0,21 |
+| DSR v2 · corr 6/X7/R7c/F1 | 0,00 · 0,05/−0,05/−0,07/−0,17 |
