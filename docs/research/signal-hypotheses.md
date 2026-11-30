@@ -1486,3 +1486,21 @@ Filtro de familias 54-56 fuera de «reversión de precio intradía» (pre-regist
 Elegida: WF −0,17, placebo p 0,28 (media −0,15), DSR 0,001, mitades +0,5 / −0,8 %, toro −5,6 % / oso +5,3 %, sin los 10 mejores días −10,9 %, ±20 % de H: SR −0,32 / +0,03, sin cobertura −0,97 % bruto/trade, corr. diaria con la 6 0,02, OOS 10 trades +0,45 %/trade. Por token: ETH (69 trades) bruto −0,07 %; BNB 8 y BTC 6 trades positivos, muestra mínima. Un hackeo en Ethereum no mueve ETH frente a BTC en 1-3 días, coherente con que lo robado se cambia a ETH para lavarlo y compensa la venta.
 
 **Veredicto: refutada.** Las 4 variantes pierden neto y la mejor no llega a 100 trades ni a 0,4 ops/sem.
+
+## Familias 57-59 · filtro de fuente, mecanismo y sinónimos (@quant) — 2026-11-30 · descartadas por diseño, sin correr, N +0 (sigue 957)
+
+Mismo filtro que 54-56: fuente gratis con ≥ 730 + 182 días de historia, ≥ 100 eventos en el IS, mecanismo con dirección, y sin sinónimo en este log.
+
+- **57 · razón long/short de top traders de Binance → seguir o revertir.** Sinónimo de M4 (ronda 5A, «top traders vs multitud», 785 trades, SR −0,37, refutada) con la misma fuente (metrics 5 m). Descartada por repetida.
+- **58 · listados en Coinbase (y su «roadmap») de monedas con perp USDT-M → largo 24-72 h.** Sinónimo de la ronda 7W (listados spot en Upbit y Binance, 3 refutadas y 1 débil). Además no hay historia gratis con hora exacta: el blog y la cuenta de X de Coinbase no tienen archivo descargable. Descartada por repetida y sin fuente.
+- **59 · hueco del futuro del Nasdaq/S&P en la apertura de EE. UU. (13:30 UTC) → seguir en BTC/ETH.** Se cruza con el momentum de sesión de la ronda 4 y con 7M (prima de Coinbase en la apertura de EE. UU.). Las velas horarias gratis de ES/NQ (Yahoo) cubren menos de 730 días, así que no hay walk-forward 730/182. Descartada por repetida y sin fuente.
+
+**Estado del embudo con datos gratis.** 59 familias, N = 957, 0 candidatas §5.1. Lo único que quedó cerca fue M7 (proxy de liquidaciones con OI de 5 m: 3,8× el costo, gana en alcista, corr. −0,02 con la 6, falla DSR y concentra el resultado en 5 días). La versión con liquidaciones reales necesita datos pagos:
+
+| Fuente | Qué da | Historia | Costo | ¿Alcanza para CRITERIO v1? |
+|---|---|---|---|---|
+| Tardis.dev, plan Perpetuals, Solo, anual | forceOrder de Binance USDT-M (tick, en CSV), trades, OI, funding | 4 años con pago anual; 12 meses con trimestral | ≈ 1.950 USD/año (precio anotado en 5A; ver order form) | Sí con el anual (4 años ≥ 730 + 182). El trimestral no. |
+| CoinGlass API Professional | liquidaciones agregadas por par en velas de 1 h | 720 días a 1 h | 879 USD/mes o 8.388 USD/año | No: 720 días < 730 de entrenamiento. Startup (95 USD/mes) da 180 días a 1 h y Hobbyist (35 USD/mes) solo 4 h por 180 días. |
+| Grabar el stream forceOrder desde hoy | lo mismo que Tardis desde hoy | 0 | 0 USD | Solo para forward: no reemplaza el backtest. |
+
+Fuentes: [CoinGlass, planes y rangos](https://docs.coinglass.com/reference/plans-and-permissions) (consultado 2026-11-30), [Tardis.dev, suscripciones](https://docs.tardis.dev/faq/billing-and-subscriptions). Nota: desde 2021 Binance manda en forceOrder solo la última liquidación por símbolo cada 1 s, así que el volumen liquidado de Tardis queda por debajo del real; sirve como señal de picos, no como total.
