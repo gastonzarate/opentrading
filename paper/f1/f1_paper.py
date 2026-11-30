@@ -47,6 +47,7 @@ VAR = os.environ.get("F1_VAR", os.path.join(HERE, "var"))
 SHADOW_PY = os.path.expanduser("~/.cache/opentrading_round4/venv/bin/python")
 SHADOW_DIR = os.path.expanduser("~/.cache/opentrading_round4/wt")
 SHADOW_SCRIPT = "research/round4_hf/f1_shadow.py"
+SHADOW_SHIM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shadow_shim.py")  # evita TCC en ~/Documents
 
 
 # ----------------------------------------------------------------------------- utilidades
@@ -272,7 +273,7 @@ def mark_equity(st):
 
 def run_shadow(day):
     try:
-        r = subprocess.run([SHADOW_PY, SHADOW_SCRIPT, "--source", "api", "--day", day], cwd=SHADOW_DIR,
+        r = subprocess.run([SHADOW_PY, SHADOW_SHIM, SHADOW_SCRIPT, "--source", "api", "--day", day], cwd=SHADOW_DIR,
                            capture_output=True, text=True, timeout=600)
         return json.loads(r.stdout)
     except Exception as e:  # noqa: BLE001
