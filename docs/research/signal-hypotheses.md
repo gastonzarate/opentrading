@@ -1322,3 +1322,18 @@ Pre-registro `research/round4_hf/PREREG_8D_cot.md` (c4a05a6; adenda C2 383b847, 
 | C2 fondos apalancados: corto se achica ≥ k σ → corto, crece → largo | 0,5, 120 | 266 (133) | 1,0 | −0,14 · −0,29 | −0,23 | −0,20 | 0,54 | −117 % | −9 / −29 % | largo +0,42 · corto −1,02 | 28 tr, −0,63 % | 0,06 | 0,00 | refutada |
 
 **Lectura.** Las 8 variantes pierden en IS (SR −0,10 a −0,74). Lo único positivo es el lado largo de cada regla, que gana lo mismo que un largo a ciegas en un IS alcista; los cortos pierden en las dos. El placebo de tiempo gana igual o más (p 0,54-0,64), así que el reporte semanal del COT no adelanta el precio de BTC/ETH ni por la lectura de asignaciones (C1) ni por la del desarme del basis trade (C2). Familia 41 (liquidez neta de la Fed, H.4.1) descartada por diseño, +0: no tiene flujo forzado, el dato «liquidez neta» se sigue en tiempo real desde 2022 (no hay retraso de información) y el canal macro semanal/diario ya cayó en 7T y 7U.
+
+## Ronda 8E · cuota de volumen de Upbit vs Binance → perp cubierto con BTC (@quant, familia 42, ronda 17) — 2026-11-30 · 0 candidatas, 1 refutada
+
+Pre-registro `research/round4_hf/PREREG_8E_upbitvol.md` (932a640), runner `r8e_run.py`, resultados `out/results_8E.json`. 4 variantes, N 889 → **893**. Señal: z (720 h) de log(vol. KRW de Upbit 24 h / vol. del perp de Binance 24 h) de ETH, XRP y DOGE menos la de BTC; z ≥ k → perp con el lado y BTCUSDT con el contrario, 24 h, 0,14 % por pata + funding. Filtro de duplicado contra 8C K2: Jaccard de horas con evento 0,00-0,001, no es la misma señal.
+
+| variante | trades IS | ops/sem | bruto · neto/trade | SR IS |
+|---|---|---|---|---|
+| contrario k 2 (el mecanismo) | 320 | 1,23 | −0,35 · −0,63 % | −1,20 |
+| contrario k 3 | 45 | 0,17 | −0,49 · −0,77 % | −0,57 |
+| seguir k 2 | 320 | 1,23 | +0,35 · +0,07 % | 0,13 |
+| **seguir k 3 (elegida)** | 45 | 0,17 | +0,49 · +0,21 % | 0,16 |
+
+Elegida: 45 trades/45 episodios, WF 730/182 0,02, placebo de tiempo p 0,16, DSR (N 893) 0,002, ±20 %: k 0,8 → neto −0,13 %, k 1,2 → 11 trades; costos ×3 −1,08 %; sin los 10 mejores días −18,5 %; toro +3,7 % / oso −0,6 %; corr. con la 6 0,004. OOS (abierto tras `r8e_IS_frozen.json`): 6 trades, −0,99 %/trade.
+
+**Conclusión.** Refutada. El mecanismo declarado (la manía coreana se deshace en 24 h) tiene el signo al revés: tras un pico de cuota de Upbit la moneda sigue subiendo contra BTC, pero el bruto (+0,35 %) no paga dos patas (0,28 %, se pedían 0,84 %) y con k 3 quedan 45 trades sin placebo ni WF.
