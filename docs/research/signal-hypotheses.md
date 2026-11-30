@@ -1033,6 +1033,21 @@ Mecanismo: cada aumento de OI deja largos liquidables en P·(1 − 1/λ) y corto
 **Lectura.** El mapa tiene algo de información de dirección: el bruto (+0,09 %/trade) le gana al placebo de dirección (p 0,04-0,06), pero es un tercio de lo que hace falta para pagar 0,14 % RT + funding. Las 8 variantes pierden en IS; ±20 % del umbral de dominancia no cambia nada (no es el filtro que muerde). En OOS el bruto desaparece (−0,01 %).
 **Conclusión.** 0 candidatas para @validacion. Cierra la familia 10. El mapa estimado no sirve como señal propia; queda como posible filtro si la familia 8 (forceOrder real) da algo.
 
+## Ronda 7I · margen de Bitfinex (@quant, familia 11, T-50) — 2026-11-30 · 0 candidatas §5.1, 0 débiles, 3 refutadas
+Pre-registro `research/round4_hf/PREREG_7I_bitfinex.md` (commit f4b3cb5, antes de correr). Código `r7i_fetch.py`, `r7i_run.py` (c7ed91a); resultados `out/results_7I.json`, series `out/daily_7I_B*_IS.csv`.
+1 h, posiciones long/short de margen de Bitfinex (BTC, ETH, SOL, XRP, DOGE; BNB no tiene margen) y `amount_used` de fUSD, alineado con una hora de holgura a las velas 1 h de Binance USDT-M. IS 2021-03-01 → 2026-05-31, OOS desde 2026-06-01 abierto solo tras `r7i_IS_frozen.json`. Costo 0,14 % RT + funding, 1/6 por par.
+Mecanismo: el margen de Bitfinex lo usan cuentas grandes y lentas; su flujo o el costo de apalancarse en USD anticiparía el precio de Binance, que mueve el apalancamiento minorista.
+**N nuevo = 12 → N global 703** (contado desde el pre-registro). Placebo: señales de la elegida corridas circularmente 7-180 días (50 réplicas; no suma).
+
+| hip | elegida (k/q, H) | trades IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 703 (N 12) | costos×2 | mitades | ±20 % (SR 0,8 · 1,2) | placebo p | bull/bear | corr 6 | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B1 · seguir el flujo de margen | 2, 24 | 2.315 | 8,45 | +0,02 % | −0,12 % | −0,42 | −0,65 | 0,00 (0,00) | −98,7 % | −49,6 / +4,9 % | −0,48 · −0,57 | 0,40 | −53,5 / +8,8 % | −0,02 | 236, −0,25 %, −1,25 | refutada |
+| B2 · combustible de squeeze | 90, 24 | 2.512 | 9,17 | +0,06 % | −0,07 % | −0,34 | −0,34 | 0,00 (0,01) | −90,1 % | −22,7 / −8,9 % | −0,92 · −0,40 | 0,14 | −12,2 / −19,4 % | 0,08 | 320, −0,06 %, −0,38 | refutada |
+| B3 · demanda de USD prestado | 3, 24 | 226 | 0,83 | −0,10 % | −0,23 % | −0,26 | −1,37 | 0,00 (0,01) | −13,9 % | −13,3 / +4,7 % | −0,87 · +0,17 | 0,58 | +1,6 / −10,3 % | −0,03 | 18, +1,51 %, 1,30 | refutada |
+
+**Lectura.** Las 12 variantes pierden en IS. B1 y B2 operan 8-9 veces por semana, pero el bruto (+0,02-0,06 %/trade) no paga ni la mitad del costo y ninguna le gana al placebo de tiempo. B3 tiene muy pocos trades y su OOS positivo (18 trades) es ruido frente a un IS y un WF negativos.
+**Conclusión.** 0 candidatas para @validacion. El margen de Bitfinex no anticipa el precio de Binance a 12-24 h. Cierra la familia 11.
+
 ## Ronda 7J · base de los trimestrales USDT-M de Binance (@quant, familia 12, T-50) — 2026-11-30 · 0 candidatas §5.1, 1 débil (Q2), 2 refutadas
 Pre-registro `research/round4_hf/PREREG_7J_quarterly.md` (commit 5c77e82, antes de correr). Código `r7j_fetch.py`, `r7j_run.py`; resultados `out/results_7J.json`, series `out/daily_7J_Q*_IS.csv`.
 1 h, BTC y ETH (trimestral frontal rolado 14 días antes del vencimiento), base anualizada vs perp, IS 2021-03-01 → 2026-05-31, OOS desde 2026-06-01 abierto solo tras `r7j_IS_frozen.json`. Costo 0,14 % RT + funding, 1/6 por par.
