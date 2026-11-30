@@ -693,6 +693,8 @@ DSR con N 867. Resultados: `research/inv8_github/out/results_INV8.json`.
 - El runner calculó el OOS de las 4 variantes en el JSON; la decisión usa solo el de D2 H 1 (+0,04 %/reb., SR 0,16), que
   no cambia el veredicto.
 - 0 candidatas. Familia 8 cerrada.
+- Familias 9 (hackeos, DefiLlama: 79 episodios con perp en IS) y 11 (Launchpool/Megadrop: 72 programas en IS; los
+  HODLer Airdrops son retroactivos) descartadas por diseño sin correr: < 100 episodios, N +0. Sigue la 10.
 
 ---
 
