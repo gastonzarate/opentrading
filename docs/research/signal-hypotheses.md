@@ -1063,3 +1063,19 @@ Diagnóstico pedido por @investigacion: corr diaria base trimestral vs funding a
 
 **Lectura.** Q2 es lo único con algo: le gana al placebo de tiempo (p 0,02), WF positivo y sobrevive a costos ×2, pero SR 0,36 está lejos de 1, el neto por trade (0,18 %) no llega a 3× el costo, toda la ganancia está en la primera mitad y en mercado bajista (toro −0,8 %), y el OOS es negativo. Q1 depende de un umbral que con −20 % pasa a perder 22 %. Q3 pierde en todo.
 **Conclusión.** 0 candidatas para @validacion. Q2 queda como débil sin forward (no gana en toro, no aporta a la 6). Cierra la familia 12.
+
+## Ronda 7K · prima COIN-M vs USDT-M de Binance (@quant, familia 13, T-50) — 2026-11-30 · 0 candidatas §5.1, 0 débiles, 3 refutadas
+Pre-registro `research/round4_hf/PREREG_7K_coinm.md` (commit dd88e53, antes de correr). Código `r7k_fetch.py`, `r7k_run.py`; resultados `out/results_7K.json`, series `out/daily_7K_C*_IS.csv`.
+1 h, 6 pares, S = prima del perp COIN-M sobre su índice − prima del USDT-M (premiumIndexKlines de data.binance.vision), cobertura IS ≥ 0,90 en los 6 pares. IS 2021-03-01 → 2026-05-31, OOS desde 2026-06-01 abierto solo tras `r7k_IS_frozen.json`. Costo 0,14 % RT + funding, 1/6 por par.
+Mecanismo: el COIN-M lo usan mineros y cuentas con colateral cripto; si su prima se separa de la del USDT-M, ese flujo arrastraría al mercado grande en 12-24 h.
+**N nuevo = 12 → N global 727** (contado desde el pre-registro). Placebo: señales de la elegida corridas circularmente 7-180 días (50 réplicas; no suma).
+Diagnóstico de cruce con la 6: corr diaria S vs funding USDT-M anualizado entre −0,18 y −0,39 en BTC, ETH, BNB, XRP y DOGE; en SOL −0,81 (la prima COIN-M de SOL casi no se mueve, así que S es la prima USDT-M con signo cambiado). Como ninguna regla llega a edge, no se pasa a @investigacion.
+
+| hip | elegida (k, H) | trades IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 727 (N 12) | costos×2 | mitades | ±20 % (SR 0,8 · 1,2) | placebo p | bull/bear | corr 6 | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1 · seguir al COIN-M | 3, 24 | 1.246 | 4,55 | −0,14 % | −0,26 % | −0,48 | −0,52 | 0,00 (0,00) | −81,7 % | −9,2 / −43,4 % | −1,19 · −0,16 | 0,52 | −50,1 / −2,6 % | −0,01 | 113, +0,34 %, 1,44 | refutada |
+| C2 · USDT-M solo, contrarian | 3, 12 | 832 | 3,04 | +0,01 % | −0,10 % | −0,17 | −0,26 | 0,00 (0,02) | −32,7 % | +15,3 / −28,6 % | −0,44 · −0,05 | 0,30 | −31,5 / +18,1 % | 0,01 | 92, +0,08 %, 0,41 | refutada |
+| C3 · salto del diferencial, seguir | 3, 24 | 1.073 | 3,92 | +0,18 % | +0,06 % | 0,09 | −0,30 | 0,00 (0,07) | −15,0 % | +52,8 / −42,7 % | −1,29 · +0,05 | 0,20 | −39,0 / +49,0 % | −0,03 | 102, −0,10 %, −0,51 | refutada |
+
+**Lectura.** 11 de 12 variantes pierden en IS. C3 (k 3, H 24) es la única positiva (SR 0,09), pero está en el borde de la grilla, con −20 % de k pasa a SR −1,29, el WF es negativo, no le gana al placebo (p 0,20), toda la ganancia está en la primera mitad y en mercado bajista, y el OOS pierde. El OOS positivo de C1 (113 trades) contradice un IS y un WF negativos en los cinco años previos; no se toma como señal.
+**Conclusión.** 0 candidatas para @validacion. La prima COIN-M no anticipa al USDT-M a 12-24 h. Cierra la familia 13.
