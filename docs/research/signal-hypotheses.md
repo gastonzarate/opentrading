@@ -889,3 +889,21 @@ premiar fees que suben con el precio). Largo el grupo de mayor señal, corto el 
 - El signo invertido (corto las cadenas cuyo uso crece más que el trading del perp) sería una idea post hoc; el OOS va en contra
   (las 4 ganan en OOS en la dirección pre-registrada), así que no se propone.
 - Ronda 18-20 de Investigación cerrada: 18 refutada, 19 débil (B2 H 14, no candidata), 20 refutada; 0 candidatas, N 905.
+
+### D1-D2 · Ajuste de dificultad de BTC (familia Investigación 21, PREREG_INV21_difficulty.md commit fbef815, N 905 → 909, DSR con N 909)
+
+Evento: cada ajuste de dificultad (mempool.space, 170 en IS 2020-01-01 → 2026-05-31, 11 en OOS). Entrada al cierre del día UTC del
+ajuste en BTCUSDT, salida H días después; 0,14 % RT + funding real. D1: corto tras suba, largo tras bajada (todos). D2: solo terciles
+extremos del cambio (umbrales del IS). Resultados: `research/inv21_difficulty/out/results.json`.
+
+| Variante | Trades IS | Neto/trade | Bruto/trade | SR IS | Placebo p | Sin top-10 | Pre-2025 / 2025-26 | Control ETH | BTC − β·ETH | OOS | DSR | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D1 H 3 | 170 | −0,12 % | −0,03 % | −0,12 | 0,43 | −1,00 % | +0,12 % / −0,98 % | +0,47 % | −0,60 % | 10 tr +0,04 % | 0,02 | ❌ refutada |
+| D1 H 7 | 170 | −0,06 % | −0,01 % | −0,10 | 0,20 | −1,36 % | +0,04 % / −0,39 % | +0,18 % | −0,28 % | 10 tr −1,03 % | 0,02 | ❌ refutada |
+| D2 H 3 | 114 | +0,56 % | +0,69 % | 0,37 | 0,07 | −0,70 % | +0,97 % / −1,00 % | +1,31 % | −0,44 % | 7 tr −0,57 % | 0,13 | 🟡 débil, no candidata |
+| D2 H 7 | 114 | +0,27 % | +0,39 % | 0,12 | 0,29 | −1,35 % | +0,52 % / −0,69 % | +0,55 % | −0,15 % | 7 tr −2,03 % | 0,04 | ❌ refutada |
+
+- Walk-forward 730/182 entre las 4: SR −0,66 (−71,7 %), elige D2 H 3 casi siempre.
+- D2 H 3 no pierde en IS y tiene placebo p 0,07, pero toda la ganancia está en 10 trades y antes de 2025; la misma regla sobre ETH
+  gana más (+1,31 %/trade) y BTC cubierto con β·ETH pierde (−0,44 %). Eso apunta a un efecto de mercado en fechas de ajuste, no a
+  venta de mineros específica de BTC. OOS negativo. 0 candidatas. ~0,3-0,5 ops/semana aunque funcionara.
