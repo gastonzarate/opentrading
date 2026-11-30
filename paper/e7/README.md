@@ -9,7 +9,11 @@ a través de la capa de datos de la sombra (`r7e_forward.py` de @quant) con cort
 - **Tamaño**: cada miembro con capital/5; nocional por trade = capital/5/6 × w (w = 1 salvo F1, fijo a la entrada).
   Capital de referencia 10.000 USDT, sin componer.
 - **Órdenes**: libro por miembro, neteo por par, una orden por par con `clientOrderId = 7e_<miembros>_<par>_<ts>`.
-  Backend `sim` (por defecto): taker contra bookTicker de mainnet, 0,05 %. Backend `demo`: MARKET en demo-fapi
+  Backend `sim` (por defecto): las órdenes que son solo de F1 (entrada/salida) van post-only al mejor precio propio
+  apenas cierra la vela; a los 5 min se llena maker lo que operó en aggTrades de mainnet estrictamente a través del
+  límite (`maker_fill_qty`, mismo modelo que `paper/f1`) y el resto taker caminando el libro (depth 100); maker 0,02 %,
+  taker 0,05 %. Mientras hay una post-only abierta no se decide un corte nuevo. El resto de los miembros, las órdenes
+  mixtas (F1 neteado con otro miembro en el mismo par) y las salidas por riesgo: taker contra bookTicker, 0,05 %. Backend `demo`: MARKET en demo-fapi
   (`E7_BACKEND=demo E7_DEMO_KEY E7_DEMO_SECRET`). Funding real de `/fapi/v1/fundingRate`.
 - **Riesgo** (capa de ejecución): stop diario por miembro −2 % del capital total (apagado hasta el día UTC siguiente),
   stop diario de cartera −5 %, kill-switch a −25 % de equity o `touch var/KILL` (cierra todo y queda apagada).
@@ -21,10 +25,11 @@ sombra de `forward/7E_V1_daily.csv` y desvío). Si la sombra todavía no salió:
 
 ```
 PY=~/.cache/opentrading_round4/venv/bin/python
-$PY -m unittest test_e7_paper test_frozen
+$PY -m unittest discover -p 'test_*.py'
 cp com.opentrading.e7paper.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.opentrading.e7paper.plist
 tail -f var/e7.log
 ```
 
-Limitaciones v1: el backend sim es todo taker (F1 supone maker 0,0375 %/lado, así que su slippage real va a salir peor
-que lo supuesto; el post-only de `paper/f1` no se portó todavía). El tick tarda ~80 s por la descarga.
+Limitaciones: el backend `demo` sigue mandando MARKET también para F1 (post-only real en demo-fapi, pendiente antes
+del 7-dic). Las órdenes mixtas con F1 van taker (conservador para F1). El reporte diario trae `maker_fill_real` (F1,
+ponderado por nocional) contra `maker_fill_assumed` 0,91 y `fee_bp_real`. El tick tarda ~80 s por la descarga.
