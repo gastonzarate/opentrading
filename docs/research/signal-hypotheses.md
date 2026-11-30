@@ -1409,3 +1409,18 @@ Elegida: 2,54 ops/sem, 182 episodios, WF 730/182 Sharpe 0,61, placebo de tiempo 
 **Lectura.** Es seguimiento de tendencia de varias semanas: la corr. diaria con F1 (TSMOM, `out/daily_8_F1.csv`) es 0,62 y se parece a H15 (Donchian, ronda 4c, débil). Los niveles de 1 semana no pagan costos; solo funciona el de 4 semanas con 72 h, y la ganancia viene de pocos días de tendencia fuerte (sin los 10 mejores, pierde). 2025-26 negativo.
 
 **Veredicto: débil, no candidata.** SR IS 0,52 < 1, DSR 0,018 con N real y depende de ≤ 10 días. Gana en toro y está descorrelacionada de la 6, pero eso ya lo aporta F1 (en simulación como observación), con la que comparte el 62 % de la variación diaria. No suma una estrategia nueva.
+
+## Ronda 8K · rezago de alts frente a un impulso de BTC (15 m) → alcanzar (@quant, familia 49) — 2026-11-30 · 0 candidatas, refutada
+
+Pre-registro `research/round4_hf/PREREG_8K_altlag.md` (fddc062, antes de correr), runner `r8k_run.py`; resultados `out/results_8K.json`. |z| del retorno de 15 m de BTC ≥ k (σ de 30 días) y la alt se movió menos de la mitad de β·ΔBTC → alt en el sentido de BTC H h. ETH, SOL, BNB, XRP, DOGE; IS 2021-06-01 → 2026-05-31, N global 937 → 941.
+
+| k, H | trades IS | bruto/tr | neto/tr | SR IS |
+|---|---|---|---|---|
+| 3, 1 h | 1.896 | +0,06 % | −0,08 % | −0,69 |
+| 3, 2 h | 1.794 | +0,06 % | −0,08 % | −0,47 |
+| 4, 1 h | 880 | −0,00 % | −0,14 % | −0,69 |
+| **4, 2 h (elegida)** | 850 | +0,08 % | −0,06 % | −0,24 |
+
+Elegida: WF −0,46, placebo p 0,06, DSR 0,00, mitades −2,2 / −6,5 %, ±20 %: −0,07 / +0,07 %/trade neto, corr. 6 0,04. OOS 52 trades +0,22 %/trade.
+
+**Veredicto: refutada.** El hueco que deja la alt existe, pero se cierra con un bruto de 0,00-0,08 %/trade, muy por debajo de 3 × 0,14 %. A 15 m el ajuste BTC → alt ya lo hacen los arbitrajistas antes de que una entrada taker en la barra siguiente llegue.
