@@ -1207,3 +1207,25 @@ Pre-registro `research/round4_hf/PREREG_7U_vix.md` (commit 8e05fd4, antes de cor
 
 **Lectura.** 3 de las 4 variantes pierden en IS (bruto −0,12 % a −0,24 % por trade); la única positiva (k 2, 24 h) queda en +0,04 % neto con 56 episodios, se da vuelta al mover k ±20 % y no supera al placebo. El salto del VIX al cierre de EE. UU. ya está en el precio de BTC/ETH esa misma tarde (cripto cotiza a la vez), así que no queda deriva al día siguiente. Corr. diaria con la 6: −0,02.
 **Conclusión.** 0 candidatas. Cierra la familia 27. Con 7T y 7U, las series macro diarias (tasa a 2 años, VIX) no dejan deriva ejecutable en BTC/ETH.
+
+## Corrección del N (T-55) — 2026-11-30
+Inv #4 (8 reglas) y 7S/7T se anotaron en paralelo y el contador quedó con dos filas en 807. El valor real tras 7T e Inv #4 es 795 + 4 (7R) + 4 (7S) + 4 (7T) + 8 (Inv #4) = **815**; con 7U (que se pre-registró como 807 → 811) pasa a **819**, y con 7V a **823**. El DSR de Y1 (7T) era 0,0349 con 807 y da 0,0347 con 815; X1 (7U) da 0,0009 con 811 y con 819. 7R y 7S dan 0,000 con cualquier N. Ningún veredicto cambia.
+Numeración: T-55 llamó «27» a los deslistados y «28» a los tramos de apalancamiento, pero la familia 27 del log ya era el VIX (7U). Quedan como familia 28 (deslistados, 7V) y familia 29 (tramos).
+
+## Ronda 7V · anuncios de deslistado de Binance → corto en el perp (@quant, familia 28 = «27 deslistados» de T-55) — 2026-11-30 · 0 candidatas, 1 refutada
+Pre-registro `research/round4_hf/PREREG_7V_delist.md` (commit 8493527, antes de bajar precios). Datos: `r7v_fetch.py` (catálogo 161 «Delisting» de la web de anuncios de Binance, 447 artículos con hora de publicación; los títulos «Multiple» sin símbolos se resuelven con el `deliveryDate` de los perps SETTLING de `fapi/v1/exchangeInfo`; klines 1 h y funding de data.binance.vision). Código `r7v_run.py`, salida `out/results_7V.json`. Se excluyen los deslistados de pares BUSD y COIN-M (la moneda sigue cotizando en USDT-M). 67 anuncios de futuros y 82 de spot desde 2021, 152 símbolos con klines. Costo 0,14 % + funding real. N 819 → 823.
+
+| Variante | Trades IS (episodios) | ops/sem | Neto/trade | Sharpe diario | MaxDD |
+|---|---|---|---|---|---|
+| futuros, 24 h | 40 | 0,14 | +2,17 % | 0,23 | −73 % |
+| futuros, 72 h | 40 | 0,14 | +4,76 % | 0,45 | −73 % |
+| **spot, 24 h (elegida)** | 28 | 0,10 | +4,98 % | 0,71 | −21 % |
+| spot, 72 h | 28 | 0,10 | −4,19 % | −0,14 | −266 % |
+
+Elegida spot 24 h: DSR 0,047 con N 823 (0,75 con N de ronda 4); sin los 10 mejores episodios el neto pasa a **−3,42 %/trade**; placebo de tiempo p = 0,06 (Sharpe medio −0,01); ±20 % de H: 19 h Sharpe 1,13, 29 h Sharpe 0,16; costos ×2 casi igual (el costo es chico frente a movimientos de 5-30 %); mitades: 5 trades −1,95 % y 23 trades +6,48 %; corr. diaria con la 6: 0,00. OOS (desde 2026-06-01, abierto después de congelar `r7v_IS_frozen.json`): 9 trades, −3,33 %/trade, Sharpe −1,03.
+
+**Lectura.** El bruto es grande, pero lo hacen unos pocos derrumbes: sin los 10 mejores, las dos versiones pierden, y los cortos sufren subidas violentas (drawdown del 73 % en futuros y equity negativa en spot 72 h). Con 28-40 episodios no hay forma de llegar a 100 (lo decía el pre-registro). El placebo queda en p 0,06 y el OOS pierde. A eso se suma el riesgo de ejecución: estos perps pasan a reduce-only cerca del settlement y el spread es mucho mayor que 0,14 %.
+**Conclusión.** Refutada. Cierra la familia 28.
+
+## Familia 29 · cambios de tramos de apalancamiento y margen (T-55 «28») — descartada por diseño, N +0
+No se corre, por tres motivos. (1) No hay mecanismo con dirección: bajar el apalancamiento máximo de un tramo obliga a reducir por igual a largos y cortos grandes, y Binance lo avisa con días de anticipación, así que el ajuste se reparte en el tiempo. Para los 6 pares del encargo los tramos afectados empiezan en decenas de millones de USDT de nocional, unas pocas cuentas. (2) La única versión con flujo forzado de un solo lado son los anuncios «Delist and Update the Leverage & Margin Tiers», que ya están dentro de 7V. (3) No hay historia pública de los tramos: `leverageBracket` solo da los vigentes y con clave, y la lista de noticias de Binance (catálogo 49, 4.531 artículos) devuelve 429 después de unas 20 consultas. Sacar la hora efectiva y el sentido de cada cambio exigiría bajar y leer cientos de artículos para una idea sin dirección.
