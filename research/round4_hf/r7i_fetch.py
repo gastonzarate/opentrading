@@ -1,7 +1,7 @@
 """Ronda 7I (familia 11: margen de Bitfinex) — descarga de datos públicos gratuitos. @quant.
 
 - Posiciones de margen long/short 1 h: /v2/stats1/pos.size:1h:t<SYM>:<side>/hist (desde 2021-02-22).
-- Mercado de préstamo fUSD (y fUST) 1 h: /v2/funding/stats/<SYM>/hist (FRR, plazo medio, monto prestado/usado).
+- Mercado de préstamo fUSD 1 h: /v2/funding/stats/<SYM>/hist (FRR, plazo medio, monto prestado/usado).
 Salida: ~/.cache/opentrading_round4/r7i/{pos_<SYM>_<side>,fstat_<SYM>}.pkl y FETCH_EXIT.
 Reanudable: salta archivos ya escritos.
 """
@@ -14,7 +14,7 @@ import requests
 CACHE = os.path.expanduser("~/.cache/opentrading_round4/r7i")
 os.makedirs(CACHE, exist_ok=True)
 POS_SYMS = ("BTCUSD", "ETHUSD", "SOLUSD", "XRPUSD", "DOGE:USD")
-FUND_SYMS = ("fUSD", "fUST")
+FUND_SYMS = ("fUSD",)
 START_MS = int(pd.Timestamp("2021-01-01", tz="UTC").timestamp() * 1000)
 NOW_MS = int(time.time() * 1000)
 BASE = "https://api-pub.bitfinex.com/v2"
@@ -28,7 +28,7 @@ def _req(url, params):
             if r.status_code == 200:
                 return r.json()
             if r.status_code in (429, 500, 502, 503):
-                time.sleep(5 + 5 * attempt)
+                time.sleep(65)
                 continue
             print("http", r.status_code, url, params, r.text[:200], flush=True)
         except Exception as e:  # red
@@ -49,7 +49,7 @@ def pos(sym, side):
         if nxt <= start or len(js) < 2:
             break
         start = nxt
-        time.sleep(1.0)
+        time.sleep(5.0)
     df = pd.DataFrame(rows, columns=["ts", "size"]).drop_duplicates("ts")
     df["ts"] = pd.to_datetime(df["ts"], unit="ms", utc=True)
     return df.set_index("ts").sort_index()
@@ -67,7 +67,7 @@ def fstat(sym):
         if nxt >= end:
             break
         end = nxt
-        time.sleep(0.8)
+        time.sleep(4.0)
     df = pd.DataFrame([[r[0], r[3], r[4], r[7], r[8]] for r in rows],
                       columns=["ts", "frr", "avg_period", "amount", "amount_used"]).drop_duplicates("ts")
     df["ts"] = pd.to_datetime(df["ts"], unit="ms", utc=True)
