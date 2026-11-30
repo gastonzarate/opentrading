@@ -32,7 +32,7 @@ Variantes: k ∈ {2, 5} pb × H ∈ {1, 3} días → 4.
 **PM2 · Seguir la deriva de 5 días.** ΔE (5 días, misma reunión) ≤ −k → largo; ≥ +k → corto; salida al cierre de t+H.
 Variantes: k ∈ {5, 10} pb × H ∈ {3, 7} días → 4.
 
-**Total: 8 reglas → N vigente 759 → 767.**
+**Total: 8 reglas → N vigente 767 → 775** (corregido 04:16 UTC: @quant registró 7N en paralelo con 767; reglas sin cambio).
 Robustez que no suma: ±20 % de k de cada elegida; placebo de 200 permutaciones de los días de señal (misma cantidad y dirección, fechas al azar en IS).
 
 ## Techo de frecuencia (declarado antes de correr)
