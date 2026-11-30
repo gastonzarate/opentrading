@@ -1261,3 +1261,17 @@ Elegida: PnL IS −60 %, DD −70 %; placebo de tiempo p 0,30 (media −0,67); W
 
 ## Familia 32 · avisos de advertencia (Upbit «거래 유의», etiqueta de monitoreo de Binance) — descartada por diseño, N +0
 El historial público de Upbit (828 avisos de la categoría trade) tiene 63 designaciones «거래 유의 종목 지정» nuevas en IS y 47 «유의 촉구» desde 2022-05, menos aún con perp USDT-M; la etiqueta de monitoreo de Binance sale en lotes (< 30 días de lote). No llega a 100 episodios independientes y, como 7V/7W, ganaría con pocos derrumbes grandes (filtro de T-56). Sin correr.
+
+## Ronda 7Y · capitulación o squeeze de mercado entero (@quant, familia 33) — 2026-11-30 · 0 candidatas, 1 refutada
+Pre-registro `research/round4_hf/PREREG_7Y_breadth.md` (commit 158af2d, antes de correr). Código `r7y_run.py` (marco de `r7x_run.py`), salida `out/results_7Y.json`, `out/r7y_IS_frozen.json`. 6 pares, 1 h, IS 2021-06-01 → 2026-05-31, costo 0,14 % + funding real. Regla: z = ret 1 h / σ de 168 barras previas; si ≥ 5 de 6 pares tienen z ≤ −k, largo en los 6; si ≥ 5 tienen z ≥ +k, corto en los 6; salida a H h. N 851 → 855.
+
+| Variante (k, H) | Trades IS | Bruto/trade | Neto/trade | Sharpe diario |
+|---|---|---|---|---|
+| (2, 6 h) | 4.356 | −0,03 % | −0,17 % | −0,80 |
+| (2, 24 h) | 3.186 | −0,06 % | −0,20 % | −0,53 |
+| (3, 6 h) | 1.386 | −0,14 % | −0,28 % | −0,62 |
+| **(3, 24 h)** elegida | 1.182 (197 episodios) | +0,15 % | +0,00 % | 0,01 |
+
+Elegida: PnL IS +0,8 %, DD −49 %; placebo de tiempo p 0,40 (media −0,10); WF 730/182 −0,48; ±20 %: −0,67 / −0,03; costos ×2 −27 %; mitades +4,8 % / −4,1 %; toro −9,2 %, oso +10,0 %; sin los 10 mejores días −103 %; DSR (N 855) 0,00; corr. diaria con la 6 0,04. Por lado (informativo, no es variante): largos tras caída conjunta 810 trades, neto +0,26 %; cortos tras subida conjunta 372 trades, neto −0,56 %. OOS (abierto después de congelar): 192 trades, bruto −0,91 %, neto −1,05 %, Sharpe −3,04.
+
+**Conclusión.** Refutada. La simultaneidad no agrega nada a la reversión por par de H1: 3 de 4 variantes tienen bruto negativo y la elegida queda en el costo, sin placebo ni WF. El lado largo positivo en IS no se convierte en variante nueva (sería elegirlo después de ver el resultado) y el OOS lo contradice. Cierra la familia 33. Sigue la 34 (8-K de Strategy en EDGAR).
