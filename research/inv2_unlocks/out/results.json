@@ -1,0 +1,481 @@
+{
+ "n_vigente": 739,
+ "events_total": 2196,
+ "tokens_with_perp": 194,
+ "events_by_size": {
+  ">=0.01": 966,
+  ">=0.03": 421
+ },
+ "hyp": {
+  "U1": {
+   "variants": [
+    {
+     "p": [
+      0.01,
+      3
+     ],
+     "is": {
+      "start": "2020-07-21",
+      "ops": 608,
+      "ops_week": 1.99,
+      "pnl_pct": 79.14,
+      "sharpe": 0.57,
+      "maxdd_pct": -41.0,
+      "funding_pct": -24.06,
+      "cost_pct": -39.17
+     }
+    },
+    {
+     "p": [
+      0.01,
+      7
+     ],
+     "is": {
+      "start": "2020-07-17",
+      "ops": 606,
+      "ops_week": 1.98,
+      "pnl_pct": 179.26,
+      "sharpe": 0.821,
+      "maxdd_pct": -57.52,
+      "funding_pct": -41.3,
+      "cost_pct": -36.88
+     }
+    },
+    {
+     "p": [
+      0.03,
+      3
+     ],
+     "is": {
+      "start": "2020-07-21",
+      "ops": 245,
+      "ops_week": 0.8,
+      "pnl_pct": 34.7,
+      "sharpe": 0.324,
+      "maxdd_pct": -40.46,
+      "funding_pct": -20.32,
+      "cost_pct": -16.24
+     }
+    },
+    {
+     "p": [
+      0.03,
+      7
+     ],
+     "is": {
+      "start": "2020-07-17",
+      "ops": 246,
+      "ops_week": 0.8,
+      "pnl_pct": 87.52,
+      "sharpe": 0.566,
+      "maxdd_pct": -50.36,
+      "funding_pct": -37.35,
+      "cost_pct": -16.32
+     }
+    }
+   ],
+   "chosen": [
+    0.01,
+    7
+   ],
+   "is": {
+    "start": "2020-07-17",
+    "ops": 606,
+    "ops_week": 1.98,
+    "pnl_pct": 179.26,
+    "sharpe": 0.821,
+    "maxdd_pct": -57.52,
+    "funding_pct": -41.3,
+    "cost_pct": -36.88
+   },
+   "oos": {
+    "start": "2026-06-02",
+    "ops": 81,
+    "ops_week": 3.73,
+    "pnl_pct": 26.52,
+    "sharpe": 1.136,
+    "maxdd_pct": -21.03,
+    "funding_pct": -6.54,
+    "cost_pct": -4.23
+   },
+   "wf": {
+    "start": "2023-01-03",
+    "ops": 412,
+    "ops_week": 2.06,
+    "pnl_pct": 122.04,
+    "sharpe": 0.866,
+    "maxdd_pct": -46.54,
+    "funding_pct": -29.66,
+    "cost_pct": -25.68
+   },
+   "wf_segs": [
+    {
+     "start": "2023-01-01",
+     "variant": 0
+    },
+    {
+     "start": "2023-07-02",
+     "variant": 1
+    },
+    {
+     "start": "2023-12-31",
+     "variant": 1
+    },
+    {
+     "start": "2024-06-30",
+     "variant": 3
+    },
+    {
+     "start": "2024-12-29",
+     "variant": 3
+    },
+    {
+     "start": "2025-06-29",
+     "variant": 3
+    },
+    {
+     "start": "2025-12-28",
+     "variant": 2
+    },
+    {
+     "start": "2026-06-28",
+     "variant": 0
+    }
+   ],
+   "x2_is": {
+    "start": "2020-07-17",
+    "ops": 606,
+    "ops_week": 1.98,
+    "pnl_pct": 142.38,
+    "sharpe": 0.652,
+    "maxdd_pct": -61.9,
+    "funding_pct": -41.3,
+    "cost_pct": -73.77
+   },
+   "pm20_is_sharpe": [
+    0.923,
+    0.689
+   ],
+   "placebo": {
+    "real_mean_pct": 1.725,
+    "placebo_mean_pct": 0.598,
+    "p_value": 0.01
+   },
+   "dsr_v2": 0.086
+  },
+  "U2": {
+   "variants": [
+    {
+     "p": [
+      0.01,
+      3
+     ],
+     "is": {
+      "start": "2020-07-24",
+      "ops": 605,
+      "ops_week": 1.98,
+      "pnl_pct": -79.51,
+      "sharpe": -0.576,
+      "maxdd_pct": -76.86,
+      "funding_pct": 14.72,
+      "cost_pct": -38.95
+     }
+    },
+    {
+     "p": [
+      0.01,
+      7
+     ],
+     "is": {
+      "start": "2020-07-24",
+      "ops": 605,
+      "ops_week": 1.98,
+      "pnl_pct": -107.35,
+      "sharpe": -0.484,
+      "maxdd_pct": -89.58,
+      "funding_pct": 35.31,
+      "cost_pct": -36.83
+     }
+    },
+    {
+     "p": [
+      0.03,
+      3
+     ],
+     "is": {
+      "start": "2020-07-24",
+      "ops": 242,
+      "ops_week": 0.79,
+      "pnl_pct": -10.21,
+      "sharpe": -0.114,
+      "maxdd_pct": -49.63,
+      "funding_pct": 11.7,
+      "cost_pct": -16.02
+     }
+    },
+    {
+     "p": [
+      0.03,
+      7
+     ],
+     "is": {
+      "start": "2020-07-24",
+      "ops": 242,
+      "ops_week": 0.79,
+      "pnl_pct": -11.45,
+      "sharpe": -0.08,
+      "maxdd_pct": -68.88,
+      "funding_pct": 32.12,
+      "cost_pct": -16.0
+     }
+    }
+   ],
+   "chosen": [
+    0.03,
+    7
+   ],
+   "is": {
+    "start": "2020-07-24",
+    "ops": 242,
+    "ops_week": 0.79,
+    "pnl_pct": -11.45,
+    "sharpe": -0.08,
+    "maxdd_pct": -68.88,
+    "funding_pct": 32.12,
+    "cost_pct": -16.0
+   },
+   "oos": {
+    "start": "2026-06-01",
+    "ops": 31,
+    "ops_week": 1.42,
+    "pnl_pct": 30.34,
+    "sharpe": 1.725,
+    "maxdd_pct": -20.79,
+    "funding_pct": 1.53,
+    "cost_pct": -1.87
+   },
+   "wf": {
+    "start": "2023-01-06",
+    "ops": 356,
+    "ops_week": 1.79,
+    "pnl_pct": -85.17,
+    "sharpe": -0.636,
+    "maxdd_pct": -83.53,
+    "funding_pct": 20.71,
+    "cost_pct": -22.95
+   },
+   "wf_segs": [
+    {
+     "start": "2023-01-01",
+     "variant": 2
+    },
+    {
+     "start": "2023-07-02",
+     "variant": 3
+    },
+    {
+     "start": "2023-12-31",
+     "variant": 3
+    },
+    {
+     "start": "2024-06-30",
+     "variant": 3
+    },
+    {
+     "start": "2024-12-29",
+     "variant": 1
+    },
+    {
+     "start": "2025-06-29",
+     "variant": 1
+    },
+    {
+     "start": "2025-12-28",
+     "variant": 2
+    },
+    {
+     "start": "2026-06-28",
+     "variant": 3
+    }
+   ],
+   "x2_is": {
+    "start": "2020-07-24",
+    "ops": 242,
+    "ops_week": 0.79,
+    "pnl_pct": -27.45,
+    "sharpe": -0.191,
+    "maxdd_pct": -71.42,
+    "funding_pct": 32.12,
+    "cost_pct": -32.0
+   },
+   "pm20_is_sharpe": [
+    -0.23,
+    0.216
+   ],
+   "placebo": {
+    "real_mean_pct": -0.256,
+    "placebo_mean_pct": -1.242,
+    "p_value": 0.12
+   },
+   "dsr_v2": 0.0
+  },
+  "U3": {
+   "variants": [
+    {
+     "p": [
+      30,
+      3
+     ],
+     "is": {
+      "start": "2020-08-18",
+      "ops": 814,
+      "ops_week": 2.7,
+      "pnl_pct": 57.86,
+      "sharpe": 0.438,
+      "maxdd_pct": -34.07,
+      "funding_pct": -25.44,
+      "cost_pct": -3.52
+     }
+    },
+    {
+     "p": [
+      30,
+      5
+     ],
+     "is": {
+      "start": "2020-08-18",
+      "ops": 772,
+      "ops_week": 2.56,
+      "pnl_pct": 117.37,
+      "sharpe": 0.665,
+      "maxdd_pct": -37.94,
+      "funding_pct": -25.99,
+      "cost_pct": -5.1
+     }
+    },
+    {
+     "p": [
+      90,
+      3
+     ],
+     "is": {
+      "start": "2020-08-18",
+      "ops": 709,
+      "ops_week": 2.35,
+      "pnl_pct": 39.86,
+      "sharpe": 0.294,
+      "maxdd_pct": -43.78,
+      "funding_pct": -25.51,
+      "cost_pct": -2.64
+     }
+    },
+    {
+     "p": [
+      90,
+      5
+     ],
+     "is": {
+      "start": "2020-08-18",
+      "ops": 560,
+      "ops_week": 1.86,
+      "pnl_pct": 136.86,
+      "sharpe": 0.749,
+      "maxdd_pct": -50.39,
+      "funding_pct": -31.24,
+      "cost_pct": -3.33
+     }
+    }
+   ],
+   "chosen": [
+    90,
+    5
+   ],
+   "is": {
+    "start": "2020-08-18",
+    "ops": 560,
+    "ops_week": 1.86,
+    "pnl_pct": 136.86,
+    "sharpe": 0.749,
+    "maxdd_pct": -50.39,
+    "funding_pct": -31.24,
+    "cost_pct": -3.33
+   },
+   "oos": {
+    "start": "2026-06-02",
+    "ops": 132,
+    "ops_week": 6.08,
+    "pnl_pct": 20.41,
+    "sharpe": 2.464,
+    "maxdd_pct": -10.07,
+    "funding_pct": -4.67,
+    "cost_pct": -0.59
+   },
+   "wf": {
+    "start": "2023-01-03",
+    "ops": 625,
+    "ops_week": 3.13,
+    "pnl_pct": 32.07,
+    "sharpe": 0.441,
+    "maxdd_pct": -29.35,
+    "funding_pct": -22.15,
+    "cost_pct": -2.88
+   },
+   "wf_segs": [
+    {
+     "start": "2023-01-01",
+     "variant": 3
+    },
+    {
+     "start": "2023-07-02",
+     "variant": 1
+    },
+    {
+     "start": "2023-12-31",
+     "variant": 1
+    },
+    {
+     "start": "2024-06-30",
+     "variant": 3
+    },
+    {
+     "start": "2024-12-29",
+     "variant": 3
+    },
+    {
+     "start": "2025-06-29",
+     "variant": 3
+    },
+    {
+     "start": "2025-12-28",
+     "variant": 3
+    },
+    {
+     "start": "2026-06-28",
+     "variant": 1
+    }
+   ],
+   "x2_is": {
+    "start": "2020-08-18",
+    "ops": 560,
+    "ops_week": 1.86,
+    "pnl_pct": 133.52,
+    "sharpe": 0.731,
+    "maxdd_pct": -50.44,
+    "funding_pct": -31.24,
+    "cost_pct": -6.67
+   },
+   "pm20_is_sharpe": [
+    0.378,
+    0.663
+   ],
+   "placebo": {
+    "real_is_sharpe": 0.712,
+    "perm_mean_sharpe": -0.196,
+    "p_value": 0.033,
+    "reps": 30
+   },
+   "dsr_v2": 0.0115
+  }
+ },
+ "sr_std_ann": 0.5
+}
