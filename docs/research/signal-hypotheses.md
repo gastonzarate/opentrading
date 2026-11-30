@@ -1149,3 +1149,15 @@ Familia 19 (prima USDC de Binance) descartada sin correr: log(1/USDCUSDT) correl
 
 **Lectura.** Las dos ganan en IS por encima del placebo de tiempo (p 0,02) y A1 gana en mercado alcista, pero ninguna pasa §2: DSR ≤ 0,03 con N 791, neto < 0,42 %/trade, y sin los 10 mejores días el IS queda negativo en las dos (regla de T-53: no pasan de débil). A1 es frágil (k ×1,2 → SR 0,06; WF 0,10) y A2 pierde en la segunda mitad (skew 5,1: vive de pocos días). El OOS sellado pierde en las dos.
 **Conclusión.** 0 candidatas. Cierra la familia 20. No se suman a la cartera 7E (selección a posteriori, mismo criterio que P3 y M2).
+
+## Ronda 7Q · ruptura tras compresión de volatilidad, 4 h (@quant, familia 21, T-53) — 2026-11-30 · 0 candidatas §5.1, 1 refutada
+Pre-registro `research/round4_hf/PREREG_7Q_compression.md` (commit d1150c4, antes de correr). Código `r7q_run.py`; resultados `out/results_7Q.json`, `out/r7q_IS_frozen.json`.
+Compresión = rango de 24 h ≤ cuantil q de los 60 días previos; caja válida 6 barras; ruptura del techo/piso al cierre de 4 h. IS 2021-06-01 → 2026-05-31.
+**N nuevo = 4 → N global 795.** Corrección de código antes de ver resultados: variable de ruta mal renombrada (NameError al cargar), sin cambio de reglas.
+
+| hip | elegida (q, H) | trades IS | episodios IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 795 | costos×2 | mitades | ±20 % (SR 0,8 · 1,2) | placebo p | bull/bear | sin 10 mejores días | corr 6 | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| V1 · seguir ruptura de rango comprimido | 0,10, 24 h | 2.109 | 1.110 | 8,09 | +0,13 % | −0,02 % | −0,08 | −0,55 | 0,00 | −56,3 % | −16,1 / +8,9 % | 0,44 · −0,07 | 0,10 | −1,7 / −5,4 % | −67,9 % | 0,08 | 200, −0,36 %, −1,77 | refutada |
+
+**Lectura.** Las 4 variantes pierden en IS (bruto entre −0,01 % y +0,13 % por trade): la ruptura de un rango comprimido no corre lo suficiente para pagar 0,14 %. El SR 0,44 de q ×0,8 es un control, no cambia el veredicto (WF −0,55, OOS −0,36 %/trade).
+**Conclusión.** 0 candidatas. Cierra la familia 21.

@@ -31,7 +31,7 @@ def load():
     raw = L.load()
     D = {"funding": raw["funding"], "h1": {}, "ok": list(L.PAIRS), "F": {}}
     for s in L.PAIRS:
-        X = pd.read_parquet(os.path.join(R7P, f"{s}_1h.parquet")).asfreq("1h").ffill()
+        X = pd.read_parquet(os.path.join(R7Q, f"{s}_1h.parquet")).asfreq("1h").ffill()
         X = X.resample("4h", label="left", closed="left").agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna()
         D["h1"][s] = X  # barras de 4 h (nombre heredado)
         hi6, lo6 = X["high"].rolling(6).max(), X["low"].rolling(6).min()
