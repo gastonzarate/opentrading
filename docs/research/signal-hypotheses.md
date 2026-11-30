@@ -1229,3 +1229,18 @@ Elegida spot 24 h: DSR 0,047 con N 823 (0,75 con N de ronda 4); sin los 10 mejor
 
 ## Familia 29 · cambios de tramos de apalancamiento y margen (T-55 «28») — descartada por diseño, N +0
 No se corre, por tres motivos. (1) No hay mecanismo con dirección: bajar el apalancamiento máximo de un tramo obliga a reducir por igual a largos y cortos grandes, y Binance lo avisa con días de anticipación, así que el ajuste se reparte en el tiempo. Para los 6 pares del encargo los tramos afectados empiezan en decenas de millones de USDT de nocional, unas pocas cuentas. (2) La única versión con flujo forzado de un solo lado son los anuncios «Delist and Update the Leverage & Margin Tiers», que ya están dentro de 7V. (3) No hay historia pública de los tramos: `leverageBracket` solo da los vigentes y con clave, y la lista de noticias de Binance (catálogo 49, 4.531 artículos) devuelve 429 después de unas 20 consultas. Sacar la hora efectiva y el sentido de cada cambio exigiría bajar y leer cientos de artículos para una idea sin dirección.
+
+## Ronda 7W · listados spot (Upbit KRW y Binance) de monedas que ya tienen perp USDT-M (@quant, familia 30) — 2026-11-30 · 0 candidatas, 1 débil (no candidata), 3 refutadas
+Pre-registro `research/round4_hf/PREREG_7W_spotlist.md` (commit 8cc3f68, antes de bajar precios). Datos: `r7w_fetch_upbit.py` (828 avisos de la categoría «거래» de `api-manager.upbit.com`, con `first_listed_at`; el historial público empieza en 2022-01), `r7w_fetch_binance.py` (catálogo 48, 2.305 artículos), `r7w_fetch.py` (eventos + klines 1 h y funding de data.binance.vision). Código `r7w_run.py`, salida `out/results_7W.json`. 187 avisos KRW de Upbit y 168 «Binance Will List» desde 2021; con perp cotizando 24 h antes del aviso quedan **97 episodios Upbit y 24 Binance** en IS. Entrada en la barra 1 h siguiente al aviso, salida a 24 h, costo 0,14 % + funding real. N 823 → 827.
+
+| Variante (IS 2021-01 → 2026-05) | Trades | Neto/trade | Sharpe diario | PnL | MaxDD |
+|---|---|---|---|---|---|
+| Upbit, revertir (corto) | 97 | −5,57 % | −0,76 | −99 % | −99 % |
+| **Upbit, seguir (largo)** | 97 | **+5,29 %** | **0,72** | +406 % | −44 % |
+| Binance, revertir | 24 | −1,00 % | −0,07 | −40 % | −64 % |
+| Binance, seguir | 24 | +0,72 % | 0,05 | −13 % | −43 % |
+
+Elegida Upbit-seguir: DSR **0,028** con N 827 (0,79 con N de ronda 4); sin los 10 mejores episodios el neto pasa a **−2,86 %/trade** (gana con pocos saltos de 50-200 %, acierta 43 %); placebo de tiempo p = 0,02 (Sharpe medio −0,02); ±20 % de H: 19 h Sharpe 0,76, 29 h 0,77; costos ×2: 0,71; mitades: 7 trades −0,22 % y 90 trades +5,72 % (casi todo es 2024-2026); WF 730/182 eligiendo entre las 4: Sharpe −0,69, PnL −88 %, alterna de variante en casi cada ventana; corr. diaria con la 6: 0,00. OOS (desde 2026-06-01, abierto después de congelar `r7w_IS_frozen.json`): 21 trades (0,81 ops/sem), −0,50 %/trade, Sharpe −0,20, DD −22 %.
+
+**Lectura.** Hay una deriva alcista real en las 24 h siguientes a un aviso de listado KRW en Upbit (placebo p = 0,02), pero la media la hacen unas pocas monedas que siguen subiendo después del salto inicial; la mediana pierde. Con 97 episodios no llega a los 100 de CRITERIO §2, el DSR es 0,03, el walk-forward pierde y el OOS es negativo. Binance no tiene episodios suficientes (la mayoría de sus listados spot llegan antes que el perp).
+**Conclusión.** Upbit-seguir: **débil** por la regla pre-registrada (IS > 0 y placebo p ≤ 0,05), no candidata (falla §2, WF y OOS). Las otras 3: refutadas. Cierra la familia 30.
