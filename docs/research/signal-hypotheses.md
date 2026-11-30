@@ -1352,3 +1352,10 @@ Pre-registro `research/round4_hf/PREREG_8F_liqs.md` (1690aa8, antes de bajar dat
 Elegida V1: WF 730/182 (desde 2025-01-19, eligió V1 en los 3 tramos) Sharpe 0,78, 71 trades; placebo de tiempo p 0,14 (media 0,03); DSR (N 897) 0,015, con N de la ronda (4) 0,74; asimetría 12 y curtosis 259; **sin los 10 mejores días −8,8 %**; ±20 %: k 1,6 → 294 trades, +0,42 %/trade, Sharpe 0,61; k 2,4 → 36 trades, +1,90 %; costos ×2 +15,0 %; mitades +9,6 / +8,2 %; toro +4,5 % / oso +13,3 %; corr. con la 6 −0,01. OOS (abierto tras `r8f_IS_frozen.json`): 36 trades, −0,94 %/trade, Sharpe −1,10, DD −10,1 %.
 
 **Conclusión.** Refutada. El neto medio por trade pasa el umbral de 3× costo, pero sale de unos pocos días de rebote tras cascadas grandes: sin los 10 mejores días el IS pierde, el placebo no la separa del azar (p 0,14), el DSR con N real es 0,015 y en el OOS pierde 0,94 % por trade. Gana sobre todo con BTC bajo la SMA200, igual que la 6.
+
+## Ronda 8G · picos de noticias por moneda (GDELT) → perp USDT-M (@quant, familia 26, T-70) — 2026-11-30 · sin datos
+
+Pre-registro `research/round4_hf/PREREG_8G_gdelt.md` (87a3a06, antes de bajar datos); 8 variantes declaradas (k {2,5; 4} × H {4; 24} × continuación/reversión). Condición de datos: > 20 % de horas faltantes desde 2023-06-01 en 4 pares o más = sin datos. Resultado: GDELT DOC 2.0 devolvió HTTP 429 de forma sostenida; en ~5,5 h el fetch (`r8g_fetch.py`, 1 consulta/30 s y backoff hasta 600 s) bajó 2 ventanas de BTC de 2022-10 y cortó tras 12 intentos. Falta el 100 % de las horas desde 2023-06 en los 6 pares. No se escribió runner ni se miró ningún retorno. **N nuevo = 0 → N global 897.**
+
+**Conclusión.** Sin datos. La familia 26 con hora exacta por moneda necesita una fuente horaria con acceso estable: BigQuery de GDELT (cuenta de Google Cloud, consulta sobre GKG con filtro por palabra clave) o un plan de noticias pago. Con la API gratuita no se puede bajar la serie.
+

@@ -26,3 +26,6 @@ IS hasta 2026-05-31; OOS desde 2026-06-01 sellado hasta escribir `out/r8g_IS_fro
 
 ## Nota de datos (2026-11-30 ~16:00, antes de bajar series; no mira retornos)
 Comprobado con una consulta: GDELT da `date_resolution: hour` para una ventana de 6 días de 2023-03 (144 horas); con 30 días pasa a diaria. Se mantienen ventanas de < 7 días. El límite real es 1 consulta cada 30 s (dato de @investigacion), no 5 s: el fetch espera 30 s. La descarga diaria parcial de @investigacion (research/data_handoff/gdelt_inv26b/) no se usa en 8G: es diaria y no hay pre-registro diario.
+
+## Resultado de la condición de datos (2026-11-30 18:05, sin mirar retornos)
+**Sin datos, N +0.** Desde ~12:30 hasta 18:00 el fetch obtuvo 2 ventanas de 7 días (solo BTC, 2022-10-01 → 2022-10-14, 336 horas); el resto fueron respuestas HTTP 429 con backoff de 90 → 600 s hasta agotar 12 intentos. Una prueba manual a las 18:02 sigue dando 429. Faltan el 100 % de las horas desde 2023-06-01 en los 6 pares (el umbral era > 20 % en 4 pares). Con el límite documentado (1 consulta/30 s) la serie completa son ~1.290 consultas, unas 11 h sin cortes; al ritmo observado no termina. La alternativa sin cuenta (archivos GKG crudos de 15 min) son ~140.000 archivos y varios TB, fuera de escala; BigQuery pide cuenta. No se escribió `r8g_run.py` ni se miró ningún retorno.
