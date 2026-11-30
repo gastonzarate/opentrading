@@ -1280,3 +1280,17 @@ Elegida: PnL IS +0,8 %, DD −49 %; placebo de tiempo p 0,40 (media −0,10); WF
 Código `research/round4_hf/r8a_fetch.py`: baja `data.sec.gov/submissions` de CIK 1050446 y el documento principal de cada 8-K desde 2020-08-01 (240), y marca los que reportan BTC comprado en la semana (texto «acquired/purchased … bitcoin» o la tabla «BTC Acquired/Purchased»). `acceptanceDateTime` está en UTC (los 8-K del lunes salen 12:00-13:00 UTC = 8:00 ET).
 Resultado del conteo, antes de mirar precios: 99 8-K de compra en IS (hasta 2026-05-31) y 12 en OOS; por año 2020: 3, 2021: 13, 2022: 5, 2023: 6, 2024: 14, 2025: 41, 2026 (IS): 17.
 **Motivo del descarte.** No llega a los 100 episodios independientes del filtro de T-53/T-54, y 58 de los 99 caen en 18 meses (2024-11 → 2026-05), un solo régimen de BTC alcista con emisión ATM casi semanal: cualquier resultado sería de ese tramo (el mismo modo de falla que 7P/7T/7W). Además, desde 2024-11 el 8-K sale a hora fija el lunes y reporta compras ya ejecutadas entre el lunes y el domingo previos, así que el flujo forzado ya pasó por el precio antes de la señal; lo que queda es solo el efecto anuncio, con prior bajo. No se corrió ningún backtest ni se miraron precios alrededor de los 8-K.
+
+## Ronda 8B · desarme del carry en yenes → corto BTC/ETH (@quant, familia 35) — 2026-11-30 · 0 candidatas, 1 débil no candidata
+Pre-registro `research/round4_hf/PREREG_8B_yencarry.md` (commit 1e92f46, antes de correr). Datos `r8b_fetch.py` (USDJPY BID 1 h de Dukascopy, 2020-01 → 2026-10-30; 7 meses fallaron en la primera descarga, entre ellos 2024-08, y se rebajaron antes de correr: 82 meses completos, 42.615 velas). Código `r8b_run.py`, salida `out/results_8B.json`, `out/r8b_IS_frozen.json`. BTCUSDT y ETHUSDT 1 h, IS 2021-06-01 → 2026-05-31, costo 0,14 % + funding real. Regla: z = log-ret 1 h de USDJPY / σ de 168 velas de FX previas; si z ≤ −k (el yen se aprecia), corto en la apertura de la barra siguiente, salida a H h. N 855 → 859 en el pre-registro; DSR calculado con el N vigente al correr (867).
+
+| Variante (k, H) | Trades IS | Bruto/trade | Neto/trade | Sharpe diario |
+|---|---|---|---|---|
+| (2, 6 h) | 1.350 | +0,10 % | −0,04 % | −0,21 |
+| (2, 24 h) | 968 | +0,07 % | −0,05 % | −0,15 |
+| **(3, 6 h)** elegida | 554 (225 episodios) | +0,20 % | +0,06 % | 0,24 |
+| (3, 24 h) | 468 | +0,14 % | +0,02 % | 0,04 |
+
+Elegida: PnL IS +17,8 %, DD −22 %, 2,1 ops/sem; placebo de tiempo p 0,00 (media −0,71); WF 730/182 −0,09 (−8,9 %); ±20 %: 0,03 / −0,17; costos ×2 −21 %; mitades +4,7 % / +13,1 %; toro +14,6 %, oso +3,3 %; sin los 10 mejores días −41,5 %; DSR (N 867) 0,003 (N de la ronda 0,30); corr. diaria con la 6 0,05. OOS (abierto después de congelar; FX hasta 2026-10-30): 68 trades, bruto −0,19 %, neto −0,33 %, Sharpe −1,63.
+
+**Conclusión.** Débil, no candidata. Cumple «IS > 0 y placebo p ≤ 0,05», pero el placebo es poco exigente acá: cortos en horas al azar pierden en un IS alcista (media −0,71), así que p 0,00 solo dice que es mejor que estar corto a ciegas. Falla todos los filtros de edge: bruto 0,20 % < 0,4 %, WF negativo, sin los 10 mejores días −41 %, +20 % de k y H negativo y OOS negativo. El resultado depende de pocos días de pánico (agosto 2024). Cierra la familia 35 y la ronda 14 (33-35): 0 candidatas.

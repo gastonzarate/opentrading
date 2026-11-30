@@ -9,7 +9,7 @@ rows = []
 for m in pd.period_range("2020-01", pd.Timestamp.now().strftime("%Y-%m"), freq="M"):
     u = "https://datafeed.dukascopy.com/datafeed/USDJPY/%d/%02d/BID_candles_hour_1.bi5" % (m.year, m.month - 1)
     b = b""
-    for a in range(4):
+    for a in range(8):  # Dukascopy corta pedidos seguidos: 7 meses fallaron con 4 intentos
         try:
             b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read(); break
         except Exception:
@@ -22,7 +22,7 @@ for m in pd.period_range("2020-01", pd.Timestamp.now().strftime("%Y-%m"), freq="
         s, o, c, lo, hi, v = struct.unpack(">5if", raw[i * 24:(i + 1) * 24])
         if v > 0:
             rows.append((t0 + pd.Timedelta(seconds=s), o / 1000, hi / 1000, lo / 1000, c / 1000, v))
-    time.sleep(0.3)
+    time.sleep(1.0)
 df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "vol"]).set_index("t").sort_index()
 df.to_parquet(os.path.join(C, "usdjpy_1h.parquet"))
 print(len(df), df.index[0], df.index[-1])
