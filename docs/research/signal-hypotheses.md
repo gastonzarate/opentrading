@@ -668,6 +668,30 @@ estrategias nuevas.
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
 
+## 4s. Familia Inv #9 (familia Investigación 10) · Releases de nodo en GitHub → largo en el perp cubierto con β·BTC (mayores y menores) — 2026-11-30
+
+Pre-registro: `research/inv9_releases/PREREG_INV9_releases.md` (commit e4c1326), escrito tras contar sólo fechas y clases
+(`fetch_releases.py`, `out_count.json`: 1.072 días con release mayor y 1.950 con menor en IS, perp vivo). Datos: GitHub
+Releases (`published_at`, sin drafts ni prereleases) de los 47 repos de Inv #8; cierres diarios y funding de los perps.
+Regla: entrada al cierre del día UTC de la release, largo 1 en el perp y corto β·BTC (β 90 d, [0, 3]), salida a H días, sin
+solapamiento por token. «Mayor» = versión x.y.0; «menor» = parche. 0,14 % RT por pata + funding real de las dos patas. 4
+variantes (N 873 → 877), DSR con N 877. Resultados: `research/inv9_releases/out/results_INV9.json`.
+
+| Variante | Trades IS | Bruto/trade | Neto/trade | SR IS | Placebo p (media placebo) | Sin top-10 | ×2 costos | Mitades IS (suma diaria) | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mayor H 10 (elegida por SR IS) | 878 | +0,06 % | −0,20 % | 0,10 | 0,265 (−0,50 %) | −1,04 % | −0,51 % | +78 % / −32 % | 2,7 | ❌ refutada |
+| Mayor H 3 | 1.021 | +0,10 % | −0,19 % | −0,31 | 0,26 (−0,34 %) | −0,58 % | −0,50 % | +14 % / −122 % | 3,1 | ❌ refutada |
+| Menor H 3 | 1.735 | +0,21 % | −0,08 % | −0,38 | 0,105 (−0,31 %) | −0,36 % | −0,39 % | −75 % / −90 % | 5,2 | ❌ refutada |
+| Menor H 10 | 1.350 | −0,33 % | −0,57 % | −0,25 | 0,665 (−0,41 %) | −1,18 % | −0,88 % | +27 % / −126 % | 4,1 | ❌ refutada |
+
+- Las 4 pierden neto en IS y ninguna llega al filtro de bruto ≥ 0,4 %/trade. WF 730/182 −1,17 (−266 % sumado); DSR 0,0001.
+- El placebo (mismos tokens, días al azar) pierde −0,3 a −0,5 %/trade: un alt largo cubierto con β·BTC pierde en general en
+  2020-2026. Las releases quedan algo por encima de esa base (p 0,10-0,27), pero sin significancia y con neto negativo.
+- OOS sellado (sólo mayor H 10): 79 trades, neto +1,19 %/trade (bruto +1,38 %). Con IS negativo, WF negativo y la 2.ª mitad
+  del IS en −32 % no cambia el veredicto; se anota como dato.
+- 0 candidatas. Familia 10 cerrada. Cola de Investigación vacía: propuestas 12-14 en busqueda-continua.md (12 descartada por
+  diseño: 81 cambios de intervalo de funding en IS; sigue la 13, listados en Coinbase).
+
 ## 4r. Familia Inv #8 · Actividad de desarrollo en GitHub (aterrizajes y autores en la rama por default) → sección cruzada semanal larga/corta (D1-D2) — 2026-11-30
 
 Pre-registro: `research/inv8_github/PREREG_INV8_github.md` (commit e1e01bd, con los 48 repos fijados en `repos.json` antes de
