@@ -848,3 +848,26 @@ Resultados: `research/inv18_stbl/out/results.json` (runner `run_inv18_stbl.py`, 
 - Las cuatro ganan en 2025-26 (+17 a +33 %) y pierden antes de 2025; el OOS vuelve a perder. Leído como régimen, no como edge.
 - 1 rebalanceo por semana con 7-11 patas: aunque pasara, sumaría ~1 op/semana.
 - 0 candidatas. Familias 19 y 20 quedan en la cola de Investigación con su conteo.
+
+### B1-B2 · Demanda de préstamo on-chain por token (familia 19, PREREG_INV19_aave.md commit 17aefdf, N 897 → 901, DSR con N 901)
+
+z del Δ7d del apyBase de depósito (tasa de préstamo × utilización) del pool más grande por token en Aave v2/v3, Compound v3,
+Spark, Radiant, Venus (DefiLlama yields), frente a [t−97, t−7]; token-días con apyReward > 0 excluidos; dato con 2 días de retraso.
+29 tokens con perp y eventos. B1: corto el tercil de mayor z, largo el de menor, domingos. B2: z ≥ 2 (≥ 7 d entre episodios) →
+corto el perp cubierto con β·BTC (2 patas, 0,28 % de costo por trade). 0,14 % RT por pata + funding real.
+IS desde 2022-10 (B2) / 2023-01 (B1) → 2026-05-31, OOS 2026-06-01 → 2026-10-31. Resultados: `research/inv19_aave/out/results.json`.
+
+| Variante | Trades IS | Neto/trade | SR IS | Placebo p | Sin top-10 | Pre-2025 / 2025-26 (neto/trade) | OOS | DSR | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|
+| B1 sección cruzada H 7 | 145 rebal. | −0,02 % | −0,06 | 0,37 | −62 % | +0,08 / −0,12 % | 22 rebal., −8,0 % | 0,01 | ❌ refutada |
+| B1 sección cruzada H 14 | 73 rebal. | +0,43 % | 0,56 | 0,115 | −43 % | +0,71 / +0,15 % | 11 rebal., +2,0 % | 0,19 | ❌ refutada (placebo > 0,1) |
+| B2 umbral H 7 | 244 | +0,54 % | 0,28 | 0,22 | −0,25 %/trade | −1,73 / +2,11 % | 24 tr, +0,03 % | 0,08 | ❌ refutada |
+| B2 umbral H 14 (mejor) | 244 | +2,10 % | 0,61 | 0,03 | +1,04 %/trade | −0,63 / +3,99 % | 24 tr, −3,53 % | 0,15 | ⚠️ débil, no candidata |
+
+- B2 H 14 pasa placebo (p 0,03 contra cortos cubiertos en fechas al azar del mismo token, media del placebo +0,36 %/trade), sin top-10
+  (+1,04 %/trade), costos ×2 (+1,77 %/trade) y ventana ±20 % (+1,95 / +2,23 %/trade). Falla SR IS (0,61 < 1), el corte pre-2025
+  (100 trades, −0,63 %/trade: toda la ganancia es 2025-26, cuando los alts cayeron frente a BTC), la primera mitad (+4,8 % vs +46,4 %),
+  el OOS (24 trades, −3,53 %/trade, acierto 38 %) y DSR 0,15. Leído como régimen 2025-26 más una parte de señal que no se sostiene fuera de muestra.
+- B1 H 14: la pata corta sola cubierta con β·BTC gana +36 % en IS (SR 0,46), en la dirección declarada, pero el placebo no la separa del azar.
+- Walk-forward 730/182 entre las 4: SR 0,26 (+10,1 %), elige B2 H 14 desde 2025-07.
+- Frecuencia: B2 ~1,3 ops/semana (1,96 en 2025-26). 0 candidatas. Familia 20 (fees de gas por cadena) sigue en la cola.
