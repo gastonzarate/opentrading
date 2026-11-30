@@ -1079,3 +1079,19 @@ Diagnóstico de cruce con la 6: corr diaria S vs funding USDT-M anualizado entre
 
 **Lectura.** 11 de 12 variantes pierden en IS. C3 (k 3, H 24) es la única positiva (SR 0,09), pero está en el borde de la grilla, con −20 % de k pasa a SR −1,29, el WF es negativo, no le gana al placebo (p 0,20), toda la ganancia está en la primera mitad y en mercado bajista, y el OOS pierde. El OOS positivo de C1 (113 trades) contradice un IS y un WF negativos en los cinco años previos; no se toma como señal.
 **Conclusión.** 0 candidatas para @validacion. La prima COIN-M no anticipa al USDT-M a 12-24 h. Cierra la familia 13.
+
+## Ronda 7L · prima de Coinbase y prima de USDT (@quant, familia 14, T-52) — 2026-11-30 · 0 candidatas §5.1, 1 débil (P3), 2 refutadas
+Pre-registro `research/round4_hf/PREREG_7L_coinbase.md` (commit bc3018b, antes de bajar datos). Código `r7l_fetch.py`, `r7l_run.py`, `r7l_diag.py`; resultados `out/results_7L.json`, `out/diag_7L_P3.json`, series `out/daily_7L_P*_IS.csv`.
+1 h. P = log(Coinbase <C>-USD / (USDT-USD × Binance spot <C>USDT)); U = log(USDT-USD de Coinbase); z causal a 720 barras. IS 2021-06-01 → 2026-05-31, OOS desde 2026-06-01 abierto solo tras `r7l_IS_frozen.json`. 0,14 % RT + funding, 1/6 por par.
+Cobertura de P en el IS: BTC 0,999, ETH 0,999, SOL 0,99, DOGE 0,998; XRP 0,576 (Coinbase lo relistó el 2023-07-13) y BNB sin cotización, así que P1/P2 corren en 4 pares. P3 usa la misma U para los 6.
+**N nuevo = 12 → N global 751** (contado desde el pre-registro). Placebo: corrimiento circular 7-180 días, 50 réplicas (no suma).
+
+| hip | elegida (k, H) | trades IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 751 (N 12) | costos×2 | mitades | ±20 % (SR 0,8 · 1,2) | placebo p | bull/bear | corr 6 | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 · seguir la prima de Coinbase | 3, 12 | 1.142 | 4,38 | +0,13 % | −0,00 % | −0,01 | −0,59 | 0,00 (0,05) | −27,3 % | +20,6 / −21,3 % | −0,29 · +0,49 | 0,08 | −2,6 / +2,0 % | 0,01 | 122, −0,29 %, −1,99 | refutada |
+| P2 · salto de prima a 24 h, seguir | 3, 24 | 877 | 3,36 | +0,20 % | +0,08 % | 0,16 | −0,27 | 0,00 (0,09) | −8,8 % | +31,7 / −20,0 % | −0,17 · −0,24 | 0,10 | +6,0 / +5,6 % | −0,01 | 88, −0,31 %, −1,62 | refutada |
+| P3 · prima de USDT sobre el dólar | 3, 12 | 906 | 3,48 | +0,79 % | +0,62 % | 0,88 | 0,73 | 0,16 (0,60) | +72,2 % | +48,6 / +44,8 % | +0,38 · +0,43 | 0,00 | +57,8 / +35,5 % | 0,03 | 78, +0,87 %, 2,05 | débil |
+
+**Lectura P1/P2.** La prima de Coinbase tiene bruto positivo en el IS (0,13-0,20 % por trade) pero por debajo del costo; el WF es negativo, la segunda mitad pierde y el OOS pierde también en bruto. Refutadas.
+**Lectura P3.** Es la regla más pareja que salió de la ronda 4: positiva en las 4 variantes de la grilla, en ambas mitades, en toro y en oso, con costos ×2, con ±20 % y en el OOS, y le gana a las 50 réplicas del placebo. No llega a edge porque el SR IS (0,88) queda debajo de 1 y el DSR con N 751 da 0,16. El diagnóstico de concentración (`diag_7L_P3.json`) explica por qué: la misma señal entra en los 6 pares a la vez, así que los 906 trades son **64 episodios independientes** (≈ 0,25 por semana). Los 10 mejores episodios suman el 107 % del PnL; sin ellos el IS da −7,0 %. El mayor es el de Terra/LUNA (2022-05-02, +31,4 % de los 93,3 %), seguido por la crisis de USDC (2023-03-09, +14,8 %). El peor es FTX (2022-11-08, −24,9 %). Tasa de acierto por episodio 0,66; asimetría diaria −6,6 y curtosis 295.
+**Conclusión.** 0 candidatas para @validacion. P3 queda como débil: la prima de USDT marca episodios de estrés del dólar digital y la dirección siguiente del mercado, pero con 64 episodios en 5 años no se puede separar de la suerte en 3-4 eventos. No se ajusta más sobre esta muestra (el OOS ya está abierto). Cierra la familia 14. Como las P1/P2 dieron bruto IS > 0, se corre la familia 16 tal como estaba condicionada en la cola.
