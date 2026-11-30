@@ -24,3 +24,6 @@ lado ∈ {+1 seguir; −1 revertir} × H ∈ {1; 3} días.
 
 ## No probado antes
 «Bithumb» no aparece en signal-hypotheses.md, busqueda-continua.md (salvo esta familia), memory/aprendizajes ni contador-intentos. 7W/A4 usaron listados de Upbit KRW y spot Binance; A5/familia 13 Coinbase.
+
+## Enmienda 2026-12-01 00:57 CET (antes de veredicto, no suma a N)
+La primera corrida (00:49) daba en seguir H 1 un bruto de +4,8 %/trade con placebo p 0,00: era mirada al futuro. Las velas diarias de Bithumb son días KST y `candle_date_time_utc[:10]` cae en el día UTC anterior (15:00 UTC), así que la «fecha del listado» quedaba un día antes y la entrada al cierre de ese día compraba antes del listado. Corrección: fecha del listado = día KST de la primera vela (= fecha UTC + 1). Los listados de Bithumb se abren en horario de oficina de Corea (≥ 09:00 KST = 00:00 UTC), así que el listado ocurre dentro de ese día UTC y la entrada al cierre es posterior; si alguno abrió antes de las 09:00 KST, la entrada es un día más tarde (conservador). Reglas y variantes sin cambios; la corrida con error se descarta y se conserva el log (out30_bug.log).

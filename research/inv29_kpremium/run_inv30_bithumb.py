@@ -21,7 +21,9 @@ def load():
     D, C, Q = K.load_market()
     idx = C.index
     eps = json.load(open(os.path.join(HERE, "data", "bithumb_count.json")))["episodios"]
-    eps = [(f"{t}USDT", pd.Timestamp(d)) for t, d in eps if f"{t}USDT" in C.columns]
+    # Las velas diarias de Bithumb son días KST: candle_date_time_utc[:10] es el día KST − 1 (15:00 UTC). Se usa el día KST
+    # (= fecha UTC + 1), que nunca es anterior al listado (corrección de mirada al futuro, ver enmienda en el pre-registro).
+    eps = [(f"{t}USDT", pd.Timestamp(d) + pd.Timedelta(days=1)) for t, d in eps if f"{t}USDT" in C.columns]
     syms = sorted({s for s, _ in eps})
     R = C[syms].pct_change(fill_method=None)
     F = pd.DataFrame({s: K.daily_funding(D, s, idx) for s in syms})
