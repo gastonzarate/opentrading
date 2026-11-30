@@ -1,0 +1,400 @@
+{
+ "n_vigente": 921,
+ "tokens": 137,
+ "variants": {
+  "MR1_XS_H7": {
+   "IS": {
+    "ops": 261,
+    "ops_week": 0.97,
+    "legs_mean": 0.0,
+    "pnl_pct": 56.59,
+    "net_per_trade_pct": 0.217,
+    "gross_pct": 79.84,
+    "sharpe": 0.486,
+    "maxdd_pct": -41.97,
+    "funding_pct": -2.23,
+    "cost_pct": 21.03
+   },
+   "OOS": {
+    "ops": 22,
+    "ops_week": 1.01,
+    "legs_mean": 0.0,
+    "pnl_pct": -11.04,
+    "net_per_trade_pct": -0.502,
+    "gross_pct": -8.98,
+    "sharpe": -3.557,
+    "maxdd_pct": -12.15,
+    "funding_pct": 0.29,
+    "cost_pct": 2.35
+   },
+   "is_start": "2021-03-28",
+   "cost2_IS": 35.56,
+   "rob_win78": 0.154,
+   "rob_win116": 0.91,
+   "sin_top10_IS_pct": -50.86,
+   "halves_IS_pct": [
+    65.83,
+    -9.24
+   ],
+   "placebo_p": 0.085,
+   "pre2023_IS": {
+    "ops": 83,
+    "ops_week": 0.9,
+    "legs_mean": 0.0,
+    "pnl_pct": 50.11,
+    "net_per_trade_pct": 0.604,
+    "gross_pct": 52.53,
+    "sharpe": 0.795,
+    "maxdd_pct": -41.97,
+    "funding_pct": 1.72,
+    "cost_pct": 4.15
+   },
+   "y2023_24_IS": {
+    "ops": 105,
+    "ops_week": 1.01,
+    "legs_mean": 0.0,
+    "pnl_pct": 24.26,
+    "net_per_trade_pct": 0.231,
+    "gross_pct": 36.1,
+    "sharpe": 1.099,
+    "maxdd_pct": -16.52,
+    "funding_pct": -2.38,
+    "cost_pct": 9.46
+   },
+   "pre2025_IS": {
+    "ops": 188,
+    "ops_week": 0.96,
+    "legs_mean": 0.0,
+    "pnl_pct": 74.37,
+    "net_per_trade_pct": 0.396,
+    "gross_pct": 88.63,
+    "sharpe": 0.767,
+    "maxdd_pct": -41.97,
+    "funding_pct": -0.66,
+    "cost_pct": 13.6
+   },
+   "y2025_26_IS": {
+    "ops": 73,
+    "ops_week": 0.99,
+    "legs_mean": 0.0,
+    "pnl_pct": -17.78,
+    "net_per_trade_pct": -0.244,
+    "gross_pct": -8.79,
+    "sharpe": -1.335,
+    "maxdd_pct": -24.51,
+    "funding_pct": -1.57,
+    "cost_pct": 7.43
+   },
+   "short_beta_btc_IS": {
+    "pnl_pct": 37.06,
+    "sharpe": 0.246
+   },
+   "dsr": 0.0064
+  },
+  "MR1_XS_H14": {
+   "IS": {
+    "ops": 134,
+    "ops_week": 0.5,
+    "legs_mean": 0.0,
+    "pnl_pct": 74.27,
+    "net_per_trade_pct": 0.554,
+    "gross_pct": 84.06,
+    "sharpe": 0.649,
+    "maxdd_pct": -28.24,
+    "funding_pct": 0.89,
+    "cost_pct": 10.67
+   },
+   "OOS": {
+    "ops": 11,
+    "ops_week": 0.5,
+    "legs_mean": 0.0,
+    "pnl_pct": -4.1,
+    "net_per_trade_pct": -0.373,
+    "gross_pct": -3.34,
+    "sharpe": -1.101,
+    "maxdd_pct": -10.58,
+    "funding_pct": 0.26,
+    "cost_pct": 1.02
+   },
+   "is_start": "2021-03-28",
+   "cost2_IS": 63.6,
+   "rob_win78": 0.409,
+   "rob_win116": 0.798,
+   "sin_top10_IS_pct": -37.1,
+   "halves_IS_pct": [
+    71.0,
+    3.27
+   ],
+   "placebo_p": 0.055,
+   "pre2023_IS": {
+    "ops": 45,
+    "ops_week": 0.49,
+    "legs_mean": 0.0,
+    "pnl_pct": 67.08,
+    "net_per_trade_pct": 1.491,
+    "gross_pct": 67.28,
+    "sharpe": 1.088,
+    "maxdd_pct": -28.24,
+    "funding_pct": 2.4,
+    "cost_pct": 2.6
+   },
+   "y2023_24_IS": {
+    "ops": 53,
+    "ops_week": 0.51,
+    "legs_mean": 0.0,
+    "pnl_pct": 10.95,
+    "net_per_trade_pct": 0.207,
+    "gross_pct": 17.32,
+    "sharpe": 0.486,
+    "maxdd_pct": -22.12,
+    "funding_pct": -1.68,
+    "cost_pct": 4.69
+   },
+   "pre2025_IS": {
+    "ops": 98,
+    "ops_week": 0.5,
+    "legs_mean": 0.0,
+    "pnl_pct": 78.03,
+    "net_per_trade_pct": 0.796,
+    "gross_pct": 84.6,
+    "sharpe": 0.819,
+    "maxdd_pct": -28.24,
+    "funding_pct": 0.73,
+    "cost_pct": 7.29
+   },
+   "y2025_26_IS": {
+    "ops": 36,
+    "ops_week": 0.49,
+    "legs_mean": 0.0,
+    "pnl_pct": -3.76,
+    "net_per_trade_pct": -0.104,
+    "gross_pct": -0.54,
+    "sharpe": -0.291,
+    "maxdd_pct": -13.39,
+    "funding_pct": 0.16,
+    "cost_pct": 3.38
+   },
+   "short_beta_btc_IS": {
+    "pnl_pct": 25.27,
+    "sharpe": 0.169
+   },
+   "dsr": 0.0236
+  },
+  "MR2_Z_H7": {
+   "IS": {
+    "trades": 1950,
+    "ops_week": 7.18,
+    "net_per_trade_pct": -0.502,
+    "gross_per_trade_pct": 0.087,
+    "median_net_pct": 0.763,
+    "hit": 0.546,
+    "sum_net_pct": -977.94,
+    "sharpe_daily": -0.287,
+    "maxdd_pct": -94.62
+   },
+   "OOS": {
+    "trades": 280,
+    "ops_week": 12.89,
+    "net_per_trade_pct": -1.371,
+    "gross_per_trade_pct": -0.95,
+    "median_net_pct": 0.323,
+    "hit": 0.514,
+    "sum_net_pct": -383.99
+   },
+   "is_start": "2021-03-17",
+   "cost2_IS": {
+    "trades": 1950,
+    "ops_week": 7.18,
+    "net_per_trade_pct": -0.84,
+    "gross_per_trade_pct": 0.087,
+    "median_net_pct": 0.429,
+    "hit": 0.525,
+    "sum_net_pct": -1637.55
+   },
+   "rob_win78": -0.601,
+   "rob_win116": -0.418,
+   "sin_top10_IS_net_per_trade_pct": -0.714,
+   "halves_IS_pct": [
+    53.51,
+    -143.93
+   ],
+   "placebo_p": 0.99,
+   "placebo_mean_pct": 0.088,
+   "pre2023_IS": {
+    "trades": 70,
+    "ops_week": 0.75,
+    "net_per_trade_pct": -0.135,
+    "gross_per_trade_pct": 0.73,
+    "median_net_pct": 1.819,
+    "hit": 0.586,
+    "sum_net_pct": -9.48
+   },
+   "y2023_24_IS": {
+    "trades": 925,
+    "ops_week": 8.87,
+    "net_per_trade_pct": -0.096,
+    "gross_per_trade_pct": 0.354,
+    "median_net_pct": 0.885,
+    "hit": 0.554,
+    "sum_net_pct": -88.45
+   },
+   "pre2025_IS": {
+    "trades": 995,
+    "ops_week": 5.03,
+    "net_per_trade_pct": -0.098,
+    "gross_per_trade_pct": 0.381,
+    "median_net_pct": 0.978,
+    "hit": 0.556,
+    "sum_net_pct": -97.93
+   },
+   "y2025_26_IS": {
+    "trades": 955,
+    "ops_week": 12.98,
+    "net_per_trade_pct": -0.921,
+    "gross_per_trade_pct": -0.22,
+    "median_net_pct": 0.618,
+    "hit": 0.535,
+    "sum_net_pct": -880.02
+   },
+   "episodes_IS": 1950,
+   "tokens_with_events": 128,
+   "dsr": 0.0
+  },
+  "MR2_Z_H14": {
+   "IS": {
+    "trades": 1946,
+    "ops_week": 7.17,
+    "net_per_trade_pct": -0.208,
+    "gross_per_trade_pct": 0.595,
+    "median_net_pct": 2.411,
+    "hit": 0.573,
+    "sum_net_pct": -404.57,
+    "sharpe_daily": -0.059,
+    "maxdd_pct": -98.34
+   },
+   "OOS": {
+    "trades": 269,
+    "ops_week": 12.39,
+    "net_per_trade_pct": -2.778,
+    "gross_per_trade_pct": -2.231,
+    "median_net_pct": -0.614,
+    "hit": 0.457,
+    "sum_net_pct": -747.15
+   },
+   "is_start": "2021-03-17",
+   "cost2_IS": {
+    "trades": 1946,
+    "ops_week": 7.17,
+    "net_per_trade_pct": -0.546,
+    "gross_per_trade_pct": 0.595,
+    "median_net_pct": 2.071,
+    "hit": 0.564,
+    "sum_net_pct": -1062.85
+   },
+   "rob_win78": -0.041,
+   "rob_win116": -0.273,
+   "sin_top10_IS_net_per_trade_pct": -0.486,
+   "halves_IS_pct": [
+    65.28,
+    -95.71
+   ],
+   "placebo_p": 0.965,
+   "placebo_mean_pct": 0.495,
+   "pre2023_IS": {
+    "trades": 70,
+    "ops_week": 0.75,
+    "net_per_trade_pct": 0.136,
+    "gross_per_trade_pct": 1.355,
+    "median_net_pct": 3.62,
+    "hit": 0.657,
+    "sum_net_pct": 9.55
+   },
+   "y2023_24_IS": {
+    "trades": 923,
+    "ops_week": 8.85,
+    "net_per_trade_pct": 0.268,
+    "gross_per_trade_pct": 0.872,
+    "median_net_pct": 2.499,
+    "hit": 0.583,
+    "sum_net_pct": 247.16
+   },
+   "pre2025_IS": {
+    "trades": 993,
+    "ops_week": 5.02,
+    "net_per_trade_pct": 0.259,
+    "gross_per_trade_pct": 0.906,
+    "median_net_pct": 2.59,
+    "hit": 0.588,
+    "sum_net_pct": 256.71
+   },
+   "y2025_26_IS": {
+    "trades": 953,
+    "ops_week": 12.95,
+    "net_per_trade_pct": -0.694,
+    "gross_per_trade_pct": 0.27,
+    "median_net_pct": 2.051,
+    "hit": 0.558,
+    "sum_net_pct": -661.29
+   },
+   "episodes_IS": 1946,
+   "tokens_with_events": 128,
+   "dsr": 0.0001
+  }
+ },
+ "rank_corr_B2": {
+  "tokens_common": 27,
+  "weeks": 176,
+  "mean": -0.002
+ },
+ "sr_std_ann_IS": 0.442,
+ "sr_IS": {
+  "MR1_XS_H7": 0.486,
+  "MR1_XS_H14": 0.649,
+  "MR2_Z_H7": -0.287,
+  "MR2_Z_H14": -0.059
+ },
+ "wf": {
+  "variants": [
+   "MR1_XS_H7",
+   "MR1_XS_H14",
+   "MR2_Z_H7",
+   "MR2_Z_H14"
+  ],
+  "sharpe": -0.39,
+  "pnl_pct": -13.37,
+  "segments": [
+   {
+    "start": "2023-03-28",
+    "variant": 1
+   },
+   {
+    "start": "2023-09-26",
+    "variant": 0
+   },
+   {
+    "start": "2024-03-26",
+    "variant": 0
+   },
+   {
+    "start": "2024-09-24",
+    "variant": 0
+   },
+   {
+    "start": "2025-03-25",
+    "variant": 0
+   },
+   {
+    "start": "2025-09-23",
+    "variant": 1
+   },
+   {
+    "start": "2026-03-24",
+    "variant": 1
+   },
+   {
+    "start": "2026-09-22",
+    "variant": 1
+   }
+  ]
+ }
+}
