@@ -927,3 +927,26 @@ Sección cruzada semanal: largo el grupo de mayor entrada neta, corto el de mayo
   L 22 da SR −0,17 (frágil al parámetro) y la pata larga sola cubierta con BTC pierde −43 %: lo que gana es la diferencia larga-corta,
   no la compra de los tokens con entradas. DSR 0,01. No candidata. Corr. de rangos con F1 0,26 y con S1 0,08 (no es repetida).
 - ~1 op/semana (rebalanceo semanal, 4-12 patas). 0 candidatas.
+
+### CX1 · Flujo neto a wallets de exchanges por token (familia Investigación 23, reemplazo de la 23; PREREG_INV23_cexres.md commit d1451e1, N 913 → 917, DSR con N 917)
+
+Señal: −log(U_t / U_{t−L}), U = saldo en unidades del token sumado en las wallets publicadas de 9 exchanges (DefiLlama `/protocol/{cex}`
+campo `tokens`: binance-cex, okx, bybit, bitfinex, bitget, kucoin, gate, htx, crypto-com; saltos de 1 día > 40 % anulados como cambio
+de etiquetado; stablecoins fuera; 465 perps USDT-M). Sección cruzada semanal: largo el grupo con más salidas netas, corto el de más
+entradas, 0,5 por lado, dato t usable en t+2; 0,14 % RT + funding real. IS con trades desde 2023-03-12. Resultados:
+`research/inv23_cexres/out/results.json`.
+
+| Variante | Trades IS | Neto/trade | SR IS | Placebo p | Sin top-10 | Pre-2025 / 2025-26 | Larga cubierta β·BTC | L ±20 % (SR) | OOS | DSR | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| L 7 quintil | 168 | −0,16 % | −0,63 | 0,62 | −63 % | −13 % / −13 % | −89 % | −0,65 / −0,54 | 22 tr −5,4 % | 0,00 | ❌ refutada |
+| L 7 tercil | 168 | −0,17 % | −0,89 | 0,755 | −60 % | −28 % / −1 % | −75 % | −0,70 / −0,65 | 22 tr −3,6 % | 0,00 | ❌ refutada |
+| L 28 quintil | 168 | +0,17 % | 0,64 | 0,02 | −22 % | +4 % / +25 % | −58 % | −0,27 / −0,04 | 22 tr +6,2 % | 0,00 | 🟡 débil, no candidata |
+| L 28 tercil | 168 | +0,13 % | 0,62 | 0,04 | −20 % | −3 % / +24 % | −56 % | +0,39 / +0,39 | 22 tr +1,2 % | 0,00 | 🟡 débil, no candidata |
+
+- Walk-forward 730/182 entre las 4: SR 1,60 (+32 %), elige L 28 quintil y luego L 28 tercil; un solo IS de ~3,2 años con trades.
+- L 28 pasa el placebo (p 0,02 y 0,04), gana con costos ×2 (+21 % y +14 %) y el OOS es positivo, pero SR IS 0,62-0,64 < 1, sin las
+  10 mejores semanas pierde, casi toda la ganancia es de 2025-26 (pre-2025 +4 % / −3 %), el quintil se cae con L ±20 % y la pata
+  larga sola cubierta con BTC pierde: lo que gana es la diferencia larga-corta en el último régimen. DSR 0,0001. No candidatas.
+- Corr. de rangos con F1 −0,01 y con LS1 −0,02 (no es repetida). ~1 op/semana (rebalanceo semanal, 42-70 patas). 0 candidatas.
+- Abierto para la siguiente ronda (no se probó, cuenta como variante nueva si se corre): L 28 con OOS acumulado más largo; el
+  régimen 2025-26 coincide con el aumento de wallets etiquetadas en DefiLlama (más tokens y patas), así que puede ser cobertura.
