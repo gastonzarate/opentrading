@@ -1,0 +1,1012 @@
+[
+{
+"code": "QmUKcN1w28AkioVEmegtrRrPsiYNnaTo2DuPDbRaeWdTFu",
+"title": "Cut Emissions & Add Lock-Up",
+"ts": 1599739200000,
+"eff": null,
+"syms": [
+"SUSHIUSDT"
+],
+"n": 1
+},
+{
+"code": "QmTrwGU99RMqTeeCKy5oW9Le9M2mXHHdNeEWzn7T67watz",
+"title": "OIP-5: Lower LP Staking Rewards",
+"ts": 1619985600000,
+"eff": null,
+"syms": [
+"OHMUSDT"
+],
+"n": 1
+},
+{
+"code": "QmVnsMXvSG84x3u2iYZ3nGWeXU4pRcfuKWwXnyjpD9j6To",
+"title": "Turning on the fee switch for V2",
+"ts": 1627207200000,
+"eff": null,
+"syms": [
+"UNIUSDT"
+],
+"n": 1
+},
+{
+"code": "QmYa5n7nvSoi2LZdKHEN3f4saKvrktdMSMYrcqNHMCSHTf",
+"title": "Remove Zoo:FTM Farm and divert emissions to Boo:FTM",
+"ts": 1630819800000,
+"eff": null,
+"syms": [
+"BOOUSDT"
+],
+"n": 1
+},
+{
+"code": "0xf6238d70f45f4dacfc39dd6c2d15d2505339b487bbfe014457eba1d7e4d603e3",
+"title": "Activate the Protocol Fee",
+"ts": 1639260000000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "QmWX9nRB6KTjFAw5KJPvG4wsGzNB8hPPcE1WhezbxrUVLd",
+"title": "Fixed token burn?",
+"ts": 1640322000000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x88a430a39c08f3b61ba8704d5af2c4f84af17e5367c93368221fe1c3602106e2",
+"title": "Should Pancake burn cake faster by transaction fee?",
+"ts": 1640404800000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x8f7417fa5565d9f46e16618503e8808c36d51b2a9e8217a68c632d7c090d69d9",
+"title": "YIP-65: Evolving YFI Tokenomics",
+"ts": 1640678581000,
+"eff": null,
+"syms": [
+"YFIUSDT"
+],
+"n": 1
+},
+{
+"code": "QmePe5RrtaKi7beo7jXLiirnY9jstzKMoxmZQ4TAV1d4nm",
+"title": "Cake Burning Game (High Risk & High Cake Burn) ",
+"ts": 1640996100000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "Qmc1PCNtRYteQF7KuByuef1uFivy2p6nBvofCrJR5DG1qE",
+"title": "Forever locked cake pool with high apy and burn mechanic",
+"ts": 1643236200000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x9fe19c491cf90ed2e3ed9c15761c43d39fd1fb732a940aba8058ff69787ee90a",
+"title": "Introducing veBAL Tokenomics",
+"ts": 1644782400000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "0x043e3e4b29d792026916df33a0b9758e041a175d4b858848c64727d01aadb1f7",
+"title": "Protocol revenue sharing for pool creators",
+"ts": 1645192800000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "QmNdPWXBxj1dBf6JUsnxRVKL4dh7KEnTJpMNBShadViNie",
+"title": "Higher burn and cake limit",
+"ts": 1645746300000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x95bbbda49e70217e339700140e6de46dc703d11d34979f2149f68899579ca66a",
+"title": "Allocate 10% of xBOO buybacks into POL",
+"ts": 1645959600000,
+"eff": null,
+"syms": [
+"BOOUSDT"
+],
+"n": 1
+},
+{
+"code": "0x5b8c6dedb6e5d999414e54cdc41b2936066e54a409f2b9273bfe857c49253169",
+"title": "Prop-015 - Allocate 15% of xBOO buybacks into POL",
+"ts": 1646413200000,
+"eff": null,
+"syms": [
+"BOOUSDT"
+],
+"n": 1
+},
+{
+"code": "0xa238a17b3e9f0556b24a8ae61cad4c116047d61b96893e3d305d5f10bbdccd94",
+"title": "Delegate Treasury subDAO the Power to Invest Protocol Fees",
+"ts": 1647875700000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "0x3529ecff8159a24307c720662ede59675feb7e99ea6b35b86a1aab58babfdbe9",
+"title": "OIP-85: Emissions Adjustments",
+"ts": 1647976210000,
+"eff": null,
+"syms": [
+"OHMUSDT"
+],
+"n": 1
+},
+{
+"code": "Qmb4jzVesfw3m87ZXTSjWSidNG28o7p3cA8zCDU7kWu7y9",
+"title": "Stablecoin UST staking pool to earn CAKE from buy back.",
+"ts": 1649570400000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "QmNatjKyPyJovJv2ac1UPSTCTWJX8Ld2dZG5yKm5wvDzCd",
+"title": "Create a stable coin backed by cake burning",
+"ts": 1651006800000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "QmbmATG88ARe3XUgHi6YFAxbmUcLXfXCMmXMgdyMW2tQMV",
+"title": "Match emissions with burns dynamically",
+"ts": 1651351500000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x1e13e721691703c27c1555b9bd4e94c7c6f149fa2a44b14914d6dffef422a178",
+"title": "Temporarily pause POL acquisition and redirect it to $BOO buyback",
+"ts": 1651442340000,
+"eff": null,
+"syms": [
+"BOOUSDT"
+],
+"n": 1
+},
+{
+"code": "QmV3vbMYoEeZQtkGWHpP3ygSTFWzPGmgYSHPrik6Qr4srY",
+"title": "Burn Cake to Create a Proposal",
+"ts": 1652739300000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x69c00cffab20a897469c4bdb04524dc6b31a167b3c0b11e5bea1269ae4ce9043",
+"title": "Value Accrual for STG Stakers",
+"ts": 1655206498000,
+"eff": null,
+"syms": [
+"STGUSDT"
+],
+"n": 1
+},
+{
+"code": "0xcfb56882ade07882f4b9eca48fe6c50af17c66172deb6e46c1f66f6725c9ba88",
+"title": "SIP #13 - Amendment to SIP 5 - Ongoing Emissions Model",
+"ts": 1656555646000,
+"eff": null,
+"syms": [
+"STGUSDT"
+],
+"n": 1
+},
+{
+"code": "QmPZyVPHq4oeHYnso256vxQHAMutHUZt3U9k8RHEXEZhLM",
+"title": "DO NOT display Burn amount every week until Cake starts to deflate  ",
+"ts": 1656918000000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x4dd49ee723a7e506c6c6c15c8eabc8a7057f3f0760e44ed2f475d42203c4e3e8",
+"title": "Temp Check: \"Fee switch\" activation for ETH/USDC & USDC/USDT",
+"ts": 1658419200000,
+"eff": null,
+"syms": [
+"UNIUSDT"
+],
+"n": 1
+},
+{
+"code": "0x29a37ab71ce03a5e167fd012c363e72088bd0554d2b25c99f3373fa7cceb7124",
+"title": "[BIP-32] Funding Proposal for Daoism Systems: PROTOCOL REVENUE SHARING FOR POOL & FACTORY CREATORS",
+"ts": 1658682900000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "0xe9f8e5dd7ec26f7c0e7dd9e19bb8d57497d27d4a74be01cd3cad159cf3901b7f",
+"title": "[Consensus Check] \"Fee switch\" Pilot for Three Pairs",
+"ts": 1660082400000,
+"eff": null,
+"syms": [
+"UNIUSDT"
+],
+"n": 1
+},
+{
+"code": "0x935810bbd647a46e8e0e8a858dd2d11a9bc7c26a0634eaff2dd638eab4c6c615",
+"title": "[BIP-50] Set Protocol Fee on Yield",
+"ts": 1661702400000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "0x6a581c6d10bec9e58a9f0e2cfa4ca83ceddbcec789862cedc432173e54042b80",
+"title": "Burn vested GNO to reduce risk",
+"ts": 1664017994000,
+"eff": null,
+"syms": [
+"GNOUSDT"
+],
+"n": 1
+},
+{
+"code": "0x94a4811e112f08baa14cc33a02f51693559806ccb4ad69183d7c5341cfde3dc3",
+"title": "[BIP-77] Friendly Balancer Protocol Fees for Integrators",
+"ts": 1664130600000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "0x461aa948bcd9c889162cb740c5c878ae31133f75f7d12c0731232f9674c8aa50",
+"title": "OIP-119: OHM Bonds and Emissions Framework Launch Plan",
+"ts": 1664380590000,
+"eff": null,
+"syms": [
+"OHMUSDT"
+],
+"n": 1
+},
+{
+"code": "0x5e46c1af5c7877a3ad066b84002a31917c6a0eee08f0beda205d18d34f891203",
+"title": "burn cake supply",
+"ts": 1668025442000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x9fd0e509ac0a27260328e49e4fe4cae5326b7e91c79699b4f306dfc3867749aa",
+"title": "SIP#18 Staking Reward Distribution Plan",
+"ts": 1668405979000,
+"eff": null,
+"syms": [
+"STGUSDT"
+],
+"n": 1
+},
+{
+"code": "0x58c20dae66638085b5e834cd66ef560a34a71cad88cb1866fb9a726a1fb1861a",
+"title": "[ARC] SD Emission_Admin for Polygon v3 Liquidity Pool",
+"ts": 1669071600000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xf4a0e440e08d44f45aa691d038fd40cf3e3306247610c061e633ebd6eb63df04",
+"title": "[ARC] LDO Emission_Admin for Polygon v3 Liquidity Pool",
+"ts": 1669118400000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x0a319a2b17cc04b804e74f71fb54c3c8a7c21f8c8925b9da72d92028be634bb2",
+"title": "[ARC] stMATIC & MaticX Emission_Admin for Polygon v3 Liquidity Pool",
+"ts": 1669377600000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x7839f919ddd2c226ef0f050ce9250b0f1f41c1d94bf0ab8fdc9205b151fe3a2a",
+"title": "SIP#23 - Data Driven Emissions Modifications",
+"ts": 1669845792000,
+"eff": null,
+"syms": [
+"STGUSDT"
+],
+"n": 1
+},
+{
+"code": "0xb17ccd39b56b66280b2045f0c857286b59aac4819cf97f5954051cd7153116b0",
+"title": "Burn cake",
+"ts": 1670960700000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x9850a2526c5f6fadcc0352d2c333fc73d771f8261931ff8de967d496ff6875cd",
+"title": "Cut inflation and rewards in half. NOW",
+"ts": 1671890400000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x42a7eb77bcb3bf5a4aea4a95c52b26df61eb60d2fbbb5dfa53cfd9b28c492570",
+"title": "RFP-7: Protocol Fee Distribution in v2 - Protocol Mechanics",
+"ts": 1672122281000,
+"eff": null,
+"syms": [
+"RDNTUSDT"
+],
+"n": 1
+},
+{
+"code": "QmXQyecoNPXqFigW469Qr7rCfTT1REMGt5NpfwnLcf71D4",
+"title": "Voluntary Cake Burn + Leader Board",
+"ts": 1672445700000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 3
+},
+{
+"code": "0x6f97482550d53c309c893d748923c10e2d1dadd771fcfc9f2bdd1e5307311a15",
+"title": "esGMX emissions for staked GMX",
+"ts": 1672459200000,
+"eff": null,
+"syms": [
+"GMXUSDT"
+],
+"n": 1
+},
+{
+"code": "0x0251536cd5c2990f5a8f824b9c7e4a9de636e5d9160102a2ebe31d342c99923c",
+"title": "Replace Burning with Freezing",
+"ts": 1673964000000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x7b16a1e03240e33ebbfc933068e04411443bd0726a02a00e8fd3f3f05be9836a",
+"title": "[BIP-159] Activate BAL Emissions for Mainnet EURS:USDC \u201cFX Pool\u201d w/2% emissions cap",
+"ts": 1674500400000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "0xa147f60d39e2bb364e3dc9fbc02ea391632b7382313c84d9d0e10294ac98dad1",
+"title": "Locked Staking Benefit and Burn by Reward Utilization ",
+"ts": 1675242567000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xc28c45bf26a5ada3d891a5dbed7f76d1ff0444b9bc06d191a6ada99a658abe28",
+"title": "[ARFC] LDO Emission_Admin for Ethereum, Arbitrum and Optimism v3 ",
+"ts": 1675684800000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x3f10b46186a9327fd18ea2079c69337a8f01345de973b509e7371e829d887e4d",
+"title": "RFP-8: Extending the Emissions Runway - Protocol Mechanics",
+"ts": 1675906209000,
+"eff": null,
+"syms": [
+"RDNTUSDT"
+],
+"n": 1
+},
+{
+"code": "0xd8a400fc731b6e807f4d89aa1fa47225f0dfaaa8fc49ef04b46b11b98fbfa15f",
+"title": "[ARFC] Grant OP Emission_Admin for Optimism v3 Liquidity Pool to Lido DAO",
+"ts": 1678708800000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xd3e5c5fac34f40232b31477a841897e40893351bab0e5d92ee2bcd1b5c243ff6",
+"title": "RFP-11: Removal of Burn Component to Exit Penalty; Creation of Starfleet Leaderboard [Protocol Mechanics]",
+"ts": 1678854042000,
+"eff": null,
+"syms": [
+"RDNTUSDT"
+],
+"n": 2
+},
+{
+"code": "0x5dd5eda55f9818070003e12990f1fd70daa0a6f1be7eaa65efd82ff69a41eaa4",
+"title": "[BIP-221] Set Protocol Fee Percentage to 50% on Gnosis Chain",
+"ts": 1679943600000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "0x6ebdd692948cb84ef2f1855718ffd4aa6421c092a656825870f70b2c27485040",
+"title": "BIP-20: Adjustments to Bybit Contributions to the BitDAO Treasury to Improve Tokenomics, Project Focus, and Decentralization",
+"ts": 1680676590000,
+"eff": null,
+"syms": [
+"MNTUSDT"
+],
+"n": 1
+},
+{
+"code": "0xb7cd04a67e59ba75c1062a1abcc4cae432ecdd6297fdd7ce6abf33e38ec46034",
+"title": "[BIP-290] Designate ALCX/ETH 80/20 as a Core Pool (with 10% emissions cap)",
+"ts": 1684173600000,
+"eff": null,
+"syms": [
+"BALUSDT"
+],
+"n": 1
+},
+{
+"code": "0x76f69ac33b3d8e9affe5adbb0dc28394040b9e2266a41c928dc941bb6006caf2",
+"title": "Fun & Token Burn \ud83d\udd25 UNO-inspired Game Challenge",
+"ts": 1684221300000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xe81f852d90ba80929b1f19683da14b334d63b31cb94e53249b8caed715475693",
+"title": "BIP-21: Optimization of Brand, Token, and Tokenomics",
+"ts": 1684494005000,
+"eff": null,
+"syms": [
+"MNTUSDT"
+],
+"n": 1
+},
+{
+"code": "0xf34db3fe2401c061e822177856e55c9df34d065610c29d1ebac1513c3c8eb9ee",
+"title": "[ARFC] Set Metis Foundation Wallet as Emission Manager for METIS Token on Aave V3 Metis Pool",
+"ts": 1689354603000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x510383ca82a0096fa670a260692cf7a4097e199ce4f731dc4efd97a21f19f988",
+"title": "Inflation & pDAO Budget Allocation (RPIP-25 & RPIP-10)",
+"ts": 1689580800000,
+"eff": null,
+"syms": [
+"RPLUSDT"
+],
+"n": 1
+},
+{
+"code": "0xe06324c852978ff374a5ef9e4ec00d4c63461b88f11036e0f1b7e55f4c3a6bb4",
+"title": "Should Cake be used only for governance, and a new emission token released ?",
+"ts": 1690796973000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xb0124fb0206676ee743e8d6221b7b3c317cb26a657551f11cb5fa23544772a73",
+"title": "[ARFC] Treasury Management - Amend Safety Module AAVE Emissions",
+"ts": 1696369148000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x6d50bee8d109715c32cd169eb87504cfa644b92246e30cf38ac14bcae4e94fc9",
+"title": "Reduce inflation further!",
+"ts": 1698788393000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x6432084279e84e26a16d497eff11d9c1a02095b510be7f6042f75bfc4e5bb6a6",
+"title": "Token Burn",
+"ts": 1699312500000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xae6d5cf0849449ccc5ba4e58cd4c40069f045ff7557d84a2f7787718a4c0bff3",
+"title": "If CAKE staking rewards were increased, would you be ok with more token inflation?",
+"ts": 1702318620000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xec8a27b8e6961b29d55a85abfe895ee9980a6af3fce97f47802d9528937c7e4c",
+"title": "Do you want CAKE burning to continue long term?",
+"ts": 1702421700000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x41f4f611d43a4f05cc1081da799a3271b4e95e4605a1543ee52f66f2745078a8",
+"title": "Would you support a CAKE airdrop instead of gradual token inflation?",
+"ts": 1702491240000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xc361ea3133d3958b534080b11adaef41019721f2c9f4e1e4cb9ea14fa8e84a02",
+"title": "Burn all V1 Syrup Pools deposited Cakes",
+"ts": 1704066300000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xf30c35c586e283bae81fe1c22bd4b3cfc7f6da37bde19ac9e633414f28dc9e74",
+"title": "[ARFC] Set Liquidity Observation Labs as Emission manager for wstETH on V3 markets ",
+"ts": 1707489871000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x4db0fe8cb6c21abd34e4d38836db72ed7f1b06c91386ec9e637df8786a289d0d",
+"title": "[ARFC] Set Aave Chan Initiative as Emission Manager for fdUSD on BNB Chain Aave V3 ",
+"ts": 1708084181000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x4518ee2130b2299fdf0827aa6a97b8211b3273f5b07b6f13b8141e5b9ad89e5f",
+"title": "[ARFC] Set ARB Emission Admin to Gauntlet",
+"ts": 1708252496000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 2
+},
+{
+"code": "0x66040ad4d46ba756365fbe5c2ed5957d17a3e70db5a00ec532fdc725251d2327",
+"title": "[ARFC] Set OP Emission Admin ",
+"ts": 1708689546000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 2
+},
+{
+"code": "0x0f73500d0f65c72482d352080ea9aa0aa92264eb059b8f646cf6f0e86556bc3d",
+"title": "[ARFC] Amend Safety Module Emissions",
+"ts": 1708813788000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xb70490f6b0623631686d34f4ca99a7d45394ad29fdd504df3cd6e68790b22b9c",
+"title": "[ARFC] Set Liquidity Observation Labs as Emission manager for wstETH on Scroll",
+"ts": 1710148088000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xac80b6d5488c4949e30013d8ed88189ed48b64cb47580bee46921b28e3899bb7",
+"title": "[ARFC] Set Aave Chan Initiative as Emission Manager for PYUSD on Aave V3 Ethereum Market ",
+"ts": 1710517348000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 2
+},
+{
+"code": "0x484145c111c232e1ea7b71222b542d7aa9445fee65e1cacd1ef79c0edae86345",
+"title": "[ARFC] Emission Manager Framework Update ",
+"ts": 1710672417000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x24b1f54270c005d3a4fea1cd755cea8435d2f6bf6d14135423b5d2a9cc9448f5",
+"title": "RFP-35 (Resubmission): Establishing a Dynamic Emission Schedule for dLP Lockers",
+"ts": 1717430004000,
+"eff": null,
+"syms": [
+"RDNTUSDT"
+],
+"n": 1
+},
+{
+"code": "0x17e22a4292b52a638fb956447d7ca9a0adbd51d36dc6fc7dd10ae97dff6f878a",
+"title": "Should Gnosis DAO conduct a $30 million buyback program?",
+"ts": 1718042742000,
+"eff": null,
+"syms": [
+"GNOUSDT"
+],
+"n": 1
+},
+{
+"code": "0x364de11d3a298f2c76721a8926cb32823cc29d0a95eadecbc0a98c628a38194b",
+"title": "[ARFC] Set ACI as Emission Manager for Liquidity Mining Programs ",
+"ts": 1718477946000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x287dffb9a390857c846c4b98c70b825ad740d5b3566ae786f23041b1ce72c428",
+"title": "ETHFI DAO Proposal: ETHFI Buyback and Liquidity Pool Seeding",
+"ts": 1719254293000,
+"eff": null,
+"syms": [
+"ETHFIUSDT"
+],
+"n": 1
+},
+{
+"code": "0x34828455477fa97975c8b7210a54ee54f6b68d0e1cfccb583c97fe5b91a7a0ca",
+"title": "ETHFI DAO Proposal: Increase to Buyback and LP Seeding Allocation",
+"ts": 1723501339000,
+"eff": null,
+"syms": [
+"ETHFIUSDT"
+],
+"n": 1
+},
+{
+"code": "0xb0e1c82fdf83f31de7b8f84767a092fddfb21abb71d81ea3aeec9acdcf43902d",
+"title": "RPIP-49 Tokenomics Rework",
+"ts": 1724285017000,
+"eff": null,
+"syms": [
+"RPLUSDT"
+],
+"n": 1
+},
+{
+"code": "0x4c7dfac5a494e27f0466e7bec827969fababfbc3c80f807cadd484c23a98dec3",
+"title": "NFT Auction with Cake Burn",
+"ts": 1725145200000,
+"eff": null,
+"syms": [
+"CAKEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x159a5c4453ea29c66996fed20c3f0639f810d159ed797ee2bfca9de60f432a6b",
+"title": "RFP-44: Strategic Adjustment to Emission Schedule from RFP-35",
+"ts": 1725505422000,
+"eff": null,
+"syms": [
+"RDNTUSDT"
+],
+"n": 1
+},
+{
+"code": "0x7f6c978251e0ae752c619cc459331e5b3cc081aed13b133159b43fb6194b3304",
+"title": "Tokenomics Rework Prelude (RPIP-62)",
+"ts": 1728904246000,
+"eff": null,
+"syms": [
+"RPLUSDT"
+],
+"n": 1
+},
+{
+"code": "0x03dc21e0423c60082dc23317af6ebaf997610cbc2cbb0f5a385653bd99a524fe",
+"title": "[ARFC] Launch GHO on Base & set ACI as Emissions Manager for rewards",
+"ts": 1729243208000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 2
+},
+{
+"code": "0x7ac5b3f138ea17373ade93dee3a8ed441c6c0f5304b769adc93e01ec8f974e23",
+"title": "Decentralization of Fee Distribution Process",
+"ts": 1741678920000,
+"eff": null,
+"syms": [
+"GMXUSDT"
+],
+"n": 1
+},
+{
+"code": "0xac45d4c364ce0306b0c487ae83215ebc1b1ebb406704ec36b9bba7aab428cdea",
+"title": "[ARFC] Launch GHO on Sonic & set ACI as Emissions Manager for Rewards",
+"ts": 1742891141000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x8dbeee9b489266cfefb8cb3c75fb0791d364975eed48cee951ff04fd17ee57c1",
+"title": "[ARFC] stkABPT - Emissions Update",
+"ts": 1744437600000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x1c43dc820b5999d807b2a69d44fbb0fe98b93827578a4769d8f18b35ee63e805",
+"title": "Balanced earnings distribution: Increasing Value Accrual for STG Stakers",
+"ts": 1745830800000,
+"eff": null,
+"syms": [
+"STGUSDT"
+],
+"n": 1
+},
+{
+"code": "0x6a9bdf1bb43b3e38f7313247464360ab3c637dd54f45c99dfaa085539c0dc693",
+"title": "#11 Ether.fi DAO Proposal - Withdrawal Revenue Buyback Program",
+"ts": 1745968636000,
+"eff": null,
+"syms": [
+"ETHFIUSDT"
+],
+"n": 1
+},
+{
+"code": "0x844e6490591165e166fe511c1c527798369a21394fd93812d299cc320ec91dd5",
+"title": "[ARFC] Safety Module Emission Update",
+"ts": 1753033142000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xfdcdcb613b3aaa3c60176369c27107c2de62a0bfb477fa792745d6148ed0249d",
+"title": "[ARFC] Launch GHO on Linea & Set ACI as Emissions Manager for Rewards",
+"ts": 1756793068000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 2
+},
+{
+"code": "0x6712b1677068d2d316af699757057a0c8c03e0ff0693c12aacc381d294c419a4",
+"title": "[ARFC] Safety Module & Umbrella Emission Update",
+"ts": 1758432203000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xeeaaf02c42eb585d9757b1a1d67819069ffe5474a7d4bca878aa05b2761c99f7",
+"title": "[ARFC] AAVE Buybacks program: An update",
+"ts": 1761900112000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xe5b64c773d23c92e62092a713b14cc72a98a46c923e36cf885455118854337b0",
+"title": "Ether.Fi DAO Proposal: Treasury Deployment for ETHFI Buy-Back Program",
+"ts": 1762207040000,
+"eff": null,
+"syms": [
+"ETHFIUSDT"
+],
+"n": 1
+},
+{
+"code": "0x0242a914c60945d25873d2a98c6abd9f69cb889c6616e27f3c0ab759f9e8d783",
+"title": "[Temp Check] Protocol Fee Expansion: Eight More Chains and Remaining Mainnet V3 Pools",
+"ts": 1771878335000,
+"eff": null,
+"syms": [
+"UNIUSDT"
+],
+"n": 1
+},
+{
+"code": "0xe76461b0936fc892904c1696066b9fa3688e1042078d9c9f06c1a937736a100e",
+"title": "[ARFC] Safety Module - Reduce  Emissions",
+"ts": 1773146509000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0xe1f47bd04001269432d2e74e76b79747e1458e90b0e3b2cdee7be6495d96e056",
+"title": "[ARFC] Buyback Program - Budget Adjustment",
+"ts": 1773585397000,
+"eff": null,
+"syms": [
+"AAVEUSDT"
+],
+"n": 1
+},
+{
+"code": "0x34954750c83fdbea3d428e387aa7948eecd66d2f76c35f5588c3f1fd1e1f5c4d",
+"title": "[Temp Check] Protocol Fee Expansion: Three More Chains",
+"ts": 1779384600000,
+"eff": null,
+"syms": [
+"UNIUSDT"
+],
+"n": 1
+},
+{
+"code": "0x3fda3c04fa106ad45173011ef4dfa5db2f14cd35c3c3a7a40f067a44cbadd5f4",
+"title": "[Temp Check] Activate v4 Protocol Fees",
+"ts": 1783867278000,
+"eff": null,
+"syms": [
+"UNIUSDT"
+],
+"n": 1
+},
+{
+"code": "0xc5fd6e916655b293c903b060906c994ff1ff1df348336b3b3e22ceecd2d13d7c",
+"title": "[Temp Check] Protocol Fee Expansion: Robinhood Chain",
+"ts": 1784202071000,
+"eff": null,
+"syms": [
+"UNIUSDT"
+],
+"n": 1
+},
+{
+"code": "0xe1ac3254ff43d5d780fc6ae1f13a0c027c2ef138fadb316198d3ed814a154b7e",
+"title": "Protocol Fee Expansion: Arc",
+"ts": 1790174513000,
+"eff": null,
+"syms": [
+"UNIUSDT"
+],
+"n": 1
+},
+{
+"code": "0x65503933c85b5c813a350603a6f4be143e911f073ae17ff109aa978f494ae4bc",
+"title": "Upgrade the v4 Protocol Fee Adapter",
+"ts": 1795285800000,
+"eff": null,
+"syms": [
+"UNIUSDT"
+],
+"n": 2
+}
+]
