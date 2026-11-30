@@ -692,3 +692,32 @@ DSR con N 863. Resultados: `research/inv7_governance/out/results_INV7.json`.
 - Tally quedó fuera (pide key); en los tokens con perp las votaciones on-chain llegan después de un temperature check de
   Snapshot que ya está en la muestra.
 - 0 candidatas.
+
+---
+
+## 4p. Familia Inv #6 · Recortes del ratio de colateral Cross Margin / Portfolio Margin de Binance → corto en el perp (C1-C2) — 2026-11-30
+
+Pre-registro: `research/inv6_margin/PREREG_INV6_collateral.md` (commit cc33f79, escrito antes de bajar precios). Datos: CMS de
+anuncios de Binance (catálogo 49, 4.531 artículos; 195 con «collateral» en el título, cuerpos bajados con `fetch_bodies.py`),
+klines 1 h y funding USDT-M de data.binance.vision. Cobertura del parseo: 93 avisos de Cross/Portfolio Margin desde 2022
+(los 11 de 2020-21 de Cross Collateral de futuros no cuentan): 70 con recorte, 15 que solo suben ratios, 8 sin parsear
+(6 de Cross Margin en formato «Asset No.» 2025-07 → 2026-01, 2 con tabla mixta de ratio y apalancamiento) = 91 % parseado.
+El primer aviso con tabla legible es de 2024-05-31, así que el IS es de 2 años (WF 365/91, no 730/182). 69 avisos con perp,
+54 en IS. Costo 0,14 % RT por pata + funding real. IS hasta 2026-05-31, OOS desde 2026-06-01. 8 variantes (N 843 → 851 al
+pre-registrar); DSR con el N vigente al correr, 863. Resultados: `research/inv6_margin/out/results_INV6.json`.
+
+| | Elegida (mejor IS) | IS (avisos, neto/aviso, SR, PnL, maxDD) | WF 365/91 | OOS (avisos, neto/aviso, SR, PnL) | ×2 costos | ±20 % H (SR) | Sin top-10 | Mitades IS (SR) | Placebo p | DSR v2 | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1 corto sin cubrir | t0 publicación, H 24 h | 54, +1,33 %, 1,21, +40,3 %, −5,3 % | 1,49, +29,6 % | 15, −2,92 %, −0,76, −28,2 % (maxDD −40 %) | SR 1,09 | 1,15 / 0,98 | −0,48 %/aviso | 0,84 / 1,49 | 0,045 | 0,004 | 0,52 | 🟡 débil, no candidata |
+| C1 resto | pub 72 h; hora efectiva 24/72 h | SR 0,61; −0,10; −0,33 | | | | | | | | | | |
+| C2 corto cubierto β·BTC | pub 72 h (mejor) | 54, +0,14 %, 0,30, +3,4 % | | | | | | | | | | ❌ refutada |
+
+- C1 pub 24 h pasa el placebo de tiempo (p 0,045) y el WF corto, pero con 54 avisos en IS no llega a los 100 que pide
+  CRITERIO §2, sin los 10 mejores avisos pierde (−0,48 %/aviso) y el DSR con N 863 es 0,004.
+- Cubierto contra BTC (C2) el efecto casi desaparece (+0,06 a +0,14 %/aviso en publicación, negativo en hora efectiva): lo que
+  gana C1 es sobre todo caída de mercado en los días de aviso, no venta forzada del token.
+- Medido desde la hora efectiva del recorte, las 4 variantes pierden: si hay flujo forzado, se adelanta a la publicación.
+- OOS 15 avisos: gana 13 de 15 pero pierde −2,9 %/aviso por uno o dos squeezes grandes (maxDD −40 %); un corto sin tope en
+  tokens chicos tiene esa cola.
+- La mitad «tasas de interés de margen» de la familia quedó sin datos (0 avisos en el CMS), +0 al N.
+- 0 candidatas.
