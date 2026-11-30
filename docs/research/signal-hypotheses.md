@@ -1197,3 +1197,13 @@ Pre-registro `research/round4_hf/PREREG_7T_rates.md` (commit dddb393, antes de c
 
 ## Familia 26 · deriva bajista de perps USDT-M recién listados (@quant) — 2026-11-30 · descartada por repetida, sin correr, N sin cambio
 Es H18 de la ronda 4c (`PREREG_4c.md`, commit ff8bb27): corto en el open del día d tras el primer día de cotización, salida a D días, d ∈ {1; 3} × D ∈ {7; 14}, funding real, 588 listados desde 2021. Quedó refutada: bruto 2,49 % y neto 1,15 % por trade en IS, pero WF 730/182 con SR −0,40 y PnL −198 %, drawdown −84 % y OOS 17 trades con −0,39 %/trade. El plan de la familia 26 (d ∈ {1; 3} × D ∈ {7; 21}) comparte 3 de las 4 celdas con H18 y solo estira la salida, que no arregla lo que la mata: las colas de los listados que suben 2-5× en la primera semana. Además opera fuera de los 6 pares del encargo. No se corre: sería re-ajustar sobre una muestra ya mirada.
+
+## Ronda 7U · shocks diarios del VIX (FRED VIXCLS) → BTC/ETH (@quant, familia 27) — 2026-11-30 · 0 candidatas §5.1, 1 refutada
+Pre-registro `research/round4_hf/PREREG_7U_vix.md` (commit 8e05fd4, antes de correr). Código `r7u_run.py` (copia de `r7t_run.py`: cambia la serie y usa Δ ln VIX); resultados `out/results_7U.json`, `out/r7u_IS_frozen.json`. BTC y ETH, entrada 12:00 UTC del día siguiente al cierre del VIX; IS 2021-06-01 → 2026-05-31; costo 0,14 % + funding. N 807 → 811.
+
+| Hipótesis | Elegida (k, H) | Trades IS | Ops/sem | Bruto / neto por trade | SR IS | WF | DSR 811 | MaxDD | Toro / oso | Mitades | ±20 % SR | Placebo de tiempo | Costos ×2 | Sin 10 mejores días | OOS | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| X1 · seguir el ajuste de riesgo: −sign(Δ ln VIX) si \|Δ\| ≥ k·σ_250 | 2, 24 h | 112 (56 episodios) | 0,43 | +0,17 % / +0,04 % | 0,04 | −0,19 | 0,00 | −7,3 % | +4,3 / −3,6 % | −2,7 / +3,4 % | −0,03 · −0,17 | media −0,21, p 0,22 | −1,9 % | −17,0 % | 16 tr, −2,48 %, SR −3,20 | refutada |
+
+**Lectura.** 3 de las 4 variantes pierden en IS (bruto −0,12 % a −0,24 % por trade); la única positiva (k 2, 24 h) queda en +0,04 % neto con 56 episodios, se da vuelta al mover k ±20 % y no supera al placebo. El salto del VIX al cierre de EE. UU. ya está en el precio de BTC/ETH esa misma tarde (cripto cotiza a la vez), así que no queda deriva al día siguiente. Corr. diaria con la 6: −0,02.
+**Conclusión.** 0 candidatas. Cierra la familia 27. Con 7T y 7U, las series macro diarias (tasa a 2 años, VIX) no dejan deriva ejecutable en BTC/ETH.
