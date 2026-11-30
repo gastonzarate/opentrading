@@ -667,3 +667,28 @@ estrategias nuevas.
 
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
+
+## 4m. Familia Inv #3 · Mercados de predicción: tasa esperada de la Fed en Kalshi (PM1-PM2) — 2026-11-30
+
+Pre-registro: `research/inv3_predmkts/PREREG_INV3_predmkts.md` (escrito antes de
+correr). Datos: Kalshi FED/KXFED (40 reuniones, velas horarias, API pública),
+señal válida desde 2022-08-12 (antes, spreads > 0,10). Cartera 1/2 BTC + 1/2 ETH,
+0,14 % RT + funding real. IS hasta 2026-05-31, OOS 2026-06-01 → 2026-10-31.
+8 variantes; N vigente 795 (el pre-registro decía 767 → 775; @quant registró
+otras en paralelo). Resultados: `research/inv3_predmkts/out/results.json`.
+
+| | Elegida (mejor IS) | IS (trades, SR, PnL) | WF 730/182 | OOS (trades, SR, PnL) | ×2 costos | ±20 % k (SR) | Sin top-10 | Placebo p | DSR v2 | ops/sem IS / OOS | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PM1 ΔE 24 h ≥ k → seguir, salida t+H | k 2 pb, H 3 | 78, 0,79, +75,5 % | 0,38, +18,8 % | 13, −0,32, −2,1 % | +65 % | 0,57 / 0,53 | −34 % | 0,025 | 0,73 | 0,39 / 0,59 | 🟡 débil |
+| PM2 ΔE 5 d ≥ k → seguir, salida t+H | k 10 pb, H 7 | 16, 0,58, +46,8 % | −0,38, −25,3 % | 2, −2,20, −14,7 % | +45 % | 0,36 / 1,03 | −35 % | 0,06 | 0,45 | 0,08 / 0,09 | ❌ refutada |
+
+- **PM1**: el placebo (p 0,025-0,03 en H 3) dice que los días de repreciación no
+  son días al azar, pero falla WF (0,38 < 0,7), OOS (las 4 variantes ≤ +0,2 %),
+  y sin los 10 mejores trades el PnL IS pasa a −34 %. Todo viene de los largos
+  (+66 % vs +12 % cortos) y de pocos días de 2022-2023 (pivote de la Fed).
+- **PM2**: WF negativo, OOS negativo en las 4 variantes y placebo ≥ 0,06.
+- Frecuencia: ≤ 0,6 ops/semana aun con k 2 pb, dentro del techo declarado.
+- Réplica con Polymarket (condicionada a bruto > 0): no se prioriza; el bruto
+  es positivo solo en IS y negativo en OOS.
+- 0 candidatas. PM1 queda como feature posible (sesgo largo los 3 días después
+  de una caída ≥ 2 pb de la tasa esperada), no como estrategia.
