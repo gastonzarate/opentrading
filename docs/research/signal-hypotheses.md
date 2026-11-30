@@ -667,3 +667,34 @@ estrategias nuevas.
 
 **Recursos:** BigQuery 240.18 GB de 1 TB, sin compras de datos. Los secretos
 van solo por variable de entorno.
+
+---
+
+## 4n. Familia Inv #4 · Atención minorista, vistas de Wikipedia (W1-W2) — 2026-11-30
+
+Pre-registro: `research/inv4_attention/PREREG_INV4_attention.md` (commit b0c4a7d, escrito
+antes de bajar datos). Datos: Wikimedia Pageviews API (en.wikipedia, user, diario), usadas
+con 24 h de margen. 33 de los 50 perps del universo fijo con artículo propio y serie
+(el resto sin artículo, o redirige a otro: OP→Ethereum y SAND→desambiguación quedan fuera
+por regla). Precio y funding de `allperps_daily.pkl`. 0,14 % RT por pata + funding real.
+IS desde 2020-04 hasta 2026-05-31, OOS 2026-06-01 → 2026-10-31. 8 variantes (contadas en
+N 815); DSR recalculado con N vigente 855: 0,000 en las 8 (Sharpe IS negativo, no depende de N).
+Resultados: `research/inv4_attention/out/results.json`.
+
+| | Elegida (mejor IS) | IS (ops, SR, PnL, maxDD) | WF 730/182 | OOS (ops, SR, PnL) | ×2 costos | ±20 % L/k (SR) | Sin top-10 | Mitades IS | Placebo p | DSR v2 | ops/sem | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| W1 sección cruzada contraria (corto atención alta, largo baja), semanal | L 7, tercil | 320, −1,21, −193,9 %, −90 % | −0,94, −77 % | 22, 1,10, +6,2 % | −210 % | −1,20 / −1,23 | −262 % | −125 / −69 | 1,00 | 0,00 | 1,0 | ❌ refutada |
+| W2 corto tras pico de atención con retorno > 0, cubierto con β·BTC | k 5, H 3 | 69, −0,30, −18,0 %, −29 % | −0,39, −19,5 % | 1, 1,50, +1,7 % | −22 % | −0,50 / −0,31 | −48 % | +2 / −20 | 0,64 | 0,00 | 0,22 | ❌ refutada |
+
+- Las 8 variantes pierden en IS (W1 entre −194 % y −304 %; W2 entre −18 % y −226 %),
+  fallan el WF y tienen placebo p ≥ 0,61. W2 con k 3 dispara ~1/semana y pierde −200 %.
+- **Dirección contraria al mecanismo.** En IS la moneda con más atención anormal siguió
+  subiendo frente a la que nadie mira: W1 pierde en las dos mitades y su placebo p es 1,00
+  (peor que las 200 permutaciones). Por regla del pre-registro es refutada aunque el signo
+  invertido gane. No se propone la inversa como candidata: el universo se fijó con monedas
+  que hoy tienen artículo en Wikipedia (sesgo de supervivencia que favorece justo a las que
+  tuvieron atención y subieron), y en el OOS de 2026, menos expuesto a ese sesgo, la
+  contraria gana (+6 %, las 4 variantes de W1 positivas). Probar «momentum de atención»
+  pediría un pre-registro nuevo con universo point-in-time (+N).
+- Frecuencia: W1 1 rebalanceo/semana; W2 0,2-1/semana. Dentro del techo declarado.
+- 0 candidatas.
