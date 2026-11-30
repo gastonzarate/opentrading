@@ -96,7 +96,7 @@ def main():
     e6 = pd.read_csv(R4B.E6, index_col=0, parse_dates=True).iloc[:, 0]
     btc_d = L.resample(L.load()["k15"]["BTCUSDT"], "1D")["close"]
     bull = (btc_d > btc_d.rolling(200).mean()).shift(1).fillna(False)
-    end = D["h1"]["BTCUSDT"].index[-1].normalize() - pd.Timedelta("1D")
+    end = D["h1"]["ETHUSDT"].index[-1].normalize() - pd.Timedelta("1D")
     res = {"n_total": N_TOTAL, "n_round": N_ROUND, "cost_rt": L.COST, "data_end": str(end.date()),
            "pairs": {h: pairs_for(h, D) for h in HYP}, "p_diag": cov, "hyp": {}}
     frozen, fulls = {}, {}
