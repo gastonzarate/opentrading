@@ -69,3 +69,15 @@ S4 ≈ 2 pares × días con |flujo| ≥ u. S5 ≈ 6 pares × días con |z| ≥ k
 
 - Ninguna variante extra después de mirar resultados; una idea nueva va a otra ronda y suma a N.
 - Nada de funding diario (estrategia 6) ni de horas ya probadas en H3-H6.
+
+## Adenda 1 (2026-11-30 03:15, pedido de @lead en T-45, antes de correr nada)
+
+- **Placebo de horas/días al azar para cada efecto** (además del desplazamiento de una semana; no suma a N ni elige nada).
+  Con la variante elegida por Sharpe IS, 50 réplicas con semilla fija (20261130) en las que cada evento se mueve por separado:
+  S1 ancla (último día del mes 20:00) ± {7..12} días; S2 ancla (viernes 08:00) ± {24..96} h en horas enteras;
+  S3 viernes → otro día hábil (−1..−4 días, misma hora); S4 flujos de ETF permutados entre fechas; S5 ancla 13:30 ± {2..10} h.
+  p placebo = (réplicas con neto/trade IS ≥ real + 1) / 51. Candidata exige p < 0,05.
+- **Concentración**: % del PnL IS que aportan los 5 mejores días. Si supera 50 %, la hipótesis no puede ser candidata (queda débil como mucho).
+- σ del z: desvío móvil causal de 30 días del retorno de la misma longitud W (S2 W = 4 h, S5 W = 7 h 30 m).
+- S4 usa la próxima fecha hábil de la tabla de Farside como día d; la tabla es la publicada hoy (no point-in-time: Farside corrige días con reporte tardío).
+- ±20 %: S2, S4 y S5 sobre el umbral; S1 y S3 sobre la duración del trade.
