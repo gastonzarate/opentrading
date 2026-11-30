@@ -869,3 +869,24 @@ el stream en vivo desde hoy (gratis, tarda meses en juntar muestra). Cualquier v
 
 **Conclusión.** 0 candidatas para @validacion. El libro agregado (bookDepth) y el posicionamiento de 5 m no tienen ventaja a 4-12 h que pague
 0,14 %: siete de ocho pierden ya en bruto o apenas cubren costos. M3 en OOS (SR 1,9) contradice su IS (−1,5) y no se usa.
+
+## Ronda 6B · base y funding entre exchanges (@quant, familia 3) — 2026-11-30 · 0 candidatas §5.1, 5 refutadas
+Pre-registro `research/round4_hf/PREREG_6B_crossvenue.md` (commit 99f5bd4, antes de mirar los datos). Código `r6b_fetch.py`, `r6b_run.py`;
+resultados `out/results_6B.json`, variantes congeladas `out/r6b_IS_frozen.json`, series `out/daily_6B_X*_IS.csv`.
+Datos gratuitos: Bybit v5 (klines perp 1 h y funding, desde 2021), Hyperliquid (funding horario y premium, desde 2023-05). OKX sin histórico por API (no se usa).
+Se opera solo el perp de Binance. 6 pares, costo 0,14 % RT + funding, IS → 2026-05-31 (X3-X4 desde 2023-06), WF 730/182, OOS 2026-06-01 → 2026-11-28.
+**N nuevo = 20.** DSR calculado con N=613 (incluye las 24 de 5C, que corren después; más conservador) y referencia N=20.
+
+| id | hipótesis | variante IS | trades IS | ops/sem | bruto · neto/trade | Sharpe IS | maxDD | WF SR | ±20 % SR | DSR 613 · 20 | corr 6 | bull/bear PnL | OOS | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| X1 | prima Binance/Bybit, contra | k 3, 4 h | 1.238 | 4,6 | −0,03 · −0,18 % | −0,89 | −39 % | −0,78 | −1,70 · −0,58 | 0,00 · 0,00 | 0,01 | −22 / −16 % | 137 tr, SR −1,7 | refutada |
+| X2 | spread funding Binance − Bybit | k 1,5, 24 h | 2.907 | 10,8 | +0,06 · −0,08 % | −0,31 | −42 % | −0,74 | −0,53 · −0,49 | 0,00 · 0,01 | −0,03 | +14 / −50 % | 325 tr, SR −2,4 | refutada |
+| X3 | funding Hyperliquid − Binance | k 1,5, 72 h | 1.057 | 6,8 | −0,34 · −0,45 % | −0,99 | −68 % | −0,66 | −1,19 · −1,15 | 0,00 · 0,00 | −0,07 | −92 / +13 % | 189 tr, SR −1,1 | refutada |
+| X4 | premium Hyperliquid | k 2, 24 h | 1.597 | 10,2 | −0,16 · −0,27 % | −1,15 | −67 % | 0,16 | −1,57 · −1,47 | 0,00 · 0,00 | 0,09 | −103 / +29 % | 201 tr, SR −1,2 | refutada |
+| X5 | lead-lag ΔP 1 h | k 3, 1 h | 1.176 | 4,4 | +0,15 · +0,01 % | 0,08 | −16 % | −0,06 | −1,58 · 0,91 | 0,00 · 0,04 | 0,01 | −4 / +6 % | 122 tr, SR −2,1 | refutada |
+
+**Lectura.** Ninguna de las 20 variantes tiene Sharpe IS > 0,08. X5 muestra un lead-lag real pero chico (+0,15 % bruto en 1 h) que el costo
+de 0,14 % se come entero; con taker no es operable. X3 y X4 pierden en bruto de forma sistemática (−0,34 % y −0,16 % por trade): la
+reversión contra el apalancamiento de Hyperliquid va en contra del precio, casi todo en alcista. El signo opuesto (seguir a Hyperliquid)
+no se prueba aquí: ya vimos el IS, sería una hipótesis nueva que suma a N y solo podría juzgarse con datos posteriores al OOS actual.
+**Conclusión.** 0 candidatas para @validacion. Familia 3 cerrada con los datos gratuitos; queda OKX (solo descarga manual de su web).
