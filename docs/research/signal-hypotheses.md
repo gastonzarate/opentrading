@@ -945,5 +945,5 @@ parámetro, ±20 % solo robustez, OOS desde 2026-06-01 sin tocar, 0,14 % RT + fu
 | O4 | STH-SOPR en equilibrio (con SMA200), 72 h | BGeometrics | 🔴 refutada | 164 trades, −0,18 %/trade, WF −0,26, OOS −18,4 % |
 | O5 | Mineros → exchanges | — | pendiente | sin histórico gratis conocido |
 | O6 | Saldo USDT+USDC en wallets de exchange | BigQuery | pendiente | |
-| O7 | Depósitos ≥1.000 ETH a exchange, horario, short 4 h | BigQuery | pendiente | |
+| O7 | Depósitos ≥1.000 ETH a exchange, horario, short 4 h | BigQuery (2022+) | 🔴 refutada | 6.954 trades, bruto +0,005 %/trade, neto −0,13 %, WF −3,36, OOS −106 % |
 | O8 | Market makers/fondos depositando tokens ≥ US$1 M | BigQuery | pendiente | |

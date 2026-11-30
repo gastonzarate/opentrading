@@ -225,3 +225,27 @@ Código `research/round5b_onchain/run_5b_o4.py`, salida `out/results_5b_o4.json`
 | OOS 2026-06 → | 26 trades, −18,4 %, Sharpe −1,39 |
 | robustez (Sharpe) umbral 0,99/1,01 · SMA 160/240 · salida 230/344 | −0,41/0,07 · −0,12/−0,03 · −0,39/0,21 |
 | DSR v2 · corr 6/X7/R7c/F1 | 0,00 · 0,05/−0,05/−0,07/−0,17 |
+
+### O7 · Depósitos ≥1.000 ETH a exchange, horario (BigQuery) — **refutada**
+Regla: si en la hora h hay ≥1 transferencia de ETH ≥1.000 desde una wallet no-exchange a una wallet de exchange →
+short ETHUSDT en la apertura de h+1h15m, salida 16 velas (4 h), una posición a la vez. N usado 538.
+Dato: `bigquery-public-data.crypto_ethereum.transactions` (primer nivel, receipt_status=1, ≥800 ETH), 490.610 tx, 335 GB.
+**Desvíos declarados:** IS 2022-01 → 2026-05 (no 2020, por costo de BigQuery) y sin transferencias internas (traces = 2 TB).
+Exchanges = nameTag de dawsbot/eth-labels que empieza con un CEX grande (26.641 direcciones; Bitget 19.143, Binance 5.473).
+Eventos: 82.668 depósitos ≥1.000 ETH en 30.339 horas distintas (el filtro dispara casi en 1 de cada 2 horas).
+Código `research/round5b_onchain/run_5b_o7.py`, salida `out/results_5b_o7.json`.
+
+| métrica | valor |
+|---|---|
+| trades IS · ops/sem · últimos 90 d | 6.954 · 20,8 · 31,5 |
+| bruto/trade · neto/trade | +0,005 % · −0,132 % |
+| PnL IS · mitades | −916,9 % · −475,9 / −441,0 |
+| Sharpe · maxDD · WF | −2,77 · −100 % · −3,36 |
+| maker · ×2 | −464,9 % · −1.890 % |
+| OOS 2026-06 → | 807 trades, −106,0 %, Sharpe −4,18 |
+| robustez (Sharpe) umbral 800/1.200 · salida 13/19 | −2,86/−2,77 · −3,64/−2,61 |
+| DSR v2 · corr 6/X7/R7c/F1 | 0,00 · 0,23/0,11/0,23/0,13 |
+
+- El bruto es cero (+0,005 %/trade en 6.954 trades): el depósito grande no anticipa caída en 4 h. Con etiquetas
+  incompletas parte de los «depósitos» son movimientos entre wallets del mismo exchange u OTC, pero subir el umbral a
+  1.200 ETH no cambia nada. Repite el nulo de #4 y O1 a resolución horaria.
