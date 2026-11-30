@@ -950,3 +950,27 @@ entradas, 0,5 por lado, dato t usable en t+2; 0,14 % RT + funding real. IS con t
 - Corr. de rangos con F1 −0,01 y con LS1 −0,02 (no es repetida). ~1 op/semana (rebalanceo semanal, 42-70 patas). 0 candidatas.
 - Abierto para la siguiente ronda (no se probó, cuenta como variante nueva si se corre): L 28 con OOS acumulado más largo; el
   régimen 2025-26 coincide con el aumento de wallets etiquetadas en DefiLlama (más tokens y patas), así que puede ser cobertura.
+
+### MR1-MR2 · Tasa de préstamo de margen cruzado de Binance por token (familia Investigación 24; PREREG_INV24_marginrate.md commit bc51abf, N 917 → 921, DSR con N 921)
+
+Señal: z del cambio de 7 días del log de la tasa diaria de margen VIP 0 (endpoint público `history-interest-rate`, media hora a hora
+de la tasa vigente) frente a su ventana [t−97, t−7]. 137 tokens con perp USDT-M (sin BTC ni stablecoins), dato t usable en t+2;
+0,14 % RT por pata + funding real. IS desde 2021-03; OOS 2026-06-01 → 2026-10-31 sellado. Resultados: `research/inv24_marginrate/out/results.json`.
+Repetición: corr. de rangos semanal con B2 (Inv #19) en 27 tokens comunes y 176 semanas = −0,002 → no es repetida, se juzga.
+
+| Variante | Trades IS | Neto/trade | SR IS | Placebo p | Sin top-10 | Pre-2023 / 2023-24 / 2025-26 | Corta sola β·BTC | Ventana ±20 % | Costos ×2 | OOS | DSR | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MR1 tercil H 7 | 261 sem. | +0,22 % | 0,49 | 0,085 | −51 % | +50 / +24 / −18 % | +37 % (SR 0,25) | 0,15 / 0,91 | +36 % | 22 sem. −11,0 % | 0,006 | ❌ sin edge (no llega a débil) |
+| MR1 tercil H 14 | 134 | +0,55 % | 0,65 | 0,055 | −37 % | +67 / +11 / −4 % | +25 % (SR 0,17) | 0,41 / 0,80 | +64 % | 11 −4,1 % | 0,024 | ❌ sin edge (no llega a débil) |
+| MR2 z ≥ 2 H 7 | 1.950 | −0,50 % | −0,29 | 0,99 | −0,71 %/tr | −0,14 / −0,10 / −0,92 %/tr | — | −0,60 / −0,42 | −0,84 %/tr | 280 tr −1,37 %/tr | 0,00 | ❌ refutada |
+| MR2 z ≥ 2 H 14 | 1.946 | −0,21 % | −0,06 | 0,965 | −0,49 %/tr | +0,14 / +0,27 / −0,69 %/tr | — | −0,04 / −0,27 | −0,55 %/tr | 269 tr −2,78 %/tr | 0,00 | ❌ refutada |
+
+- Walk-forward 730/182 entre las 4: SR −0,39 (−13 %), alterna entre MR1 H 7 y H 14.
+- MR1 gana en IS (+57 % y +74 %, maxDD −42 % y −28 %), pero toda la ganancia es de 2021-22 (tasas por tramos fijos) y 2023-24;
+  2025-26 y el OOS pierden, sin las 10 mejores semanas pierde y el placebo no llega a 0,05. Pasa 1 de 8 criterios del §2 (neto ≥ 0).
+  No cumple la regla formal de refutada (no pierde en IS, placebo ≤ 0,1), por eso queda como «sin edge», no débil.
+- MR2: la dirección declarada (corto tras la suba de tasa) pierde neto en IS y OOS; la mediana del trade es positiva (+0,76 % / +2,41 %)
+  y la media negativa: pocos tokens que siguen subiendo con la tasa alta (squeeze) se comen al resto. Dispara 7 ops/semana, pero sin
+  ventaja. La suba de tasa marca demanda de corto ya pagada, no venta por delante.
+- 0 candidatas. Abierto (variante nueva si se corre): MR2 con tope de pérdida o excluyendo tokens con OI subiendo (squeeze), solo con
+  nuevo pre-registro.
