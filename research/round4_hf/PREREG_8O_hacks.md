@@ -1,6 +1,6 @@
 # Pre-registro 8O · hackeos grandes de protocolos → corto en el token de la cadena (familia 56, @quant)
 
-Escrito el 2026-11-30 18:45 CET antes de calcular la señal o mirar retornos. N global antes: 953 (contador-intentos.md, fila 8N); esta ronda suma 4 → 957.
+Escrito el 2026-11-30 18:30 CET antes de calcular la señal o mirar retornos. N global antes: 953 (contador-intentos.md, fila 8N); esta ronda suma 4 → 957.
 
 **Filtro de familias 54-56 (fuera de «reversión de precio intradía»).**
 - 54 · avisos de Launchpool / Megadrop / Launchpad de Binance → largo BNB (demanda forzada de BNB para hacer staking). Descartada por diseño, +0: en el IS 2021-06-01 → 2026-05-31 el catálogo 48 de la CMS de Binance (2.306 avisos, `data_8o/cms48.json`) tiene 97 avisos de esos tipos en 85 fechas distintas, unos 70 eventos (una venta de Launchpad trae 2-3 avisos). Son menos de 100 trades y 0,27 ops/sem; los HODLer Airdrops (64) son retroactivos, sin flujo forzado, y no se pueden sumar sin cambiar de mecanismo. Solo se contaron títulos y fechas, sin precios.
