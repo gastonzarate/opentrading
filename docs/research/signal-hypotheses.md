@@ -930,3 +930,20 @@ Leído en SSRN 3088472: documenta volumen por hora, más volumen con la bolsa de
 ### Pendientes de la ronda
 - L3 Zaremba et al. 2021 (IRFA, CC BY): ScienceDirect pide captcha desde el Chrome de la persona y ResearchGate no tiene el texto. Sin la sección de método no se corre.
 - L6 Liu-Tsyvinski-Wu 2022: sin market cap point-in-time, no se puede replicar el universo.
+
+## Ronda 5B · on-chain (T-41, @investigacion) — 2026-11-30
+
+Pre-registro `research/round5b_onchain/PREREG_5B.md` (commit `0d2ac82`, antes de correr): 8 hipótesis, un valor por
+parámetro, ±20 % solo robustez, OOS desde 2026-06-01 sin tocar, 0,14 % RT + funding. Detalle en
+`docs/research/experiments-log.md` §«Ronda 5B · on-chain». Rama `research/r5b-onchain`, PR #41.
+
+| # | Hipótesis | Dato | Veredicto | Números clave (IS 0,14 % + funding) |
+|---|---|---|---|---|
+| O1 | Netflow a exchanges BTC+ETH, z90d ±2, 24 h | Coin Metrics Community | 🔴 refutada | 300 trades, neto −0,19 %/trade, WF −0,36, OOS −4,3 % |
+| O2 | Reservas en exchanges bajan (30 d y 7 d) → long / suben → short | Coin Metrics Community | 🟡 débil | 434 trades, +0,65 %/trade, Sharpe 0,47, WF 0,45, ×2 +104 %, OOS +7,9 %, DSR 0,03, 1,4 ops/sem; PnL casi todo long en alcista; look-ahead de etiquetas |
+| O3 | Netflow relativo ETH−BTC, par neutral 72 h | Coin Metrics Community | 🔴 refutada | 386 trades, −0,08 %/trade, ×2 −42 % |
+| O4 | STH-SOPR en equilibrio (con SMA200), 72 h | BGeometrics | 🔴 refutada | 164 trades, −0,18 %/trade, WF −0,26, OOS −18,4 % |
+| O5 | Mineros → exchanges | — | pendiente | sin histórico gratis conocido |
+| O6 | Saldo USDT+USDC en wallets de exchange | BigQuery | pendiente | |
+| O7 | Depósitos ≥1.000 ETH a exchange, horario, short 4 h | BigQuery | pendiente | |
+| O8 | Market makers/fondos depositando tokens ≥ US$1 M | BigQuery | pendiente | |
