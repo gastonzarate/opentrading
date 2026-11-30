@@ -1032,3 +1032,19 @@ Mecanismo: cada aumento de OI deja largos liquidables en P·(1 − 1/λ) y corto
 
 **Lectura.** El mapa tiene algo de información de dirección: el bruto (+0,09 %/trade) le gana al placebo de dirección (p 0,04-0,06), pero es un tercio de lo que hace falta para pagar 0,14 % RT + funding. Las 8 variantes pierden en IS; ±20 % del umbral de dominancia no cambia nada (no es el filtro que muerde). En OOS el bruto desaparece (−0,01 %).
 **Conclusión.** 0 candidatas para @validacion. Cierra la familia 10. El mapa estimado no sirve como señal propia; queda como posible filtro si la familia 8 (forceOrder real) da algo.
+
+## Ronda 7J · base de los trimestrales USDT-M de Binance (@quant, familia 12, T-50) — 2026-11-30 · 0 candidatas §5.1, 1 débil (Q2), 2 refutadas
+Pre-registro `research/round4_hf/PREREG_7J_quarterly.md` (commit 5c77e82, antes de correr). Código `r7j_fetch.py`, `r7j_run.py`; resultados `out/results_7J.json`, series `out/daily_7J_Q*_IS.csv`.
+1 h, BTC y ETH (trimestral frontal rolado 14 días antes del vencimiento), base anualizada vs perp, IS 2021-03-01 → 2026-05-31, OOS desde 2026-06-01 abierto solo tras `r7j_IS_frozen.json`. Costo 0,14 % RT + funding, 1/6 por par.
+Mecanismo: la prima del trimestral la ponen traders de base lentos y se ajusta con retraso a la demanda apalancada del perp (o la adelanta).
+**N nuevo = 12 → N global 715.** Placebo: señales de la elegida corridas circularmente 7-180 días (50 réplicas; no suma).
+Diagnóstico pedido por @investigacion: corr diaria base trimestral vs funding anualizado 0,78 (BTC) / 0,75 (ETH) ≥ 0,7, así que la familia se solapa con F3 (base spot-perp); no cambia nada porque ninguna regla llega a edge.
+
+| hip | elegida (k, H) | trades IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 715 (N 12) | costos×2 | mitades | ±20 % (SR 0,8 · 1,2) | placebo p | bull/bear | corr 6 | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Q1 · base extrema, contrarian | 3, 24 | 276 | 1,01 | +0,22 % | +0,11 % | 0,17 | −0,11 | 0,00 (0,10) | −1,5 % | +2,3 / +2,7 % | −0,52 · +0,55 | 0,12 | +1,7 / +3,3 % | 0,02 | 71, +0,03 %, 0,13 | refutada |
+| Q2 · brecha base vs carry del perp | 2, 24 | 490 | 1,79 | +0,29 % | +0,18 % | 0,36 | 0,34 | 0,01 (0,20) | +3,3 % | +18,0 / −3,3 % | +0,08 · +0,30 | 0,02 | −0,8 / +15,6 % | −0,00 | 54, −0,05 %, −0,18 | débil |
+| Q3 · salto de base, seguir | 3, 12 | 521 | 1,90 | +0,05 % | −0,09 % | −0,28 | −0,74 | 0,00 (0,01) | −20,2 % | +2,9 / −11,0 % | −1,06 · −0,71 | 0,32 | −2,2 / −5,9 % | 0,02 | 107, −0,43 %, −3,22 | refutada |
+
+**Lectura.** Q2 es lo único con algo: le gana al placebo de tiempo (p 0,02), WF positivo y sobrevive a costos ×2, pero SR 0,36 está lejos de 1, el neto por trade (0,18 %) no llega a 3× el costo, toda la ganancia está en la primera mitad y en mercado bajista (toro −0,8 %), y el OOS es negativo. Q1 depende de un umbral que con −20 % pasa a perder 22 %. Q3 pierde en todo.
+**Conclusión.** 0 candidatas para @validacion. Q2 queda como débil sin forward (no gana en toro, no aporta a la 6). Cierra la familia 12.
