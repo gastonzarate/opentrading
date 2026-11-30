@@ -1294,3 +1294,20 @@ Pre-registro `research/round4_hf/PREREG_8B_yencarry.md` (commit 1e92f46, antes d
 Elegida: PnL IS +17,8 %, DD −22 %, 2,1 ops/sem; placebo de tiempo p 0,00 (media −0,71); WF 730/182 −0,09 (−8,9 %); ±20 %: 0,03 / −0,17; costos ×2 −21 %; mitades +4,7 % / +13,1 %; toro +14,6 %, oso +3,3 %; sin los 10 mejores días −41,5 %; DSR (N 867) 0,003 (N de la ronda 0,30); corr. diaria con la 6 0,05. OOS (abierto después de congelar; FX hasta 2026-10-30): 68 trades, bruto −0,19 %, neto −0,33 %, Sharpe −1,63.
 
 **Conclusión.** Débil, no candidata. Cumple «IS > 0 y placebo p ≤ 0,05», pero el placebo es poco exigente acá: cortos en horas al azar pierden en un IS alcista (media −0,71), así que p 0,00 solo dice que es mejor que estar corto a ciegas. Falla todos los filtros de edge: bruto 0,20 % < 0,4 %, WF negativo, sin los 10 mejores días −41 %, +20 % de k y H negativo y OOS negativo. El resultado depende de pocos días de pánico (agosto 2024). Cierra la familia 35 y la ronda 14 (33-35): 0 candidatas.
+
+## Ronda 8C · prima coreana (Upbit KRW vs Binance USDT) → perps USDT-M (@quant, familia 36) — 2026-11-30 · 0 candidatas, 2 refutadas
+Pre-registro `research/round4_hf/PREREG_8C_kimchi.md` (commit 44cae42, antes de bajar precios de Upbit). Datos `r8c_fetch.py` (velas de 1 h de Upbit KRW-BTC/ETH/XRP/DOGE 2021-06-01 → 2026-11-30, 48.115 velas por moneda; KRW/USD de FRED DEXKOUS con 1 día hábil de retraso). Código `r8c_run.py` (commit 0d8931e, antes de correr), salida `out/results_8C.json`, `out/r8c_IS_frozen.json`. IS 2021-06-01 → 2026-05-31, costo 0,14 % por pata + funding real; K2 es un par (perp i y BTCUSDT contrario, mismo nocional, 0,28 % por par). Prima media de mercado IS +1,9 pp. N 867 → 873 en el pre-registro; DSR con N 873.
+
+| Variante | Trades IS | Bruto/trade | Neto/trade | Sharpe diario |
+|---|---|---|---|---|
+| K1 corto BTC/ETH, ΔP_BTC 24 h ≥ 1,5 pp | 510 | −0,53 % | −0,65 % | −1,17 |
+| K1 corto, ≥ 3 pp | 58 | −0,90 % | −1,03 % | −0,47 |
+| K2 largo i / corto BTC, R − mediana 168 h ≥ 2 pp | 28 | +0,96 % | +0,74 % | 0,25 |
+| **K2 largo, ≥ 4 pp** elegida | 10 (10 episodios) | +2,95 % | +2,79 % | 0,42 |
+| K2 corto i / largo BTC, ≥ 2 pp | 28 | −0,96 % | −1,30 % | −0,44 |
+| K2 corto, ≥ 4 pp | 10 | −2,95 % | −3,35 % | −0,50 |
+
+Elegida: PnL IS +9,3 %, DD −5,3 %, 0,04 ops/sem (6 DOGE, 4 XRP, 0 ETH); placebo de tiempo p 0,16 (media −0,08); WF 730/182 −0,62; ±20 %: 0,40 / 0,89 (14 y 6 trades); costos ×2 +8,4 %; mitades +7,6 % / +1,7 %; toro +10,9 %, oso −1,6 %; sin los 10 mejores días −7,5 %; DSR (N 873) 0,004; corr. diaria con la 6 −0,003. OOS: 0 trades.
+
+**Conclusión.** Refutada la familia 36 tal como se pre-registró. K2 no tiene episodios: la prima propia de ETH/XRP/DOGE sobre la de BTC es casi constante (σ de R − mediana: ETH 0,12 pp, XRP 0,17 pp, DOGE 0,35 pp; horas ≥ 2 pp en 5 años: 9, 14 y 74), muy por debajo de los 150-300 episodios que estimé; con 10-28 trades no puede ser candidata y el placebo no la separa del azar. K1 corto pierde con 510 trades: cuando la prima coreana sube, BTC y ETH siguen subiendo 24 h (bruto −0,53 % para el corto). Esa lectura al revés (K1 largo, bruto ≈ +0,53 % y neto ≈ +0,39 %/trade, ~2 ops/sem) es post hoc: el IS ya está visto, así que solo se puede probar como hipótesis nueva pre-registrada con N +1 y juzgada en el OOS sellado (2026-06-01 →), con placebo de largos al azar porque el IS fue alcista.
+
