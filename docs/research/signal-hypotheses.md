@@ -1337,3 +1337,18 @@ Pre-registro `research/round4_hf/PREREG_8E_upbitvol.md` (932a640), runner `r8e_r
 Elegida: 45 trades/45 episodios, WF 730/182 0,02, placebo de tiempo p 0,16, DSR (N 893) 0,002, ±20 %: k 0,8 → neto −0,13 %, k 1,2 → 11 trades; costos ×3 −1,08 %; sin los 10 mejores días −18,5 %; toro +3,7 % / oso −0,6 %; corr. con la 6 0,004. OOS (abierto tras `r8e_IS_frozen.json`): 6 trades, −0,99 %/trade.
 
 **Conclusión.** Refutada. El mecanismo declarado (la manía coreana se deshace en 24 h) tiene el signo al revés: tras un pico de cuota de Upbit la moneda sigue subiendo contra BTC, pero el bruto (+0,35 %) no paga dos patas (0,28 %, se pedían 0,84 %) y con k 3 quedan 45 trades sin placebo ni WF.
+
+## Ronda 8F · liquidaciones diarias reales (Coinalyze) → reversión en el perp (@quant, familia 43) — 2026-11-30 · 0 candidatas, 1 refutada
+
+Pre-registro `research/round4_hf/PREREG_8F_liqs.md` (1690aa8, antes de bajar datos). Datos `r8f_fetch.py`: API gratuita de Coinalyze, `<PAR>USDT_PERP.A`, diario, USD. Condición de datos cumplida: liquidaciones y OI desde 2022-10-18/21 en los 6 pares (la API devuelve como máximo ~1.500 días, también en diario). Runner `r8f_run.py` (2a8a30c, antes de correr), salida `out/results_8F.json`, `out/r8f_IS_frozen.json`. IS 2023-01-20 (tras 90 días de calentamiento del z) → 2026-05-31; OOS 2026-06-01 → 2026-11-29. Costo 0,14 % + funding real. 4 variantes, N 893 → **897**. Filtro de duplicado: Jaccard de días-par de V3 contra 7Y 0,085 y contra 7H 0,041, no es la misma señal.
+
+| Variante (k 2) | Trades IS | ops/sem | Bruto · neto/trade | Sharpe diario | DD |
+|---|---|---|---|---|---|
+| **V1 largo tras cascada de largos, H 1 (elegida)** | 122 | 0,70 | +1,02 · +0,88 % | 0,85 | −5,1 % |
+| V2 corto tras squeeze de cortos, H 1 | 115 | 0,66 | +0,32 · +0,20 % | 0,17 | −12,5 % |
+| V3 ambos, H 1 | 219 | 1,25 | +0,70 · +0,57 % | 0,71 | −12,6 % |
+| V4 ambos, H 3 | 197 | 1,12 | +0,73 · +0,60 % | 0,46 | −18,4 % |
+
+Elegida V1: WF 730/182 (desde 2025-01-19, eligió V1 en los 3 tramos) Sharpe 0,78, 71 trades; placebo de tiempo p 0,14 (media 0,03); DSR (N 897) 0,015, con N de la ronda (4) 0,74; asimetría 12 y curtosis 259; **sin los 10 mejores días −8,8 %**; ±20 %: k 1,6 → 294 trades, +0,42 %/trade, Sharpe 0,61; k 2,4 → 36 trades, +1,90 %; costos ×2 +15,0 %; mitades +9,6 / +8,2 %; toro +4,5 % / oso +13,3 %; corr. con la 6 −0,01. OOS (abierto tras `r8f_IS_frozen.json`): 36 trades, −0,94 %/trade, Sharpe −1,10, DD −10,1 %.
+
+**Conclusión.** Refutada. El neto medio por trade pasa el umbral de 3× costo, pero sale de unos pocos días de rebote tras cascadas grandes: sin los 10 mejores días el IS pierde, el placebo no la separa del azar (p 0,14), el DSR con N real es 0,015 y en el OOS pierde 0,94 % por trade. Gana sobre todo con BTC bajo la SMA200, igual que la 6.
