@@ -980,3 +980,23 @@ Correlación diaria entre miembros −0,28 a +0,24; SR sueltos 0,66-0,93. **Lect
 de ≈ 0,8 a 1,7, con maxDD −10 %, sin año peor que −1 % y ganando en mercado alcista. Es lo más cerca del §5.1 que llegó cualquier ronda (DSR 0,78 con N=655),
 pero el resultado hereda el sesgo de haber elegido a los miembros por su IS. **Conclusión.** No pasa a @validacion como candidata; se propone
 paper/forward de V1 desde 2026-12-01 con reglas congeladas y revisión a 100 días de datos nuevos.
+
+## Ronda 7F · reversión de shocks residuales vs beta de BTC (@quant, familia 7, T-46) — 2026-11-30 · 0 candidatas §5.1, 0 débiles, 3 refutadas
+Pre-registro `research/round4_hf/PREREG_7F_residual.md` (commit 5232eb4, antes de calcular residuos). Código `r7f_run.py` (commit c9f5b9b); resultados `out/results_7F.json`, series `out/daily_7F_R*_IS.csv`.
+1 h, alts ETH/SOL/BNB/XRP/DOGE cubiertas con β·BTC (β y σ en 720 barras causales). z del residuo de 1 barra ≥ k → contra el salto; salida por tiempo H.
+Costo 0,14 % por pata (BTC escalada por β, β medio ≈ 1,08 → ≈ 0,29 % por operación) + funding. IS 2021-01-01 → 2026-05-31; OOS desde 2026-06-01 abierto solo tras `r7f_IS_frozen.json`.
+**N nuevo = 12 → N global 667.** Placebo: 50 réplicas con las mismas señales en barras IS al azar.
+
+| hip | regla | elegida | ops IS | ops/sem | bruto pata A | neto/op | SR IS | WF SR | DSR 667 | ±20 % k (neto/op) | placebo neto/op (p) | bull/bear | OOS (ops, neto/op, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| R1 | shock residual 1 barra | k 4, H 4 | 1.500 | 5,3 | +0,04 % | −0,25 % | −0,80 | −1,51 | 0,00 | −0,26 · −0,44 % | −0,31 % (0,12) | −51 / −24 % | 142, −0,10 %, −1,14 | refutada |
+| R2 | R1 con BTC quieto (\|z_BTC\| < 1) | k 4, H 4 | 805 | 2,9 | −0,26 % | −0,52 % | −1,07 | −2,05 | 0,00 | −0,40 · −0,73 % | −0,32 % (1,00) | −78 / −6 % | 53, −0,02 %, −0,10 | refutada |
+| R3 | R1 (k 3) con volumen ≥ m × mediana | m 4, H 4 | 2.003 | 7,1 | +0,09 % | −0,22 % | −1,00 | −2,08 | 0,00 | −0,25 · −0,25 % | −0,30 % (0,04) | −46 / −41 % | 175, −0,19 %, −2,26 | refutada |
+
+Las 12 variantes tienen SR IS negativo (−0,80 a −1,83). Con H = 12 el bruto de la pata A es negativo en las tres (−0,11 a −0,87 %).
+
+**Lectura.** El residuo de una barra revierte apenas: el bruto de la operación cubierta ronda +0,05-0,08 % a 4 h, un cuarto del costo de dos patas (≈ 0,29 %).
+A 12 h el salto propio sigue en su dirección en lugar de cerrarse, y más cuando BTC estuvo quieto (R2), o sea que los saltos idiosincráticos traen información
+del par y no son flujo forzado. El filtro de volumen (R3) mejora el bruto y le gana al placebo (p 0,04), pero el neto sigue en −0,22 %/op; no alcanza ni a cubrir una pata.
+**Conclusión.** 0 candidatas para @validacion. Cierra la familia 7 junto con H10 y F2: la reversión entre alts y BTC a 1-4 h no paga costos taker de dos patas.
+Una posible continuación del residuo a 12 h (R2) no se probó como regla propia: sería una ronda nueva y sumaría a N.
