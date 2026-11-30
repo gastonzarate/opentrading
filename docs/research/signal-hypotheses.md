@@ -1018,3 +1018,17 @@ Mecanismo (Osler 2003/2005): take-profit justo antes del número (rebote), stops
 **Lectura.** En los niveles s el precio no frena ni acelera más que en niveles al azar: el real y el placebo de medio paso tienen el mismo neto (−0,12 % vs −0,13 % en G1, −0,11 % vs −0,12 % en G2).
 Solo G4 (cruce de un nivel mayor) le gana al placebo por 0,09 pp, con bruto +0,17 % por trade, pero todo el PnL está en la primera mitad (2020-2023), el WF es −0,74 y el OOS pierde −0,37 %/trade.
 **Conclusión.** 0 candidatas para @validacion. Cierra la familia 9. Si los números redondos movían el precio en cripto, el efecto ya no paga 0,14 % de costo.
+
+## Ronda 7H · mapa estimado de liquidaciones (@quant, familia 10, T-50) — 2026-11-30 · 0 candidatas §5.1, 0 débiles, 2 refutadas
+Pre-registro `research/round4_hf/PREREG_7H_liqmap.md` (commit d98955a, antes de correr). Código `r7h_run.py` (710fb53); resultados `out/results_7H.json`, series `out/daily_7H_K*_IS.csv`.
+1 h, 6 pares USDT-M, OI 5 m de data.binance.vision llevado a 1 h, IS hasta 2026-05-31, OOS desde 2026-06-01 abierto solo tras `r7h_IS_frozen.json`. Costo 0,14 % RT + funding.
+Mecanismo: cada aumento de OI deja largos liquidables en P·(1 − 1/λ) y cortos en P·(1 + 1/λ); el precio es atraído hacia el lado con más masa a ±2 %.
+**N nuevo = 8 → N global 691.** Placebo: misma barra de señal, dirección al azar (50 réplicas; no suma).
+
+| hip | reparto | elegida | trades IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 691 | costos×2 | mitades | ±20 % H (SR) | placebo p (neto medio) | bull/bear | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| K1 | simétrico f = 0,5 | λ 10, H 12 | 4.642 | 16,4 | +0,09 % | −0,05 % | −0,32 | −0,32 | 0,00 | −150 % | −34 / −7 % | −0,62 · −0,27 | 0,04 (−0,14 %) | −17 / −24 % | 449, −0,16 %, −1,01 | refutada |
+| K2 | por agresor | λ 10, H 12 | 4.639 | 16,4 | +0,09 % | −0,06 % | −0,35 | −0,25 | 0,00 | −152 % | −34 / −10 % | −0,61 · −0,29 | 0,06 (−0,14 %) | −18 / −26 % | 446, −0,16 %, −1,03 | refutada |
+
+**Lectura.** El mapa tiene algo de información de dirección: el bruto (+0,09 %/trade) le gana al placebo de dirección (p 0,04-0,06), pero es un tercio de lo que hace falta para pagar 0,14 % RT + funding. Las 8 variantes pierden en IS; ±20 % del umbral de dominancia no cambia nada (no es el filtro que muerde). En OOS el bruto desaparece (−0,01 %).
+**Conclusión.** 0 candidatas para @validacion. Cierra la familia 10. El mapa estimado no sirve como señal propia; queda como posible filtro si la familia 8 (forceOrder real) da algo.
