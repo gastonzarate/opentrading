@@ -1135,3 +1135,17 @@ Datos: metrics 5 m de la ronda 5A (OI por par). Salto = |r 1 h| ≥ k·σ(720); 
 
 **Lectura.** Las 8 variantes tienen bruto entre −0,11 % y +0,00 % por trade: el signo del cambio de OI no separa saltos que revierten de saltos que siguen a 4-8 h. Con lo de M7, H8 y K1-K2, el OI de Binance a 1 h no aporta dirección por encima del costo en estos pares.
 **Conclusión.** 0 candidatas. Cierra la familia 18.
+
+## Ronda 7P · tamaño medio de trade en saltos de 1 h (@quant, familia 20, T-53) — 2026-11-30 · 0 candidatas §5.1, 2 débiles
+Pre-registro `research/round4_hf/PREREG_7P_tradesize.md` (commit 267c8fb, antes de correr). Código `r7p_fetch.py`, `r7p_run.py`; resultados `out/results_7P.json`, `out/r7p_IS_frozen.json`.
+Datos: klines 1 h USDT-M con volumen en USDT y número de trades. Salto = |r 1 h| ≥ k·σ(720); zS = z(720) de log(volumen USDT / trades). IS 2021-06-01 → 2026-05-31.
+**N nuevo = 8 → N global 791** (783 tras corregir el doble conteo de 7O e Inv #3, que anotaron ambas 775).
+Familia 19 (prima USDC de Binance) descartada sin correr: log(1/USDCUSDT) correlaciona 0,93 en nivel y 0,81 en cambios de 1 h con USDT-USD de Coinbase (P3 de 7L); sería reabrir 7L.
+
+| hip | elegida (k, H) | trades IS | episodios IS | ops/sem | bruto | neto/trade | SR IS | WF SR | DSR 791 | costos×2 | mitades | ±20 % (SR 0,8 · 1,2) | placebo p | bull/bear | sin 10 mejores días | corr 6 | OOS (trades, neto, SR) | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A1 · seguir salto con trades grandes | 3, 24 h | 1.101 | 742 | 4,22 | +0,39 % | +0,24 % | 0,57 | 0,10 | 0,03 | +17,5 % | +17,0 / +26,2 % | 0,68 · 0,06 | 0,02 | +57,4 / −14,3 % | −10,5 % | −0,05 | 109, −0,32 %, −0,85 | débil |
+| A2 · revertir salto con trades chicos | 2,5, 8 h | 438 | 275 | 1,68 | +0,47 % | +0,35 % | 0,57 | 0,51 | 0,02 | +15,1 % | +28,0 / −2,7 % | 0,36 · 0,29 | 0,02 | +8,5 / +16,8 % | −16,2 % | −0,01 | 71, −0,14 %, −0,55 | débil |
+
+**Lectura.** Las dos ganan en IS por encima del placebo de tiempo (p 0,02) y A1 gana en mercado alcista, pero ninguna pasa §2: DSR ≤ 0,03 con N 791, neto < 0,42 %/trade, y sin los 10 mejores días el IS queda negativo en las dos (regla de T-53: no pasan de débil). A1 es frágil (k ×1,2 → SR 0,06; WF 0,10) y A2 pierde en la segunda mitad (skew 5,1: vive de pocos días). El OOS sellado pierde en las dos.
+**Conclusión.** 0 candidatas. Cierra la familia 20. No se suman a la cartera 7E (selección a posteriori, mismo criterio que P3 y M2).
