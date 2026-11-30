@@ -4,20 +4,60 @@
  "n_slots": 4,
  "max_concurrent": 3,
  "paper_deadline": "2027-01-31",
- "futility": {"z": 2.326, "dd_mult": 1.5},
- "deviation": {"min_ops": 20, "corr_min": 0.8, "rel": 0.25, "abs_floor": 0.005, "ops_miss_max": 0.10, "slip_bps_max": 4.0},
+ "futility": {
+  "z": 2.326,
+  "dd_mult": 1.5
+ },
+ "deviation": {
+  "min_ops": 20,
+  "corr_min": 0.8,
+  "rel": 0.25,
+  "abs_floor": 0.005,
+  "ops_miss_max": 0.1,
+  "slip_bps_max": 4.0
+ },
  "candidates": {
   "X7": {
    "desc": "carry+momentum canasta top-25, z(-funding 7d)+z(ret 7d), 5 long/5 short, 10% por pata, rebalanceo diario (L=7,R=1,k=5), parámetros congelados en 48ba7d7",
-   "start": "2026-11-29", "task": "T-13",
-   "sr_plan_ann": 1.06, "sr_plan_source": "min(WF 1,06, OOS 1,17) de research/round5_xs/out/results.json",
-   "skew_bt": 1.17, "kurt_bt": 13.3, "ops_week_bt": 6.2, "maxdd_bt": -0.2917
+   "start": "2026-11-29",
+   "task": "T-13",
+   "sr_plan_ann": 1.06,
+   "sr_plan_source": "min(WF 1,06, OOS 1,17) de research/round5_xs/out/results.json",
+   "skew_bt": 1.17,
+   "kurt_bt": 13.3,
+   "ops_week_bt": 6.2,
+   "maxdd_bt": -0.2917
   },
   "E6": {
    "desc": "estrategia 6 v6.2 (R-OR, gate BTC<SMA100, stop 4%), línea base; ya corría en paper antes de v2.1",
-   "start": "2026-11-29", "task": "T-10",
-   "sr_plan_ann": 0.52, "sr_plan_source": "ciclo completo con costo realista, research/validation/out/exploit6_audit.json",
-   "skew_bt": 2.1, "kurt_bt": 38.0, "ops_week_bt": 0.38, "maxdd_bt": -0.303
+   "start": "2026-11-29",
+   "task": "T-10",
+   "sr_plan_ann": 0.52,
+   "sr_plan_source": "ciclo completo con costo realista, research/validation/out/exploit6_audit.json",
+   "skew_bt": 2.1,
+   "kurt_bt": 38.0,
+   "ops_week_bt": 0.38,
+   "maxdd_bt": -0.303
+  },
+  "7E_V1": {
+   "desc": "cartera F1+E2+E3+D2+M7 pesos 1/5, congelada en e430825 (research/round4-hf); regla de forward en CRITERIO §10",
+   "start": "2026-12-01",
+   "task": "T-47",
+   "sr_plan_ann": 0.87,
+   "sr_plan_source": "Sharpe IS 1,73 con recorte 50 % (sin WF ni OOS limpio de la cartera), CRITERIO §10.2",
+   "skew_bt": 0.09,
+   "kurt_bt": 24.0,
+   "ops_week_bt": 30.77,
+   "maxdd_bt": -0.1051,
+   "pilot_gate": {
+    "min_ops": 200,
+    "min_full_weeks": 4,
+    "first_look": "2027-01-03",
+    "last_look": "2027-01-31",
+    "pnl_gt": 0,
+    "sharpe_ann_min": 0.5,
+    "ex_top2_pnl_gt": 0
+   }
   }
  }
 }

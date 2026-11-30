@@ -1,4 +1,4 @@
-# Criterio de "estrategia validada" (@validacion) — v2.3, 2026-11-29 (v2.3: costo por operación y costo maker, §9; v2.2: piloto real chico, §7; v2.1: validación por prueba en adelante, §5; v2: regla completa del DSR, §2.1; v1.1: σ de muestreo)
+# Criterio de "estrategia validada" (@validacion) — v2.5, 2026-11-30 (v2.5: cartera 7E por forward, §10; v2.3: costo por operación y costo maker, §9; v2.2: piloto real chico, §7; v2.1: validación por prueba en adelante, §5; v2: regla completa del DSR, §2.1; v1.1: σ de muestreo)
 
 Se aplica igual a todas las candidatas y a la estrategia 6 (línea base). El dictamen es uno de:
 **aprobada** (pasa a paper con @ejecucion), **rechazada**, **necesita más datos**.
@@ -381,4 +381,99 @@ maker y sigue en 0,42% con taker.
 cd <worktree research/round4-hf>
 ~/.cache/opentrading_round4/venv/bin/python research/round4_hf/maker_cost.py   # -> out/maker_cost.json
 # pooled.all.thr5: fill 0,912, 0,0356%/pata; taker 0,053%/pata; pairs.<par>.all.thr5 por par
+```
+
+## 10. Cartera 7E V1: forward en lugar de OOS sellado — v2.5, 2026-11-30 (T-47)
+Fijada antes del primer día de forward (2026-12-01 00:00 UTC). Se aplica a 7E V1 (F1+E2+E3+D2+M7, pesos 1/5) tal como
+quedó congelada en `research/round4_hf/FROZEN_7E_V1_forward.json` (commit e430825, rama research/round4-hf, en origin).
+Números de abajo: `daily_7E_V1_IS.csv` (T 1.887, σ diaria 0,49 %, γ₃ 0,09, γ₄ 24, peor día −5,1 %, maxDD −10,5 %).
+
+### 10.1 ¿Forward como sustituto del OOS sellado? Sí, con cuatro condiciones
+**Por qué sí.** El sesgo de selección de 7E (miembros elegidos mirando su IS y su OOS) vive en los datos históricos:
+nadie pudo elegir mirando días que todavía no existían. Los días posteriores al commit de congelado son el único OOS
+limpio posible para esta cartera; el OOS 2026-06 → 2026-11 ya se usó para elegir miembros y no cuenta (se reporta sin peso).
+**Lo que el forward no arregla.** No sube el DSR (0,78 < 0,90): por §3 la cartera no puede ser "aprobada" por backtest y
+su único camino a validada es §5. El forward la evalúa; no corrige el Sharpe IS inflado.
+Condiciones:
+1. **Ocupa un cupo de §5.2** (el 3.º de 4; X7 y la 6 ya gastaron 2). Es un solo ensayo: la cartera se juzga en bloque.
+2. **Nada se cambia mirando el forward**: ni pesos, ni sacar o agregar miembros, ni parámetros. Cualquier cambio reinicia
+   el forward desde cero y gasta otro cupo. Si un miembro rompe por un bug de ejecución, se corrige sin tocar la regla y
+   el día queda marcado en el log.
+3. **Las otras filas de §2 se exigen igual** sobre la cartera, con mi reproducción propia (§0, §1) antes del día de decisión:
+   costos ×2 (§9.3), ±20 % por parámetro de cada miembro, sin los 2 mejores trades, mitades, regímenes, correlación < 0,5
+   con la 6 y con cada estrategia en paper (incluida F1 en observación, porque F1 es 1/5 de la cartera).
+   Si alguna falla → rechazada, diga lo que diga el forward.
+4. **Costo de F1**: se juzga con maker 0,075 % RT solo si F1 cumple §9.2 (≥ 50 llenados en paper) al día de decisión; si no,
+   F1 entra a la serie juzgada con taker 0,14 % RT.
+
+### 10.2 Muestra, métrica y umbrales
+**Dos decisiones distintas:**
+- **(A) Apta para piloto real (§7)** = lo que entra en el plazo. Reemplaza, para 7E, el OOS de E1.
+- **(B) Validada estadísticamente (§5.3)** = no entra en el plazo. Con SR_p = 0,87 (Sharpe IS 1,73 con recorte del 50 %
+  por múltiples pruebas, Harvey & Liu 2015 "Backtesting", *JPM* 42(1); no hay WF ni OOS limpio de la cartera para usar
+  min(WF, OOS)), H = 1.830 días ≈ 8.000 operaciones. Aun creyendo el Sharpe IS 1,73, H = 478 días ≈ 2.100 operaciones.
+  Los días de paper y de real cuentan para H mientras el congelado no cambie; se reporta el z cada mes, sin aprobar antes de H.
+
+**Muestra mínima para (A): 200 operaciones** de la serie recomputada por @validacion (§10.3), **y** 4 semanas completas
+lunes–domingo (E2 de §7.1). Se mira **una sola vez**: el primer domingo 23:59 UTC en que se cumplan las dos cosas, desde el
+2027-01-03. A 31 ops/sem cae el **domingo 2027-01-17** (48 días, ≈ 213 ops); real desde el lunes 2027-01-18 deja 6 semanas
+para la racha de 4. Si al domingo 2027-01-31 no llegó a 200 → **rechazada para el piloto**: la frecuencia prometida (31/sem)
+no se cumple y la cartera no ayuda a la meta de 5 ops/sem. El momento de mirar depende del conteo de operaciones, no del PnL:
+no infla α.
+Por qué 200 en operaciones: §2 pide ≥ 100 trades y que el resultado no dependa de los 2 mejores; con 200 ops la prueba
+"sin los 2 mejores" deja de ser trivial, y el costo y slippage medio por operación se miden con error chico. **El poder
+estadístico lo dan los días, no las ops**: con el Sharpe anual dado, más operaciones por semana no acortan H.
+Ojo con la composición: F1 aporta la mayoría de las ops; E2 (FOMC) y E3 (CPI) tendrán 1–2 eventos cada uno hasta enero.
+El forward prueba la cartera, no a cada miembro; los miembros de eventos siguen con evidencia solo de IS.
+
+**Umbrales de (A)**, todos, sobre la serie diaria recomputada (calendario completo, ceros incluidos, neto de costos y funding):
+| # | Prueba | Umbral |
+|---|---|---|
+| A1 | PnL neto forward de la cartera | > 0 |
+| A2 | Sharpe forward anual (√365) | ≥ 0,5 (la fila OOS de §2, literal) |
+| A3 | Sin los 2 mejores trades del forward | PnL > 0 |
+| A4 | Sin futilidad (§5.4), mirado cada domingo desde el día 14 | z_fut > −2,33 con SR_p = 1,73 y drawdown forward < 15,8 % (1,5 × 10,5 %) |
+| A5 | Desvío de ejecución (§5.5) en el paper de @ejecucion vs la serie recomputada | dentro de banda, a nivel cartera y en cada miembro con ≥ 20 ops |
+| A6 | Resto de §7.1 (E2–E8) | como en §7.1; E3 pide 2 semanas en el camino de órdenes real antes del día de decisión |
+**Corte**: A4 o A5 fuera en cualquier domingo → rechazada en ese momento (solo rechaza, nunca aprueba). A1, A2 o A3 fuera
+en el día de decisión → rechazada para el piloto; no se extiende ni se vuelve a mirar. Rechazada por (A) no detiene la
+cuenta de (B) si la cartera sigue en paper sin cambios, pero no vuelve al piloto antes del plazo.
+Cuenta para la meta como **1 estrategia**, no 5.
+
+**Riesgo de pedir 48 días en vez de 100** (fórmula de PSR con γ₃/γ₄ de la serie IS):
+| Sharpe verdadero anual | P(pasa A1+A2) a 48 días | a 100 días |
+|---|---|---|
+| 0 (todo era selección) | 43 % | 40 % |
+| 0,87 (recorte 50 %) | 55 % | 58 % |
+| 1,73 (el IS es real) | 67 % | 74 % |
+En el IS, 34 % de las ventanas de 48 días tienen Sharpe < 0,5 y 31 % PnL < 0. **Ninguno de los dos plazos distingue una
+cartera real de una sin ventaja**: 100 días casi no compran evidencia sobre 48 (43 → 40 %). Una cartera sin ventaja pasa
+(A) ~4 de cada 10 veces. Lo que la protege en real no es la estadística sino el tope del piloto: C1 = 1,5 × maxDD ≈ 15,8 % del
+capital asignado (≈ 79 USD sobre 500) y C2 = peor día 5,1 %. Pasar (A) significa "no contradice el backtest y se ejecuta
+igual que la sombra", no "validada". Si la persona no acepta ese riesgo, la alternativa honesta es no llevar 7E a real antes
+del 2027-02-28 y esperar a (B).
+
+### 10.3 Cómo se verifica que el forward no se tocó
+1. **Congelado previo**: commit e430825 con fecha < 2026-12-01T00:00Z, presente en `origin/research/round4-hf` (no se puede
+   reescribir sin que se note). En cada mirada verifico `sha256` de cada archivo de `code_sha256` del JSON y que todo
+   commit del log desciende de e430825.
+2. **Log diario en git, solo agregar**: @quant agrega cada día UTC una fila a `research/round4_hf/forward/7E_V1_daily.csv`
+   (`date, pnl_F1, pnl_E2, pnl_E3, pnl_D2, pnl_M7, pnl_V1, ops_<miembro>, inputs_sha256`) y las operaciones a
+   `7E_V1_trades.csv` (miembro, par, lado, ts entrada/salida, precios, costo, funding), con push dentro de las 24 h del cierre.
+   Verifico con `git log -p` que ningún commit modifica o borra filas anteriores; una corrección es una fila nueva
+   `correccion` con su causa, nunca una edición.
+3. **Entradas crudas archivadas**: el OI de Binance (M7) solo se puede bajar ~30 días hacia atrás y el DVOL (D2) viene de
+   Deribit; @quant guarda cada día los crudos usados (o su sha256 y la fuente) y el calendario FOMC/CPI de dic–ene, fijado
+   hoy a partir de las fechas publicadas por la Fed y el BLS.
+4. **Recomputo propio, que es el que juzga**: corro el código congelado (sha256 verificado) sobre datos que bajo yo de
+   Binance/Deribit, para los días del forward, cada domingo. Tolerancia: misma lista de trades (ts y lado) y |Δ PnL diario|
+   ≤ 1 bp del capital por miembro. Fuera de eso el forward queda en pausa hasta explicar la diferencia; si la causa es un
+   cambio de regla o de parámetro, se reinicia (condición 2 de §10.1).
+
+### 10.4 Reproducir §10
+```
+cd <worktree research/round4-hf>
+shasum -a 256 research/round4_hf/{hf_lib,run_round8,f1_shadow,r5a_run,r5a_fetch,r5c_run,r5c_fetch,r6c_run,r7e_run}.py research/round4_hf/PREREG_7E_ensemble.md
+git merge-base --is-ancestor e430825 HEAD && git log -p -- research/round4_hf/forward/   # solo líneas "+"
+# probabilidades de la tabla de §10.2: PSR con σ, γ₃, γ₄ de out/daily_7E_V1_IS.csv, umbral 0,5 y 0, T = 48 y 100
 ```
