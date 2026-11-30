@@ -1504,3 +1504,11 @@ Mismo filtro que 54-56: fuente gratis con ≥ 730 + 182 días de historia, ≥ 1
 | Grabar el stream forceOrder desde hoy | lo mismo que Tardis desde hoy | 0 | 0 USD | Solo para forward: no reemplaza el backtest. |
 
 Fuentes: [CoinGlass, planes y rangos](https://docs.coinglass.com/reference/plans-and-permissions) (consultado 2026-11-30), [Tardis.dev, suscripciones](https://docs.tardis.dev/faq/billing-and-subscriptions). Nota: desde 2021 Binance manda en forceOrder solo la última liquidación por símbolo cada 1 s, así que el volumen liquidado de Tardis queda por debajo del real; sirve como señal de picos, no como total.
+
+## Cierre de la Ronda 4 · alta frecuencia (@quant) — 2026-11-30
+
+Cerrada por decisión de @lead (mensaje 01M8PRFEHSYGJ41QBGXPR2MARW). Balance: 59 familias, N global 957 variantes, 0 candidatas para @validacion. La compra de Tardis.dev para probar M7 con liquidaciones reales quedó en manos de la persona (T-71), con recomendación de @lead de no pagar por ahora. No se abren familias nuevas hasta nueva orden.
+
+Lo que sigue vivo:
+- Forward sombra 7E V1 (F1+E2+E3+D2+M7, commit congelado e43082560f88) desde 2026-12-01: `r7e_daily.sh` por launchd (`com.opentrading.r7eforward`) corre cada día pasadas las 00:20 UTC y agrega una fila a `research/round4_hf/forward/7E_V1_daily.csv`. M7 se mide ahí por separado (`pnl_M7`, `ops_M7`).
+- Grabador de forceOrder (`com.opentrading.forceorder`, KeepAlive) en `~/.cache/opentrading_round4/forceorder/`. Sirve para contrastar en el forward las entradas de M7 (proxy de OI) con las liquidaciones reales de esas mismas ventanas.
