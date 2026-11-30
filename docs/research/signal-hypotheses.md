@@ -965,3 +965,18 @@ son negativos. S5 (seguir de noche en Asia el movimiento de la sesión de EE. UU
 anticipa el precio de hoy por encima del costo. S2 pierde en las 4 variantes; el «clavado» por gamma no deja momentum medible tras el vencimiento.
 **Conclusión.** 0 candidatas para @validacion, 0 débiles. La estacionalidad intradía/semanal queda cerrada para el bot: con H3-H6, H14, K3-16, K3-22 y ahora S1-S5,
 ninguna hora ni día da ventaja neta que sobreviva al placebo.
+
+## Ronda 7E · cartera de las débiles vivas (@quant, familia 6) — 2026-11-30 · débil (V1), pasa a forward
+Pre-registro `research/round4_hf/PREREG_7E_ensemble.md` (commit 123fbbd, antes de combinar). Código `r7e_run.py`; resultados `out/results_7E.json`, series `out/daily_7E_V*_IS.csv`.
+Miembros con sus reglas congeladas, sin re-optimizar: F1 (TSMOM 4 h, ronda 8), E2 (seguir FOMC), E3 (long CPI), D2 (shock DVOL), M7 (cascada OI). IS común 2021-04-01 → 2026-05-31.
+**N nuevo = 2 → N global 655.** Sesgo declarado: los miembros se eligieron después de ver su IS y OOS, así que este IS no puede dar «candidata»; solo forward desde 2026-12-01.
+
+| var | pesos | SR IS | PnL IS | maxDD | SR 1ª · 2ª mitad | PnL por año 21/22/23/24/25/26 | bull/bear | top-5 | corr 6 | DSR 655 · 2 | ops/sem | veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| V1 | 1/5 cada uno | **1,73** | +84 % | −10,5 % | 1,09 · 2,52 | +19 / +2 / +8 / +38 / +17 / −1 | **+77 / +7 %** | 19 % | −0,05 | 0,78 · 1,00 | ≈ 31 (F1 24,9) | **débil** (sesgo de selección; DSR 0,78 < 0,90) |
+| V2 | paridad de riesgo 180 d | 1,40 | +68 % | −7,9 % | 1,13 · 1,77 | +13 / +9 / +8 / +31 / +7 / −1 | +57 / +10 % | 32 % | −0,03 | 0,52 · 1,00 | ≈ 31 | débil (top-5 > 30 %) |
+
+Correlación diaria entre miembros −0,28 a +0,24; SR sueltos 0,66-0,93. **Lectura.** Combinar cinco señales débiles casi independientes sube el SR
+de ≈ 0,8 a 1,7, con maxDD −10 %, sin año peor que −1 % y ganando en mercado alcista. Es lo más cerca del §5.1 que llegó cualquier ronda (DSR 0,78 con N=655),
+pero el resultado hereda el sesgo de haber elegido a los miembros por su IS. **Conclusión.** No pasa a @validacion como candidata; se propone
+paper/forward de V1 desde 2026-12-01 con reglas congeladas y revisión a 100 días de datos nuevos.
