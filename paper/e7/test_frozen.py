@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -38,3 +39,23 @@ class TestFrozenDetectaCambios(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCopiaSinGit(unittest.TestCase):
+    def test_copia_valida_y_copia_alterada(self):
+        import tempfile
+        from unittest import mock
+        good = subprocess_show()
+        with tempfile.TemporaryDirectory() as d:
+            ok = os.path.join(d, "ok.json"); bad = os.path.join(d, "bad.json")
+            open(ok, "wb").write(good); open(bad, "wb").write(good + b" ")
+            with mock.patch.object(frozen, "FROZEN_JSON", ok):
+                self.assertEqual(frozen.load_spec(), json.loads(good))
+            with mock.patch.object(frozen, "FROZEN_JSON", bad):
+                with self.assertRaises(frozen.FrozenMismatch):
+                    frozen.load_spec()
+
+
+def subprocess_show():
+    import subprocess
+    return subprocess.check_output(["git", "-C", str(frozen.RESEARCH_WT), "show", f"{frozen.FROZEN_COMMIT}:{frozen.FROZEN_REL}"])
