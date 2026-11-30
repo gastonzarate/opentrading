@@ -811,3 +811,40 @@ N sin cambio: 0 variantes corridas (N vigente 893 tras la ronda 8E de @quant, re
 - Corrección a «no probado antes» de la familia 17: F1 de la ronda 9b quedó DATA-GATED, pero el mismo dato sí se corrió en A3 (ronda 9b-alt, T-37, PR #40: umbral ±US$100 M, 24 h, 267 trades, neto ≈ 0 al operar todos los días, OOS −8,7 %, refutada) y en S4 (6D). La versión normalizada por σ60 es el mismo mecanismo con otro umbral, y aun así no llega a 100 episodios. Los deslistados de perps quedan en la familia 27 de @quant.
 - Las tres familias (15-17) cerradas sin correr: ninguna llega a 100 episodios independientes en IS.
 - 0 candidatas.
+
+## 4u. Investigación familias 18-20 (T-66, 2026-11-30): stablecoins por cadena (corrida), demanda de préstamo en Aave, fees de gas por cadena
+
+Antes de listar se contaron y se reemplazaron, sin correr (+0): niveles de margen/apalancamiento USDT-M (= familia 29 de @quant;
+los cambios que endurecen el tramo y afectan posiciones abiertas son 131 (día, símbolo) pero 59 días de anuncio en IS y 7 en OOS,
+`research/inv18_tiers/parse_direction.py`), perps nuevos en Bybit de tokens con perp previo en Binance (19 episodios IS,
+`research/inv20_bybit/count_bybit.py`) y altas de margen de Binance separadas del listado (87 token-días en 53 días,
+`research/inv19_margin/count_margin_adds.py`). Propuesta final, contada con fuente:
+
+| Familia | Fuente | Episodios IS | Estado |
+|---|---|---|---|
+| 18 Stablecoins circulantes por cadena → token nativo, sección cruzada semanal | DefiLlama stablecoincharts/{cadena}, 29 cadenas | 653 cadena-día con |z| ≥ 2 del flujo 7 d; 226 semanas con ≥ 8 cadenas | corrida (S1) |
+| 19 Demanda de préstamo on-chain por token (APY de depósito = tasa × utilización) | DefiLlama yields /chart/{pool}, Aave v3 / Venus, 35 tokens con perp | 375 token-día con z ≥ 2 del Δ7d (desde 2022-08) | en cola |
+| 20 Fees de gas por cadena → token nativo | DefiLlama summary/fees/{cadena}, 32 cadenas | 819 cadena-día con |z| ≥ 2; 282 semanas con ≥ 8 cadenas | en cola |
+
+No probado antes (buscado por fuente en este archivo, busqueda-continua.md y trials_round3_manifest.csv): 4d usó la oferta total
+de stablecoins contra BTC, L4 la tesorería de Tether, 5B stablecoins hacia exchanges, Inv #5 F1 el TVL por cadena y F2 los fees por
+protocolo (no por cadena); K1-24 y K4-20 usaron tasas de préstamo de ETH y de stablecoins contra funding, no la demanda por token.
+
+### S1 · Stablecoins por cadena (PREREG_INV18_stbl.md commit 9ffc575, N 893 → 897, DSR con N 897)
+
+Largo el grupo de mayor log(stable_t / stable_{t−L}), corto el de menor, rebalanceo los domingos, dato con 2 días de retraso,
+0,14 % RT por pata + funding real. IS 2022-09-11 → 2026-05-31 (desde que hay ≥ 8 cadenas), OOS 2026-06-01 → 2026-10-31.
+Resultados: `research/inv18_stbl/out/results.json` (runner `run_inv18_stbl.py`, adaptado de Inv #5).
+
+| Variante | Rebal. IS | Neto/rebal. | SR IS | Placebo p | Sin top-10 | Pre-2025 / 2025-26 | Larga cubierta β·BTC | OOS (22) | DSR | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| L 7 quintil | 194 | −0,07 % | −0,15 | 0,45 | −83 % | −46 % / +32 % | −30 % | −5,3 % | 0,09 | ❌ refutada |
+| L 7 tercil | 194 | −0,02 % | −0,05 | 0,39 | −51 % | −21 % / +17 % | −28 % | −2,3 % | 0,13 | ❌ refutada |
+| L 28 quintil (mejor) | 194 | +0,10 % | 0,20 | 0,135 | −57 % | −13 % / +33 % | −8 % | −13,3 % | 0,20 | ❌ refutada |
+| L 28 tercil | 194 | +0,01 % | 0,01 | 0,32 | −54 % | −31 % / +31 % | −27 % | −8,8 % | 0,12 | ❌ refutada |
+
+- Walk-forward 730/182: SR −0,00 (−0,13 %). Costos ×2 en la mejor: +9,8 % en IS. L ±20 %: SR 0,06 / 0,63.
+- Correlación de rangos con F1 (TVL − precio): 0,08-0,13, así que no es la misma señal; pierde igual.
+- Las cuatro ganan en 2025-26 (+17 a +33 %) y pierden antes de 2025; el OOS vuelve a perder. Leído como régimen, no como edge.
+- 1 rebalanceo por semana con 7-11 patas: aunque pasara, sumaría ~1 op/semana.
+- 0 candidatas. Familias 19 y 20 quedan en la cola de Investigación con su conteo.
