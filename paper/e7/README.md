@@ -13,8 +13,12 @@ a través de la capa de datos de la sombra (`r7e_forward.py` de @quant) con cort
   apenas cierra la vela; a los 5 min se llena maker lo que operó en aggTrades de mainnet estrictamente a través del
   límite (`maker_fill_qty`, mismo modelo que `paper/f1`) y el resto taker caminando el libro (depth 100); maker 0,02 %,
   taker 0,05 %. Mientras hay una post-only abierta no se decide un corte nuevo. El resto de los miembros, las órdenes
-  mixtas (F1 neteado con otro miembro en el mismo par) y las salidas por riesgo: taker contra bookTicker, 0,05 %. Backend `demo`: MARKET en demo-fapi
-  (`E7_BACKEND=demo E7_DEMO_KEY E7_DEMO_SECRET`). Funding real de `/fapi/v1/fundingRate`.
+  mixtas (F1 neteado con otro miembro en el mismo par) y las salidas por riesgo: taker contra bookTicker, 0,05 %. Backend `demo`
+  (`E7_BACKEND=demo E7_DEMO_KEY E7_DEMO_SECRET`): las mismas órdenes solo-F1 van como LIMIT `timeInForce=GTX` al
+  bid/ask del libro de demo-fapi con el cid `7e_`; a los 5 min se consulta por `origClientOrderId`, si no se llenó
+  entera se cancela (si el cancel da -2011 se vuelve a consultar) y el resto va MARKET con cid `<cid>_m`. Si Binance la
+  rechaza por cruzar (-5022) o la expira al entrar, va MARKET en el acto. Lo demás, MARKET. Funding real de
+  `/fapi/v1/fundingRate`.
 - **Riesgo** (capa de ejecución): stop diario por miembro −2 % del capital total (apagado hasta el día UTC siguiente),
   stop diario de cartera −5 %, kill-switch a −25 % de equity o `touch var/KILL` (cierra todo y queda apagada).
 - **Arranque**: en el primer tick adopta las posiciones vivas del objetivo (`motivo=adopcion`).
@@ -30,6 +34,6 @@ cp com.opentrading.e7paper.plist ~/Library/LaunchAgents/ && launchctl load ~/Lib
 tail -f var/e7.log
 ```
 
-Limitaciones: el backend `demo` sigue mandando MARKET también para F1 (post-only real en demo-fapi, pendiente antes
-del 7-dic). Las órdenes mixtas con F1 van taker (conservador para F1). El reporte diario trae `maker_fill_real` (F1,
+Limitaciones: en `demo` las comisiones se calculan con 0,02 %/0,05 % sobre el llenado real, no se leen de
+`userTrades`. Las órdenes mixtas con F1 van taker (conservador para F1). El reporte diario trae `maker_fill_real` (F1,
 ponderado por nocional) contra `maker_fill_assumed` 0,91 y `fee_bp_real`. El tick tarda ~80 s por la descarga.

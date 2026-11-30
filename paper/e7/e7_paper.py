@@ -21,6 +21,7 @@ import hmac
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -177,8 +178,8 @@ def walk_book(levels, qty):
 
 
 def use_post_only(parts, reason, backend=None):
-    """Post-only solo si la orden del par es solo de miembros maker (F1), en sim, y no es una salida por riesgo."""
-    return (backend or BACKEND) == "sim" and reason in ("entrada", "salida") and set(parts) <= POST_ONLY_MEMBERS
+    """Post-only solo si la orden del par es solo de miembros maker (F1), en sim o demo, y no es una salida por riesgo."""
+    return (backend or BACKEND) in ("sim", "demo") and reason in ("entrada", "salida") and set(parts) <= POST_ONLY_MEMBERS
 
 
 # ----------------------------------------------------------------------------- backends
@@ -210,6 +211,8 @@ def depth_side(p, side):
 
 
 def place_post_only(st, p, parts, net, decision_px, t, cid, reason, t_ms=None):
+    if BACKEND == "demo":
+        return place_post_only_demo(st, p, parts, net, decision_px, t, cid, reason)
     bid, ask = book_ticker(p)
     side = 1 if net > 0 else -1
     o = {"pair": p, "parts": parts, "qty": net, "side": side, "limit_px": bid if side > 0 else ask,
@@ -223,6 +226,8 @@ def place_post_only(st, p, parts, net, decision_px, t, cid, reason, t_ms=None):
 
 def resolve_post_only(st, o, now_ms, trades_fn=None, depth_fn=None):
     """Resuelve una orden post-only: maker lo que operó a través del límite en [t_place, t_place+5 min], resto taker."""
+    if o.get("backend") == "demo":
+        return resolve_post_only_demo(st, o, now_ms)
     trades_fn, depth_fn = trades_fn or agg_trades, depth_fn or depth_side
     p, side, q = o["pair"], o["side"], abs(o["qty"])
     tr = trades_fn(p, o["t_place_ms"], o["t_place_ms"] + POST_ONLY_WAIT_MS)
@@ -250,21 +255,136 @@ def resolve_due(st, now_ms, **kw):
     return len(st["pending"])
 
 
-def exec_demo(p, qty, cid):
+class DemoError(Exception):
+    def __init__(self, code, msg):
+        super().__init__(f"{code} {msg}")
+        self.code, self.msg = code, msg
+
+
+def demo_req(method, path, **params):
+    """Request firmado a demo-fapi. Devuelve el JSON; un error de Binance (HTTP 4xx con code) levanta DemoError.
+    Solo reintenta GET/DELETE ante fallas de red: un POST de orden no se reintenta a ciegas (podría duplicarla)."""
     key, sec = os.environ["E7_DEMO_KEY"], os.environ["E7_DEMO_SECRET"]
-    info = get("/fapi/v1/exchangeInfo", base=DEMO)
-    step = next(float(f["stepSize"]) for s in info["symbols"] if s["symbol"] == p
-                for f in s["filters"] if f["filterType"] == "LOT_SIZE")
-    q = round(abs(qty) / step) * step
-    params = {"symbol": p, "side": "BUY" if qty > 0 else "SELL", "type": "MARKET", "quantity": f"{q:.8f}".rstrip("0").rstrip("."),
-              "newClientOrderId": cid[:36], "newOrderRespType": "RESULT", "timestamp": int(time.time() * 1000)}
-    qs = urllib.parse.urlencode(params)
-    sig = hmac.new(sec.encode(), qs.encode(), hashlib.sha256).hexdigest()
-    req = urllib.request.Request(f"{DEMO}/fapi/v1/order?{qs}&signature={sig}", method="POST", headers={"X-MBX-APIKEY": key})
-    r = json.load(urllib.request.urlopen(req, timeout=20))
+    for i in range(3 if method != "POST" else 1):
+        params["timestamp"] = int(time.time() * 1000)
+        qs = urllib.parse.urlencode(params)
+        sig = hmac.new(sec.encode(), qs.encode(), hashlib.sha256).hexdigest()
+        req = urllib.request.Request(f"{DEMO}{path}?{qs}&signature={sig}", method=method, headers={"X-MBX-APIKEY": key})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            try:
+                b = json.loads(e.read().decode())
+            except Exception:  # noqa: BLE001
+                b = {"code": e.code, "msg": str(e)}
+            raise DemoError(b.get("code"), b.get("msg")) from None
+        except Exception as e:  # noqa: BLE001
+            if method == "POST" or i == 2:
+                raise
+            log(f"WARN demo {method} {path} {e!r}, reintento")
+            time.sleep(2 * (i + 1))
+
+
+_FILTERS = {}
+
+
+def demo_filters(p):
+    """(stepSize, tickSize) del par en demo-fapi, cacheado por proceso."""
+    if p not in _FILTERS:
+        info = get("/fapi/v1/exchangeInfo", base=DEMO)
+        for s in info["symbols"]:
+            f = {x["filterType"]: x for x in s["filters"]}
+            _FILTERS[s["symbol"]] = (float(f["LOT_SIZE"]["stepSize"]), float(f["PRICE_FILTER"]["tickSize"]))
+    return _FILTERS[p]
+
+
+def fmt(x):
+    return f"{x:.8f}".rstrip("0").rstrip(".")
+
+
+def round_step(q, step):
+    return round(round(abs(q) / step) * step, 12)
+
+
+def exec_demo(p, qty, cid):
+    step, _ = demo_filters(p)
+    q = round_step(qty, step)
+    r = demo_req("POST", "/fapi/v1/order", symbol=p, side="BUY" if qty > 0 else "SELL", type="MARKET",
+                 quantity=fmt(q), newClientOrderId=cid[:36], newOrderRespType="RESULT")
     px = float(r["avgPrice"])
     filled = float(r["executedQty"]) * (1 if qty > 0 else -1)
     return {"px": px, "qty": filled, "fee": abs(filled) * px * TAKER_FEE, "cid": cid, "backend": "demo", "orderId": r["orderId"]}
+
+
+def place_post_only_demo(st, p, parts, net, decision_px, t, cid, reason):
+    """LIMIT GTX (post-only) al bid si compra o al ask si vende, sobre el libro de demo-fapi, con el cid 7e_. Si Binance
+    la rechaza porque cruzaría (-5022) o la expira al entrar, todo va MARKET ya (maker 0 %)."""
+    step, _ = demo_filters(p)
+    bt = get("/fapi/v1/ticker/bookTicker", base=DEMO, symbol=p)
+    side = 1 if net > 0 else -1
+    px_s = bt["bidPrice"] if side > 0 else bt["askPrice"]  # string del exchange: ya está en tickSize
+    q = round_step(net, step)
+    o = {"pair": p, "parts": parts, "qty": net, "qty_sent": q, "side": side, "limit_px": float(px_s),
+         "mid_place": (float(bt["bidPrice"]) + float(bt["askPrice"])) / 2, "t_place_ms": int(time.time() * 1000),
+         "t": t, "decision_px": decision_px, "cid": cid[:36], "reason": reason, "backend": "demo"}
+    try:
+        r = demo_req("POST", "/fapi/v1/order", symbol=p, side="BUY" if side > 0 else "SELL", type="LIMIT",
+                     timeInForce="GTX", quantity=fmt(q), price=px_s, newClientOrderId=o["cid"], newOrderRespType="RESULT")
+        o["orderId"], status = r["orderId"], r.get("status")
+    except DemoError as e:
+        if e.code != -5022:
+            raise
+        status = "REJECTED_5022"
+    event({"ev": "order_post_only", **o, "status": status})
+    if status in ("EXPIRED", "REJECTED", "REJECTED_5022"):
+        log(f"ORDEN {p} post-only {status} (cruzaba) cid={o['cid']}: todo MARKET")
+        finish_demo(st, o, 0.0, 0.0, int(time.time() * 1000))
+        return o
+    st["pending"].append(o)
+    log(f"ORDEN {p} qty={net:+.6f} post-only GTX @ {px_s} cid={o['cid']} orderId={o['orderId']} motivo={reason} "
+        f"(consulta/cancela a los 5 min)")
+    return o
+
+
+def resolve_post_only_demo(st, o, now_ms):
+    """A los 5 min: consulta la orden; si no se llenó del todo la cancela (si ya no existe, vuelve a consultar) y manda
+    el resto MARKET. Maker = executedQty de la LIMIT al avgPrice que reporta Binance."""
+    p = o["pair"]
+    r = demo_req("GET", "/fapi/v1/order", symbol=p, origClientOrderId=o["cid"])
+    if r["status"] not in ("FILLED", "CANCELED", "EXPIRED"):
+        try:
+            r = demo_req("DELETE", "/fapi/v1/order", symbol=p, origClientOrderId=o["cid"])
+        except DemoError as e:
+            if e.code != -2011:  # -2011: ya no está abierta (se llenó entre la consulta y la cancelación)
+                raise
+            r = demo_req("GET", "/fapi/v1/order", symbol=p, origClientOrderId=o["cid"])
+        if r["status"] not in ("FILLED", "CANCELED", "EXPIRED"):  # la respuesta del cancel puede venir sin actualizar
+            r = demo_req("GET", "/fapi/v1/order", symbol=p, origClientOrderId=o["cid"])
+    qm = float(r.get("executedQty") or 0.0)
+    pm = float(r.get("avgPrice") or 0.0) if qm else 0.0
+    return finish_demo(st, o, qm, pm, now_ms, status=r["status"])
+
+
+def finish_demo(st, o, qm, pm, now_ms, status=None):
+    """Completa MARKET lo que faltó de la post-only demo y reparte el fill combinado entre los miembros."""
+    p, side = o["pair"], o["side"]
+    step, _ = demo_filters(p)
+    q = o.get("qty_sent") or round_step(o["qty"], step)
+    rest = round_step(q - qm, step) if q - qm > step / 2 else 0.0
+    tk = exec_demo(p, side * rest, o["cid"][:34] + "_m") if rest else None
+    taker_px = tk["px"] if tk else None
+    tq = abs(tk["qty"]) if tk else 0.0
+    done = qm + tq
+    px = (qm * pm + tq * (taker_px or 0.0)) / done if done else o["limit_px"]
+    fee = qm * pm * MAKER_FEE + tq * (taker_px or 0.0) * TAKER_FEE
+    late = max(0, now_ms - (o["t_place_ms"] + POST_ONLY_WAIT_MS))
+    fill = {"px": px, "qty": side * done, "fee": fee, "cid": o["cid"], "backend": "demo_post_only",
+            "maker_qty": qm, "taker_qty": tq, "taker_px": taker_px, "maker_ratio": qm / done if done else 0.0,
+            "slip_vs_mid": side * (px / o["mid_place"] - 1), "late_ms": late, "status": status}
+    log(f"FILL post-only demo {p} {status} maker {qm:.6g}@{pm:.6g} taker {tq:.6g}@{taker_px} px={px:.6g} fee={fee:.4f}")
+    allocate(st, p, o["parts"], fill, {p: o["decision_px"]}, o["t"], o["reason"])
+    return fill
 
 
 def allocate(st, p, parts, fill, decision_px, t, reason):

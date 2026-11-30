@@ -37,7 +37,8 @@ class TestPostOnlyF1(unittest.TestCase):
         P.execute(st, {("E2", "SOLUSDT"): 1.0}, {"SOLUSDT": 100.0}, T, "entrada")
         self.assertEqual(len(self.taker), 3)
         self.assertEqual(st["pending"], [])
-        self.assertFalse(P.use_post_only({"F1": 1.0}, "entrada", backend="demo"))
+        self.assertTrue(P.use_post_only({"F1": 1.0}, "entrada", backend="demo"))
+        self.assertFalse(P.use_post_only({"F1": 1.0}, "riesgo", backend="demo"))
 
     def test_resuelve_maker_parcial_y_taker(self):
         st = P.new_state()
