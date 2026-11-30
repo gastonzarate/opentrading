@@ -23,3 +23,6 @@ k ∈ {2,5; 4} × H ∈ {4; 24} × {continuación; reversión}.
 
 ## Reglas
 IS hasta 2026-05-31; OOS desde 2026-06-01 sellado hasta escribir `out/r8g_IS_frozen.json` con la variante elegida por Sharpe diario IS. Controles que no suman a N: ±20 % de k y H, placebo de tiempo (corrimiento circular de los eventos 7-180 días, 50 réplicas), costos ×2, mitades, toro/oso BTC SMA200, IS sin los 10 mejores días, WF 730/182 entre las 8, correlación diaria con la 6, DSR con el N releído. Veredictos edge / débil / refutada / sin datos como en 5A; edge exige además neto/trade ≥ 3× costo (0,42 %) o el criterio §5.1.
+
+## Nota de datos (2026-11-30 ~16:00, antes de bajar series; no mira retornos)
+Comprobado con una consulta: GDELT da `date_resolution: hour` para una ventana de 6 días de 2023-03 (144 horas); con 30 días pasa a diaria. Se mantienen ventanas de < 7 días. El límite real es 1 consulta cada 30 s (dato de @investigacion), no 5 s: el fetch espera 30 s. La descarga diaria parcial de @investigacion (research/data_handoff/gdelt_inv26b/) no se usa en 8G: es diaria y no hay pre-registro diario.

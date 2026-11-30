@@ -2,7 +2,7 @@
 
 Baja el conteo horario de artículos por moneda (timelinevolraw, ventanas de 7 días
 => resolución horaria) desde 2022-10-01 hasta hoy. Respeta el límite de GDELT
-(1 consulta cada 5 s; usamos 8 s y backoff largo si devuelve el aviso de límite).
+(en la práctica 1 consulta cada 30 s; con menos devuelve 429. Backoff largo si limita).
 
 Salida: ~/.cache/opentrading_round4/r8g/gdelt_hourly.csv (coin, win, ts_utc, count, norm)
 Al terminar escribe ~/.cache/opentrading_round4/r8g/DONE_FETCH con el estado
@@ -45,7 +45,7 @@ def get(query, a, b):
         "enddatetime": b.strftime("%Y%m%d%H%M%S"),
     }
     url = API + "?" + urllib.parse.urlencode(params)
-    wait = 60
+    wait = 90
     for _ in range(12):
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
@@ -53,13 +53,14 @@ def get(query, a, b):
         except Exception as e:  # red o 5xx
             txt = f"ERR {e}"
         if txt.lstrip().startswith("{"):
-            time.sleep(8)
+            time.sleep(30)
             return json.loads(txt)
         if LIMIT_MSG not in txt:
             print("respuesta rara:", txt[:200], flush=True)
         time.sleep(wait)
         wait = min(wait * 2, 600)
     raise RuntimeError("GDELT sigue limitando tras 12 intentos")
+
 
 
 def done(status):
