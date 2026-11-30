@@ -1362,7 +1362,7 @@ Pre-registro `research/round4_hf/PREREG_8G_gdelt.md` (87a3a06, antes de bajar da
 
 ## Ronda 8H · asimetría realizada intradía → reversión (@quant, familia 45) — 2026-11-30 · 0 candidatas, 1 refutada
 
-Pre-registro `research/round4_hf/PREREG_8H_rskew.md` (cc5a771, antes de correr), runner `r8h_run.py`; resultados `out/results_8H.json`, `out/r8h_IS_frozen.json`. RSK = asimetría de los últimos 72 retornos de 1 h al cierre de cada barra de 4 h; RSK ≥ cuantil 1−q de 60 días → corto H h, ≤ cuantil q → largo. 6 pares, IS 2021-06-01 → 2026-05-31, N 897 → 901.
+Pre-registro `research/round4_hf/PREREG_8H_rskew.md` (cc5a771, antes de correr), runner `r8h_run.py`; resultados `out/results_8H.json`, `out/r8h_IS_frozen.json`. N global real 925 → 929 (el pre-registro decía 897 → 901 por no releer el contador; el DSR con 929 también da 0,00). RSK = asimetría de los últimos 72 retornos de 1 h al cierre de cada barra de 4 h; RSK ≥ cuantil 1−q de 60 días → corto H h, ≤ cuantil q → largo. 6 pares, IS 2021-06-01 → 2026-05-31, N 897 → 901.
 
 | q, H | trades IS | bruto/tr | neto/tr | SR IS |
 |---|---|---|---|---|
