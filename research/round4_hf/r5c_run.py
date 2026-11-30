@@ -1,4 +1,4 @@
-"""Ronda 5C · opciones de Deribit: D1-D6 de PREREG_5C_deribit.md (24 variantes, N acumulado 593). @quant.
+"""Ronda 5C · opciones de Deribit: D1-D6 de PREREG_5C_deribit.md (24 variantes, N acumulado 633). @quant.
 
     ~/.cache/opentrading_round4/venv/bin/python research/round4_hf/r5c_run.py
 
@@ -19,7 +19,7 @@ import run_round4b as R4B
 
 OUT = A.OUT
 R5C = os.path.expanduser("~/.cache/opentrading_round4/r5c")
-N_TOTAL, N_ROUND = 613, 24  # 569 + 20 (6B, corrida antes) + 24
+N_TOTAL, N_ROUND = 633, 24  # 569 + 20 (6B) + 24 (5C) + 20 (6C, corrida antes)
 IS_END = A.IS_END
 z = A.z
 sig_from = A.sig_from
