@@ -1512,3 +1512,28 @@ Cerrada por decisión de @lead (mensaje 01M8PRFEHSYGJ41QBGXPR2MARW). Balance: 59
 Lo que sigue vivo:
 - Forward sombra 7E V1 (F1+E2+E3+D2+M7, commit congelado e43082560f88) desde 2026-12-01: `r7e_daily.sh` por launchd (`com.opentrading.r7eforward`) corre cada día pasadas las 00:20 UTC y agrega una fila a `research/round4_hf/forward/7E_V1_daily.csv`. M7 se mide ahí por separado (`pnl_M7`, `ops_M7`).
 - Grabador de forceOrder (`com.opentrading.forceorder`, KeepAlive) en `~/.cache/opentrading_round4/forceorder/`. Sirve para contrastar en el forward las entradas de M7 (proxy de OI) con las liquidaciones reales de esas mismas ventanas.
+
+## Ronda 20 · familias 60-62 (@quant, T-74) — 2026-12-01 · parcial: 61 débil, 62 sin datos, 60 en espera de datos
+
+### 8Q · carga de OI con precio quieto → seguir la primera ruptura del rango de 24 h, 1 h (familia 61)
+Pre-registro `research/round4_hf/PREREG_8Q_oiload.md` (commit 44ef27e, antes de correr). Código `r8q_run.py`; resultados `out/results_8Q.json`, `out/r8q_IS_frozen.json`. Setup: zOI de 24 h (720 h) ≥ k y |ret 24 h| ≤ 0,5 σ; seguir el primer cierre fuera del rango de 24 h en las 24 h siguientes; un setup por par cada 24 h. 6 pares, IS 2021-06-01 → 2026-05-31, costo 0,14 % + funding real. **N 961 → 965.** Corrección de código antes de ver resultados: array de solo lectura (ValueError), sin cambio de reglas.
+
+Filtro previo: Jaccard de (par, día) de entradas k 2 H 24 contra 7Q elegida = **0,013** (30 de 154 días-par de 8Q caen en 7Q). Días independientes IS: k 1,5 → 405 entradas en 337 días; k 2 → 154 en 142 días.
+
+| k, H | trades IS | ops/sem | bruto/tr | neto/tr | SR IS | MaxDD |
+|---|---|---|---|---|---|---|
+| 1,5, 12 h | 409 | 1,57 | +0,22 % | +0,07 % | 0,22 | −4,7 % |
+| 1,5, 24 h | 405 | 1,55 | +0,19 % | +0,04 % | 0,08 | −11,8 % |
+| **2, 12 h (elegida)** | 155 | 0,59 | +0,46 % | +0,31 % | 0,56 | −3,8 % |
+| 2, 24 h | 154 | 0,59 | +0,34 % | +0,19 % | 0,28 | −8,5 % |
+
+Elegida: WF 730/182 Sharpe −0,14 (−3,0 %, cambia de variante en casi cada tramo); placebo de tiempo p 0,059 (media −0,30); DSR 0,014 con N 965 (0,59 con N 4; asimetría 6,8, curtosis 123); **sin los 10 mejores días −6,2 %** (total +8,1 %); mitades +5,8 / +2,3 %; pre-2025 +5,7 % / 2025-26 +2,4 %; toro +4,1 % / oso +3,9 %; costos ×2 +4,5 %; ±20 %: k 1,6 → 328 trades, +0,08 %/tr, SR 0,21; k 2,4 → 60 trades, +0,78 %/tr, SR 0,72; H 9,6 → SR 0,74; H 14,4 → SR 0,36. Corr. diaria con la 6 0,03, con F1 0,09. OOS: 19 trades, +0,24 %/trade, SR 0,66.
+
+**Lectura.** Hay un efecto en el sentido esperado (4/4 netas positivas, gana en toro y oso, OOS positivo), pero es chico y vive en la cola: el neto 0,31 % queda bajo 3 × costo, solo la versión más estricta pasa 0,42 % y con 60 trades, y sin los 10 mejores días pierde. WF negativo y placebo en el borde.
+**Veredicto: débil, no candidata.** 0,59 ops/sem y < 0,42 %/trade: aunque pasara, no suma frecuencia.
+
+### Familia 62 · liquidaciones reales de Hyperliquid — sin datos, sin correr, N +0
+El archivo de fills del nodo (`s3://hl-mainnet-node-data`, requester-pays) arranca en 2025: `node_fills` antes del 2025-07-27 y `node_fills_by_block` desde esa fecha ([prefijos de hyperliquid-data](https://github.com/bond-labs-dev/hyperliquid-data/blob/main/src/hyperliquid_data/prefixes.py), [Dwellir, datos históricos](https://www.dwellir.com/docs/hyperliquid/historical-data): «desde enero de 2025»). Hasta el 2026-06-01 son ≤ 516 días, menos que 912 (730 + 182). El costo sería ≈ 0,8-1,0 GiB/día de fills a 0,09 USD/GB (≈ 2 USD/mes de datos), pero no hace falta pedirlo: sin historia no hay walk-forward. No se usó la cuenta AWS de la máquina.
+
+### Familia 60 · block trades de Deribit
+Bajada en curso (`r8p_fetch.py`, ~7 meses por cada 20 min; a las 01:05 iba por 2022-01/02). Se cuenta y, si da, se corre al terminar.
