@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Corre desde una copia fuera de ~/Documents (~/opentrading-runtime/e7): bajo launchd, TCC bloquea
+     cualquier open() en ~/Documents y el tick se cuelga. Copiar ahí e7_paper.py, frozen.py, signals.py,
+     FROZEN_7E_V1_forward.e430825.json (blob de e430825) y vendor/dsr.py (sha256 en signals.DSR_SHA256). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.opentrading.e7paper</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/gaston/.cache/opentrading_round4/venv/bin/python</string>
+    <string>/Users/gaston/opentrading-runtime/e7/e7_paper.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/gaston/opentrading-runtime/e7</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>E7_BACKEND</key><string>sim</string>
+    <key>E7_FROZEN_JSON</key><string>/Users/gaston/opentrading-runtime/e7/FROZEN_7E_V1_forward.e430825.json</string>
+    <key>E7_DSR_PY</key><string>/Users/gaston/opentrading-runtime/e7/vendor/dsr.py</string>
+  </dict>
+  <key>StartInterval</key><integer>60</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>/Users/gaston/opentrading-runtime/e7/var/launchd.out</string>
+  <key>StandardErrorPath</key><string>/Users/gaston/opentrading-runtime/e7/var/launchd.err</string>
+</dict>
+</plist>
