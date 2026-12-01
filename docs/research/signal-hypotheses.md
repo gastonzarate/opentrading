@@ -997,3 +997,25 @@ Resultados: `research/inv29_kpremium/out/results.json`. Jaccard de días con 8E 
 - El funding pesa: en seguir k 3 el neto (−0,01 %) supera al bruto (−0,28 %) porque las alts con prima coreana alta tienen funding muy
   negativo (los largos cobran). Revertir k 5 tiene bruto +1,16 %, pero el funding y los costos se lo comen y sin las 10 mejores pierde.
 - 0 candidatas. Ops/semana IS 0,6-1,1 (OOS 2-3).
+
+### BL1 · Listados KRW de Bithumb de monedas con perp (familia Investigación 30; PREREG_INV30_bithumb.md commit ae731fc + enmienda 9165829, N 957 → 961, DSR con N 961)
+
+Evento: primer día (KST) con vela KRW en Bithumb (API v1, mercados vivos hoy: sesgo de supervivencia), perp de Binance ≥ 7 d antes, sin
+listado de Upbit a ± 3 d: 151 episodios IS en 139 días, 145 con perp operable. Entrada al cierre del día UTC del listado, perp cubierto
+con β·BTC. 0,14 % RT por pata + funding real; OOS 2026-06-01 → 2026-10-31 sellado. Resultados: `research/inv29_kpremium/out30/results.json`.
+La 1.ª corrida usó la fecha UTC de la vela (día KST − 1) y compraba antes del listado: daba +4,8 %/trade falso; se descartó (out30_bug.log).
+
+| Variante | Trades IS | Bruto / neto por trade | SR IS | Placebo p | Sin top-10 | Pre-2025 / 2025-26 (neto/tr) | Costos ×2 | OOS | DSR | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seguir H 1 | 145 | −1,05 / −1,19 % | −0,82 | 0,915 | −2,35 % | −1,04 / −1,42 % | −1,51 % | 23 tr −6,34 % | 0,00 | ❌ refutada |
+| seguir H 3 | 145 | −1,88 / −1,85 % | −0,61 | 0,98 | −5,09 % | +0,07 / −4,82 % | −2,17 % | 23 tr −15,25 % | 0,00 | ❌ refutada |
+| revertir H 1 | 145 | +1,05 / +0,56 % | 0,39 | 0,035 | −0,41 % | +0,42 (88 tr) / +0,78 % | +0,25 % | 23 tr +5,77 % | 0,0004 | 🟡 débil, no candidata |
+| revertir H 3 | 145 | +1,88 / +1,22 % | 0,40 | 0,045 | −0,77 % | −0,69 / +4,17 % | +0,91 % | 23 tr +14,68 % | 0,0085 | 🟡 débil, no candidata (pre-2025 pierde) |
+
+- Walk-forward 730/182 entre las 4: SR 1,64 (+58 %), elige revertir.
+- Lectura: el salto del listado ocurre dentro del día del listado; desde el cierre de ese día el perp devuelve parte (−1 a −2 % frente a
+  BTC en 1-3 d). Coherente con 7W (Upbit-seguir medía las 24 h desde la hora del listado, con datos de 1 h).
+- revertir H 1 pasa placebo, ambos cortes, costos ×2, mitades (+4,2 / +3,9 %), entrada un día tarde (+0,62 %) y OOS; falla SR IS ≥ 1
+  (0,39), sin las 10 mejores (−0,41 %/tr) y DSR. El corto paga funding (bruto 1,05 → neto 0,56 %). 0,48 ops/semana.
+- 0 candidatas. Abierto con pre-registro nuevo: entrada intradía con velas de 1 h desde la hora del listado (aviso de Bithumb) para medir
+  si el pico y la reversión están separados; cuenta como variante nueva.
