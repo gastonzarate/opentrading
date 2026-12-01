@@ -56,5 +56,24 @@ class TestLibro(unittest.TestCase):
         self.assertAlmostEqual(st["fees"], 2 * 101 * P.TAKER_FEE)
 
 
+class TestExecCost(unittest.TestCase):
+    def test_excluye_adopcion_y_separa_post_only(self):
+        f = lambda reason, slip, fee, maker=None: {"reason": reason, "qty": -1.0, "px": 100.0, "slippage": slip,
+                                                   "fee": fee, **({"maker_ratio": maker} if maker is not None else {})}
+        fills = [f("adopcion", 0.003, 0.05), f("salida", 0.0001, 0.05), f("entrada", 0.0007, 0.02, 1.0),
+                 f("entrada", -0.0003, 0.02, 1.0)]
+        c = P.exec_cost(fills)
+        self.assertEqual(c["adopciones"], 1)
+        self.assertEqual(c["todas"]["n"], 3)
+        self.assertAlmostEqual(c["post_only"]["slippage_bp"], 2.0)
+        self.assertAlmostEqual(c["post_only"]["fee_bp"], 2.0)
+        self.assertAlmostEqual(c["taker"]["fee_bp"], 5.0)
+        self.assertAlmostEqual(c["todas"]["slippage_bp"], 5 / 3)
+
+    def test_sin_fills(self):
+        c = P.exec_cost([])
+        self.assertEqual(c["todas"], {"n": 0, "slippage_bp": None, "fee_bp": None})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -464,6 +464,19 @@ def maker_ratio_weighted(fills):
     return sum(f["maker_ratio"] * abs(f["qty"]) * f["px"] for f in po) / den if den else None
 
 
+def exec_cost(fills):
+    """Costo de ejecución real de órdenes: excluye adopciones (toman la posición viva al precio actual, no son una
+    orden de la estrategia) y separa post-only de taker. Slippage medio simple contra el precio de decisión
+    (open de la barra, el del backtest; positivo = en contra) y comisión ponderada por nocional, en bp."""
+    def agg(fs):
+        n = sum(abs(f["qty"]) * f["px"] for f in fs)
+        return {"n": len(fs), "slippage_bp": sum(f["slippage"] for f in fs) / len(fs) * 1e4 if fs else None,
+                "fee_bp": sum(f["fee"] for f in fs) / n * 1e4 if n else None}
+    ex = [f for f in fills if f["reason"] != "adopcion"]
+    return {"todas": agg(ex), "post_only": agg([f for f in ex if "maker_ratio" in f]),
+            "taker": agg([f for f in ex if "maker_ratio" not in f]), "adopciones": len(fills) - len(ex)}
+
+
 def daily_report(st, day, eq, by):
     fills = [f for f in st["fills"] if f["t"][:10] == day]
     pnl = {m: by[m] - st["member_day_start"].get(m, 0.0) for m in MEMBERS}
@@ -477,6 +490,7 @@ def daily_report(st, day, eq, by):
            "cost_side_bp_assumed": {m: COST_ASSUMED_SIDE[m] * 1e4 for m in MEMBERS},
            "fee_bp_real": {m: (sum(f["fee"] for f in fills if f["member"] == m) /
                                (sum(abs(f["qty"]) * f["px"] for f in fills if f["member"] == m) or 1.0) * 1e4) for m in MEMBERS},
+           "exec_cost": {m: exec_cost([f for f in fills if f["member"] == m]) for m in MEMBERS},
            "maker_fill_real": {m: maker_ratio_weighted([f for f in fills if f["member"] == m]) for m in POST_ONLY_MEMBERS},
            "maker_fill_assumed": FILL_ASSUMED,
            "positions_end": {m: {p: b for p, b in st["book"][m].items() if b.get("qty")} for m in MEMBERS}}
@@ -574,7 +588,10 @@ def main():
         st = load_state()
         rp = os.path.join(VAR, "daily", f"{a.report}.json")
         rep = json.load(open(rp))
+        fills = [f for f in st["fills"] if f["t"][:10] == a.report]
+        rep["exec_cost"] = {m: exec_cost([f for f in fills if f["member"] == m]) for m in MEMBERS}
         sh = read_shadow(a.report)
+        json.dump(rep, open(rp, "w"), indent=1, default=str)
         if sh:
             rep["shadow"] = {k: float(sh[f"pnl_{k}"]) for k in (*MEMBERS, "V1")}
             rep["desvio_V1"] = rep["pnl_frac"] - rep["shadow"]["V1"]
