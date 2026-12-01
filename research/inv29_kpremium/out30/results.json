@@ -1,0 +1,389 @@
+{
+ "n_vigente": 961,
+ "tokens": 179,
+ "variants": {
+  "BL1_seguir_H1": {
+   "IS": {
+    "trades": 145,
+    "ops_week": 0.48,
+    "net_per_trade_pct": -1.192,
+    "gross_per_trade_pct": -1.046,
+    "median_net_pct": -1.397,
+    "hit": 0.4,
+    "sum_net_pct": -172.85,
+    "sharpe_daily": -0.821,
+    "maxdd_pct": -18.32
+   },
+   "OOS": {
+    "trades": 23,
+    "ops_week": 1.06,
+    "net_per_trade_pct": -6.338,
+    "gross_per_trade_pct": -6.3,
+    "median_net_pct": -3.523,
+    "hit": 0.261,
+    "sum_net_pct": -145.78
+   },
+   "is_start": "2020-07-30",
+   "cost2_IS": {
+    "trades": 145,
+    "ops_week": 0.48,
+    "net_per_trade_pct": -1.507,
+    "gross_per_trade_pct": -1.046,
+    "median_net_pct": -1.733,
+    "hit": 0.366,
+    "sum_net_pct": -218.51
+   },
+   "robustez_net_per_trade_pct": {
+    "H2": -2.123,
+    "lag1": -1.249
+   },
+   "sin_top10_IS_net_per_trade_pct": -2.348,
+   "halves_IS_pct": [
+    -6.84,
+    -10.45
+   ],
+   "placebo_p": 0.915,
+   "placebo_mean_pct": -0.333,
+   "pre2025_IS": {
+    "trades": 88,
+    "ops_week": 0.38,
+    "net_per_trade_pct": -1.043,
+    "gross_per_trade_pct": -0.778,
+    "median_net_pct": -1.185,
+    "hit": 0.398,
+    "sum_net_pct": -91.83
+   },
+   "y2025_26_IS": {
+    "trades": 57,
+    "ops_week": 0.77,
+    "net_per_trade_pct": -1.421,
+    "gross_per_trade_pct": -1.459,
+    "median_net_pct": -1.78,
+    "hit": 0.404,
+    "sum_net_pct": -81.02
+   },
+   "btc_bull_IS": {
+    "trades": 102,
+    "ops_week": 0.34,
+    "net_per_trade_pct": -1.307,
+    "gross_per_trade_pct": -1.107,
+    "median_net_pct": -1.875,
+    "hit": 0.373,
+    "sum_net_pct": -133.34
+   },
+   "btc_bear_IS": {
+    "trades": 43,
+    "ops_week": 0.14,
+    "net_per_trade_pct": -0.919,
+    "gross_per_trade_pct": -0.902,
+    "median_net_pct": -0.646,
+    "hit": 0.465,
+    "sum_net_pct": -39.51
+   },
+   "episodes_IS": 145,
+   "tokens_with_events": 145,
+   "dsr": 0.0
+  },
+  "BL1_seguir_H3": {
+   "IS": {
+    "trades": 145,
+    "ops_week": 0.48,
+    "net_per_trade_pct": -1.853,
+    "gross_per_trade_pct": -1.879,
+    "median_net_pct": -2.706,
+    "hit": 0.317,
+    "sum_net_pct": -268.67,
+    "sharpe_daily": -0.609,
+    "maxdd_pct": -33.01
+   },
+   "OOS": {
+    "trades": 23,
+    "ops_week": 1.06,
+    "net_per_trade_pct": -15.251,
+    "gross_per_trade_pct": -15.725,
+    "median_net_pct": -9.269,
+    "hit": 0.217,
+    "sum_net_pct": -350.78
+   },
+   "is_start": "2020-07-30",
+   "cost2_IS": {
+    "trades": 145,
+    "ops_week": 0.48,
+    "net_per_trade_pct": -2.168,
+    "gross_per_trade_pct": -1.879,
+    "median_net_pct": -2.968,
+    "hit": 0.31,
+    "sum_net_pct": -314.33
+   },
+   "robustez_net_per_trade_pct": {
+    "H2": -2.123,
+    "lag1": -0.978
+   },
+   "sin_top10_IS_net_per_trade_pct": -5.093,
+   "halves_IS_pct": [
+    3.22,
+    -30.09
+   ],
+   "placebo_p": 0.98,
+   "placebo_mean_pct": -0.262,
+   "pre2025_IS": {
+    "trades": 88,
+    "ops_week": 0.38,
+    "net_per_trade_pct": 0.067,
+    "gross_per_trade_pct": 0.255,
+    "median_net_pct": -2.334,
+    "hit": 0.341,
+    "sum_net_pct": 5.91
+   },
+   "y2025_26_IS": {
+    "trades": 57,
+    "ops_week": 0.77,
+    "net_per_trade_pct": -4.817,
+    "gross_per_trade_pct": -5.173,
+    "median_net_pct": -5.129,
+    "hit": 0.281,
+    "sum_net_pct": -274.58
+   },
+   "btc_bull_IS": {
+    "trades": 102,
+    "ops_week": 0.34,
+    "net_per_trade_pct": -0.483,
+    "gross_per_trade_pct": -0.394,
+    "median_net_pct": -2.519,
+    "hit": 0.333,
+    "sum_net_pct": -49.25
+   },
+   "btc_bear_IS": {
+    "trades": 43,
+    "ops_week": 0.14,
+    "net_per_trade_pct": -5.103,
+    "gross_per_trade_pct": -5.402,
+    "median_net_pct": -4.501,
+    "hit": 0.279,
+    "sum_net_pct": -219.42
+   },
+   "episodes_IS": 145,
+   "tokens_with_events": 145,
+   "dsr": 0.0
+  },
+  "BL1_revertir_H1": {
+   "IS": {
+    "trades": 145,
+    "ops_week": 0.48,
+    "net_per_trade_pct": 0.562,
+    "gross_per_trade_pct": 1.046,
+    "median_net_pct": 0.845,
+    "hit": 0.559,
+    "sum_net_pct": 81.52,
+    "sharpe_daily": 0.389,
+    "maxdd_pct": -4.64
+   },
+   "OOS": {
+    "trades": 23,
+    "ops_week": 1.06,
+    "net_per_trade_pct": 5.767,
+    "gross_per_trade_pct": 6.3,
+    "median_net_pct": 2.702,
+    "hit": 0.739,
+    "sum_net_pct": 132.64
+   },
+   "is_start": "2020-07-30",
+   "cost2_IS": {
+    "trades": 145,
+    "ops_week": 0.48,
+    "net_per_trade_pct": 0.247,
+    "gross_per_trade_pct": 1.046,
+    "median_net_pct": 0.525,
+    "hit": 0.538,
+    "sum_net_pct": 35.85
+   },
+   "robustez_net_per_trade_pct": {
+    "H2": 1.493,
+    "lag1": 0.617
+   },
+   "sin_top10_IS_net_per_trade_pct": -0.405,
+   "halves_IS_pct": [
+    4.24,
+    3.91
+   ],
+   "placebo_p": 0.035,
+   "placebo_mean_pct": -0.299,
+   "pre2025_IS": {
+    "trades": 88,
+    "ops_week": 0.38,
+    "net_per_trade_pct": 0.422,
+    "gross_per_trade_pct": 0.778,
+    "median_net_pct": 0.544,
+    "hit": 0.545,
+    "sum_net_pct": 37.13
+   },
+   "y2025_26_IS": {
+    "trades": 57,
+    "ops_week": 0.77,
+    "net_per_trade_pct": 0.779,
+    "gross_per_trade_pct": 1.459,
+    "median_net_pct": 1.225,
+    "hit": 0.579,
+    "sum_net_pct": 44.39
+   },
+   "btc_bull_IS": {
+    "trades": 102,
+    "ops_week": 0.34,
+    "net_per_trade_pct": 0.678,
+    "gross_per_trade_pct": 1.107,
+    "median_net_pct": 1.226,
+    "hit": 0.578,
+    "sum_net_pct": 69.13
+   },
+   "btc_bear_IS": {
+    "trades": 43,
+    "ops_week": 0.14,
+    "net_per_trade_pct": 0.288,
+    "gross_per_trade_pct": 0.902,
+    "median_net_pct": 0.086,
+    "hit": 0.512,
+    "sum_net_pct": 12.39
+   },
+   "episodes_IS": 145,
+   "tokens_with_events": 145,
+   "dsr": 0.0004
+  },
+  "BL1_revertir_H3": {
+   "IS": {
+    "trades": 145,
+    "ops_week": 0.48,
+    "net_per_trade_pct": 1.223,
+    "gross_per_trade_pct": 1.879,
+    "median_net_pct": 2.193,
+    "hit": 0.648,
+    "sum_net_pct": 177.34,
+    "sharpe_daily": 0.402,
+    "maxdd_pct": -16.1
+   },
+   "OOS": {
+    "trades": 23,
+    "ops_week": 1.06,
+    "net_per_trade_pct": 14.68,
+    "gross_per_trade_pct": 15.725,
+    "median_net_pct": 8.71,
+    "hit": 0.739,
+    "sum_net_pct": 337.64
+   },
+   "is_start": "2020-07-30",
+   "cost2_IS": {
+    "trades": 145,
+    "ops_week": 0.48,
+    "net_per_trade_pct": 0.908,
+    "gross_per_trade_pct": 1.879,
+    "median_net_pct": 1.862,
+    "hit": 0.641,
+    "sum_net_pct": 131.67
+   },
+   "robustez_net_per_trade_pct": {
+    "H2": 1.493,
+    "lag1": 0.347
+   },
+   "sin_top10_IS_net_per_trade_pct": -0.769,
+   "halves_IS_pct": [
+    -5.78,
+    23.51
+   ],
+   "placebo_p": 0.045,
+   "placebo_mean_pct": -0.334,
+   "pre2025_IS": {
+    "trades": 88,
+    "ops_week": 0.38,
+    "net_per_trade_pct": -0.689,
+    "gross_per_trade_pct": -0.255,
+    "median_net_pct": 1.715,
+    "hit": 0.614,
+    "sum_net_pct": -60.61
+   },
+   "y2025_26_IS": {
+    "trades": 57,
+    "ops_week": 0.77,
+    "net_per_trade_pct": 4.174,
+    "gross_per_trade_pct": 5.173,
+    "median_net_pct": 4.447,
+    "hit": 0.702,
+    "sum_net_pct": 237.94
+   },
+   "btc_bull_IS": {
+    "trades": 102,
+    "ops_week": 0.34,
+    "net_per_trade_pct": -0.147,
+    "gross_per_trade_pct": 0.394,
+    "median_net_pct": 1.84,
+    "hit": 0.637,
+    "sum_net_pct": -14.96
+   },
+   "btc_bear_IS": {
+    "trades": 43,
+    "ops_week": 0.14,
+    "net_per_trade_pct": 4.472,
+    "gross_per_trade_pct": 5.402,
+    "median_net_pct": 3.976,
+    "hit": 0.674,
+    "sum_net_pct": 192.3
+   },
+   "episodes_IS": 145,
+   "tokens_with_events": 145,
+   "dsr": 0.0085
+  }
+ },
+ "sr_std_ann_IS": 0.647,
+ "sr_IS": {
+  "BL1_seguir_H1": -0.821,
+  "BL1_seguir_H3": -0.609,
+  "BL1_revertir_H1": 0.389,
+  "BL1_revertir_H3": 0.402
+ },
+ "wf": {
+  "variants": [
+   "BL1_seguir_H1",
+   "BL1_seguir_H3",
+   "BL1_revertir_H1",
+   "BL1_revertir_H3"
+  ],
+  "sharpe": 1.644,
+  "pnl_pct": 58.45,
+  "segments": [
+   {
+    "start": "2022-07-30",
+    "variant": 2
+   },
+   {
+    "start": "2023-01-28",
+    "variant": 2
+   },
+   {
+    "start": "2023-07-29",
+    "variant": 3
+   },
+   {
+    "start": "2024-01-27",
+    "variant": 3
+   },
+   {
+    "start": "2024-07-27",
+    "variant": 3
+   },
+   {
+    "start": "2025-01-25",
+    "variant": 3
+   },
+   {
+    "start": "2025-07-26",
+    "variant": 3
+   },
+   {
+    "start": "2026-01-24",
+    "variant": 3
+   },
+   {
+    "start": "2026-07-25",
+    "variant": 3
+   }
+  ]
+ }
+}

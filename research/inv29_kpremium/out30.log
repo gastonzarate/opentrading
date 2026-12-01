@@ -1,0 +1,4 @@
+BL1_seguir_H1 {"trades": 145, "ops_week": 0.48, "net_per_trade_pct": -1.192, "gross_per_trade_pct": -1.046, "median_net_pct": -1.397, "hit": 0.4, "sum_net_pct": -172.85, "sharpe_daily": -0.821, "maxdd_pct": -18.32} placebo 0.915
+BL1_seguir_H3 {"trades": 145, "ops_week": 0.48, "net_per_trade_pct": -1.853, "gross_per_trade_pct": -1.879, "median_net_pct": -2.706, "hit": 0.317, "sum_net_pct": -268.67, "sharpe_daily": -0.609, "maxdd_pct": -33.01} placebo 0.98
+BL1_revertir_H1 {"trades": 145, "ops_week": 0.48, "net_per_trade_pct": 0.562, "gross_per_trade_pct": 1.046, "median_net_pct": 0.845, "hit": 0.559, "sum_net_pct": 81.52, "sharpe_daily": 0.389, "maxdd_pct": -4.64} placebo 0.035
+BL1_revertir_H3 {"trades": 145, "ops_week": 0.48, "net_per_trade_pct": 1.223, "gross_per_trade_pct": 1.879, "median_net_pct": 2.193, "hit": 0.648, "sum_net_pct": 177.34, "sharpe_daily": 0.402, "maxdd_pct": -16.1} placebo 0.045
